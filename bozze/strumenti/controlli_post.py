@@ -104,6 +104,10 @@ for f in fonti:
         doppie_ext |= mie & seq(t)
 rep("7a Anti-copia (8 parole uguali) vs fonti esterne e conoscenze", not doppie_ext, f"coincidenze: {len(doppie_ext)}")
 rep("7b Somiglianza con gli altri post del sito (formule ricorrenti della scheda ammesse, max 40)", len(doppie_sito) <= 40, f"{len(doppie_sito)} sequenze")
+# 8 privacy: nessuna risorsa caricata da server esterni (font, script, immagini, css, iframe): solo link <a> sono ammessi
+est = re.findall(r'<(?:link|script|img|iframe|source|video|audio)\b[^>]*?(?:src|href)="(https?://[^"]+)"', H)
+est = [u for u in est if not u.startswith("https://orbitripetizioni.it/")]
+rep("8 Nessuna richiesta a server esterni (font e script locali)", not est, ", ".join(est[:3]))
 # slug univoco
 altri = [f.parent.name for f in (RADICE / "blog").glob("*/index.html")]
 rep("7c Slug univoco / nessun conflitto di keyword", altri.count(META["slug"]) == 1)

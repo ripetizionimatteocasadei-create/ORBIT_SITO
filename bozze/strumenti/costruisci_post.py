@@ -321,8 +321,9 @@ pagina = f"""<!DOCTYPE html>
 <meta name="twitter:title" content="{e(META['h1_plain'])}">
 <meta name="twitter:description" content="{e(META['description'])}">
 <meta name="twitter:image" content="https://orbitripetizioni.it{META['og_image']}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/fonts.css">
 <link rel="stylesheet" href="../../assets/css/v2.css">
 <link rel="stylesheet" href="../../assets/css/v2-blog.css">
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
