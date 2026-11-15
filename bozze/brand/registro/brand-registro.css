@@ -1,0 +1,128 @@
+/* ORBIT | RIPETIZIONI — stile "registro" per la parte che vedono i CLIENTI (prenotazioni).
+   Stesso linguaggio visivo di orbitripetizioni.it: sfondo scuro, card "vetro", arancio come accento, Space Grotesk / Inter / IBM Plex Mono.
+   Font e CSS sono locali: nessuna richiesta a server esterni. Uso: <link rel="stylesheet" href="fonts.css"> poi questo file; aggiungi class="reg" al <body>. */
+
+:root{
+  /* --- colori di marca (valori reali del sito) --- */
+  --navy:#0B1E3D; --navy-deep:#071527; --ink:#050B18; --ink-2:#0A1730;
+  --orange:#F2811D; --orange-soft:#F9A752; --white:#FFFFFF;
+  --slate:#9AA7BE; --slate-light:#6B7690; --cyan:#22D3EE; --violet:#7C6CF9;
+  --line:rgba(255,255,255,.08); --glass:rgba(255,255,255,.045); --glass-hover:rgba(255,255,255,.08);
+  --display:'Space Grotesk',sans-serif; --body:'Inter',sans-serif; --mono:'IBM Plex Mono',monospace;
+  --ease:cubic-bezier(.16,.84,.44,1);
+  /* --- ESTENSIONE per le interfacce (il sito non ha stati di errore/successo): usarli solo per stati, sempre con testo/icona --- */
+  --ok:#34D399; --err:#FF7A7A; --warn:#F9A752; --info:#22D3EE;
+  --ok-soft:rgba(52,211,153,.12); --err-soft:rgba(255,122,122,.12); --warn-soft:rgba(249,167,82,.12); --info-soft:rgba(34,211,238,.10);
+  --focus:#22D3EE;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body.reg{margin:0; background:var(--ink); color:var(--white); font:400 1rem/1.6 var(--body); -webkit-font-smoothing:antialiased; min-height:100vh; position:relative}
+/* sfondo "mesh": statico (niente blur animato: leggero su telefono) */
+body.reg::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(60% 50% at 0% 0%, rgba(242,129,29,.34), transparent 70%), radial-gradient(50% 45% at 100% 40%, rgba(124,108,249,.30), transparent 70%), radial-gradient(55% 45% at 30% 100%, rgba(34,211,238,.22), transparent 70%), var(--ink)}
+.reg a{color:var(--orange-soft)}
+.reg ::selection{background:var(--orange); color:var(--ink)}
+.reg :focus-visible{outline:2px solid var(--focus); outline-offset:2px; border-radius:6px}
+@media (prefers-reduced-motion: reduce){ .reg *{animation:none!important; transition:none!important} }
+
+/* ---------- struttura ---------- */
+.reg-wrap{max-width:720px; margin:0 auto; padding:24px max(16px, env(safe-area-inset-right)) 80px max(16px, env(safe-area-inset-left))}
+.reg-wrap.largo{max-width:1000px}
+.reg-top{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 0 28px}
+.reg-brand{display:flex; align-items:center; gap:10px; font:700 1.05rem/1 var(--display); letter-spacing:.02em; color:var(--white); text-decoration:none}
+.reg-brand img{width:30px; height:auto}
+.reg h1{font:700 clamp(1.9rem,5vw,2.8rem)/1.1 var(--display); letter-spacing:-.02em; margin:0 0 10px}
+.reg h2{font:600 clamp(1.25rem,3vw,1.6rem)/1.2 var(--display); letter-spacing:-.01em; margin:0 0 14px}
+.reg h3{font:600 1.05rem/1.3 var(--display); margin:0 0 8px}
+.reg p{color:var(--slate); margin:0 0 14px}
+.reg strong{color:var(--white)}
+.reg-eyebrow{font:500 .76rem/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--orange-soft); margin:0 0 14px; display:block}
+.gradient-text{background:linear-gradient(90deg,var(--white) 0%,var(--orange-soft) 30%,var(--violet) 60%,var(--cyan) 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.reg-card{background:var(--glass); border:1px solid var(--line); border-radius:20px; padding:28px; margin:0 0 18px}
+@media (max-width:640px){ .reg-card{padding:20px; background:rgba(16,27,48,.6)} }   /* niente backdrop-filter su telefono (bug di rendering iOS) */
+@media (min-width:641px){ .reg-card{-webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px)} }
+
+/* ---------- pulsanti (bersaglio ≥ 44px) ---------- */
+.reg-btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:12px 28px; border-radius:100px; border:1px solid transparent; font:600 .98rem/1 var(--body); cursor:pointer; text-decoration:none; transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease)}
+.reg-btn.primario{background:linear-gradient(135deg,var(--orange),var(--orange-soft)); color:var(--ink)}
+.reg-btn.primario:hover{transform:translateY(-2px); box-shadow:0 14px 30px rgba(242,129,29,.35)}
+.reg-btn.secondario{background:var(--glass); border-color:var(--line); color:var(--white)}
+.reg-btn.secondario:hover{background:var(--glass-hover); border-color:rgba(255,255,255,.2)}
+.reg-btn.ghost{background:transparent; color:var(--orange-soft); padding-inline:12px}
+.reg-btn.pericolo{background:transparent; border-color:var(--err); color:var(--err)}
+.reg-btn[disabled], .reg-btn[aria-disabled="true"]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+.reg-azioni{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
+
+/* ---------- moduli ---------- */
+.reg-campo{margin:0 0 18px}
+.reg-campo label{display:block; font:500 .74rem/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--slate); margin-bottom:8px}  /* slate (8,1:1), non slate-light (4,3:1): le etichette sono informazione essenziale */
+.reg-campo .aiuto{font-size:.86rem; color:var(--slate); margin:6px 0 0}
+.reg input[type=text], .reg input[type=email], .reg input[type=tel], .reg input[type=date], .reg input[type=time], .reg select, .reg textarea{
+  width:100%; min-height:48px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.16); border-radius:10px; padding:12px 14px; color:var(--white); font:400 1rem var(--body); transition:border-color .2s, box-shadow .2s}
+.reg textarea{min-height:110px; resize:vertical}
+.reg input::placeholder, .reg textarea::placeholder{color:rgba(255,255,255,.4)}
+.reg input:focus, .reg select:focus, .reg textarea:focus{outline:none; border-color:var(--orange); box-shadow:0 0 0 3px rgba(242,129,29,.22)}
+.reg select{color-scheme:dark}
+.reg .invalido input, .reg .invalido select, .reg .invalido textarea{border-color:var(--err)}
+.reg .errore-campo{display:flex; gap:8px; align-items:flex-start; color:var(--err); font-size:.9rem; margin-top:6px}
+.reg .errore-campo::before{content:"!"; flex:none; width:18px; height:18px; border-radius:50%; background:var(--err); color:var(--ink); font:700 .8rem/18px var(--mono); text-align:center}
+.reg-check{display:flex; gap:12px; align-items:flex-start; min-height:44px; color:var(--slate); font-size:.92rem}
+.reg-check input{width:22px; height:22px; margin-top:2px; accent-color:var(--orange); flex:none}
+
+/* ---------- avvisi: sempre testo + etichetta, mai solo colore ---------- */
+.reg-avviso{border:1px solid var(--line); border-left-width:4px; border-radius:12px; padding:14px 16px; margin:0 0 18px; background:var(--glass)}
+.reg-avviso b{display:block; font:500 .72rem/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px}
+.reg-avviso p{margin:0; color:var(--white)}
+.reg-avviso.ok{border-left-color:var(--ok); background:var(--ok-soft)} .reg-avviso.ok b{color:var(--ok)}
+.reg-avviso.errore{border-left-color:var(--err); background:var(--err-soft)} .reg-avviso.errore b{color:var(--err)}
+.reg-avviso.attenzione{border-left-color:var(--warn); background:var(--warn-soft)} .reg-avviso.attenzione b{color:var(--warn)}
+.reg-avviso.info{border-left-color:var(--info); background:var(--info-soft)} .reg-avviso.info b{color:var(--info)}
+
+/* ---------- indicatore dei passi ---------- */
+.reg-passi{display:flex; gap:10px; list-style:none; margin:0 0 26px; padding:0; counter-reset:p}
+.reg-passi li{flex:1; display:flex; align-items:center; gap:10px; font:500 .74rem/1.2 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--slate); counter-increment:p}
+.reg-passi li::before{content:counter(p); flex:none; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.25); color:var(--white); font:500 .85rem var(--mono)}
+.reg-passi li[aria-current="step"]{color:var(--white)}
+.reg-passi li[aria-current="step"]::before{background:linear-gradient(135deg,var(--orange),var(--orange-soft)); color:var(--ink); border-color:transparent}
+.reg-passi li.fatto::before{content:"✓"; background:var(--ok-soft); border-color:var(--ok); color:var(--ok)}
+@media (max-width:520px){ .reg-passi li span{display:none} .reg-passi li[aria-current="step"] span{display:inline} }
+
+/* ---------- calendario ---------- */
+.reg-cal-testa{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+.reg-cal-testa h3{margin:0; text-transform:capitalize}
+.reg-cal-nav{width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--glass); color:var(--white); font-size:1.1rem; cursor:pointer}
+.reg-cal{display:grid; grid-template-columns:repeat(7,1fr); gap:6px}
+.reg-cal .gg{font:500 .68rem/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--slate); text-align:center; padding:6px 0}
+.reg-cal button{position:relative; min-height:44px; border-radius:12px; border:1px solid transparent; background:transparent; color:var(--white); font:500 .98rem var(--body); cursor:pointer}
+.reg-cal button:hover:not([disabled]){background:var(--glass-hover)}
+.reg-cal button[disabled]{color:var(--slate-light); cursor:not-allowed; opacity:.55}
+.reg-cal button.oggi{border-color:rgba(255,255,255,.35)}
+.reg-cal button.libero::after{content:""; position:absolute; bottom:6px; left:50%; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:var(--cyan)}
+.reg-cal button[aria-pressed="true"]{background:linear-gradient(135deg,var(--orange),var(--orange-soft)); color:var(--ink); font-weight:600}
+.reg-cal button[aria-pressed="true"]::after{background:var(--ink)}
+.reg-legenda{display:flex; gap:16px; flex-wrap:wrap; margin-top:12px; font:400 .76rem var(--mono); color:var(--slate)}
+.reg-legenda i{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--cyan); margin-right:6px}
+
+/* ---------- orari ---------- */
+.reg-orari{display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:10px}
+.reg-orari button{min-height:46px; border-radius:100px; border:1px solid var(--line); background:var(--glass); color:var(--white); font:500 1rem var(--mono); cursor:pointer; transition:background .2s, border-color .2s}
+.reg-orari button:hover:not([disabled]){border-color:rgba(242,129,29,.5)}
+.reg-orari button[aria-pressed="true"]{background:linear-gradient(135deg,var(--orange),var(--orange-soft)); color:var(--ink); border-color:transparent; font-weight:600}
+.reg-orari button[disabled]{opacity:.4; cursor:not-allowed; text-decoration:line-through}
+
+/* ---------- riepilogo ---------- */
+.reg-dl{display:grid; grid-template-columns:max-content 1fr; gap:10px 22px; margin:0}
+.reg-dl dt{font:500 .72rem/1.6 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--slate)}
+.reg-dl dd{margin:0; color:var(--white)}
+@media (max-width:520px){ .reg-dl{grid-template-columns:1fr; gap:2px} .reg-dl dd{margin-bottom:12px} }
+
+/* ---------- etichette di stato (prenotazione) ---------- */
+.reg-stato{display:inline-block; font:500 .68rem/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; padding:5px 10px; border-radius:100px; border:1px solid currentColor}
+.reg-stato.confermata{color:var(--ok)} .reg-stato.in-attesa{color:var(--warn)} .reg-stato.annullata{color:var(--err)}
+
+/* tabelle -> schede sul telefono */
+.reg-tabella{width:100%; border-collapse:collapse}
+.reg-tabella th{font:500 .7rem var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--slate); text-align:left; padding:10px 12px; border-bottom:1px solid var(--line)}
+.reg-tabella td{padding:12px; border-bottom:1px solid var(--line); color:var(--white)}
+@media (max-width:640px){ .reg-tabella thead{display:none} .reg-tabella tr{display:block; padding:12px 0; border-bottom:1px solid var(--line)} .reg-tabella td{display:flex; justify-content:space-between; gap:12px; border:0; padding:4px 0} .reg-tabella td::before{content:attr(data-et); font:500 .7rem var(--mono); text-transform:uppercase; color:var(--slate)} }

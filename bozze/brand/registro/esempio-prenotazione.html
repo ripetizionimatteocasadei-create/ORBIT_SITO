@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prenota una lezione | ORBIT Ripetizioni (esempio di stile)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/brand-registro.css">
+</head>
+<body class="reg">
+<div class="reg-wrap">
+  <header class="reg-top">
+    <a class="reg-brand" href="#"><img src="assets/img/logo-mark.png" alt="" width="30" height="29"> ORBIT</a>
+    <a class="reg-btn ghost" href="#">Le mie lezioni</a>
+  </header>
+
+  <span class="reg-eyebrow">Prenotazioni</span>
+  <h1>Scegli il <span class="gradient-text">giorno e l'orario</span></h1>
+  <p>Seleziona una data con il puntino azzurro e poi un orario. Puoi cambiare idea fino all'ultimo passaggio.</p>
+
+  <ol class="reg-passi" aria-label="Avanzamento">
+    <li class="fatto"><span>Materia</span></li>
+    <li aria-current="step"><span>Data e ora</span></li>
+    <li><span>Conferma</span></li>
+  </ol>
+
+  <section class="reg-card" aria-labelledby="t-cal">
+    <div class="reg-cal-testa">
+      <button class="reg-cal-nav" type="button" id="prec" aria-label="Mese precedente">‹</button>
+      <h3 id="t-cal">novembre 2026</h3>
+      <button class="reg-cal-nav" type="button" id="succ" aria-label="Mese successivo">›</button>
+    </div>
+    <div class="reg-cal" id="cal" role="group" aria-labelledby="t-cal"></div>
+    <div class="reg-legenda"><span><i></i>ci sono orari liberi</span><span>● oggi: contorno bianco</span></div>
+  </section>
+
+  <section class="reg-card" aria-labelledby="t-or" id="box-orari" hidden>
+    <h3 id="t-or">Orari liberi il <span id="giorno">—</span></h3>
+    <div class="reg-orari" id="orari" role="group" aria-labelledby="t-or"></div>
+  </section>
+
+  <section class="reg-card" aria-labelledby="t-dati">
+    <h3 id="t-dati">I tuoi dati</h3>
+    <div class="reg-campo"><label for="nome">Nome e cognome</label><input id="nome" type="text" autocomplete="name" placeholder="Nome Cognome"></div>
+    <div class="reg-campo invalido"><label for="mail">Email</label><input id="mail" type="email" autocomplete="email" placeholder="nome@example.com" aria-describedby="mail-err" aria-invalid="true"><div class="errore-campo" id="mail-err">Inserisci un indirizzo email valido.</div></div>
+    <div class="reg-campo"><label for="note">Note (facoltative)</label><textarea id="note" placeholder="Argomento, classe, eventuali richieste"></textarea><p class="aiuto">Non scrivere dati sensibili: servono solo per preparare la lezione.</p></div>
+    <label class="reg-check"><input type="checkbox"> Ho letto l'informativa sulla privacy e accetto il trattamento dei dati per gestire la prenotazione.</label>
+  </section>
+
+  <section class="reg-card" aria-labelledby="t-riep">
+    <h3 id="t-riep">Riepilogo</h3>
+    <dl class="reg-dl">
+      <dt>Materia</dt><dd>Matematica</dd>
+      <dt>Data</dt><dd id="r-data">da scegliere</dd>
+      <dt>Orario</dt><dd id="r-ora">da scegliere</dd>
+      <dt>Modalità</dt><dd>Online</dd>
+      <dt>Stato</dt><dd><span class="reg-stato in-attesa">In attesa di conferma</span></dd>
+    </dl>
+    <div class="reg-azioni"><button class="reg-btn primario" type="button">Conferma la prenotazione →</button><button class="reg-btn secondario" type="button">Indietro</button></div>
+  </section>
+
+  <h2>Avvisi (sempre con etichetta e testo)</h2>
+  <div class="reg-avviso ok"><b>Fatto</b><p>Prenotazione confermata. Riceverai un promemoria il giorno prima.</p></div>
+  <div class="reg-avviso attenzione"><b>Attenzione</b><p>Questo orario si sta riempiendo: conferma in fretta per non perderlo.</p></div>
+  <div class="reg-avviso errore"><b>Errore</b><p>Non siamo riusciti a salvare la prenotazione. Riprova tra un momento.</p></div>
+  <div class="reg-avviso info"><b>Info</b><p>Le lezioni si possono spostare fino a 24 ore prima.</p></div>
+
+  <h2>Elenco prenotazioni (si trasforma in schede su telefono)</h2>
+  <div class="reg-card">
+    <table class="reg-tabella"><thead><tr><th>Data</th><th>Materia</th><th>Stato</th></tr></thead><tbody>
+      <tr><td data-et="Data">18 nov · 17:00</td><td data-et="Materia">Matematica</td><td data-et="Stato"><span class="reg-stato confermata">Confermata</span></td></tr>
+      <tr><td data-et="Data">25 nov · 18:30</td><td data-et="Materia">Fisica</td><td data-et="Stato"><span class="reg-stato in-attesa">In attesa</span></td></tr>
+      <tr><td data-et="Data">2 dic · 17:00</td><td data-et="Materia">Matematica</td><td data-et="Stato"><span class="reg-stato annullata">Annullata</span></td></tr>
+    </tbody></table>
+  </div>
+</div>
+<script>
+(function(){
+  var mesi=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var y=2026,m=10,oggi=new Date(2026,10,15), cal=document.getElementById('cal'), sel=null;
+  function disegna(){
+    document.getElementById('t-cal').textContent=mesi[m]+' '+y;
+    cal.innerHTML='';
+    ['L','M','M','G','V','S','D'].forEach(function(g){var d=document.createElement('div');d.className='gg';d.textContent=g;cal.appendChild(d);});
+    var primo=(new Date(y,m,1).getDay()+6)%7, n=new Date(y,m+1,0).getDate(), i;
+    for(i=0;i<primo;i++){cal.appendChild(document.createElement('span'));}
+    for(i=1;i<=n;i++){
+      var b=document.createElement('button'); b.type='button'; b.textContent=i; var dt=new Date(y,m,i), dow=dt.getDay();
+      var passato=dt<new Date(oggi.getFullYear(),oggi.getMonth(),oggi.getDate()), libero=!passato&&dow!==0&&i%3!==0;
+      if(!libero){b.disabled=true;} else {b.classList.add('libero');}
+      if(dt.getTime()===new Date(oggi.getFullYear(),oggi.getMonth(),oggi.getDate()).getTime()){b.classList.add('oggi');}
+      b.setAttribute('aria-pressed','false');
+      (function(b,i,dt){b.addEventListener('click',function(){
+        Array.prototype.forEach.call(cal.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed','false');});
+        b.setAttribute('aria-pressed','true'); sel=i; mostraOrari(dt);
+      });})(b,i,dt);
+      cal.appendChild(b);
+    }
+  }
+  function mostraOrari(dt){
+    var box=document.getElementById('box-orari'); box.hidden=false;
+    var g=dt.getDate()+' '+mesi[dt.getMonth()]; document.getElementById('giorno').textContent=g; document.getElementById('r-data').textContent=g+' '+dt.getFullYear();
+    document.getElementById('r-ora').textContent='da scegliere';
+    var o=document.getElementById('orari'); o.innerHTML='';
+    ['15:00','16:00','17:00','18:00','19:00','20:00'].forEach(function(t,k){
+      var b=document.createElement('button'); b.type='button'; b.textContent=t; b.setAttribute('aria-pressed','false'); if((k+dt.getDate())%4===0){b.disabled=true;}
+      b.addEventListener('click',function(){Array.prototype.forEach.call(o.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed','false');}); b.setAttribute('aria-pressed','true'); document.getElementById('r-ora').textContent=t;});
+      o.appendChild(b);
+    });
+  }
+  document.getElementById('prec').addEventListener('click',function(){m--; if(m<0){m=11;y--;} disegna();});
+  document.getElementById('succ').addEventListener('click',function(){m++; if(m>11){m=0;y++;} disegna();});
+  disegna();
+})();
+</script>
+</body>
+</html>
