@@ -88,27 +88,27 @@ def svg_parabola(a, b, c, alt):
         x = round(x + 0.05, 10)
     grid = "".join(f'<line class="g-grid" x1="{sx(i):.1f}" y1="0" x2="{sx(i):.1f}" y2="{H}"/>' for i in range(XMIN, XMAX + 1))
     grid += "".join(f'<line class="g-grid" x1="0" y1="{sy(j):.1f}" x2="{W}" y2="{sy(j):.1f}"/>' for j in range(YMIN, YMAX + 1, 2))
-    ticks = "".join(f'<text x="{sx(i):.1f}" y="{sy(0) + 16:.1f}" font-size="12" text-anchor="middle">{num_it(i)}</text>' for i in range(-4, 5, 2) if i != 0)
-    ticks += "".join(f'<text x="{sx(0) - 8:.1f}" y="{sy(j) + 4:.1f}" font-size="12" text-anchor="end">{num_it(j)}</text>' for j in (-5, 5))
+    ticks = "".join(f'<text x="{sx(i):.1f}" y="{sy(0) + 22:.1f}" font-size="18" text-anchor="middle">{num_it(i)}</text>' for i in range(-4, 5, 2) if i != 0)
+    ticks += "".join(f'<text x="{sx(0) - 8:.1f}" y="{sy(j) + 6:.1f}" font-size="18" text-anchor="end">{num_it(j)}</text>' for j in (-5, 5))
     d = b * b - 4 * a * c
     xv = -b / (2 * a)
     yv = f(xv)
     marks = ""
     if d > 0:
         r1_, r2_ = sorted([(-b - d**0.5) / (2 * a), (-b + d**0.5) / (2 * a)])
-        ldy = 26 if a > 0 else -16
+        ldy = 30 if a > 0 else -20
         for rr, lab, ldx in ((r1_, "x\u2081", -16), (r2_, "x\u2082", 16)):
             if XMIN <= rr <= XMAX:
                 marks += (f'<circle class="eq-radice" cx="{sx(rr):.1f}" cy="{sy(0):.1f}" r="7"></circle>'
-                          f'<text class="g-lab-radice" x="{sx(rr) + ldx:.1f}" y="{sy(0) + ldy:.1f}" text-anchor="middle" font-size="15">{lab}</text>')
+                          f'<text class="g-lab-radice" x="{sx(rr) + ldx:.1f}" y="{sy(0) + ldy:.1f}" text-anchor="middle" font-size="20">{lab}</text>')
     elif d == 0 and XMIN <= xv <= XMAX:
-        ldy = 26 if a > 0 else -16
+        ldy = 30 if a > 0 else -20
         marks += (f'<circle class="eq-radice" cx="{sx(xv):.1f}" cy="{sy(0):.1f}" r="7"></circle>'
-                  f'<text class="g-lab-radice" x="{sx(xv):.1f}" y="{sy(0) + ldy:.1f}" text-anchor="middle" font-size="15">x</text>')
-    vdy = 24 if a > 0 else -14
+                  f'<text class="g-lab-radice" x="{sx(xv):.1f}" y="{sy(0) + ldy:.1f}" text-anchor="middle" font-size="20">x</text>')
+    vdy = 28 if a > 0 else -18
     if XMIN <= xv <= XMAX and YMIN <= yv <= YMAX:
         marks += (f'<circle class="eq-vertice" cx="{sx(xv):.1f}" cy="{sy(yv):.1f}" r="6"></circle>'
-                  f'<text class="g-lab-vertice" x="{sx(xv):.1f}" y="{sy(yv) + vdy:.1f}" text-anchor="middle" font-size="15">V</text>')
+                  f'<text class="g-lab-vertice" x="{sx(xv):.1f}" y="{sy(yv) + vdy:.1f}" text-anchor="middle" font-size="20">V</text>')
     import html as _h
     return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{_h.escape(alt)}" width="{W}" height="{H}">'
             f'<defs><clipPath id="eq-clip"><rect width="{W}" height="{H}"/></clipPath></defs>'
@@ -175,8 +175,8 @@ def svg_disequazione(a, b, c, op, alt):
         x = round(x + 0.05, 10)
     grid = "".join(f'<line class="g-grid" x1="{sx(i):.1f}" y1="0" x2="{sx(i):.1f}" y2="{H}"/>' for i in range(XMIN, XMAX + 1))
     grid += "".join(f'<line class="g-grid" x1="0" y1="{sy(j):.1f}" x2="{W}" y2="{sy(j):.1f}"/>' for j in range(YMIN, YMAX + 1, 2))
-    ticks = "".join(f'<text x="{sx(i):.1f}" y="{sy(0) + 16:.1f}" font-size="12" text-anchor="middle">{num_it(i)}</text>' for i in range(-4, 5, 2) if i != 0)
-    ticks += "".join(f'<text x="{sx(0) - 8:.1f}" y="{sy(j) + 4:.1f}" font-size="12" text-anchor="end">{num_it(j)}</text>' for j in (-5, 5))
+    ticks = "".join(f'<text x="{sx(i):.1f}" y="{sy(0) + 22:.1f}" font-size="18" text-anchor="middle">{num_it(i)}</text>' for i in range(-4, 5, 2) if i != 0)
+    ticks += "".join(f'<text x="{sx(0) - 8:.1f}" y="{sy(j) + 6:.1f}" font-size="18" text-anchor="end">{num_it(j)}</text>' for j in (-5, 5))
     iv = intervalli(a, b, c, op)
     g = ""
     for lo, hi, il, ih in iv:

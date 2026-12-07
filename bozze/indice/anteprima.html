@@ -159,7 +159,7 @@ nav{max-width:1200px; margin:0 auto; padding:0 32px; display:flex; align-items:c
   transition:transform 0.25s var(--ease), box-shadow 0.25s var(--ease); display:inline-block;
 }
 .nav-cta:hover{transform:translateY(-2px) scale(1.03); box-shadow:0 12px 30px rgba(242,129,29,0.4);}
-.nav-toggle{display:none; width:38px;height:38px;border-radius:10px;background:var(--glass);align-items:center;justify-content:center;}
+.nav-toggle{display:none; width:44px;height:44px;border-radius:10px;background:var(--glass);align-items:center;justify-content:center;}
 .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
   content:''; display:block; width:18px; height:1.6px; background:var(--white); position:relative; transition:0.25s ease;
 }
@@ -509,11 +509,15 @@ footer{padding:40px 0; border-top:1px solid var(--line);}
 .footer-brand{display:flex; align-items:center; gap:8px;}
 .footer-brand .brand-mark{height:20px;}
 .footer-brand .brand-word{font-size:1rem; color:rgba(255,255,255,0.75);}
-.footer-links{display:flex; gap:28px; font-size:0.86rem; color:var(--slate-light);}
+.footer-links{display:flex; flex-wrap:wrap; gap:4px 28px; font-size:0.86rem; color:var(--slate-light);}
+.footer-links a{display:inline-block; padding:8px 0;}
 .footer-links a:hover{color:var(--white);}
 
 /* ---------- Count-up target visibility helper ---------- */
 [data-count]{ }
+
+/* bersagli toccabili ≥ 44px nell'intestazione sui dispositivi touch */
+@media (pointer:coarse){ .nav-cta{padding:13px 20px;} }
 /* ==========================================================================
    ORBIT v2 — estensione blog (stessa base di v2.css: palette, glass,
    gradient mesh, smooth-scroll, cursore custom). Solo componenti

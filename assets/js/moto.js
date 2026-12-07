@@ -44,9 +44,9 @@
     var st = passo(hi - lo), ticks = "";
     for (var y = Math.ceil(lo / st) * st; y <= hi + 1e-9; y += st) {
       g += '<line class="g-grid" x1="0" y1="' + f1(sy(y)) + '" x2="' + W + '" y2="' + f1(sy(y)) + '"/>';
-      if (Math.abs(y) > 1e-9) { ticks += '<text x="6" y="' + f1(sy(y) - 5) + '" font-size="12">' + num(y) + '</text>'; }
+      if (Math.abs(y) > 1e-9) { ticks += '<text x="6" y="' + f1(sy(y) - 5) + '" font-size="18">' + num(y) + '</text>'; }
     }
-    for (i = 1; i <= TMAX; i++) { ticks += '<text x="' + f1(sx(i)) + '" y="' + f1(sy(0) - 6) + '" font-size="12" text-anchor="middle">' + i + '</text>'; }
+    for (i = 1; i <= TMAX; i++) { ticks += '<text x="' + f1(sx(i)) + '" y="' + f1(sy(0) - 6) + '" font-size="18" text-anchor="' + (i === TMAX ? "end" : "middle") + '">' + i + '</text>'; }
     var d = "";
     for (t = 0; t <= TMAX + 1e-9; t += 0.05) { d += (d === "" ? "M" : "L") + f1(sx(t)) + " " + f1(sy(f(t))); }
     var yt = function (x) { return r.s0 + r.vi * (x - r.t0); };       // tangente
@@ -59,7 +59,7 @@
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + alt + '" width="' + W + '" height="' + H + '">' +
       '<defs><clipPath id="m-clip"><rect width="' + W + '" height="' + H + '"/></clipPath></defs>' +
       '<g>' + g + '</g><line class="g-axis" x1="0" y1="' + f1(sy(0)) + '" x2="' + W + '" y2="' + f1(sy(0)) + '"/><line class="g-axis" x1="0" y1="0" x2="0" y2="' + H + '"/>' +
-      '<g>' + ticks + '</g><text x="' + (W - 8) + '" y="' + f1(sy(0) - 24) + '" font-size="13" text-anchor="end">t (s)</text><text x="12" y="16" font-size="13">s (m)</text>' +
+      '<g>' + ticks + '</g><text x="' + (W - 8) + '" y="' + f1(sy(0) - 24) + '" font-size="18" text-anchor="end">t (s)</text><text x="12" y="16" font-size="18">s (m)</text>' +
       '<path class="g-curva" clip-path="url(#m-clip)" d="' + d + '"/>' + tang + sec + pts + '</svg>';
   }
 

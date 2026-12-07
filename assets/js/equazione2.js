@@ -68,7 +68,7 @@
       var cx = sx(x), cy = sy(y);
       var s = '<circle class="' + cls + '" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r + '"></circle>';
       var lab = cls === "eq-vertice" ? "g-lab-vertice" : "g-lab-radice";
-      s += '<text class="' + lab + '" x="' + (cx + ldx).toFixed(1) + '" y="' + (cy + ldy).toFixed(1) + '" text-anchor="middle" font-size="15">' + etichetta + '</text>';
+      s += '<text class="' + lab + '" x="' + (cx + ldx).toFixed(1) + '" y="' + (cy + ldy).toFixed(1) + '" text-anchor="middle" font-size="20">' + etichetta + '</text>';
       return s;
     }
 
@@ -85,7 +85,7 @@
       }
       svgCurve.setAttribute("d", d);
 
-      var marks = "", testo, ldy = a > 0 ? 26 : -16, vdy = a > 0 ? 24 : -14;
+      var marks = "", testo, ldy = a > 0 ? 30 : -20, vdy = a > 0 ? 28 : -18;
       if (r.tipo === "due") {
         marks += punto(r.x1, 0, "eq-radice", 7, "x\u2081", -16, ldy) + punto(r.x2, 0, "eq-radice", 7, "x\u2082", 16, ldy);
         testo = "Δ = " + num(r.delta) + " > 0: due soluzioni, x₁ = " + num(r.x1) + " e x₂ = " + num(r.x2) +
