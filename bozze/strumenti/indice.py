@@ -10,6 +10,47 @@ QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 D = R / "bozze" / "indice"
 STOP = set("il lo la le gli i un una uno di del dello della dei degli delle e ed in a al alla alle ai con per su tra fra che cos è da dal come cosa".split())
+def norm(t):
+    t = unicodedata.normalize("NFD", t.lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    t = re.sub(r"[ªº°]", "a", t)
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", " ", t)).strip()
+
+
+STOP = set("di a da in con su per tra fra il lo la i gli le un uno una e ed o che del dello della dei degli delle al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella nei negli nelle sul sullo sulla sui sugli sulle come cos cosa ti dice si non mai ci".split())
+
+
+def senza_stop(t):
+    return " ".join(w for w in t.split() if w not in STOP)
+
+
+# parole che chi cerca potrebbe usare al posto di quelle del titolo (si cerca "delta", si trova il discriminante)
+SINONIMI = {
+    "discriminante": "delta formula risolutiva numero soluzioni", "equazion": "risolvere soluzione incognita", "disequazion": "disuguaglianza segno intervallo",
+    "parabola": "conica vertice grafico", "derivat": "derivare derivazione pendenza tangente rapporto incrementale", "limit": "lim tende infinito",
+    "integral": "primitiva area sotto la curva integrare", "velocita": "cinematica moto spazio tempo", "accelerazion": "cinematica moto",
+    "frazion": "numeratore denominatore", "potenz": "esponente elevamento", "radical": "radice quadrata", "logaritm": "log", "esponenzial": "exp",
+    "seno": "goniometria trigonometria", "coseno": "goniometria trigonometria", "tangente": "goniometria derivata", "matric": "algebra lineare righe colonne",
+    "determinant": "matrice det", "autovalor": "autovettori diagonalizzare", "forza": "dinamica newton", "energia": "lavoro potenza conservazione",
+    "urt": "quantita di moto impulso", "gas": "pressione temperatura termodinamica", "circuit": "corrente resistenze ohm", "campo": "elettrico magnetico",
+    "studio di funzione": "grafico asintoti massimi minimi", "retta": "coefficiente angolare geometria analitica", "probabilita": "eventi caso casuale",
+    "polinom": "monomi scomposizione", "scomposizion": "fattorizzare raccoglimento", "percentual": "percento proporzioni", "memorizz": "studiare studio imparare memoria",
+}
+LIV_SIN = {"1": "1a prima primo anno", "2": "2a seconda secondo anno", "3": "3a terza terzo anno", "4": "4a quarta quarto anno", "5": "5a quinta quinto anno"}
+
+
+def chiave_lezione(z):
+    n = norm(z["t"]); extra = " ".join(v for k, v in SINONIMI.items() if k in n)
+    return html.escape(senza_stop(n) + " " + norm(extra))
+
+
+def chiave_guida(m, l, a):
+    n = norm(f'{m["nome"]} {l["nome"]} {a["nome"]}'); extra = " ".join(v for k, v in SINONIMI.items() if k in n)
+    mm = re.match(r"(\d)", l["nome"]); liv = LIV_SIN.get(mm.group(1), "") + " superiori scuola" if mm and "superiore" in l["nome"] else ""
+    if m["nome"] == "Università": liv += " universita universitario esame primo anno"
+    return html.escape(senza_stop(n) + " " + norm(extra) + " " + norm(liv))
+
+
 FORM = {"S": "Simulazione", "M": "Animazione", "G": "Grafici", "T": "Testo"}
 
 
@@ -164,7 +205,7 @@ def li(z):
     elif z["stato"] == "prossima":
         t += '<span class="tag prossima">prossima</span>'
     cl = z["stato"] + (" cliccabile" if "<a " in t else "")
-    return f'<li class="{cl}" data-k="{html.escape(z["t"].lower())}">{t}</li>'
+    return f'<li class="{cl}" data-k="{chiave_lezione(z)}">{t}</li>'
 
 
 def costruisci_sez():
@@ -175,7 +216,7 @@ def costruisci_sez():
         for j, l in enumerate(m["livelli"]):
             n_l = sum(len(a["lezioni"]) for a in l["argomenti"])
             args = "".join(
-                f'<div class="arg" data-k="{html.escape(a["nome"].lower())}"><h3>{html.escape(a["nome"])}' +
+                f'<div class="arg" data-k="{chiave_guida(m, l, a)}"><h3>{html.escape(a["nome"])}' +
                 "".join(f'<span class="fm">{FORM[f]}</span>' for f in a["formati"] if f in FORM) +
                 f'</h3><ul>{"".join(li(z) for z in a["lezioni"])}</ul></div>'
                 for a in l["argomenti"])
@@ -194,16 +235,39 @@ LINK = False
 nav = """<header><nav><a href="https://orbitripetizioni.it/" class="brand"><img src="%s" alt="" class="brand-mark"><span class="brand-word">ORBIT</span></a>
 <div class="nav-links"><a href="https://orbitripetizioni.it/#chi-sono">Chi sono</a><a href="https://orbitripetizioni.it/#materie">Materie</a><a href="https://orbitripetizioni.it/#corsi">Corsi</a><a href="https://orbitripetizioni.it/blog/" class="active">Blog</a><a href="https://wa.me/393319241103" class="nav-cta">Scrivimi</a></div></nav></header>""" % b64("assets/img/logo-mark.png", "image/png")
 
-JS = """
-(function(){var q=document.getElementById('q'),es=document.getElementById('esito'),lv=[].slice.call(document.querySelectorAll('details.liv'));
-function filtra(){var t=q.value.trim().toLowerCase(),n=0;
- lv.forEach(function(d){var tot=0;d.querySelectorAll('.arg').forEach(function(a){var ta=a.getAttribute('data-k').indexOf(t)>-1,m=0;
-  a.querySelectorAll('li').forEach(function(l){var ok=!t||ta||l.getAttribute('data-k').indexOf(t)>-1;l.classList.toggle('nasc',!ok);if(ok){m++;}});
-  a.classList.toggle('nasc',m===0);tot+=m;});
-  d.classList.toggle('nasc',tot===0);if(t&&tot>0)d.open=true;n+=tot;});
- es.textContent=t?(n+(n===1?' lezione trovata':' lezioni trovate')):'';}
+JS = r"""
+(function(){
+var q=document.getElementById('q'),es=document.getElementById('esito'),lv=[].slice.call(document.querySelectorAll('details.liv'));
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u00aa\u00ba\u00b0]/g,'a').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
+function stem(w){return w.length>4?w.replace(/(zioni|zione|mente|ita|ore|ori|are|ere|ire|ato|ati|ate|ata|oso|osa|i|e|o|a)$/,''):w;}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i];}for(j=1;j<=n;j++){d[0][j]=j;}
+ for(i=1;i<=m;i++){for(j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));}}return d[m][n];}
+function simile(t,w){
+ if(/^[0-9]/.test(t)){return w.indexOf(t)===0;}
+ if(w.indexOf(t)===0||(t.length>=3&&w.indexOf(t)>-1)){return true;}
+ var st=stem(t),sw=stem(w);
+ if(st.length>=3&&sw.length>=3&&(sw.indexOf(st)===0||st.indexOf(sw)===0)){return true;}
+ if(st.length>=4&&sw.length>=4&&st.charAt(0)===sw.charAt(0)){return lev(st,sw)<=Math.floor(Math.min(st.length,sw.length)/4);}
+ return false;}
+function valuta(toks,modo){
+ var attivo=toks.length>0,n=0;
+ lv.forEach(function(d){var tot=0;
+  d.querySelectorAll('.arg').forEach(function(a){var ka=a.getAttribute('data-k')||'',m=0;
+   a.querySelectorAll('li').forEach(function(l){var parole=(ka+' '+(l.getAttribute('data-k')||'')).split(' ');
+    var ris=toks.map(function(t){return parole.some(function(w){return w&&simile(t,w);});});
+    var ok=!attivo||(modo==='tutte'?ris.every(Boolean):ris.some(Boolean));l.classList.toggle('nasc',!ok);if(ok){m++;}});
+   a.classList.toggle('nasc',m===0);if(a.classList.contains('futuro')){a.hidden=!(attivo&&m>0);}tot+=m;});
+  d.classList.toggle('nasc',tot===0);if(d.classList.contains('futuro')){d.hidden=!(attivo&&tot>0);}
+  if(attivo&&tot>0){d.open=true;}n+=tot;});
+ return n;}
+var STOP=' di a da in con su per tra fra il lo la i gli le un uno una e ed o che del dello della dei degli delle al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella nei negli nelle sul sullo sulla sui sugli sulle come cos cosa ti dice si non mai ci ';
+function filtra(){
+ var toks=norm(q.value).split(' ').filter(function(w){return w&&STOP.indexOf(' '+w+' ')<0;}),n=valuta(toks,'tutte'),msg='';
+ if(toks.length&&n===0){n=valuta(toks,'alcune');msg=n?'Nessuna lezione contiene tutte le parole: ti mostro quelle che ne contengono almeno una ('+n+').':'Nessun risultato. Prova con una parola sola, per esempio \u00abderivata\u00bb o \u00abequazioni\u00bb.';}
+ else if(toks.length){msg=n+(n===1?' lezione trovata':' lezioni trovate');}
+ es.textContent=msg;}
 q.addEventListener('input',filtra);
-document.getElementById('apri').addEventListener('click',function(){lv.forEach(function(d){d.open=true;});});
+document.getElementById('apri').addEventListener('click',function(){lv.forEach(function(d){if(!d.classList.contains('futuro')){d.open=true;}});});
 document.getElementById('chiudi').addEventListener('click',function(){lv.forEach(function(d){d.open=false;});});})();
 """
 
@@ -260,7 +324,8 @@ contenuto = f"""<main>
 <div style="height:90px"></div>
 </main>"""
 shell = re.sub(r"<main>.*?</main>", lambda m: contenuto, shell, flags=re.S)
-shell = shell.replace("</body>", f"<script>{JS}</script>\n</body>")
+shell = re.sub(r"<script>/\* orbit-indice-js \*/.*?</script>\s*", "", shell, flags=re.S)
+shell = shell.replace("</body>", f"<script>/* orbit-indice-js */{JS}</script>\n</body>")
 (D / "index.html").write_text(shell, encoding="utf-8")
 print("index.html navigabile", len(shell) // 1024, "KB")
 
@@ -279,29 +344,31 @@ def pubblicata(z):
 
 def costruisci_sez_pubblico(prefisso_post):
     sez, nascosti = [], []
+    def voce(z):
+        t = html.escape(z["t"])
+        if pubblicata(z):
+            return f'<li class="cliccabile" data-k="{chiave_lezione(z)}"><a href="{prefisso_post}{z["slug"]}/">{t}</a></li>'
+        return f'<li class="presto" data-k="{chiave_lezione(z)}">{t}<span class="tag neutro">in arrivo</span></li>'
+    def guida(m, l, a, futura):
+        voci = "".join(voce(z) for z in a["lezioni"])
+        cl = "arg futuro" if futura else "arg"
+        return (f'<div class="{cl}"{" hidden" if futura else ""} data-k="{chiave_guida(m, l, a)}"><h3>{html.escape(a["nome"])}' +
+                "".join(f'<span class="fm">{FORM[f]}</span>' for f in a["formati"] if f in FORM) + f'</h3><ul>{voci}</ul></div>')
     for m in mat:
-        liv_html, n_pub_m = [], 0
+        liv_html, futuri = [], []
         for l in m["livelli"]:
-            args_vis = [a for a in l["argomenti"] if any(pubblicata(z) for z in a["lezioni"])]
-            if not args_vis:
+            vis = [a for a in l["argomenti"] if any(pubblicata(z) for z in a["lezioni"])]
+            if not vis:   # nessuna lezione pronta: livello nascosto (si vede solo cercando) + etichetta in "Prossimamente"
                 nascosti.append(l["nome"] if m["nome"] == "Prossimamente" else f'{m["nome"]} · {l["nome"]}')
+                futuri.append(f'<details class="liv futuro" hidden><summary><span>{html.escape(m["nome"])} · {html.escape(l["nome"])}<span class="liv-n">in arrivo</span></span></summary><div class="arg-grid">{"".join(guida(m, l, a, False) for a in l["argomenti"])}</div></details>')
                 continue
-            blocchi = ""
-            for a in args_vis:
-                voci = ""
-                for z in a["lezioni"]:
-                    t = html.escape(z["t"])
-                    if pubblicata(z):
-                        voci += f'<li class="cliccabile" data-k="{html.escape(z["t"].lower())}"><a href="{prefisso_post}{z["slug"]}/">{t}</a></li>'
-                    else:
-                        voci += f'<li class="presto" data-k="{html.escape(z["t"].lower())}">{t}<span class="tag neutro">in arrivo</span></li>'
-                n_pub_m += sum(1 for z in a["lezioni"] if pubblicata(z))
-                blocchi += (f'<div class="arg" data-k="{html.escape(a["nome"].lower())}"><h3>{html.escape(a["nome"])}' +
-                            "".join(f'<span class="fm">{FORM[f]}</span>' for f in a["formati"] if f in FORM) + f'</h3><ul>{voci}</ul></div>')
-            n_l = sum(len(a["lezioni"]) for a in args_vis)
-            liv_html.append(f'<details class="liv" open><summary><span>{html.escape(l["nome"])}<span class="liv-n">{len(args_vis)} {"guida" if len(args_vis) == 1 else "guide"} · {n_l} {"lezione" if n_l == 1 else "lezioni"}</span></span></summary><div class="arg-grid">{blocchi}</div></details>')
+            blocchi = "".join(guida(m, l, a, False) for a in vis) + "".join(guida(m, l, a, True) for a in l["argomenti"] if a not in vis)
+            n_l = sum(len(a["lezioni"]) for a in vis)
+            liv_html.append(f'<details class="liv" open><summary><span>{html.escape(l["nome"])}<span class="liv-n">{len(vis)} {"guida" if len(vis) == 1 else "guide"} · {n_l} {"lezione" if n_l == 1 else "lezioni"}</span></span></summary><div class="arg-grid">{blocchi}</div></details>')
         if liv_html:
             sez.append(f'<section class="mat"><h2>{html.escape(m["nome"])}</h2>{"".join(liv_html)}</section>')
+        if futuri:
+            sez.append(f'<section class="mat futuro-sez">{"".join(futuri)}</section>')
     return sez, nascosti
 
 
@@ -333,8 +400,8 @@ def scrivi_pagina_pubblica(out, prefisso_post, prefisso_sito, base_shell):
 <div style="height:90px"></div>
 </main>"""
     shell = re.sub(r"<main>.*?</main>", lambda m: contenuto, shell, count=1, flags=re.S)
-    if "orbit-indice-js" not in shell:
-        shell = shell.replace("</body>", f"<script>/* orbit-indice-js */{JS}</script>\n</body>")
+    shell = re.sub(r"<script>/\* orbit-indice-js \*/.*?</script>\s*", "", shell, flags=re.S)     # toglie la versione precedente dello script
+    shell = shell.replace("</body>", f"<script>/* orbit-indice-js */{JS}</script>\n</body>")
     out.write_text(shell, encoding="utf-8")
     return n_pub, len(nascosti)
 
