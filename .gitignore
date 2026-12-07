@@ -11,3 +11,6 @@ bozze/**/revisione_*.html
 bozze/**/_blocchi_*.json
 brand-kit.zip
 kit-registro.zip
+
+# Graphify: grafo locale rigenerabile (bozze/strumenti/graphify_locale.py build)
+graphify-out/

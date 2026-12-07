@@ -1,0 +1,19 @@
+# Graphify: indicizza solo assets/, blog/, bozze/ (incl. bozze/strumenti/)
+manim/
+materiali/
+v_old/
+privacy/
+.github/
+/index.html
+/netlify.toml
+node_modules/
+assets/vendor/
+assets/fonts/
+assets/video/
+graphify-out/
+# file generati
+bozze/**/_risolto.html
+bozze/**/revisione_*.html
+bozze/**/_blocchi_*.json
+bozze/anteprime.json
+package-lock.json
