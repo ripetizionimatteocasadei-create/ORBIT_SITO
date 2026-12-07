@@ -100,6 +100,8 @@ for m in mat:
 # ------------------------------------------------------------ HTML anteprima
 b64 = lambda p, mime: f"data:{mime};base64," + base64.b64encode((R / p).read_bytes()).decode()
 css = (R / "assets/css/v2.css").read_text(encoding="utf-8") + (R / "assets/css/v2-blog.css").read_text(encoding="utf-8")
+BASE_LEN = len(css)
+css += ".arg li a{color:var(--white);border-bottom:1px solid rgba(249,167,82,.45)} .arg li a:hover{color:var(--orange-soft)}\n.arg li.cliccabile::after{content:\" \\2192\";color:var(--orange-soft)}\n"
 css += """
 :root{color-scheme:dark} html{background:#050B18} .reveal{opacity:1!important;transform:none!important}
 .ind-hero{padding:130px 0 0;min-height:0!important} section.mat{min-height:0!important;padding:0!important} .ind-hero h1{font-family:var(--display);font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.1;letter-spacing:-.02em;margin:14px 0}
@@ -142,8 +144,23 @@ details.liv > summary:focus-visible{outline:2px solid var(--cyan);outline-offset
 @media (max-width:760px){.arg-grid{grid-template-columns:1fr;padding:4px 12px 16px} details.liv > summary{padding:10px 16px;font-size:1.05rem}}
 """
 
+LINKMAP = {   # anteprime private già pubblicate (pagina unica per il cloud); il Metodo è già online sul sito vero
+    "come-risolvere-equazioni-secondo-grado": "https://claude.ai/artifact/SppZgbT8qGVB1ycMyosNXk",
+    "discriminante-equazione-secondo-grado": "https://claude.ai/artifact/U16q1szR99rJ6csvdY7msx",
+    "disequazioni-secondo-grado": "https://claude.ai/artifact/S14hjfmWpKdNkKSs3XSAQc",
+    "velocita-media-velocita-istantanea": "https://claude.ai/artifact/3uFc4JD7aiSrZv8sw7B6Qg",
+    "il-metodo-orbit-perche-non-ti-do-mai-la-soluzione-subito": "https://orbitripetizioni.it/blog/il-metodo-orbit-perche-non-ti-do-mai-la-soluzione-subito/",
+}
+LINK = False   # nella pagina navigabile le lezioni che esistono davvero diventano link
+
+
 def li(z):
     t = html.escape(z["t"])
+    if LINK == "map" and z["slug"] in LINKMAP:
+        t = f'<a href="{LINKMAP[z["slug"]]}">{t}</a>'
+    elif LINK is True and (R / "blog" / z["slug"] / "index.html").exists():
+        t = f'<a href="../../blog/{z["slug"]}/">{t}</a>'
+
     if z["stato"] == "fatta":
         t += '<span class="tag fatta">approvato</span>'
     elif z["stato"] == "online":
@@ -152,23 +169,33 @@ def li(z):
         t += '<span class="tag bozza">in revisione</span>'
     elif z["stato"] == "prossima":
         t += '<span class="tag prossima">prossima</span>'
-    return f'<li class="{z["stato"]}" data-k="{html.escape(z["t"].lower())}">{t}</li>'
+    cl = z["stato"] + (" cliccabile" if "<a " in t else "")
+    return f'<li class="{cl}" data-k="{html.escape(z["t"].lower())}">{t}</li>'
 
 
-sez = []
-for i, m in enumerate(mat):
-    n_m = sum(len(a["lezioni"]) for l in m["livelli"] for a in l["argomenti"])
-    liv = []
-    for j, l in enumerate(m["livelli"]):
-        n_l = sum(len(a["lezioni"]) for a in l["argomenti"])
-        args = "".join(
-            f'<div class="arg" data-k="{html.escape(a["nome"].lower())}"><h3>{html.escape(a["nome"])}' +
-            "".join(f'<span class="fm">{FORM[f]}</span>' for f in a["formati"] if f in FORM) +
-            f'</h3><ul>{"".join(li(z) for z in a["lezioni"])}</ul></div>'
-            for a in l["argomenti"])
-        aperto = " open" if (i == 0 and j == 1) or any(z["stato"] in ("fatta", "prossima") for a in l["argomenti"] for z in a["lezioni"]) and False else ""
-        liv.append(f'<details class="liv"{aperto}><summary><span>{html.escape(l["nome"])}<span class="liv-n">{len(l["argomenti"])} guide · {n_l} lezioni</span></span></summary><div class="arg-grid">{args}</div></details>')
-    sez.append(f'<section class="mat"><h2>{html.escape(m["nome"])}<small>{sum(len(l["argomenti"]) for l in m["livelli"])} guide · {n_m} lezioni</small></h2>{"".join(liv)}</section>')
+def costruisci_sez():
+    sez = []
+    for i, m in enumerate(mat):
+        n_m = sum(len(a["lezioni"]) for l in m["livelli"] for a in l["argomenti"])
+        liv = []
+        for j, l in enumerate(m["livelli"]):
+            n_l = sum(len(a["lezioni"]) for a in l["argomenti"])
+            args = "".join(
+                f'<div class="arg" data-k="{html.escape(a["nome"].lower())}"><h3>{html.escape(a["nome"])}' +
+                "".join(f'<span class="fm">{FORM[f]}</span>' for f in a["formati"] if f in FORM) +
+                f'</h3><ul>{"".join(li(z) for z in a["lezioni"])}</ul></div>'
+                for a in l["argomenti"])
+            aperto = " open" if (i == 0 and j == 1) or any(z["stato"] in ("fatta", "prossima") for a in l["argomenti"] for z in a["lezioni"]) and False else ""
+            liv.append(f'<details class="liv"{aperto}><summary><span>{html.escape(l["nome"])}<span class="liv-n">{len(l["argomenti"])} guide · {n_l} lezioni</span></span></summary><div class="arg-grid">{args}</div></details>')
+        sez.append(f'<section class="mat"><h2>{html.escape(m["nome"])}<small>{sum(len(l["argomenti"]) for l in m["livelli"])} guide · {n_m} lezioni</small></h2>{"".join(liv)}</section>')
+
+
+    return sez
+
+
+LINK = "map"
+sez = costruisci_sez()
+LINK = False
 
 nav = """<header><nav><a href="https://orbitripetizioni.it/" class="brand"><img src="%s" alt="" class="brand-mark"><span class="brand-word">ORBIT</span></a>
 <div class="nav-links"><a href="https://orbitripetizioni.it/#chi-sono">Chi sono</a><a href="https://orbitripetizioni.it/#materie">Materie</a><a href="https://orbitripetizioni.it/#corsi">Corsi</a><a href="https://orbitripetizioni.it/blog/" class="active">Blog</a><a href="https://wa.me/393319241103" class="nav-cta">Scrivimi</a></div></nav></header>""" % b64("assets/img/logo-mark.png", "image/png")
@@ -210,3 +237,35 @@ pagina = f"""<title>Blog ORBIT: tutte le guide</title>
 """
 (D / "anteprima.html").write_text(pagina, encoding="utf-8")
 print("anteprima.html", len(pagina) // 1024, "KB")
+
+
+# ------------------------------------------------------------ pagina navigabile (stessa struttura del blog reale, risorse locali)
+extra = css[BASE_LEN:].replace(":root{color-scheme:dark} html{background:#050B18} .reveal{opacity:1!important;transform:none!important}\n", "")
+(R / "assets/css/v2-blog-indice.css").write_text("/* ORBIT — indice del blog ad albero (generato da bozze/strumenti/indice.py da bozze/indice/albero.txt) */\n" + extra, encoding="utf-8")
+
+LINK = True
+sez_link = costruisci_sez()
+shell = (R / "blog/index.html").read_text(encoding="utf-8")
+shell = shell.replace('href="../', 'href="../../').replace('src="../', 'src="../../').replace('ORBIT_ASSET_PREFIX = "../"', 'ORBIT_ASSET_PREFIX = "../../"')
+shell = re.sub(r"<title>.*?</title>", "<title>Blog ORBIT: tutte le guide (anteprima indice)</title>", shell, flags=re.S)
+shell = re.sub(r'<meta name="description"[^>]*>', '<meta name="robots" content="noindex">', shell)
+shell = shell.replace('<link rel="stylesheet" href="../../assets/css/v2-blog.css">', '<link rel="stylesheet" href="../../assets/css/v2-blog.css">\n<link rel="stylesheet" href="../../assets/css/v2-blog-indice.css">')
+contenuto = f"""<main>
+<section class="ind-hero"><div class="wrap">
+  <span class="eyebrow">Blog · Indice delle guide</span>
+  <h1>Matematica e fisica, <span class="gradient-text">dalla prima superiore all'università</span>.</h1>
+  <p>Guide complete e lezioni singole, spiegate con il Metodo ORBIT: prima ragioni tu, poi la regola. Scegli la materia, il livello e l'argomento. Le lezioni con la freccia sono già leggibili.</p>
+  <div class="ind-stat"><div><b>{tot_a}</b>guide complete</div><div><b>{tot_l}</b>lezioni</div><div><b>{sum(1 for m in mat for l in m["livelli"] for a in l["argomenti"] for z in a["lezioni"] if (R / "blog" / z["slug"] / "index.html").exists())}</b>già scritte</div></div>
+  <div class="ind-tools"><input id="q" type="search" placeholder="Cerca una lezione (es. derivata, discriminante, urti…)" aria-label="Cerca una lezione"><button id="apri" type="button">Apri tutto</button><button id="chiudi" type="button">Chiudi tutto</button></div>
+  <div id="esito" aria-live="polite"></div>
+  <div class="legenda"><span><i style="background:#34d399"></i>approvata</span><span><i style="background:#FACC15"></i>bozza in revisione</span><span><i style="background:#F2811D"></i>prossima da scrivere</span><span><i style="background:#6B7690"></i>in programma</span></div>
+</div></section>
+<div class="wrap">
+{''.join(sez_link)}
+</div>
+<div style="height:90px"></div>
+</main>"""
+shell = re.sub(r"<main>.*?</main>", lambda m: contenuto, shell, flags=re.S)
+shell = shell.replace("</body>", f"<script>{JS}</script>\n</body>")
+(D / "index.html").write_text(shell, encoding="utf-8")
+print("index.html navigabile", len(shell) // 1024, "KB")
