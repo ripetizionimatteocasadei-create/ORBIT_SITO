@@ -112,12 +112,26 @@ def pagina(layout):
             f'<div class="pagina"><div class="bg"></div>{ANELLI}<div class="trim">{corpo}</div>{marche_taglio()}</div></body></html>')
 
 
-for layout, nome in (("lato", "recensione-qr-orbit-A4"),):   # versione scelta da Matteo: testo a sinistra, QR a destra ("centro" resta disponibile in pagina())
+# --- PDF "appiattito": il foglio viene disegnato come immagine a 300 dpi e inserito nella pagina A4. Così gradienti e trasparenze
+#     sono identici in qualsiasi programma di lettura e in stampa (i PDF con gradienti trasparenti vengono spesso resi male, con dominanti viola).
+import pymupdf
+DPI = 300
+LARGH_PX, ALT_PX = round(297 / 25.4 * DPI), round(210 / 25.4 * DPI)          # 3508 x 2480 = A4 orizzontale a 300 dpi
+for layout, nome in (("lato", "recensione-qr-orbit-A4"),):   # versione scelta da Matteo: testo a sinistra, QR a destra
     html_p = QUI / f"foglio-{layout}.html"
     html_p.write_text(pagina(layout), encoding="utf-8")
-    pdf = QUI / f"{nome}.pdf"
-    js = (f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();"
+    png = QUI / f"{nome}.png"
+    js = (f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();"
+          f"const p=await b.newPage({{viewport:{{width:1123,height:794}},deviceScaleFactor:{LARGH_PX / 1122.52}}});"
           f"await p.goto('file://{html_p}',{{waitUntil:'networkidle'}}); await p.evaluate(()=>document.fonts.ready);"
-          f"await p.pdf({{path:'{pdf}',width:'297mm',height:'210mm',printBackground:true,preferCSSPageSize:true,pageRanges:'1'}}); await b.close();}})();")
+          f"await p.screenshot({{path:'{png}',clip:{{x:0,y:0,width:1122.52,height:793.7}}}}); await b.close();}})();")
     subprocess.run(["node", "-e", js], check=True)
-    print("creato", pdf.name)
+    from PIL import Image
+    Image.open(png).convert("RGB").resize((LARGH_PX, ALT_PX), Image.LANCZOS).save(png, optimize=True)
+    doc = pymupdf.open()
+    pg = doc.new_page(width=297 / 25.4 * 72, height=210 / 25.4 * 72)           # A4 orizzontale
+    pg.insert_image(pg.rect, filename=str(png))                                 # immagine senza perdite
+    doc.set_metadata({"title": "Lascia una recensione | ORBIT Ripetizioni", "author": "ORBIT Ripetizioni"})
+    doc.save(QUI / f"{nome}.pdf", deflate=True, garbage=3)
+    png.replace(QUI / "anteprima.png")
+    print("creato", f"{nome}.pdf", "| immagine", LARGH_PX, "x", ALT_PX, "px a", DPI, "dpi")
