@@ -23,7 +23,7 @@ class P(HTMLParser):
         if t == "img": s.imgs.append(a)
         if t == "a" and a.get("href"): s.links.append(a["href"])
         cl = (a.get("class") or "").split()
-        if not void: s.stack.append((t, t == "figcaption" or bool({"katex", "eq-lettura", "eq-titolo", "fig-key", "correlati", "prova-n"} & set(cl))))
+        if not void: s.stack.append((t, t == "figcaption" or bool({"katex", "eq-lettura", "eq-titolo", "fig-key", "correlati", "prova-n", "nota-es"} & set(cl))))
     def handle_endtag(s, t):
         for i in range(len(s.stack) - 1, -1, -1):
             if s.stack[i][0] == t:

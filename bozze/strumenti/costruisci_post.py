@@ -405,6 +405,7 @@ pagina = f"""<!DOCTYPE html>
 <script src="../../assets/js/consent.js"></script>
 <script src="../../assets/js/v2.js"></script>
 <script src="../../assets/js/equazione2.js" defer></script>
+<script src="../../assets/js/esercizi.js" defer></script>
 </body>
 </html>
 """

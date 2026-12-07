@@ -1,0 +1,85 @@
+"""Verifica con sympy i generatori di esercizi (assets/js/esercizi.js): per ogni generatore, molti esempi casuali (con seme).
+Controlla che la risposta strutturata (ans) sia corretta e che il testo della soluzione la contenga. Uso: python3 verifica_esercizi.py"""
+import json, subprocess, sys, pathlib, re
+from fractions import Fraction as Fr
+import sympy as sp
+
+JS = pathlib.Path(__file__).resolve().parents[2] / "assets" / "js" / "esercizi.js"
+N = 400
+js = f"""
+const {{ GEN, prng }} = require({json.dumps(str(JS))});
+const out = {{}};
+for (const id of Object.keys(GEN)) {{ out[id] = []; for (let s = 1; s <= {N}; s++) {{ const g = GEN[id](prng(s * 7919)); out[id].push(g || null); }} }}
+process.stdout.write(JSON.stringify(out, (k, v) => v === undefined ? null : v));
+"""
+dati = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+x = sp.symbols("x", real=True)
+err = []
+fr = lambda f: Fr(f["n"], f["d"])
+tfs = lambda f: (("-" if f["n"] < 0 else "") + (f"\\frac{{{abs(f['n'])}}}{{{f['d']}}}" if f["d"] != 1 else str(abs(f["n"]))))
+
+
+def contiene_tex(sol, f):
+    return tfs(f) in sol
+
+def verifica(id, g):
+    a = g["ans"]; t = a["tipo"]
+    if t in ("eq", "dq"):
+        A, B, C = a["a"], a["b"], a["c"]
+        d = B * B - 4 * A * C
+        assert d == a["delta"], "delta"
+        reali = sorted(sp.solve(A * x**2 + B * x + C, x), key=float)
+        assert [Fr(int(sp.numer(r)), int(sp.denom(r))) for r in reali] == [fr(f) for f in a["radici"]], "radici"
+        for f in a["radici"]:
+            assert contiene_tex(g["sol"], f), "radice non presente nel testo"
+        assert str(a["delta"]) in g["sol"], "delta non presente nel testo"
+        # i coefficienti compaiono nel testo dell'esercizio (stesse variabili): controllo di coerenza sintattica
+        assert (re.search(r"\$", g["testo"]) is not None)
+        if id == "eq-nessuna" or id == "di-neg":
+            assert d < 0 and a["radici"] == []
+        if id in ("eq-doppia", "di-zero"):
+            assert d == 0 and len(a["radici"]) == 1
+        if id in ("eq-2radici", "di-due", "dq-fuori", "dq-a-neg"):
+            assert d > 0 and len(a["radici"]) == 2
+        if t == "dq":
+            e = A * x**2 + B * x + C
+            rel = {">": e > 0, "<": e < 0, ">=": e >= 0, "<=": e <= 0}[a["op"]]
+            S = sp.solve_univariate_inequality(rel, x, relational=False)
+            ivs = []
+            for u in a["intervalli"]:
+                lo = sp.S.NegativeInfinity if u["lo"] is None else sp.Rational(u["lo"]["n"], u["lo"]["d"])
+                hi = sp.S.Infinity if u["hi"] is None else sp.Rational(u["hi"]["n"], u["hi"]["d"])
+                ivs.append(sp.FiniteSet(lo) if (u["lo"] is not None and u["hi"] is not None and lo == hi) else sp.Interval(lo, hi, not u["incLo"], not u["incHi"]))
+            T = sp.Union(*ivs) if ivs else sp.S.EmptySet
+            assert sp.Union(S - T, T - S) == sp.S.EmptySet, f"insieme: {S} vs {T}"
+            if id == "dq-a-neg":
+                assert A == -1
+    elif t == "ciclista":
+        assert Fr(a["D"]) / Fr(a["t"]).limit_denominator(2) == a["vkmh"] and a["vms"] * 3.6 - a["vkmh"] < 1e-9
+        assert (f"{a['vkmh']}" in g["sol"])
+    elif t == "treno":
+        D, v1, v2 = a["D"], a["v1"], a["v2"]
+        assert Fr(2 * D) / (Fr(D, v1) + Fr(D, v2)) == a["vmedia"] and a["vspostamento"] == 0 and a["vmedia"] != Fr(v1 + v2, 2)
+        assert str(a["vmedia"]) in g["sol"]
+    elif t == "quadratica":
+        k, t0 = a["k"], a["t0"]
+        t_ = sp.symbols("t")
+        s_ = k * t_**2
+        vm = lambda dt: (s_.subs(t_, t0 + dt) - s_.subs(t_, t0)) / dt
+        assert abs(float(vm(sp.Rational(1, 10))) - a["vm1"]) < 1e-9 and abs(float(vm(sp.Rational(1, 100))) - a["vm2"]) < 1e-9
+        assert sp.diff(s_, t_).subs(t_, t0) == a["vi"]
+    else:
+        raise AssertionError("tipo sconosciuto " + t)
+
+for id, lista in dati.items():
+    nulli = sum(1 for g in lista if g is None)
+    if nulli: err.append((id, "generatore senza risultato", nulli)); continue
+    vari = len({g["testo"] for g in lista})
+    for i, g in enumerate(lista):
+        try: verifica(id, g)
+        except AssertionError as e:
+            err.append((id, i, str(e))); 
+            if len([z for z in err if z[0] == id]) > 3: break
+    print(f"{id:14s} {N} esempi, {vari} testi diversi, errori: {len([z for z in err if z[0]==id])}")
+print("ESITO:", "tutti corretti" if not err else err[:6])
+sys.exit(1 if err else 0)

@@ -6,10 +6,23 @@
   "description": "Il discriminante di un'equazione di secondo grado: come si calcola e cosa ti dice su quante soluzioni ci sono. Grafico interattivo ed esempi svolti.",
   "data": "2026-11-13",
   "keyword": "discriminante di un'equazione di secondo grado",
-  "keyword_secondarie": ["discriminante", "delta equazione secondo grado", "formula del discriminante", "numero di soluzioni equazione secondo grado", "esercizi sul discriminante"],
-  "tag": ["matematica", "algebra", "superiori"],
+  "keyword_secondarie": [
+    "discriminante",
+    "delta equazione secondo grado",
+    "formula del discriminante",
+    "numero di soluzioni equazione secondo grado",
+    "esercizi sul discriminante"
+  ],
+  "tag": [
+    "matematica",
+    "algebra",
+    "superiori"
+  ],
   "cluster": "equazioni di secondo grado",
   "og_image": "/assets/img/blog/discriminante-equazione-secondo-grado-og.png",
   "og_alt": "Parabola che tocca l'asse x in un solo punto, con il titolo Il discriminante di un'equazione di secondo grado",
-  "scripts": ["equazione2.js"]
+  "scripts": [
+    "equazione2.js",
+    "esercizi.js"
+  ]
 }

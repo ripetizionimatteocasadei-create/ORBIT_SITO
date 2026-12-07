@@ -28,6 +28,8 @@ body = body.replace('src="../../assets/img/author-matteo.jpeg"', f'src="{b64("as
 body = body.replace('<a href="#" >Preferenze cookie</a>', "")
 assert "../" not in body.replace("https://", ""), re.findall(r'.{40}\.\./.{40}', body)[:3]
 js = "\n".join((R / "assets" / "js" / n).read_text(encoding="utf-8") for n in meta.get("scripts", []))
+if "esercizi.js" in meta.get("scripts", []):   # nell'anteprima non c'è un percorso da cui caricarlo: lo incorporo
+    js = (R / "assets/vendor/katex/katex.min.js").read_text(encoding="utf-8") + "\n" + js
 titolo = sys.argv[3] if len(sys.argv) > 3 else "Anteprima post"
 out.write_text(f"""<title>{titolo}</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">

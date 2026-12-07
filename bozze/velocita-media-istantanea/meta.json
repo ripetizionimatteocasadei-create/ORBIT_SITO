@@ -22,6 +22,7 @@
   "og_image": "/assets/img/blog/velocita-media-velocita-istantanea-og.png",
   "og_alt": "Grafico spazio-tempo con una secante e una tangente, con il titolo Velocità media e velocità istantanea",
   "scripts": [
-    "moto.js"
+    "moto.js",
+    "esercizi.js"
   ]
 }

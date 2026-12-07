@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../../assets/css/v2.css">
 <link rel="stylesheet" href="../../assets/css/v2-blog.css">
 <link rel="stylesheet" href="../../assets/css/v2-blog-indice.css">
+<link rel="stylesheet" href="../../assets/css/v2-blog-indice.css">
 </head>
 <body>
 
@@ -76,6 +77,18 @@
 <script>window.ORBIT_ASSET_PREFIX = "../../";</script>
 <script src="../../assets/js/consent.js"></script>
 <script src="../../assets/js/v2.js"></script>
+<script>/* orbit-indice-js */
+(function(){var q=document.getElementById('q'),es=document.getElementById('esito'),lv=[].slice.call(document.querySelectorAll('details.liv'));
+function filtra(){var t=q.value.trim().toLowerCase(),n=0;
+ lv.forEach(function(d){var tot=0;d.querySelectorAll('.arg').forEach(function(a){var ta=a.getAttribute('data-k').indexOf(t)>-1,m=0;
+  a.querySelectorAll('li').forEach(function(l){var ok=!t||ta||l.getAttribute('data-k').indexOf(t)>-1;l.classList.toggle('nasc',!ok);if(ok){m++;}});
+  a.classList.toggle('nasc',m===0);tot+=m;});
+  d.classList.toggle('nasc',tot===0);if(t&&tot>0)d.open=true;n+=tot;});
+ es.textContent=t?(n+(n===1?' lezione trovata':' lezioni trovate')):'';}
+q.addEventListener('input',filtra);
+document.getElementById('apri').addEventListener('click',function(){lv.forEach(function(d){d.open=true;});});
+document.getElementById('chiudi').addEventListener('click',function(){lv.forEach(function(d){d.open=false;});});})();
+</script>
 <script>
 (function(){var q=document.getElementById('q'),es=document.getElementById('esito'),lv=[].slice.call(document.querySelectorAll('details.liv'));
 function filtra(){var t=q.value.trim().toLowerCase(),n=0;

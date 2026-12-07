@@ -1,0 +1,305 @@
+// ORBIT — esercizi "Prova tu" sempre diversi.
+// L'HTML della pagina contiene già un esercizio completo (con indizi e soluzione): è quello che vedono motori di ricerca e chi non ha JavaScript.
+// Quando l'esercizio entra nello schermo, questo script lo sostituisce con una versione con numeri nuovi, scelti a caso ma sempre "puliti"
+// (soluzioni intere o frazioni semplici), e aggiunge il pulsante "Un altro esercizio simile".
+// I generatori sono funzioni pure: ogni risposta è verificata con sympy da bozze/strumenti/verifica_esercizi.py.
+(function (root) {
+  "use strict";
+
+  // ---------------------------------------------------------------- utilità
+  function prng(seed) {                       // mulberry32: serve ai test; in pagina si usa Math.random
+    var a = seed >>> 0;
+    return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  function ri(r, lo, hi) { return lo + Math.floor(r() * (hi - lo + 1)); }
+  function pick(r, v) { return v[Math.floor(r() * v.length)]; }
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
+  function F(n, d) { if (d === undefined) { d = 1; } if (d < 0) { n = -n; d = -d; } var g = gcd(n, d); return { n: n / g, d: d / g }; }
+  function cmp(f, g) { return f.n * g.d - g.n * f.d; }
+  function tf(f) { return f.d === 1 ? String(f.n) : (f.n < 0 ? "-" : "") + "\\frac{" + Math.abs(f.n) + "}{" + f.d + "}"; }
+  function num(x, k) { var s = (Math.round(x * Math.pow(10, k)) / Math.pow(10, k)).toFixed(k).replace(/0+$/, "").replace(/\.$/, ""); return s.replace(".", "{,}"); }
+  function numT(x, k) { return num(x, k).replace("{,}", ","); }          // per il testo normale (fuori da $...$)
+  function term(co, pot, primo) {
+    if (co === 0) { return ""; }
+    var seg = co < 0 ? "-" : (primo ? "" : "+"), ab = Math.abs(co);
+    var cifra = (ab === 1 && pot !== "") ? "" : String(ab);
+    return seg + cifra + pot;
+  }
+  function poly(a, b, c, v) {                                              // a x^2 + b x + c in TeX
+    v = v || "x";
+    var s = term(a, v + "^2", true), t = term(b, v, s === ""), u = term(c, "", s === "" && t === "");
+    return (s + t + u) || "0";
+  }
+  function par(n) { return n < 0 ? "(" + n + ")" : String(n); }
+  var OPT = { ">": ">", "<": "<", ">=": "\\geq", "<=": "\\leq" };
+  var INV = { ">": "<", "<": ">", ">=": "<=", "<=": ">=" };
+
+  // radici di a x^2 + b x + c quando il discriminante è un quadrato perfetto (>=0)
+  function radici(a, b, c) {
+    var d = b * b - 4 * a * c, s = Math.round(Math.sqrt(d));
+    if (d < 0 || s * s !== d) { return null; }
+    var x = [F(-b - s, 2 * a), F(-b + s, 2 * a)].sort(cmp);
+    return { d: d, s: s, r: x };
+  }
+
+  // insieme delle soluzioni di a x^2 + b x + c  op  0 (a != 0, discriminante quadrato perfetto o negativo): lista di intervalli
+  function insieme(a, b, c, op) {
+    var stretta = (op === ">" || op === "<"), pos = (op === ">" || op === ">="), inc = !stretta;
+    var d = b * b - 4 * a * c, I = function (lo, hi, il, ih) { return { lo: lo, hi: hi, incLo: il, incHi: ih }; };
+    if (d > 0) {
+      var q = radici(a, b, c), r1 = q.r[0], r2 = q.r[1], fuori = (a > 0) === pos;
+      return fuori ? [I(null, r1, false, inc), I(r2, null, inc, false)] : [I(r1, r2, inc, inc)];
+    }
+    if (d === 0) {
+      var r0 = F(-b, 2 * a), conc = (a > 0) === pos;
+      if (conc) { return inc ? [I(null, null, false, false)] : [I(null, r0, false, false), I(r0, null, false, false)]; }
+      return inc ? [I(r0, r0, true, true)] : [];
+    }
+    return ((a > 0) === pos) ? [I(null, null, false, false)] : [];
+  }
+  function insiemeTex(v) {
+    if (v.length === 0) { return "\\text{nessuna soluzione}"; }
+    if (v.length === 1 && v[0].lo === null && v[0].hi === null) { return "\\text{ogni numero reale}"; }
+    if (v.length === 2 && v[0].lo === null && v[1].hi === null && cmp(v[0].hi, v[1].lo) === 0 && !v[0].incHi && !v[1].incLo) { return "x\\neq " + tf(v[0].hi); }
+    return v.map(function (t) {
+      if (t.lo !== null && t.hi !== null && cmp(t.lo, t.hi) === 0) { return "x=" + tf(t.lo); }
+      if (t.lo === null) { return "x" + (t.incHi ? "\\leq " : "<") + tf(t.hi); }
+      if (t.hi === null) { return "x" + (t.incLo ? "\\geq " : ">") + tf(t.lo); }
+      return tf(t.lo) + (t.incLo ? "\\leq " : "<") + "x" + (t.incHi ? "\\leq " : "<") + tf(t.hi);
+    }).join("\\ \\text{oppure}\\ ");
+  }
+  function ivSerializza(v) { return v.map(function (t) { return { lo: t.lo, hi: t.hi, incLo: t.incLo, incHi: t.incHi }; }); }
+
+  // ---------------------------------------------------------------- generatori: ogni funzione riceve r() e restituisce
+  // { testo, i1, i2, sol, ans }  (stringhe con $...$ per le formule; ans = risposta in forma controllabile)
+
+  // equazione con due radici distinte, una intera e una frazionaria: (x - r1)(a x - p) = 0
+  function genEq2Radici(r) {
+    for (var k = 0; k < 200; k++) {
+      var a = pick(r, [2, 3, 4]), r1 = pick(r, [-4, -3, -2, -1, 1, 2, 3, 4]), p = pick(r, [-7, -5, -3, -1, 1, 2, 3, 5, 7]);
+      if (gcd(p, a) !== 1) { continue; }
+      var b = -(p + a * r1), c = p * r1;
+      if (Math.abs(b) > 14 || Math.abs(c) > 20 || b === 0 || c === 0) { continue; }
+      var q = radici(a, b, c), m4 = -4 * a * c;
+      var delta = "$\\Delta=" + par(b) + "^2-4\\cdot " + a + "\\cdot" + par(c) + "=" + b * b + (m4 >= 0 ? "+" : "-") + Math.abs(m4) + "=" + q.d + "$";
+      return {
+        testo: "$" + poly(a, b, c) + "=0$",
+        i1: "Scrivi $a$, $b$, $c$ con il loro segno. Attenzione a $b$: qui è $" + b + "$" + (b < 0 ? ", non $" + Math.abs(b) + "$." : "."),
+        i2: "Nel discriminante compare $-4ac$ con $c=" + c + "$: " + (c < 0 ? "sono due segni meno insieme. Che segno ha il risultato di quel termine?" : "il termine $4ac$ viene sottratto. Che segno ha $-4ac$ in questo caso?"),
+        sol: "<p>" + delta + ", quindi $x=\\dfrac{" + (-b) + "\\pm " + q.s + "}{" + 2 * a + "}$: $x_1=" + tf(q.r[0]) + "$ e $x_2=" + tf(q.r[1]) + "$.</p>",
+        ans: { tipo: "eq", a: a, b: b, c: c, delta: q.d, radici: q.r }
+      };
+    }
+  }
+  // equazione con discriminante nullo: (m x + s n)^2 = 0
+  function genDoppia(r, v) {
+    for (var k = 0; k < 200; k++) {
+      var m = pick(r, [2, 3, 4, 5, 6, 7]), n = pick(r, [1, 2, 3, 4, 5, 6, 7, 8, 9]), s = pick(r, [1, -1]);
+      if (gcd(m, n) !== 1) { continue; }
+      var a = m * m, b = 2 * s * m * n, c = n * n, x = F(-s * n, m);
+      return {
+        testo: "$" + poly(a, b, c) + "=0$",
+        i1: v === "eq" ? "Prima di calcolare: $" + a + "x^2$ e $" + c + "$ sono dei quadrati. Ti ricordano qualcosa?" : "Prima di calcolare: $" + a + "x^2$ e $" + c + "$ sono dei quadrati. Come potrebbe essere il discriminante?",
+        i2: v === "eq" ? "Calcola $\\Delta$ e guarda il suo valore. Che tipo di soluzione ottieni?" : "Calcola $" + par(b) + "^2-4\\cdot " + a + "\\cdot " + c + "$ e guarda il risultato. Cosa ti dice sul numero di soluzioni?",
+        sol: "<p>$\\Delta=" + par(b) + "^2-4\\cdot " + a + "\\cdot " + c + "=" + b * b + "-" + 4 * a * c + "=0$: una sola soluzione, $x=-\\dfrac{b}{2a}=" + tf(x) + "$. Non è un caso: $" + poly(a, b, c) + "=(" + m + "x" + (s > 0 ? "+" : "-") + n + ")^2$, un quadrato che vale zero solo quando $" + m + "x" + (s > 0 ? "+" : "-") + n + "=0$.</p>",
+        ans: { tipo: "eq", a: a, b: b, c: c, delta: 0, radici: [x] }
+      };
+    }
+  }
+  // equazione senza soluzioni reali
+  function genNessuna(r, v) {
+    for (var k = 0; k < 200; k++) {
+      var a = pick(r, [1, 1, 1, 2]), b = pick(r, [-6, -5, -4, -3, -2, 2, 3, 4, 5, 6]), c = ri(r, 1, 14), d = b * b - 4 * a * c;
+      if (d >= 0 || d < -40) { continue; }
+      var compl = (a === 1 && b % 2 === 0) ? " Si vede anche senza discriminante: $" + poly(a, b, c) + "=(x" + (b / 2 < 0 ? "-" : "+") + Math.abs(b / 2) + ")^2+" + (c - b * b / 4) + "$, un quadrato più un numero positivo non può mai fare zero." : "";
+      return {
+        testo: "$" + poly(a, b, c) + "=0$",
+        i1: v === "eq" ? "Non toccare la formula risolutiva: calcola solo $\\Delta$ e guarda se è positivo, zero o negativo." : "Calcola solo $\\Delta$ e guarda il suo segno. Non serve la formula intera.",
+        i2: v === "eq" ? "$\\Delta=" + par(b) + "^2-4\\cdot " + a + "\\cdot " + c + "$. Se esce negativo, cosa puoi concludere e cosa <em>non</em> puoi scrivere?" : "$\\Delta=" + par(b) + "^2-4\\cdot " + a + "\\cdot " + c + "$. Come scrivi la conclusione se esce negativo?",
+        sol: "<p>$\\Delta=" + b * b + "-" + 4 * a * c + "=" + d + "$: nessuna soluzione reale, e ti fermi lì." + compl + "</p>",
+        ans: { tipo: "eq", a: a, b: b, c: c, delta: d, radici: [] }
+      };
+    }
+  }
+  // discriminante con radici intere dello stesso segno di parità (b pari): x^2 - (r1+r2) x + r1 r2
+  function genDiDue(r) {
+    for (var k = 0; k < 300; k++) {
+      var r1 = ri(r, -9, 11), r2 = ri(r, -9, 11);
+      if (r1 >= r2 || (r1 + r2) % 2 !== 0 || r1 === 0 || r2 === 0 || r1 + r2 === 0) { continue; }
+      var b = -(r1 + r2), c = r1 * r2, q = radici(1, b, c), d4 = q.d / 4;
+      return {
+        testo: "$" + poly(1, b, c) + "=0$",
+        i1: "Qui $b=" + b + "$ è pari: puoi usare anche $\\dfrac{\\Delta}{4}$. Qual è il segno di $-4ac$?",
+        i2: "$\\Delta=" + par(b) + "^2-4\\cdot 1\\cdot " + par(c) + "$. Attenzione " + (b < 0 ? "al quadrato di un numero negativo: il risultato è positivo." : "ai segni nel prodotto $4ac$."),
+        sol: "<p>$\\Delta=" + b * b + (-4 * c >= 0 ? "+" : "-") + Math.abs(4 * c) + "=" + q.d + "$, positivo: due soluzioni. $x=\\dfrac{" + (-b) + "\\pm " + q.s + "}{2}$, cioè $x=" + tf(q.r[0]) + "$ e $x=" + tf(q.r[1]) + "$. Con $\\dfrac{\\Delta}{4}=" + d4 + "$ ottieni lo stesso risultato.</p>",
+        ans: { tipo: "eq", a: 1, b: b, c: c, delta: q.d, radici: q.r }
+      };
+    }
+  }
+  // disequazioni
+  function genDqFuori(r) {
+    for (var k = 0; k < 300; k++) {
+      var a = pick(r, [1, 2, 3]), r1 = pick(r, [-4, -3, -2, -1, 1, 2, 3, 4]), p = pick(r, [-7, -5, -3, -1, 1, 2, 3, 5, 7]);
+      if (gcd(p, a) !== 1 && a > 1) { continue; }
+      var xx = a === 1 ? r1 * 1 : null;
+      var b, c, cc;
+      if (a === 1) { var r2 = pick(r, [-4, -3, -2, -1, 1, 2, 3, 4]); if (r2 === r1) { continue; } b = -(r1 + r2); c = r1 * r2; } else { b = -(p + a * r1); c = p * r1; }
+      if (Math.abs(b) > 14 || Math.abs(c) > 20 || b === 0 || c === 0) { continue; }
+      var op = pick(r, [">", "<", ">=", "<="]), q = radici(a, b, c), v = insieme(a, b, c, op), m4 = -4 * a * c;
+      var fuori = (op === ">" || op === ">=");
+      return {
+        testo: "$" + poly(a, b, c) + OPT[op] + "0$",
+        i1: "$a=" + a + "$ è positivo, quindi non serve invertire il verso. Cerca le radici dell'equazione associata.",
+        i2: "Con $" + (fuori ? OPT[op] : OPT[op]) + " 0$ e $a>0$ la soluzione sta " + (fuori ? "fuori dalle radici" : "tra le radici") + ". Attenzione al segno di $-4ac$: " + (c < 0 ? "$c$ è negativo." : "$c$ è positivo."),
+        sol: "<p>$\\Delta=" + par(b) + "^2" + (m4 >= 0 ? "+" : "-") + Math.abs(m4) + "=" + q.d + "$, $x=\\dfrac{" + (-b) + "\\pm " + q.s + "}{" + 2 * a + "}$, quindi $x_1=" + tf(q.r[0]) + "$ e $x_2=" + tf(q.r[1]) + "$. Soluzione: $" + insiemeTex(v) + "$.</p>",
+        ans: { tipo: "dq", a: a, b: b, c: c, op: op, delta: q.d, radici: q.r, intervalli: ivSerializza(v) }
+      };
+    }
+  }
+  function genDqANeg(r) {
+    for (var k = 0; k < 300; k++) {
+      var r1 = ri(r, -5, 3), r2 = ri(r, -3, 6);
+      if (r1 >= r2 || r2 - r1 > 8) { continue; }
+      var a = -1, b = r1 + r2, c = -r1 * r2;
+      if (b === 0 || c === 0) { continue; }
+      var op = pick(r, [">", "<", ">=", "<="]), opN = INV[op], v = insieme(a, b, c, op);
+      var b2 = -b, c2 = -c, q = radici(1, b2, c2), dentro = (opN === "<" || opN === "<=");
+      return {
+        testo: "$" + poly(a, b, c) + OPT[op] + "0$",
+        i1: "Qui $a=-1$. Come prima cosa moltiplica per $-1$: cosa succede al simbolo $" + OPT[op] + "$?",
+        i2: "Ora hai $" + poly(1, b2, c2) + OPT[opN] + "0$. Con $" + OPT[opN] + "0$ cerchi la parte " + (dentro ? "sotto o sull'asse" : "sopra o sull'asse") + ": come si dispone rispetto alle radici?",
+        sol: "<p>Dopo il passaggio la disequazione è $" + poly(1, b2, c2) + OPT[opN] + "0$, con $\\Delta=" + q.d + "$ e radici $" + tf(q.r[0]) + "$ e $" + tf(q.r[1]) + "$. La soluzione è $" + insiemeTex(v) + "$.</p>",
+        ans: { tipo: "dq", a: a, b: b, c: c, op: op, delta: q.d, radici: q.r, intervalli: ivSerializza(v) }
+      };
+    }
+  }
+  function genDqDelta0(r) {
+    var kk = pick(r, [-8, -7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8]), a = 1, b = -2 * kk, c = kk * kk, op = pick(r, [">", "<", ">=", "<="]), v = insieme(a, b, c, op);
+    var k0 = F(kk);
+    return {
+      testo: "$" + poly(a, b, c) + OPT[op] + "0$",
+      i1: "Calcola prima $\\Delta$. Che tipo di caso è?",
+      i2: "Se $\\Delta=0$ la parabola tocca l'asse in un solo punto e sta sopra l'asse altrove. Cosa cambia con il simbolo $" + OPT[op] + "$ nel punto di contatto?",
+      sol: "<p>$\\Delta=" + par(b) + "^2-4\\cdot 1\\cdot " + c + "=0$ e la radice è $x=" + kk + "$. Soluzione: $" + insiemeTex(v) + "$. Si vede anche scrivendo $" + poly(a, b, c) + "=(x" + (kk < 0 ? "+" : "-") + Math.abs(kk) + ")^2$, un quadrato, sempre positivo o nullo.</p>",
+      ans: { tipo: "dq", a: a, b: b, c: c, op: op, delta: 0, radici: [k0], intervalli: ivSerializza(v) }
+    };
+  }
+  // velocità
+  function tempoTesto(t) { var h = Math.floor(t), m = Math.round((t - h) * 60); return h + " h" + (m ? " " + m + " min" : ""); }
+  function genCiclista(r) {
+    for (var k = 0; k < 300; k++) {
+      var v = pick(r, [18, 27, 36, 45, 54, 63, 72, 81]), t = pick(r, [1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]), D = v * t;
+      if (D !== Math.round(D)) { continue; }
+      var ms = v / 3.6, minuti = Math.round((t - Math.floor(t)) * 60);
+      return {
+        testo: "Un ciclista percorre $" + D + "$ km in $" + tempoTesto(t) + "$. Qual è la sua velocità media in km/h e in m/s?",
+        i1: minuti ? "Prima converti il tempo in ore: $" + minuti + "$ min sono mezz'ora. Quanto fa $" + tempoTesto(t) + "$ in ore?" : "Il tempo è già in ore. Prima di dividere, stima: quale ordine di grandezza ti aspetti per la velocità di un ciclista?",
+        i2: "Dividi i chilometri per le ore. Per passare a m/s dividi per $3{,}6$.",
+        sol: "<p>$" + tempoTesto(t) + "=" + num(t, 1) + "$ h. $v_m=\\dfrac{" + D + "}{" + num(t, 1) + "}=" + v + "$ km/h. In m/s: $" + v + ":3{,}6=" + num(ms, 1) + "$ m/s.</p>",
+        ans: { tipo: "ciclista", D: D, t: t, vkmh: v, vms: ms }
+      };
+    }
+  }
+  function genTreno(r) {
+    var coppie = [[30, 60], [40, 60], [60, 120], [40, 120], [20, 60], [60, 90], [30, 90], [45, 90], [36, 60], [50, 75], [20, 30], [24, 40], [48, 80], [75, 150], [25, 50]];
+    for (var k = 0; k < 400; k++) {
+      var D = pick(r, [60, 90, 120, 150, 180, 240, 300, 360, 420]), cp = pick(r, coppie), v1 = cp[0], v2 = cp[1];
+      if (r() < 0.5) { var tmp = v1; v1 = v2; v2 = tmp; }
+      if (D % v1 !== 0 || D % v2 !== 0) { continue; }
+      var ta = D / v1, tr = D / v2, T = ta + tr, vm = 2 * D / T;
+      if (vm !== Math.round(vm) || vm === (v1 + v2) / 2) { continue; }
+      return {
+        testo: "Un treno percorre $" + D + "$ km a $" + v1 + "$ km/h, poi torna indietro per gli stessi $" + D + "$ km a $" + v2 + "$ km/h. Qual è la velocità media sull'intero percorso (distanza totale diviso tempo totale)? E la velocità media in termini di spostamento?",
+        i1: "Non fare la media dei due numeri $" + v1 + "$ e $" + v2 + "$. Calcola prima il tempo dell'andata e il tempo del ritorno.",
+        i2: "La distanza totale è $" + 2 * D + "$ km. Per lo spostamento: dove si trova il treno alla fine rispetto alla partenza?",
+        sol: "<p>Andata: $" + D + ":" + v1 + "=" + ta + "$ h. Ritorno: $" + D + ":" + v2 + "=" + tr + "$ h. Tempo totale $" + T + "$ h, distanza totale $" + 2 * D + "$ km: $v=\\dfrac{" + 2 * D + "}{" + T + "}=" + vm + "$ km/h. Non $" + num((v1 + v2) / 2, 1) + "$ km/h, che sarebbe la media dei due numeri. Lo spostamento complessivo è $0$ perché il treno torna al punto di partenza, quindi la velocità media in termini di spostamento è $0$ km/h.</p>",
+        ans: { tipo: "treno", D: D, v1: v1, v2: v2, vmedia: vm, vspostamento: 0 }
+      };
+    }
+  }
+  function genQuadratica(r) {
+    var k = pick(r, [1, 2, 3, 4, 5, 6, 7, 8, 9]), t0 = pick(r, [1, 2, 3, 4, 5]);
+    var s = function (t100) { return k * t100 * t100 / 10000; };                // t espresso in centesimi di secondo
+    var T = t0 * 100, s0 = s(T), s1 = s(T + 10), s2 = s(T + 1);
+    var vm1 = (s1 - s0) / 0.1, vm2 = (s2 - s0) / 0.01, vi = 2 * k * t0;
+    return {
+      testo: "Un oggetto si muove con $s(t)=" + (k === 1 ? "" : k) + "t^2$ ($s$ in m, $t$ in s). Calcola la velocità media tra $t=" + t0 + "$ s e $t=" + num(t0 + 0.1, 1) + "$ s, poi tra $t=" + t0 + "$ s e $t=" + num(t0 + 0.01, 2) + "$ s. A quale valore si avvicinano?",
+      i1: "Calcola $s(" + t0 + ")$ e $s(" + num(t0 + 0.1, 1) + ")$. Poi dividi lo spostamento per $\\Delta t=0{,}1$ s.",
+      i2: "Ripeti con $t=" + num(t0 + 0.01, 2) + "$ s e $\\Delta t=0{,}01$ s. Quanto cambia il risultato rispetto al primo?",
+      sol: "<p>$s(" + t0 + ")=" + num(s0, 4) + "$ m. Con $t=" + num(t0 + 0.1, 1) + "$: $s=" + num(s1, 4) + "$ m, $\\Delta s=" + num(s1 - s0, 4) + "$ m, $v_m=\\dfrac{" + num(s1 - s0, 4) + "}{0{,}1}=" + num(vm1, 3) + "$ m/s. Con $t=" + num(t0 + 0.01, 2) + "$: $s=" + num(s2, 4) + "$ m, $\\Delta s=" + num(s2 - s0, 4) + "$ m, $v_m=\\dfrac{" + num(s2 - s0, 4) + "}{0{,}01}=" + num(vm2, 3) + "$ m/s. I valori si avvicinano a $" + vi + "$ m/s, la velocità istantanea in $t=" + t0 + "$ s.</p>",
+      ans: { tipo: "quadratica", k: k, t0: t0, vm1: vm1, vm2: vm2, vi: vi }
+    };
+  }
+
+  var GEN = {
+    "eq-2radici": genEq2Radici,
+    "eq-doppia": function (r) { return genDoppia(r, "eq"); },
+    "eq-nessuna": function (r) { return genNessuna(r, "eq"); },
+    "di-due": genDiDue,
+    "di-zero": function (r) { return genDoppia(r, "di"); },
+    "di-neg": function (r) { return genNessuna(r, "di"); },
+    "dq-fuori": genDqFuori,
+    "dq-a-neg": genDqANeg,
+    "dq-delta0": genDqDelta0,
+    "mo-ciclista": genCiclista,
+    "mo-treno": genTreno,
+    "mo-quadratica": genQuadratica
+  };
+
+  if (typeof module !== "undefined" && module.exports) { module.exports = { GEN: GEN, prng: prng }; }
+  if (typeof document === "undefined") { return; }
+
+  // ---------------------------------------------------------------- parte nella pagina
+  var katexPronto = null;
+  function caricaKatex(cb) {
+    if (root.katex) { cb(); return; }
+    if (katexPronto) { katexPronto.push(cb); return; }
+    katexPronto = [cb];
+    var me = document.querySelector('script[src*="esercizi.js"]');
+    if (!me) { return; }
+    var s = document.createElement("script");
+    s.src = me.src.replace(/assets\/js\/esercizi\.js.*$/, "assets/vendor/katex/katex.min.js");
+    s.onload = function () { var q = katexPronto; katexPronto = null; q.forEach(function (f) { f(); }); };
+    s.onerror = function () { katexPronto = null; };       // senza KaTeX resta l'esercizio già presente nell'HTML
+    document.head.appendChild(s);
+  }
+  function rm(s) {                                          // $...$ -> HTML KaTeX
+    return s.replace(/\$([^$]+)\$/g, function (_, t) {
+      try { return root.katex.renderToString(t, { throwOnError: true, output: "htmlAndMathml" }); } catch (e) { return t; }
+    });
+  }
+  function applica(card, g) {
+    var inst = g(Math.random);
+    if (!inst) { return; }
+    var testo = card.querySelector(".prova-testo"), det = card.querySelectorAll("details.aiuto");
+    if (!testo || det.length < 3) { return; }
+    testo.innerHTML = rm(inst.testo);
+    [inst.i1, inst.i2, inst.sol].forEach(function (h, i) {
+      var corpo = det[i].querySelector(".aiuto-corpo");
+      if (corpo) { corpo.innerHTML = /^<p>/.test(h) ? rm(h) : "<p>" + rm(h) + "</p>"; }
+      det[i].removeAttribute("open");
+    });
+  }
+  function prepara(card) {
+    var g = GEN[card.getAttribute("data-es")];
+    if (!g) { return; }
+    var fatto = false;
+    function avvia() {
+      if (fatto) { return; }
+      fatto = true;
+      caricaKatex(function () {
+        applica(card, g);
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "es-nuovo"; b.textContent = "Un altro esercizio simile";
+        b.addEventListener("click", function () { applica(card, g); card.querySelector(".prova-testo").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+        card.appendChild(b);
+      });
+    }
+    if ("IntersectionObserver" in root) {
+      var io = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { io.disconnect(); avvia(); } }, { rootMargin: "300px" });
+      io.observe(card);
+    } else { avvia(); }
+  }
+  function init() { Array.prototype.forEach.call(document.querySelectorAll(".prova[data-es]"), prepara); }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
+})(typeof window !== "undefined" ? window : globalThis);

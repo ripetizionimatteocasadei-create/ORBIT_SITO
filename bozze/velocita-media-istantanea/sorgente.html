@@ -81,9 +81,9 @@ $$v=\lim_{\Delta t\to 0}\frac{\Delta s}{\Delta t}$$
 
 <h2 id="prova-tu">Prova tu</h2>
 
-<p>Tre esercizi. Per ognuno: prima stima l'ordine di grandezza del risultato, poi calcola. Gli aiuti sono nascosti: aprili solo quando serve.</p>
+<p>Tre esercizi. Per ognuno: prima stima l'ordine di grandezza del risultato, poi calcola. Gli aiuti sono nascosti: aprili solo quando serve.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
 
-<div class="prova">
+<div class="prova" data-es="mo-ciclista">
   <span class="prova-n">Esercizio 1</span>
   <p class="prova-testo">Un ciclista percorre $45$ km in $2$ h $30$ min. Qual è la sua velocità media in km/h e in m/s?</p>
   <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Prima converti il tempo in ore: $30$ min sono mezz'ora. Quanto fa $2$ h $30$ min in ore?</p></div></details>
@@ -91,7 +91,7 @@ $$v=\lim_{\Delta t\to 0}\frac{\Delta s}{\Delta t}$$
   <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$2$ h $30$ min $=2{,}5$ h. $v_m=\dfrac{45}{2{,}5}=<<P1_V>>$ km/h. In m/s: $<<P1_V>>:3{,}6=<<P1_MS>>$ m/s.</p></div></details>
 </div>
 
-<div class="prova">
+<div class="prova" data-es="mo-treno">
   <span class="prova-n">Esercizio 2</span>
   <p class="prova-testo">Un treno percorre $120$ km a $60$ km/h, poi torna indietro per gli stessi $120$ km a $120$ km/h. Qual è la velocità media sull'intero percorso (distanza totale diviso tempo totale)? E la velocità media in termini di spostamento?</p>
   <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Non fare la media dei due numeri $60$ e $120$. Calcola prima il tempo dell'andata e il tempo del ritorno.</p></div></details>
@@ -99,7 +99,7 @@ $$v=\lim_{\Delta t\to 0}\frac{\Delta s}{\Delta t}$$
   <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Andata: $120:60=<<P2_TA>>$ h. Ritorno: $120:120=<<P2_TR>>$ h. Tempo totale $3$ h, distanza totale $240$ km: $v=\dfrac{240}{3}=<<P2_V>>$ km/h. Non $<<P2_ERR>>$ km/h, che sarebbe la media dei due numeri. Lo spostamento complessivo è $0$ perché il treno torna al punto di partenza, quindi la velocità media in termini di spostamento è $0$ km/h.</p></div></details>
 </div>
 
-<div class="prova">
+<div class="prova" data-es="mo-quadratica">
   <span class="prova-n">Esercizio 3</span>
   <p class="prova-testo">Un oggetto si muove con $s(t)=3t^2$ ($s$ in m, $t$ in s). Calcola la velocità media tra $t=2$ s e $t=2{,}1$ s, poi tra $t=2$ s e $t=2{,}01$ s. A quale valore si avvicinano?</p>
   <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Calcola $s(2)$ e $s(2{,}1)$. Poi dividi lo spostamento per $\Delta t=0{,}1$ s.</p></div></details>

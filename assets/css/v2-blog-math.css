@@ -155,3 +155,8 @@ details.aiuto.soluzione > summary::before{color:var(--cyan);}
 .tab-num th{font-family:var(--mono); font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; color:var(--orange-soft); font-weight:400}
 .tab-num td:first-child, .tab-num th:first-child{text-align:left}
 .tab-wrap{overflow-x:auto}
+
+/* pulsante "Un altro esercizio simile" */
+.prova .es-nuovo{display:inline-flex; align-items:center; margin-top:14px; min-height:44px; padding:10px 22px; border-radius:100px; border:1px solid rgba(242,129,29,.55); background:transparent; color:var(--orange-soft); font:500 .82rem/1 var(--mono); letter-spacing:.04em; cursor:pointer; transition:background .2s}
+.prova .es-nuovo:hover{background:rgba(242,129,29,.12)}
+.prova .es-nuovo:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
