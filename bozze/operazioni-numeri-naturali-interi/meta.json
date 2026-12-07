@@ -1,0 +1,29 @@
+{
+  "slug": "operazioni-numeri-naturali-interi-loro-proprieta",
+  "title": "Proprietà delle operazioni: naturali e interi | ORBIT",
+  "h1_plain": "Operazioni con i numeri naturali e interi: le proprietà delle operazioni",
+  "h1_html": "Operazioni con i numeri naturali e interi: le <span class=\"gradient-text\">proprietà delle operazioni</span>",
+  "description": "Proprietà delle operazioni con numeri naturali e interi: commutativa, associativa, distributiva, regola dei segni, esempi svolti ed esercizi.",
+  "data": "2026-12-07",
+  "keyword": "proprietà delle operazioni",
+  "keyword_secondarie": [
+    "operazioni con i numeri naturali",
+    "operazioni con i numeri interi",
+    "proprietà commutativa associativa distributiva",
+    "regola dei segni",
+    "numeri interi relativi"
+  ],
+  "tag": [
+    "matematica",
+    "aritmetica",
+    "1ª superiore"
+  ],
+  "cluster": "numeri-naturali-interi",
+  "og_image": "/assets/img/blog/operazioni-numeri-naturali-interi-loro-proprieta-og.png",
+  "og_alt": "Retta dei numeri interi con alcuni punti evidenziati, con il titolo Proprietà delle operazioni",
+  "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": [
+    "proprieta.js",
+    "esercizi.js"
+  ]
+}

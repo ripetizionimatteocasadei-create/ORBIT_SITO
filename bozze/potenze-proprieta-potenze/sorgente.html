@@ -1,0 +1,197 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Una potenza $a^n$ è un prodotto di $n$ fattori uguali ad $a$. Le proprietà delle potenze vengono tutte da qui, contando i fattori:</p>
+  <ol>
+    <li>Stessa base, prodotto: si sommano gli esponenti, $a^m\cdot a^n=a^{m+n}$.</li>
+    <li>Stessa base, quoziente: si sottraggono gli esponenti, $a^m:a^n=a^{m-n}$.</li>
+    <li>Potenza di potenza: si moltiplicano gli esponenti, $(a^m)^n=a^{m\cdot n}$.</li>
+    <li>Stesso esponente: si opera sulle basi, $a^n\cdot b^n=(a\cdot b)^n$ e $a^n:b^n=(a:b)^n$.</li>
+  </ol>
+  <p>In più, $a^1=a$ e $a^0=1$ se $a\neq 0$. Qui vedi perché funzionano e dove si sbaglia di solito.</p>
+</div>
+
+<p class="skip">Le regole le sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Un foglio piegato a metà</h2>
+
+<p>Prendi un foglio e piegalo a metà: ottieni $2$ strati. Piegalo ancora: $4$ strati. Dopo $3$ pieghe gli strati sono $<<A_3>>$.</p>
+
+<p>Ora continua e fai altre $4$ pieghe. Quanti strati ottieni in tutto? Prova a scrivere il conto senza fare tutte le moltiplicazioni una alla volta: cosa ti serve sapere, e cosa puoi ignorare?</p>
+
+<h2 id="bridging">Cosa hai notato?</h2>
+
+<p>Ogni piega raddoppia gli strati. Le prime $3$ pieghe danno $2\cdot 2\cdot 2=<<A_3>>$, le altre $4$ moltiplicano ancora per $2\cdot 2\cdot 2\cdot 2=<<A_4>>$. In tutto: $<<A_3>>\cdot <<A_4>>=<<A_7>>$ strati.</p>
+
+<p>Ma non serviva fare $<<A_3>>\cdot <<A_4>>$. Bastava contare: sono $7$ pieghe, quindi $7$ fattori uguali a $2$. In simboli $2^3\cdot 2^4=2^7$: gli esponenti si <strong>sommano</strong>, perché contano i fattori, e i fattori si mettono in fila.</p>
+
+<p>Questa è l'idea di tutto l'argomento. Una potenza è un modo breve di scrivere un prodotto, e ogni proprietà delle potenze è una regola per contare i fattori senza scriverli. Se ti dimentichi una regola, la puoi sempre ricostruire così.</p>
+
+<h2 id="definizione">Che cos'è una potenza</h2>
+
+<p>Dati un numero $a$, la <strong>base</strong>, e un numero naturale $n\geq 2$, l'<strong>esponente</strong>, la potenza $a^n$ è il prodotto di $n$ fattori uguali ad $a$:</p>
+
+<p>$$a^n=\underbrace{a\cdot a\cdot\ldots\cdot a}_{n\text{ fattori}}\qquad\text{per esempio}\quad 3^4=3\cdot 3\cdot 3\cdot 3=<<D_34>>$$</p>
+
+<p>Si pone poi $a^1=a$ e, come vedrai tra poco, $a^0=1$ per $a\neq 0$. Con le basi intere serve attenzione al segno: un numero negativo elevato a un esponente pari dà un risultato positivo, $(-2)^4=<<S_P>>$; con esponente dispari il risultato è negativo, $(-2)^3=<<S_D>>$. Senza parentesi la scrittura cambia significato: $-2^4$ vuol dire "l'opposto di $2^4$", cioè $<<S_M>>$.</p>
+
+<h2 id="proprieta">Le proprietà delle potenze</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Le cinque proprietà</span>
+  <p><strong>1. Prodotto, stessa base:</strong> $a^m\cdot a^n=a^{m+n}$</p>
+  <p><strong>2. Quoziente, stessa base:</strong> $a^m:a^n=a^{m-n}$, con $a\neq 0$ e $m\geq n$</p>
+  <p><strong>3. Potenza di potenza:</strong> $(a^m)^n=a^{m\cdot n}$</p>
+  <p><strong>4. Prodotto, stesso esponente:</strong> $a^n\cdot b^n=(a\cdot b)^n$</p>
+  <p><strong>5. Quoziente, stesso esponente:</strong> $a^n:b^n=(a:b)^n$, con $b\neq 0$</p>
+</div>
+
+<p>Ogni proprietà è un conteggio. Nel quoziente, i fattori uguali sopra e sotto si semplificano: in $a^5:a^3$ se ne semplificano $3$ e ne restano $5-3=2$. Nella potenza di potenza, $(a^m)^n$ è fatta di $n$ gruppi da $m$ fattori, quindi i fattori sono $m\cdot n$. Le proprietà $4$ e $5$ vengono dalla commutativa e dall'associativa: $a^3\cdot b^3=(a\cdot a\cdot a)\cdot(b\cdot b\cdot b)$, e riordinando ottieni $(a\cdot b)\cdot(a\cdot b)\cdot(a\cdot b)$.</p>
+
+<p>Da qui si capisce anche perché $a^0=1$. Con la regola del quoziente, $a^3:a^3=a^{3-3}=a^0$. Ma un numero diviso per se stesso fa $1$: le due strade devono dare lo stesso risultato, quindi $a^0=1$ (per esempio $5^0=<<Z_5>>$). Con $a=0$ la divisione non si può fare, ed è per questo che $0^0$ resta senza valore.</p>
+
+<p>Le proprietà valgono solo nei casi scritti: <strong>stessa base</strong> oppure <strong>stesso esponente</strong>, e solo per prodotti e quozienti. Con basi ed esponenti tutti diversi, o con una somma, non c'è nessuna scorciatoia. Guarda i fattori nel riquadro qui sotto.</p>
+
+<figure class="math-fig eq-widget" id="pot-widget">
+  <div class="glass">
+    <p class="eq-titolo">Conta i fattori</p>
+    <div class="q-ops" data-pw="controlli" hidden>
+      <button type="button" data-tipo="prodotto" aria-pressed="true">aᵐ · aⁿ</button>
+      <button type="button" data-tipo="quoziente" aria-pressed="false">aᵐ : aⁿ</button>
+      <button type="button" data-tipo="potenza" aria-pressed="false">(aᵐ)ⁿ</button>
+    </div>
+    <div class="pw-fig" data-pw="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-pw="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-pw="controlli" hidden>
+      <div><label for="pw-a">base a <b data-val="a">2</b></label><input type="range" id="pw-a" min="-3" max="6" step="1" value="2"></div>
+      <div><label for="pw-m">esponente m <b data-val="m">3</b></label><input type="range" id="pw-m" min="0" max="5" step="1" value="3"></div>
+      <div><label for="pw-n">esponente n <b data-val="n">4</b></label><input type="range" id="pw-n" min="0" max="5" step="1" value="4"></div>
+    </div>
+  </div>
+  <figcaption>I fattori di $2^3\cdot 2^4$: $3$ più $4$, cioè $7$ fattori uguali a $2$. Con JavaScript attivo puoi scegliere la proprietà, la base e gli esponenti.</figcaption>
+</figure>
+
+<p>Prova il quoziente con $m=2$ e $n=5$: quanti fattori restano, e dove? Poi scegli la potenza di potenza e confronta $(2^3)^2$ con $2^3\cdot 2^2$: in quale dei due casi i fattori sono di più?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua osservazione</summary>
+  <div class="aiuto-corpo">
+    <p>Con $m=2$ e $n=5$ si semplificano $2$ fattori e ne restano $3$ al denominatore: il risultato è $1:2^3$. Le potenze con esponente negativo servono proprio a scrivere questi casi, e le vedrai più avanti.</p>
+    <p>$(2^3)^2$ ha $3\cdot 2=6$ fattori, $2^3\cdot 2^2$ ne ha $3+2=5$. Gli esponenti si moltiplicano solo nella potenza di potenza.</p>
+  </div>
+</details>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Calcoliamo $3^5\cdot 3^4:(3^2)^3$ e scriviamo il ragionamento che bisogna fare.</p>
+
+<ol class="passi">
+  <li><strong>Guardo le basi.</strong> Sono tutte $3$: posso usare le proprietà con la stessa base e lavorare solo sugli esponenti.</li>
+  <li><strong>Stimo contando i fattori.</strong> Sopra ci sono $5+4=9$ fattori $3$, sotto $(3^2)^3$ ne ha $2\cdot 3=6$. Me ne aspetto $3$, quindi un risultato piccolo, vicino a $30$.</li>
+  <li><strong>Applico le proprietà.</strong> $$3^5\cdot 3^4:(3^2)^3=3^{9}:3^{6}=3^{3}=<<E_R>>$$</li>
+  <li><strong>Controllo.</strong> Rifaccio con i numeri: $3^5=<<E_35>>$, $3^4=<<E_34>>$, il prodotto è $<<E_NUM>>$; $(3^2)^3=<<E_9>>^3=<<E_DEN>>$. E $<<E_NUM>>:<<E_DEN>>=<<E_R>>$, come previsto.</li>
+</ol>
+
+<p>Con lo stesso esponente si lavora sulle basi. Per $2^5\cdot 5^5$ non servono $2^5=<<E2_A>>$ e $5^5=<<E2_B>>$: con la quarta proprietà $2^5\cdot 5^5=(2\cdot 5)^5=10^5=<<E2_R>>$.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Tre esercizi. Prima di calcolare, conta: quanti fattori restano alla fine? Gli aiuti restano chiusi finché non li apri tu: usali solo se ti blocchi.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="pot-una">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Scrivi come una sola potenza e calcola: $2^{5}\cdot 2^{3}:2^{4}$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Le tre potenze hanno la stessa base $2$. Cosa succede agli esponenti quando moltiplichi? E quando dividi?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Prima il prodotto: $2^{5}\cdot 2^{3}=2^{8}$. Ora dividi per $2^{4}$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$2^{5}\cdot 2^{3}:2^{4}=2^{4}=<<P1_R>>$ (esponente $5+3-4=4$).</p></div></details>
+</div>
+
+<div class="prova" data-es="pot-pdp">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Scrivi come una sola potenza e calcola: $(3^{2})^{3}:3^{4}$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Comincia dalla parentesi: $(3^{2})^{3}$ vuol dire $3$ fattori uguali a $3^{2}$. Quanti fattori $3$ ci sono in tutto?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$(3^{2})^{3}=3^{6}$. Ora dividi per $3^{4}$: gli esponenti si sottraggono.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$(3^{2})^{3}:3^{4}=3^{6}:3^{4}=3^{2}=<<P2_R>>$.</p></div></details>
+</div>
+
+<div class="prova" data-es="pot-stessoesp">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Calcola senza fare le singole potenze: $5^{3}\cdot 2^{3}$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Le basi sono diverse, ma l'esponente è lo stesso: $3$. C'è una proprietà che lo usa?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$5^{3}\cdot 2^{3}=(5\cdot 2)^{3}$. Quanto fa $5\cdot 2$?</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$5^{3}\cdot 2^{3}=(5\cdot 2)^{3}=10^{3}=<<P3_R>>$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Quasi tutti gli errori con le potenze vengono dall'applicare una regola fuori dal suo caso. Per ognuno vedi cosa succede e come accorgertene da solo.</p>
+
+<div class="errore">
+  <h3>1. Moltiplicare gli esponenti nel prodotto</h3>
+  <p>$2^3\cdot 2^4$ diventa $2^{12}$, cioè $<<ER1_S>>$, invece di $2^7=<<ER1_G>>$. Succede perché si confonde il prodotto di potenze con la potenza di potenza, dove gli esponenti si moltiplicano davvero.</p>
+  <p class="come"><strong>Come accorgertene:</strong> conta i fattori. $2^3\cdot 2^4$ sono tre $2$ e poi quattro $2$, messi in fila: sette, non dodici.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Il segno meno senza parentesi</h3>
+  <p>$-2^4$ viene calcolato come $(-2)^4=<<S_P>>$. Ma senza parentesi l'esponente riguarda solo il $2$: $-2^4=-(2^4)=<<S_M>>$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> chiediti di chi è l'esponente. Se il meno non è dentro una parentesi insieme al numero, non viene elevato.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Unire basi ed esponenti diversi</h3>
+  <p>$2^3\cdot 3^2$ diventa $6^5$. Il risultato giusto è $8\cdot 9=<<ER3_G>>$, mentre $6^5=<<ER3_S>>$. Non c'è né la stessa base né lo stesso esponente: nessuna proprietà si applica.</p>
+  <p class="come"><strong>Come accorgertene:</strong> prima di usare una proprietà, dì a voce quale delle cinque stai usando. Se non ne trovi una che corrisponde, calcola le potenze una per una.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Distribuire la potenza su una somma</h3>
+  <p>$(2+3)^2$ diventa $2^2+3^2=<<ER4_S>>$, ma $(2+3)^2=5^2=<<ER4_G>>$. La proprietà $4$ vale per un prodotto, $(a\cdot b)^n$, non per una somma.</p>
+  <p class="come"><strong>Come accorgertene:</strong> se dentro la parentesi c'è un $+$ o un $-$, calcola prima la parentesi. Una prova con numeri piccoli ti dice subito se la mossa regge.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Pensare che $a^0$ valga $0$</h3>
+  <p>$7^0$ viene scritto come $0$, perché "zero fattori" sembra voler dire "niente". Invece $7^0=<<ER5>>$, come hai visto con il quoziente $7^3:7^3$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> ricostruisci $a^0$ con un quoziente di potenze uguali. Un numero diviso per se stesso fa $1$.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p>Il numero $25^4\cdot 4^5$ è grande. <strong>Con quanti zeri finisce?</strong> Prova a rispondere senza calcolare il numero intero.</p>
+
+<p>Prima di iniziare: da che cosa nasce uno zero in fondo a un numero? Quali fattori servono per formarlo?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Ogni zero finale viene da un fattore $10=2\cdot 5$. Scrivi $25$ e $4$ come potenze di $5$ e di $2$, poi conta quanti $5$ e quanti $2$ hai.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo">
+    <p>$25^4=(5^2)^4=5^8$ e $4^5=(2^2)^5=2^{10}$. Allora $25^4\cdot 4^5=5^8\cdot 2^{10}=5^8\cdot 2^8\cdot 2^2=(5\cdot 2)^8\cdot 4=4\cdot 10^8$.</p>
+    <p>Il numero è $<<N_R>>$: finisce con $<<N_Z>>$ zeri. Controllo: $25^4=<<N_A>>$ e $4^5=<<N_B>>$, e il loro prodotto dà lo stesso numero. Hai usato tre proprietà diverse: potenza di potenza, prodotto con la stessa base (al contrario, per separare $2^{10}$) e prodotto con lo stesso esponente.</p>
+  </div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$a^n$ è il prodotto di $n$ fattori uguali ad $a$: ogni proprietà delle potenze è un modo di contare i fattori.</li>
+  <li>Stessa base: nel prodotto gli esponenti si sommano, nel quoziente si sottraggono.</li>
+  <li>Potenza di potenza: gli esponenti si moltiplicano.</li>
+  <li>Stesso esponente: si moltiplicano o si dividono le basi.</li>
+  <li>$a^0=1$ per $a\neq 0$; con base negativa, esponente pari dà $+$ e dispari dà $-$; $-2^4$ e $(-2)^4$ sono diversi.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Scrivi i fattori per esteso, anche solo una volta: $a^3\cdot a^2=a\cdot a\cdot a\cdot a\cdot a$. Poi chiediti quale delle cinque proprietà descrive quello che vedi. Per capire se hai capito, spiega a un compagno in tre frasi perché $2^3\cdot 2^4$ fa $2^7$ e $(2^3)^4$ fa $2^{12}$. Se vacilli sulla regola dei segni o sulla commutativa, ripassa le <a href="../operazioni-numeri-naturali-interi-loro-proprieta/">proprietà delle operazioni con i numeri naturali e interi</a>. Per vedere come lavoro sulle stime e sui controlli c'è <a href="../il-metodo-orbit-perche-non-ti-do-mai-la-soluzione-subito/">il Metodo ORBIT</a>.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>. Se vuoi sapere <a href="../../index.html#chi-sono">chi sono e come lavoro</a>, o vedere le <a href="../../index.html#materie">materie</a>, trovi tutto sul sito.</p>
+</div>

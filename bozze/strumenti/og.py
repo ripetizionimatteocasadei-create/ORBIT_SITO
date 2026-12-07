@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Immagine social 1200x630 per un post. Uso: python3 og.py <slug> "<kicker>" "<titolo con <span>>" <motivo>
-motivi: parabola | disequazione | moto"""
+motivi: parabola | disequazione | moto | interi | potenze"""
 import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
+assi = motivo not in ("interi", "potenze")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -27,6 +28,22 @@ elif motivo == "disequazione":
              f'<path d="{path(f,-6,6)}" fill="none" stroke="#F2811D" stroke-width=".16" stroke-linecap="round"/>'
              '<circle cx="-2" cy="0" r=".3" fill="#050B18" stroke="#22D3EE" stroke-width=".12"/><circle cx="3" cy="0" r=".3" fill="#050B18" stroke="#22D3EE" stroke-width=".12"/>')
     vb = "-6 -10 12 20"
+elif motivo == "interi":
+    # retta dei numeri interi da -5 a 5, con tre punti (opposti e zero)
+    tacche = "".join(f'<path d="M{x} -.35V.35" stroke="rgba(255,255,255,.6)" stroke-width=".07"/>' for x in range(-5, 6))
+    corpo = (tacche + '<path d="M-6 0H6" stroke="#F2811D" stroke-width=".12"/>'
+             '<path d="M-3 -1.1Q0 -3.4 3 -1.1" fill="none" stroke="#7C6CF9" stroke-width=".1" stroke-dasharray=".3 .2"/>'
+             '<circle cx="-3" cy="0" r=".32" fill="#22D3EE" stroke="#050B18" stroke-width=".08"/><circle cx="3" cy="0" r=".32" fill="#22D3EE" stroke="#050B18" stroke-width=".08"/>'
+             '<circle cx="0" cy="0" r=".26" fill="#F9A752" stroke="#050B18" stroke-width=".08"/>')
+    vb = "-6 -10 12 20"
+elif motivo == "potenze":
+    # quadrati che raddoppiano: 1, 2, 4, 8 tessere
+    q = ""
+    for riga, k in enumerate((1, 2, 4, 8)):
+        for i in range(k):
+            q += f'<rect x="{-4.2 + i * 1.05:.2f}" y="{-5 + riga * 2.2:.2f}" width=".85" height=".85" rx=".15" fill="rgba(242,129,29,.25)" stroke="#F2811D" stroke-width=".07"/>'
+    corpo = q + '<path d="M-4.8 -5.2V2.6" stroke="#22D3EE" stroke-width=".08"/>'
+    vb = "-6 -10 12 20"
 else:
     f = lambda t: 2 * t * t
     corpo = (f'<path d="{path(f,0,3.1,ylim=20)}" fill="none" stroke="#F2811D" stroke-width=".07" stroke-linecap="round"/>'
@@ -44,9 +61,15 @@ h1{{font-size:62px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.02e
 svg{{position:absolute;right:40px;top:80px}}
 </style></head><body><div class="b1"></div><div class="b2"></div>
 <div class="t"><div class="k">{kicker}</div><h1>{titolo}</h1></div><div class="f">orbitripetizioni.it · Matteo Casadei</div>
-<svg width="440" height="460" viewBox="{vb}"><g stroke="rgba(255,255,255,.5)" stroke-width=".06"><path d="M-6 0H8M0 -22V12"/></g>{corpo}</svg></body></html>"""
+<svg width="440" height="460" viewBox="{vb}">{'<g stroke="rgba(255,255,255,.5)" stroke-width=".06"><path d="M-6 0H8M0 -22V12"/></g>' if assi else ''}{corpo}</svg></body></html>"""
 out = R / "assets" / "img" / "blog" / f"{slug}-og.png"
 tmp = pathlib.Path(tempfile.mkdtemp()) / "og.html"; tmp.write_text(html, encoding="utf-8")
-js = f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1200,height:630}}}});await p.goto('file://{tmp}');await p.waitForTimeout(300);await p.screenshot({{path:'{out}'}});await b.close()}})();"
-subprocess.run(["node", "-e", js], check=True)
+try:  # Playwright per Python, se c'è (sul PC di Matteo); altrimenti quello per Node (container)
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(); p = b.new_page(viewport={"width": 1200, "height": 630})
+        p.goto(tmp.as_uri()); p.wait_for_timeout(300); p.screenshot(path=str(out)); b.close()
+except ImportError:
+    js = f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1200,height:630}}}});await p.goto({json.dumps(tmp.as_uri())});await p.waitForTimeout(300);await p.screenshot({{path:{json.dumps(str(out))}}});await b.close()}})();"
+    subprocess.run(["node", "-e", js], check=True)
 print(out)

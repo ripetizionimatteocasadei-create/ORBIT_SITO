@@ -52,3 +52,9 @@ Le correzioni originali (JSON) sono in `bozze/correzioni/`.
 
 - 13/11/2026: Matteo si fida delle correzioni applicate e non rilegge il post. Quindi prima di dire "fatto" ricontrollo io ogni punto delle sue note (e le frasi vicine con lo stesso difetto).
 - 13/11/2026: costruiti 3 post con il costruttore generico (discriminante, disequazioni di secondo grado, velocità media e istantanea). Regole che ho applicato in automatico: una sola domanda per aggancio (max 2, aperte), niente personificazioni, meno ripetuto con formule ricorrenti (controllo di somiglianza tra post, soglia 40 sequenze), elenchi veri nel riquadro, numeri sempre calcolati.
+- 07/12/2026: blocco 1 del capitolo "Numeri naturali e interi" (operazioni e proprietà; potenze). Regole applicate o nate qui:
+  - Widget che non sono grafici (tabelle, "tessere" dei fattori): stessa logica dei widget a slider, ma la versione statica nell'HTML è generata da Node con la funzione pura del file JS (`node_js` in `comuni.py`), così testo statico e interattivo non possono divergere.
+  - Il controllo 4 di `controlli_post.py` ora chiede `role="img"` e `aria-label` su ogni figura SVG dell'articolo (esclusi i tratti di KaTeX) e accetta lezioni senza SVG.
+  - Generatori di esercizi con risposta intera: tipo `ans: {tipo: "intero"}`; `verifica_esercizi.py` traduce in sympy il testo e ogni catena di uguaglianze della soluzione (devono tornare tutte).
+  - Prima di dichiarare pronta una lezione: `python bozze/strumenti/prova_browser.py` (320 px, iPhone 13, desktop; solo richieste a localhost).
+  - Sul PC di Matteo (Windows): i `subprocess` che leggono l'output di Node vanno aperti con `encoding="utf-8"` (altrimenti cp1252 rompe KaTeX); la porta 8000 è occupata da un servizio di Windows, l'anteprima locale è su 8765.

@@ -73,7 +73,8 @@ rep("3 Link interni 3-6 e non rotti", 3 <= len(interni) <= 6 and not rotti, f"{l
 ancore = [l[1:] for l in q.links if l.startswith("#") and len(l) > 1]
 rep("3b Ancore interne esistenti", all(f'id="{a}"' in H for a in ancore), ", ".join(ancore))
 # 4 immagini
-rep("4 Immagini con alt; figura SVG con aria-label", all(i.get("alt") is not None for i in p.imgs) and 'role="img" aria-label="' in H)
+svg_art = [t for t in re.findall(r"<svg[\s>][^>]*>?", corpo) if "400000" not in t]   # figure dell'articolo (esclusi i tratti estensibili di KaTeX); nessuna figura SVG va bene
+rep("4 Immagini con alt; ogni SVG dell'articolo con role=img e aria-label", all(i.get("alt") is not None for i in p.imgs) and all('role="img"' in t and 'aria-label="' in t for t in svg_art), f"{len(svg_art)} SVG")
 # 5 formule + calcoli
 rep("5a Formule compilate da KaTeX (strict)", "katex-error" not in H and H.count('class="katex"') > 100, f"{H.count('class=\"katex\"')} formule")
 rep("5b Nessun segnaposto rimasto", "<<" not in H and "$" not in prosa)

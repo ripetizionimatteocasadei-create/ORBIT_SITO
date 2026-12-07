@@ -160,3 +160,36 @@ details.aiuto.soluzione > summary::before{color:var(--cyan);}
 .prova .es-nuovo{display:inline-flex; align-items:center; margin-top:14px; min-height:44px; padding:10px 22px; border-radius:100px; border:1px solid rgba(242,129,29,.55); background:transparent; color:var(--orange-soft); font:500 .82rem/1 var(--mono); letter-spacing:.04em; cursor:pointer; transition:background .2s}
 .prova .es-nuovo:hover{background:rgba(242,129,29,.12)}
 .prova .es-nuovo:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+
+/* ---------- Widget proprietà delle operazioni ---------- */
+.pr-tab td, .pr-tab th{text-align:left; white-space:nowrap}
+.pr-tab td b{color:var(--white); font-weight:600}
+.pr-tab th[scope=row]{font-family:var(--body); font-size:.9rem; letter-spacing:0; text-transform:none; color:var(--white); font-weight:600}
+.pr-tab .pr-ok{color:var(--cyan)}
+.pr-tab .pr-no{color:var(--orange-soft)}
+.pr-tab .pr-nd{color:var(--slate)}
+@media (max-width:640px){
+  .pr-tab thead{display:none}
+  .pr-tab tr{display:block; padding:10px 4px; border-bottom:1px solid var(--line)}
+  .pr-tab th, .pr-tab td{display:block; border:0; padding:3px 0; white-space:normal}
+}
+
+/* ---------- Widget proprietà delle potenze ---------- */
+.pw-fig{min-height:120px; display:flex; align-items:center; justify-content:center; padding:14px 6px}
+.pw-riga{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center}
+.pw-gruppo{display:inline-flex; flex-wrap:wrap; gap:4px; padding:5px 6px; border:1px dashed rgba(124,108,249,.6); border-radius:10px}
+.pw-chip{min-width:34px; height:34px; padding:0 6px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; background:rgba(242,129,29,.14); border:1px solid rgba(242,129,29,.55); font-family:var(--mono); font-size:.9rem; color:var(--white)}
+.pw-chip.via{opacity:.5; text-decoration:line-through; background:transparent; border-style:dashed}
+.pw-per{color:var(--slate); font-family:var(--mono)}
+.pw-frazione{display:flex; flex-direction:column; align-items:center; gap:8px; width:100%}
+.pw-linea{width:100%; max-width:440px; height:2px; background:rgba(255,255,255,.45)}
+.pw-vuoto{font-family:var(--mono); color:var(--slate); font-size:.8rem}
+.eq-lettura sup{font-size:.7em}
+
+/* retta dei numeri (operazioni con gli interi) */
+.math-fig .r-fr1{fill:none; stroke:var(--orange); stroke-width:3}
+.math-fig .r-fr2{fill:none; stroke:var(--violet); stroke-width:3}
+.math-fig .r-m1{fill:var(--orange)}
+.math-fig .r-m2{fill:var(--violet)}
+.math-fig svg text.r-l1{fill:var(--orange-soft)}
+.math-fig svg text.r-l2{fill:#A89DFB}

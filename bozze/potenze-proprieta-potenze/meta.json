@@ -1,0 +1,29 @@
+{
+  "slug": "potenze-proprieta-potenze",
+  "title": "Proprietà delle potenze: regole ed esempi | ORBIT",
+  "h1_plain": "Potenze e proprietà delle potenze: le regole e perché funzionano",
+  "h1_html": "Potenze e <span class=\"gradient-text\">proprietà delle potenze</span>: le regole e perché funzionano",
+  "description": "Proprietà delle potenze spiegate contando i fattori: prodotto e quoziente con la stessa base, potenza di potenza, esponente zero, errori ed esercizi.",
+  "data": "2026-12-07",
+  "keyword": "proprietà delle potenze",
+  "keyword_secondarie": [
+    "potenze",
+    "prodotto di potenze con la stessa base",
+    "potenza di potenza",
+    "esponente zero",
+    "esercizi sulle potenze"
+  ],
+  "tag": [
+    "matematica",
+    "aritmetica",
+    "1ª superiore"
+  ],
+  "cluster": "numeri-naturali-interi",
+  "og_image": "/assets/img/blog/potenze-proprieta-potenze-og.png",
+  "og_alt": "Quadrati che raddoppiano a ogni passo, con il titolo Proprietà delle potenze",
+  "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": [
+    "potenze.js",
+    "esercizi.js"
+  ]
+}

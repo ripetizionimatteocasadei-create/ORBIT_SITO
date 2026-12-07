@@ -9,8 +9,8 @@
 ## 1ª superiore
 
 ### Numeri naturali e interi | G
-- Operazioni con i numeri naturali e interi e le loro proprietà
-- Potenze e proprietà delle potenze
+- ~ Operazioni con i numeri naturali e interi e le loro proprietà
+- ~ Potenze e proprietà delle potenze
 - Multipli e divisori, MCD e mcm
 - Criteri di divisibilità
 - Scomposizione in fattori primi

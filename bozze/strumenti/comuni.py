@@ -202,3 +202,13 @@ def widget_disequazione(dati, a, b, c, op, alt):
     dati.raw("Q_TIT", "", equazione_it(a, b, c).replace(" = 0", f" {sim} 0"))
     dati.raw("Q_SVG", "", svg_disequazione(a, b, c, op, alt))
     dati.raw("Q_LETTURA", "", f"Soluzione: {testo_sol(intervalli(a, b, c, op))}.")
+
+
+# ------------------------------------------------------------------ widget JS: versione statica generata dal file JS stesso
+def node_js(file_js, espressione):
+    """Esegue `espressione` (JavaScript) con il modulo assets/js/<file_js> caricato come `M`; restituisce il JSON prodotto."""
+    import json, pathlib, subprocess
+    js = pathlib.Path(__file__).resolve().parents[2] / "assets" / "js" / file_js
+    code = f"const M = require({json.dumps(str(js))}); process.stdout.write(JSON.stringify({espressione}));"
+    out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True, encoding="utf-8").stdout
+    return json.loads(out)

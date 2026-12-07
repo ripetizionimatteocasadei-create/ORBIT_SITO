@@ -58,7 +58,7 @@ for kind, s in pezzi(sorgente):
 # copia del sorgente con i numeri già risolti (serve allo strumento di revisione)
 (BOZZA / "_risolto.html").write_text("".join(x if k == "t" else (f"$${x}$$" if k == "M" else f"${x}$") for k, x in parti), encoding="utf-8")
 
-res = subprocess.run(["node", str(QUI / "katex_render.mjs")], input=json.dumps(formule), capture_output=True, text=True, cwd=QUI)
+res = subprocess.run(["node", str(QUI / "katex_render.mjs")], input=json.dumps(formule), capture_output=True, text=True, encoding="utf-8", cwd=QUI)
 if res.returncode != 0:
     raise SystemExit("KaTeX ha rifiutato una formula:\n" + res.stderr)
 rendered = iter(json.loads(res.stdout))
@@ -201,7 +201,7 @@ pagina = f"""<!DOCTYPE html>
 <div class="post-cta reveal">
   <div class="glass">
     <h3>Vuoi farlo insieme su un tuo esercizio?</h3>
-    <p>Scrivimi su WhatsApp: portami l'equazione che ti blocca e la guardiamo con il Metodo ORBIT, una domanda alla volta.</p>
+    <p>{e(META.get('cta_testo', "Scrivimi su WhatsApp: portami l'equazione che ti blocca e la guardiamo con il Metodo ORBIT, una domanda alla volta."), quote=False)}</p>
     <a href="https://wa.me/393319241103" class="btn btn-primary magnetic">Scrivimi su WhatsApp →</a>
   </div>
 </div>

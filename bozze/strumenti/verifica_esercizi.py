@@ -12,11 +12,19 @@ const out = {{}};
 for (const id of Object.keys(GEN)) {{ out[id] = []; for (let s = 1; s <= {N}; s++) {{ const g = GEN[id](prng(s * 7919)); out[id].push(g || null); }} }}
 process.stdout.write(JSON.stringify(out, (k, v) => v === undefined ? null : v));
 """
-dati = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+dati = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True, encoding="utf-8").stdout)
 x = sp.symbols("x", real=True)
 err = []
 fr = lambda f: Fr(f["n"], f["d"])
 tfs = lambda f: (("-" if f["n"] < 0 else "") + (f"\\frac{{{abs(f['n'])}}}{{{f['d']}}}" if f["d"] != 1 else str(abs(f["n"]))))
+
+
+def tex_sp(t):
+    r"""Espressione TeX dei generatori (interi, potenze, \cdot, :, parentesi) -> numero sympy esatto."""
+    e = t.replace(r"\cdot", "*").replace(":", "/").replace("−", "-")
+    e = e.replace("^", "**").replace("{", "(").replace("}", ")")
+    assert re.fullmatch(r"[0-9+\-*/() ]+", e), f"espressione non riconosciuta: {t}"
+    return sp.sympify(e, rational=True)
 
 
 def contiene_tex(sol, f):
@@ -68,6 +76,16 @@ def verifica(id, g):
         vm = lambda dt: (s_.subs(t_, t0 + dt) - s_.subs(t_, t0)) / dt
         assert abs(float(vm(sp.Rational(1, 10))) - a["vm1"]) < 1e-9 and abs(float(vm(sp.Rational(1, 100))) - a["vm2"]) < 1e-9
         assert sp.diff(s_, t_).subs(t_, t0) == a["vi"]
+    elif t == "intero":
+        # il testo e ogni catena di uguaglianze della soluzione, tradotti in sympy, devono dare il valore atteso
+        v = sp.Integer(a["valore"])
+        mat = re.findall(r"\$([^$]+)\$", g["testo"])
+        assert mat and tex_sp(mat[0]) == v, f"testo {mat[:1]} != {v}"
+        for seg in re.findall(r"\$([^$]+)\$", g["sol"]):
+            parti = [tex_sp(x) for x in seg.split("=")]
+            assert all(sp.simplify(x - parti[0]) == 0 for x in parti), f"catena non coerente: {seg}"
+        ultima = re.findall(r"\$([^$]+)\$", g["sol"])
+        assert any(tex_sp(x.split("=")[-1]) == v for x in ultima), "valore non presente nella soluzione"
     else:
         raise AssertionError("tipo sconosciuto " + t)
 

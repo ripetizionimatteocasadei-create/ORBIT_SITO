@@ -231,7 +231,123 @@
     };
   }
 
+  // ---------------------------------------------------------------- numeri naturali e interi
+  function pn(v) { return v < 0 ? "(" + v + ")" : String(v); }             // fattore con segno tra parentesi
+  function ps(v) { return "(" + (v < 0 ? "" : "+") + v + ")"; }           // intero con segno esplicito: (+15), (-8)
+  function shuffle(r, v) { v = v.slice(); for (var i = v.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = v[i]; v[i] = v[j]; v[j] = t; } return v; }
+
+  // calcolo a mente con commutativa e associativa: p · k · q con p · q = 100 o 1000
+  function genOpMente(r) {
+    for (var t = 0; t < 200; t++) {
+      var cp = pick(r, [[25, 4], [125, 8], [50, 2], [20, 5], [250, 4], [4, 25]]), k = ri(r, 3, 49);
+      if (k % 10 === 0 || k === cp[0] || k === cp[1]) { continue; }
+      var s = [pick(r, [1, -1]), pick(r, [1, 1, -1]), pick(r, [1, -1])];
+      var p = s[0] * cp[0], q = s[2] * cp[1], kk = s[1] * k, coppia = p * q, val = coppia * kk;
+      var neg = s.filter(function (x) { return x < 0; }).length;
+      return {
+        testo: "Calcola a mente: $" + pn(p) + "\\cdot " + pn(kk) + "\\cdot " + pn(q) + "$",
+        i1: "Non serve partire da sinistra: la moltiplicazione è commutativa e associativa. Quali due fattori, moltiplicati tra loro, danno un numero “tondo”?",
+        i2: "Prima il segno: " + (neg === 0 ? "non ci sono fattori negativi." : (neg === 1 ? "c'è 1 fattore negativo" : "ci sono " + neg + " fattori negativi") + ": il risultato è " + (neg % 2 ? "negativo" : "positivo") + ".") + " Poi $" + cp[0] + "\\cdot " + cp[1] + "=" + cp[0] * cp[1] + "$.",
+        sol: "<p>Cambio l'ordine e raggruppo: $" + pn(p) + "\\cdot " + pn(q) + "=" + coppia + "$, poi $" + pn(coppia) + "\\cdot " + pn(kk) + "=" + val + "$.</p>",
+        ans: { tipo: "intero", valore: val }
+      };
+    }
+  }
+  // calcolo a mente con la distributiva: n · 99, n · 101, n · 98, n · 102, n · 999, n · 1001
+  function genOpDistrib(r) {
+    var m = pick(r, [99, 101, 98, 102, 999, 1001]), n = ri(r, 12, 89);
+    var tondo = m < 500 ? 100 : 1000, d = m - tondo, val = n * m;
+    var scomp = tondo + (d < 0 ? "-" : "+") + Math.abs(d);
+    return {
+      testo: "Calcola a mente: $" + n + "\\cdot " + m + "$",
+      i1: "$" + m + "$ è vicino a un numero “tondo”. Puoi scriverlo come una somma o una differenza?",
+      i2: "$" + m + "=" + scomp + "$. Ora usa la proprietà distributiva: moltiplica $" + n + "$ per ciascun termine.",
+      sol: "<p>$" + n + "\\cdot " + m + "=" + n + "\\cdot(" + scomp + ")=" + n * tondo + (d < 0 ? "-" : "+") + n * Math.abs(d) + "=" + val + "$.</p>",
+      ans: { tipo: "intero", valore: val }
+    };
+  }
+  // somma algebrica di interi con parentesi e segni
+  function genOpSegni(r) {
+    for (var t = 0; t < 200; t++) {
+      var v = [], o = [], k;
+      for (k = 0; k < 4; k++) { var x = ri(r, 1, 20) * pick(r, [1, -1]); v.push(x); o.push(k === 0 ? "+" : pick(r, ["+", "-"])); }
+      var tot = 0, piatto = "";
+      for (k = 0; k < 4; k++) {
+        var eff = o[k] === "-" ? -v[k] : v[k]; tot += eff;
+        piatto += (k === 0 ? (eff < 0 ? "-" : "") : (eff < 0 ? "-" : "+")) + Math.abs(eff);
+      }
+      if (Math.abs(tot) > 25 || tot === 0) { continue; }
+      var testo = ps(v[0]);
+      for (k = 1; k < 4; k++) { testo += o[k] + ps(v[k]); }
+      var meno = o.filter(function (s, i) { return i > 0 && s === "-"; }).length;
+      return {
+        testo: "Calcola: $" + testo + "$",
+        i1: "Togli le parentesi una alla volta: un segno $+$ davanti alla parentesi lascia il segno del numero, un segno $-$ lo cambia." + (meno ? "" : " Qui davanti alle parentesi ci sono solo segni $+$."),
+        i2: "Dopo aver tolto le parentesi hai $" + piatto + "$. Somma prima tutti i positivi, poi tutti i negativi.",
+        sol: "<p>$" + testo + "=" + piatto + "=" + tot + "$.</p>",
+        ans: { tipo: "intero", valore: tot }
+      };
+    }
+  }
+  function pb(a) { return a < 0 ? "(" + a + ")" : String(a); }               // base di una potenza
+  function pt(a, k) { return pb(a) + "^{" + k + "}"; }
+  function pv(a, k) { var v = 1; for (var i = 0; i < k; i++) { v *= a; } return v; }
+  // prodotto e quoziente di potenze con la stessa base: a^m · a^n : a^p
+  function genPotUna(r) {
+    for (var t = 0; t < 200; t++) {
+      var a = pick(r, [2, 3, 5, 10, -2, -3]), m = ri(r, 2, 9), n = ri(r, 2, 9), p = ri(r, 2, 12), k = m + n - p;
+      if (k < 1 || k > (Math.abs(a) === 2 ? 6 : (Math.abs(a) === 10 ? 5 : 4)) || p === m || p === n) { continue; }
+      var val = pv(a, k);
+      return {
+        testo: "Scrivi come una sola potenza e calcola: $" + pt(a, m) + "\\cdot " + pt(a, n) + ":" + pt(a, p) + "$",
+        i1: "Le tre potenze hanno la stessa base $" + pb(a) + "$. Cosa succede agli esponenti quando moltiplichi? E quando dividi?",
+        i2: "Prima il prodotto: $" + pt(a, m) + "\\cdot " + pt(a, n) + "=" + pt(a, m + n) + "$. Ora dividi per $" + pt(a, p) + "$.",
+        sol: "<p>$" + pt(a, m) + "\\cdot " + pt(a, n) + ":" + pt(a, p) + "=" + pt(a, m + n - p) + "=" + val + "$ (esponente $" + m + "+" + n + "-" + p + "=" + k + "$)." + (a < 0 ? " Il segno: base negativa con esponente " + (k % 2 ? "dispari, risultato negativo." : "pari, risultato positivo.") : "") + "</p>",
+        ans: { tipo: "intero", valore: val }
+      };
+    }
+  }
+  // potenza di potenza: (a^m)^n : a^p  oppure  (a^m)^n · a^p
+  function genPotPdp(r) {
+    for (var t = 0; t < 300; t++) {
+      var a = pick(r, [2, 3, 5, 10, -2]), m = ri(r, 2, 5), n = ri(r, 2, 4), div = r() < 0.6, p = ri(r, 1, 10);
+      var k = div ? m * n - p : m * n + p, max = Math.abs(a) === 2 ? 7 : 4;
+      if (k < 1 || k > max) { continue; }
+      var val = pv(a, k), s = div ? ":" : "\\cdot ";
+      return {
+        testo: "Scrivi come una sola potenza e calcola: $(" + pt(a, m) + ")^{" + n + "}" + s + pt(a, p) + "$",
+        i1: "Comincia dalla parentesi: $(" + pt(a, m) + ")^{" + n + "}$ vuol dire $" + n + "$ fattori uguali a $" + pt(a, m) + "$. Quanti fattori $" + pb(a) + "$ ci sono in tutto?",
+        i2: "$(" + pt(a, m) + ")^{" + n + "}=" + pt(a, m * n) + "$. Ora " + (div ? "dividi per" : "moltiplica per") + " $" + pt(a, p) + "$: gli esponenti si " + (div ? "sottraggono." : "sommano."),
+        sol: "<p>$(" + pt(a, m) + ")^{" + n + "}" + s + pt(a, p) + "=" + pt(a, m * n) + s + pt(a, p) + "=" + pt(a, k) + "=" + val + "$.</p>",
+        ans: { tipo: "intero", valore: val }
+      };
+    }
+  }
+  // potenze con lo stesso esponente: x^n · y^n = (x·y)^n  oppure  x^n : y^n = (x:y)^n
+  function genPotStessoEsp(r) {
+    for (var t = 0; t < 200; t++) {
+      var molt = r() < 0.5, n = ri(r, 2, 5), x, y, b;
+      if (molt) { var c = pick(r, [[5, 2], [2, 5], [25, 4], [4, 25], [20, 5], [50, 2]]); x = c[0] * pick(r, [1, 1, -1]); y = c[1]; b = x * y; }
+      else { var d = pick(r, [[12, 4], [15, 5], [14, 7], [18, 6], [21, 7], [16, 8], [30, 10]]); x = d[0] * pick(r, [1, 1, -1]); y = d[1]; b = x / y; }
+      if (Math.abs(pv(b, n)) > 1000000 || (Math.abs(b) === 2 && n < 3)) { continue; }
+      var val = pv(b, n), s = molt ? "\\cdot " : ":";
+      return {
+        testo: "Calcola senza fare le singole potenze: $" + pt(x, n) + s + pt(y, n) + "$",
+        i1: "Le basi sono diverse, ma l'esponente è lo stesso: $" + n + "$. C'è una proprietà che lo usa?",
+        i2: "$" + pt(x, n) + s + pt(y, n) + "=(" + pb(x) + s + y + ")^{" + n + "}$. Quanto fa $" + pb(x) + s + y + "$?",
+        sol: "<p>$" + pt(x, n) + s + pt(y, n) + "=(" + pb(x) + s + y + ")^{" + n + "}=" + pt(b, n) + "=" + val + "$.</p>",
+        ans: { tipo: "intero", valore: val }
+      };
+    }
+  }
+
   var GEN = {
+    "op-mente": genOpMente,
+    "op-distrib": genOpDistrib,
+    "op-segni": genOpSegni,
+    "pot-una": genPotUna,
+    "pot-pdp": genPotPdp,
+    "pot-stessoesp": genPotStessoEsp,
     "eq-2radici": genEq2Radici,
     "eq-doppia": function (r) { return genDoppia(r, "eq"); },
     "eq-nessuna": function (r) { return genNessuna(r, "eq"); },

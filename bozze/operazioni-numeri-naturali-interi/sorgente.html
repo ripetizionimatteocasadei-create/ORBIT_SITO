@@ -1,0 +1,214 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Le proprietà delle operazioni sono regole che permettono di cambiare l'ordine o il raggruppamento dei numeri senza cambiare il risultato. Valgono così:</p>
+  <ol>
+    <li><strong>Addizione e moltiplicazione</strong> sono commutative ($a+b=b+a$) e associative ($(a+b)+c=a+(b+c)$), sia con i naturali sia con gli interi.</li>
+    <li>La moltiplicazione è <strong>distributiva</strong> rispetto all'addizione: $a\cdot(b+c)=a\cdot b+a\cdot c$.</li>
+    <li><strong>Sottrazione e divisione</strong> non sono né commutative né associative: lì l'ordine conta.</li>
+  </ol>
+  <p>Con gli interi si aggiunge la regola dei segni. Qui vedi da dove vengono queste regole e come usarle per fare i conti più in fretta.</p>
+</div>
+
+<p class="skip">Le proprietà le conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Due conti da fare a mente</h2>
+
+<p>Prima di leggere la teoria, prova senza calcolatrice e senza carta: quanto fa $25\cdot 37\cdot 4$? E quanto fa $98+57+2$?</p>
+
+<p>Fermati un attimo. Non mi interessa solo il risultato: come hai fatto i conti, e in che ordine?</p>
+
+<h2 id="bridging">Cosa hai notato?</h2>
+
+<p>Se parti da sinistra, il primo conto è $25\cdot 37=<<A_P1>>$, e poi devi ancora moltiplicare per $4$: si può fare, ma è scomodo. Chi lo risolve in pochi secondi fa un'altra cosa: mette vicini $25$ e $4$, perché $25\cdot 4=<<A_C>>$, e poi $<<A_C>>\cdot 37=<<A_PR>>$.</p>
+
+<p>Con la somma è lo stesso: $98+2$ fa $100$, e $100+57=<<A_SR>>$. In entrambi i casi hai fatto due mosse precise:</p>
+
+<ul>
+  <li>hai <strong>cambiato l'ordine</strong> dei numeri: è la proprietà <strong>commutativa</strong>;</li>
+  <li>hai <strong>cambiato i gruppi</strong>, cioè quali numeri calcolare per primi: è la proprietà <strong>associativa</strong>.</li>
+</ul>
+
+<p>Lo hai fatto perché sapevi, anche senza dirlo, che il risultato non cambia. Le proprietà delle operazioni sono proprio questo: la garanzia scritta che certe mosse sono permesse. E ci dicono anche quali mosse <em>non</em> sono permesse, che è altrettanto importante.</p>
+
+<h2 id="insiemi">Naturali e interi: perché servono i negativi</h2>
+
+<p>I <strong>numeri naturali</strong> sono quelli che usi per contare: $\mathbb{N}=\{0,1,2,3,\dots\}$. Se sommi o moltiplichi due naturali ottieni sempre un naturale. Con la sottrazione no: $3-5$ in $\mathbb{N}$ non ha risultato, perché nessun naturale sommato a $5$ dà $3$.</p>
+
+<p>Per questo si allarga l'insieme: i <strong>numeri interi</strong> $\mathbb{Z}=\{\dots,-2,-1,0,+1,+2,\dots\}$ aggiungono a ogni naturale il suo <strong>opposto</strong>. In $\mathbb{Z}$ si ha $3-5=<<Z_D>>$, e la sottrazione è sempre possibile. La divisione invece resta “difficile” anche qui: $7:2$ non è un intero.</p>
+
+<p>Con gli interi servono due regole per i segni:</p>
+
+<div class="casi">
+  <div><strong>Addizione</strong>Segni concordi: sommi i valori assoluti e tieni il segno, $(-7)+(-10)=<<S_2>>$. Segni discordi: sottrai i valori assoluti e tieni il segno del numero con valore assoluto maggiore, $(+7)+(-10)=<<S_1>>$.</div>
+  <div><strong>Sottrazione</strong>Sottrarre un numero vuol dire sommare il suo opposto: $(+5)-(-3)=5+3=<<S_3>>$ e $(-6)-(+4)=-6-4=<<S_4>>$.</div>
+  <div><strong>Moltiplicazione e divisione</strong>Segni concordi danno $+$, segni discordi danno $-$: $(-3)\cdot(+4)=<<M_1>>$ e $(-3)\cdot(-4)=<<M_2>>$. La stessa regola vale per la divisione.</div>
+</div>
+
+<figure class="math-fig">
+  <div class="glass"><<R_SVG>>
+    <div class="fig-key" aria-hidden="true"><span class="k-curva">avanti di 7</span><span class="k-tang">indietro di 10</span><span class="k-radice">arrivo</span></div>
+  </div>
+  <figcaption>$(+7)+(-10)$ sulla retta dei numeri: parti da $0$, avanzi di $7$, poi torni indietro di $10$ e arrivi a $<<S_1>>$. Il risultato ha il segno del numero con valore assoluto maggiore.</figcaption>
+</figure>
+
+<h2 id="proprieta">Le proprietà, una per una</h2>
+
+<p>Ecco il quadro completo. Le lettere $a$, $b$, $c$ indicano numeri interi qualsiasi (quindi anche naturali).</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Le proprietà delle operazioni</span>
+  <p><strong>Commutativa</strong> (addizione e moltiplicazione): $a+b=b+a$ e $a\cdot b=b\cdot a$.</p>
+  <p><strong>Associativa</strong> (addizione e moltiplicazione): $(a+b)+c=a+(b+c)$ e $(a\cdot b)\cdot c=a\cdot(b\cdot c)$.</p>
+  <p><strong>Distributiva</strong> della moltiplicazione rispetto all'addizione (e alla sottrazione): $a\cdot(b+c)=a\cdot b+a\cdot c$.</p>
+  <p><strong>Elemento neutro</strong>: $a+0=a$ e $a\cdot 1=a$. <strong>Elemento assorbente</strong> della moltiplicazione: $a\cdot 0=0$.</p>
+  <p><strong>Invariantiva</strong>: la differenza non cambia se aggiungi lo stesso numero a entrambi i termini, il quoziente non cambia se moltiplichi o dividi entrambi i termini per lo stesso numero (diverso da $0$).</p>
+</div>
+
+<p>La proprietà invariantiva è quella che usi quando, per fare $53-18$, pensi $55-20=<<INV_S>>$; oppure quando, per fare $240:16$, dividi tutti e due per $8$ e ottieni $30:2=<<INV_D>>$.</p>
+
+<p>Le prime tre proprietà <strong>non valgono</strong> per sottrazione e divisione. Non devi crederci sulla parola: provalo nel riquadro qui sotto.</p>
+
+<figure class="math-fig eq-widget" id="prop-widget">
+  <div class="glass">
+    <p class="eq-titolo">Prova le proprietà</p>
+    <div class="q-ops" data-pr="controlli" hidden>
+      <button type="button" data-op="+" aria-pressed="false" aria-label="addizione">+</button>
+      <button type="button" data-op="-" aria-pressed="true" aria-label="sottrazione">−</button>
+      <button type="button" data-op="*" aria-pressed="false" aria-label="moltiplicazione">×</button>
+      <button type="button" data-op=":" aria-pressed="false" aria-label="divisione">:</button>
+    </div>
+    <div class="tab-wrap">
+      <table class="tab-num pr-tab">
+        <thead><tr><th scope="col">Proprietà</th><th scope="col">Prima scrittura</th><th scope="col">Seconda scrittura</th><th scope="col">Esito</th></tr></thead>
+        <tbody data-pr="righe"><<W_RIGHE>></tbody>
+      </table>
+    </div>
+    <p class="eq-lettura" data-pr="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-pr="controlli" hidden>
+      <div><label for="pr-a">a <b data-val="a">8</b></label><input type="range" id="pr-a" min="-12" max="12" step="1" value="8"></div>
+      <div><label for="pr-b">b <b data-val="b">3</b></label><input type="range" id="pr-b" min="-12" max="12" step="1" value="3"></div>
+      <div><label for="pr-c">c <b data-val="c">2</b></label><input type="range" id="pr-c" min="-12" max="12" step="1" value="2"></div>
+    </div>
+  </div>
+  <figcaption>Le tre proprietà con la sottrazione e i numeri $8$, $3$, $2$. Con JavaScript attivo puoi scegliere l'operazione e cambiare i numeri.</figcaption>
+</figure>
+
+<p>Parti dalla sottrazione: $(8-3)-2=<<W_C1>>$ ma $8-(3-2)=<<W_C2>>$. Poi passa alla moltiplicazione e muovi gli slider: trovi mai una riga con “diversi”? Infine prova la divisione con $a=6$ e $b=-6$: cosa succede alla commutativa?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua osservazione</summary>
+  <div class="aiuto-corpo">
+    <p>Con la moltiplicazione le tre righe danno sempre “uguali”. Con la divisione e $a=6$, $b=-6$ la commutativa dà “uguali”: $6:(-6)$ e $(-6):6$ valgono entrambi $-1$. Ma basta cambiare un numero per trovare un caso “diversi”.</p>
+    <p>È il punto chiave: <strong>un solo controesempio basta</strong> per dire che una proprietà non vale sempre. Tanti esempi che funzionano, invece, non bastano a dimostrare che vale: per quello serve un ragionamento.</p>
+  </div>
+</details>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Calcoliamo $(-4)\cdot 13\cdot(-25)$ e scriviamo il ragionamento che bisogna fare.</p>
+
+<ol class="passi">
+  <li><strong>Guardo i segni.</strong> Ci sono due fattori negativi: due segni meno danno più, quindi il risultato sarà positivo. Decidere il segno all'inizio evita di portarselo dietro in ogni passaggio.</li>
+  <li><strong>Stimo.</strong> $4$ e $25$ fanno $100$: mi aspetto un numero vicino a $100\cdot 13$, cioè intorno a $1300$.</li>
+  <li><strong>Riordino e raggruppo.</strong> Per la commutativa e l'associativa posso calcolare prima $(-4)\cdot(-25)=<<E_C>>$, poi $<<E_C>>\cdot 13=<<E_R>>$.</li>
+  <li><strong>Controllo.</strong> Rifaccio nell'ordine scritto: $(-4)\cdot 13=<<E_O1>>$ e $(<<E_O1>>)\cdot(-25)=<<E_O2>>$. Stesso risultato, e coincide con la stima.</li>
+</ol>
+
+<p>La distributiva serve in un altro tipo di conto a mente. Per $13\cdot 99$ scrivo $99=100-1$: $$13\cdot 99=13\cdot(100-1)=<<D_1>>-13=<<D_R>>$$ Stima: un po' meno di $1300$, e infatti è così. Controllo: $<<D_R>>+13=<<D_CK>>$, cioè $13\cdot 100$.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Tre esercizi. Prima di calcolare chiediti: che segno avrà il risultato, e più o meno quanto verrà? Gli aiuti restano chiusi finché non li apri tu: usali solo se ti blocchi.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="op-mente">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Calcola a mente: $(-25)\cdot 17\cdot 4$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Non serve partire da sinistra: la moltiplicazione è commutativa e associativa. Quali due fattori, moltiplicati tra loro, danno un numero “tondo”?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Prima il segno: c'è un solo fattore negativo, quindi il risultato è negativo. Poi $25\cdot 4=100$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Cambio l'ordine e raggruppo: $(-25)\cdot 4=<<P1_C>>$, poi $(<<P1_C>>)\cdot 17=<<P1_R>>$.</p></div></details>
+</div>
+
+<div class="prova" data-es="op-distrib">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Calcola a mente: $36\cdot 101$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>$101$ è vicino a un numero “tondo”. Puoi scriverlo come una somma?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$101=100+1$. Ora usa la proprietà distributiva: moltiplica $36$ per ciascun termine.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$36\cdot 101=36\cdot(100+1)=<<P2_A>>+36=<<P2_R>>$.</p></div></details>
+</div>
+
+<div class="prova" data-es="op-segni">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Calcola: $(-8)+(+15)-(-6)-(+11)$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Togli le parentesi una alla volta: un segno $+$ davanti alla parentesi lascia il segno del numero, un segno $-$ lo cambia.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dopo aver tolto le parentesi hai $-8+15+6-11$. Somma prima tutti i positivi, poi tutti i negativi.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$(-8)+(+15)-(-6)-(+11)=-8+15+6-11=<<P3_R>>$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Con le proprietà gli errori nascono quasi sempre da una mossa che sembra permessa e non lo è. Per ognuno vedi cosa succede e come accorgertene da solo.</p>
+
+<div class="errore">
+  <h3>1. Scambiare i termini di una sottrazione</h3>
+  <p>In un'espressione lunga si riordinano i numeri come in una somma e $5-3$ diventa $3-5$. Ma $5-3=2$ e $3-5=-2$: la sottrazione non è commutativa. Succede perché con l'addizione lo scambio è sempre permesso, e l'abitudine si estende.</p>
+  <p class="come"><strong>Come accorgertene:</strong> trasforma la sottrazione in una somma con l'opposto, $5-3=5+(-3)$. A quel punto puoi scambiare, ma il segno meno resta attaccato al $3$.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Distribuire dove non si può</h3>
+  <p>$2\cdot(3\cdot 4)$ viene scritto come $(2\cdot 3)\cdot(2\cdot 4)$, come se fosse una distributiva. Il risultato giusto è $<<ER_D1>>$, così viene $<<ER_D2>>$. La distributiva vale per un prodotto rispetto a una <strong>somma</strong>, non rispetto a un altro prodotto.</p>
+  <p class="come"><strong>Come accorgertene:</strong> guarda cosa c'è dentro la parentesi. Se c'è un $+$ o un $-$, distribuisci; se c'è un $\cdot$, usa l'associativa.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Perdere un segno con le parentesi</h3>
+  <p>$20-(-6)$ diventa $20-6=<<ER_S2>>$ invece di $20+6=<<ER_S1>>$. Il meno davanti alla parentesi cambia il segno di ciò che c'è dentro, e due meno di fila si trasformano in un più.</p>
+  <p class="come"><strong>Come accorgertene:</strong> pensa alla retta dei numeri. Togliere un debito di $6$ ti fa salire, non scendere: il risultato deve essere più grande di $20$.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Fare le divisioni in un ordine qualsiasi</h3>
+  <p>$24:4:2$ si calcola da sinistra: $6:2=<<ER_A1>>$. Calcolando prima $4:2$ si ottiene $24:2=<<ER_A2>>$, un risultato diverso. La divisione non è associativa.</p>
+  <p class="come"><strong>Come accorgertene:</strong> se in un'espressione ci sono solo divisioni (o solo sottrazioni), procedi da sinistra verso destra e non spostare niente.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p>Devi calcolare $1+2+3+\dots+100$, la somma di tutti i numeri da $1$ a $100$. Sommarli uno dopo l'altro richiede novantanove addizioni. <strong>C'è un modo per farlo in pochi secondi?</strong></p>
+
+<p>Prima di cercare la soluzione: quali proprietà ti permettono di cambiare l'ordine e i gruppi in una somma lunga? Prova con una somma più corta, da $1$ a $10$.</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Accoppia il primo con l'ultimo, il secondo con il penultimo, e così via. Quanto fa ogni coppia? Quante coppie ci sono?</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo">
+    <p>Per la commutativa e l'associativa posso riordinare e raggruppare: $(1+100)+(2+99)+(3+98)+\dots+(50+51)$. Ogni coppia vale $<<G_P>>$ e le coppie sono $<<G_C>>$, quindi la somma è $<<G_C>>\cdot <<G_P>>=<<G_S>>$.</p>
+    <p>Controllo sul caso piccolo: da $1$ a $10$ ci sono $5$ coppie da $11$, e $5\cdot 11=<<G10>>$, che trovi anche sommando a mano. Con lo stesso metodo, la somma da $1$ a $1000$ fa $<<G1000>>$.</p>
+  </div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>In $\mathbb{N}$ addizione e moltiplicazione danno sempre un naturale, la sottrazione no: per questo si passa a $\mathbb{Z}$, dove ogni numero ha il suo opposto.</li>
+  <li>Addizione e moltiplicazione sono <strong>commutative</strong> e <strong>associative</strong>: puoi cambiare ordine e gruppi.</li>
+  <li>La moltiplicazione è <strong>distributiva</strong> rispetto all'addizione: $a\cdot(b+c)=a\cdot b+a\cdot c$.</li>
+  <li>Sottrazione e divisione non sono né commutative né associative: si procede da sinistra.</li>
+  <li>Regola dei segni: concordi danno $+$, discordi danno $-$; sottrarre vuol dire sommare l'opposto.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Chiediti quale operazione hai davanti e se la mossa che vuoi fare è permessa per quella operazione. Se non ne sei sicuro, prova con numeri piccoli: se trovi un caso in cui il risultato cambia, la mossa non si può fare. Per capire se hai capito, spiega a un compagno in tre frasi perché $(-4)\cdot 13\cdot(-25)$ si può calcolare in qualunque ordine e $24:4:2$ no. Il passo successivo sono le <a href="../potenze-proprieta-potenze/">proprietà delle potenze</a>, che si ricavano proprio da queste. Per vedere come lavoro sulle stime e sui controlli c'è <a href="../il-metodo-orbit-perche-non-ti-do-mai-la-soluzione-subito/">il Metodo ORBIT</a>.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>. Se vuoi sapere <a href="../../index.html#chi-sono">chi sono e come lavoro</a>, o vedere le <a href="../../index.html#materie">materie</a>, trovi tutto sul sito.</p>
+</div>
