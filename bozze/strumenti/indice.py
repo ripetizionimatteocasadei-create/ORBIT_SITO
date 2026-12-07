@@ -343,33 +343,28 @@ def pubblicata(z):
 
 
 def costruisci_sez_pubblico(prefisso_post):
-    sez, nascosti = [], []
+    """Mostra TUTTO l'albero. Solo le lezioni già pubblicate sono link; le altre sono visibili, spente, con "in arrivo".
+    I livelli con almeno una lezione pubblicata si aprono da soli, gli altri restano chiusi (si aprono con un clic o cercando)."""
+    sez = []
     def voce(z):
         t = html.escape(z["t"])
         if pubblicata(z):
             return f'<li class="cliccabile" data-k="{chiave_lezione(z)}"><a href="{prefisso_post}{z["slug"]}/">{t}</a></li>'
         return f'<li class="presto" data-k="{chiave_lezione(z)}">{t}<span class="tag neutro">in arrivo</span></li>'
-    def guida(m, l, a, futura):
-        voci = "".join(voce(z) for z in a["lezioni"])
-        cl = "arg futuro" if futura else "arg"
-        return (f'<div class="{cl}"{" hidden" if futura else ""} data-k="{chiave_guida(m, l, a)}"><h3>{html.escape(a["nome"])}' +
-                "".join(f'<span class="fm">{FORM[f]}</span>' for f in a["formati"] if f in FORM) + f'</h3><ul>{voci}</ul></div>')
     for m in mat:
-        liv_html, futuri = [], []
+        liv_html = []
         for l in m["livelli"]:
-            vis = [a for a in l["argomenti"] if any(pubblicata(z) for z in a["lezioni"])]
-            if not vis:   # nessuna lezione pronta: livello nascosto (si vede solo cercando) + etichetta in "Prossimamente"
-                nascosti.append(l["nome"] if m["nome"] == "Prossimamente" else f'{m["nome"]} · {l["nome"]}')
-                futuri.append(f'<details class="liv futuro" hidden><summary><span>{html.escape(m["nome"])} · {html.escape(l["nome"])}<span class="liv-n">in arrivo</span></span></summary><div class="arg-grid">{"".join(guida(m, l, a, False) for a in l["argomenti"])}</div></details>')
-                continue
-            blocchi = "".join(guida(m, l, a, False) for a in vis) + "".join(guida(m, l, a, True) for a in l["argomenti"] if a not in vis)
-            n_l = sum(len(a["lezioni"]) for a in vis)
-            liv_html.append(f'<details class="liv" open><summary><span>{html.escape(l["nome"])}<span class="liv-n">{len(vis)} {"guida" if len(vis) == 1 else "guide"} · {n_l} {"lezione" if n_l == 1 else "lezioni"}</span></span></summary><div class="arg-grid">{blocchi}</div></details>')
-        if liv_html:
-            sez.append(f'<section class="mat"><h2>{html.escape(m["nome"])}</h2>{"".join(liv_html)}</section>')
-        if futuri:
-            sez.append(f'<section class="mat futuro-sez">{"".join(futuri)}</section>')
-    return sez, nascosti
+            blocchi = "".join(
+                f'<div class="arg" data-k="{chiave_guida(m, l, a)}"><h3>{html.escape(a["nome"])}' +
+                "".join(f'<span class="fm">{FORM[f]}</span>' for f in a["formati"] if f in FORM) +
+                f'</h3><ul>{"".join(voce(z) for z in a["lezioni"])}</ul></div>' for a in l["argomenti"])
+            n_l = sum(len(a["lezioni"]) for a in l["argomenti"]); n_p = sum(1 for a in l["argomenti"] for z in a["lezioni"] if pubblicata(z))
+            stato = f"{n_p} disponibili · " if n_p else ""
+            nome_l = html.escape(l["nome"])
+            liv_html.append(f'<details class="liv"{" open" if n_p else ""}><summary><span>{nome_l}<span class="liv-n">{len(l["argomenti"])} {"guida" if len(l["argomenti"]) == 1 else "guide"} · {stato}{n_l} {"lezione" if n_l == 1 else "lezioni"}</span></span></summary><div class="arg-grid">{blocchi}</div></details>')
+        titolo = "Altre materie" if m["nome"] == "Prossimamente" else m["nome"]
+        sez.append(f'<section class="mat"><h2>{html.escape(titolo)}</h2>{"".join(liv_html)}</section>')
+    return sez, []
 
 
 def scrivi_pagina_pubblica(out, prefisso_post, prefisso_sito, base_shell):
@@ -388,14 +383,13 @@ def scrivi_pagina_pubblica(out, prefisso_post, prefisso_sito, base_shell):
 <section class="ind-hero"><div class="wrap">
   <span class="eyebrow">Blog · Guide e lezioni</span>
   <h1>Matematica e fisica, <span class="gradient-text">spiegate un passo alla volta</span>.</h1>
-  <p>Guide complete e lezioni singole con il Metodo ORBIT: prima ragioni tu, poi la regola. Ogni lezione ha esempi svolti, grafici interattivi ed esercizi con aiuti a scalini.</p>
-  <div class="ind-stat"><div><b>{n_pub}</b>lezioni disponibili</div><div><b>{tot_l - n_pub}</b>in arrivo</div></div>
+  <p>Guide complete e lezioni singole con il Metodo ORBIT: prima ragioni tu, poi la regola. Ogni lezione ha esempi svolti, grafici interattivi ed esercizi con aiuti a scalini. Le lezioni già pronte sono cliccabili; le altre arrivano a ondate.</p>
+  <div class="ind-stat"><div><b>{n_pub}</b>lezioni disponibili</div><div><b>{tot_l - n_pub}</b>in arrivo</div><div><b>{tot_a}</b>guide</div></div>
   <div class="ind-tools"><input id="q" type="search" placeholder="Cerca una lezione (es. discriminante, derivata…)" aria-label="Cerca una lezione"><button id="apri" type="button">Apri tutto</button><button id="chiudi" type="button">Chiudi tutto</button></div>
   <div id="esito" aria-live="polite"></div>
 </div></section>
 <div class="wrap">
 {''.join(sez_p)}
-<section class="mat prossimamente"><h2>Prossimamente</h2><p class="pross-lede">Stiamo scrivendo queste guide: arrivano a ondate.</p><div class="pross-chip">{prossimamente}</div></section>
 </div>
 <div style="height:90px"></div>
 </main>"""
