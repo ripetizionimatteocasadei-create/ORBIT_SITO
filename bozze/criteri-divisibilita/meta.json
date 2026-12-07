@@ -1,0 +1,16 @@
+{
+  "slug": "criteri-divisibilita",
+  "title": "Criteri di divisibilità: quali sono e perché | ORBIT",
+  "h1_plain": "Criteri di divisibilità: quali sono e perché funzionano",
+  "h1_html": "<span class=\"gradient-text\">Criteri di divisibilità</span>: quali sono e perché funzionano",
+  "description": "Criteri di divisibilità per 2, 3, 4, 5, 6, 9, 10, 11 e 25: come usarli, perché funzionano guardando le cifre, errori comuni ed esercizi.",
+  "data": "2026-12-07",
+  "keyword": "criteri di divisibilità",
+  "keyword_secondarie": ["divisibile per 3", "divisibile per 9", "divisibile per 11", "divisibile per 4", "esercizi sui criteri di divisibilità"],
+  "tag": ["matematica", "aritmetica", "1ª superiore"],
+  "cluster": "numeri-naturali-interi",
+  "og_image": "/assets/img/blog/criteri-divisibilita-og.png",
+  "og_alt": "Quattro cifre in riquadri, con il titolo Criteri di divisibilità",
+  "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["divisibilita.js", "esercizi.js"]
+}

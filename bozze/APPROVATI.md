@@ -15,6 +15,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Velocità media e velocità istantanea | `velocita-media-velocita-istantanea` | Bozza pronta, controlli superati |
 | Operazioni con i numeri naturali e interi e le loro proprietà | `operazioni-numeri-naturali-interi-loro-proprieta` | Bozza pronta, controlli superati (blocco 1 capitolo numeri) |
 | Potenze e proprietà delle potenze | `potenze-proprieta-potenze` | Bozza pronta, controlli superati (blocco 1 capitolo numeri) |
+| Multipli e divisori, MCD e mcm | `multipli-divisori-mcd-mcm` | Bozza pronta, controlli superati (blocco 2 capitolo numeri) |
+| Criteri di divisibilità | `criteri-divisibilita` | Bozza pronta, controlli superati (blocco 2 capitolo numeri) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

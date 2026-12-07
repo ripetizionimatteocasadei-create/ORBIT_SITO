@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Immagine social 1200x630 per un post. Uso: python3 og.py <slug> "<kicker>" "<titolo con <span>>" <motivo>
-motivi: parabola | disequazione | moto | interi | potenze"""
+motivi: parabola | disequazione | moto | interi | potenze | multipli | divisibilita"""
 import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -43,6 +43,21 @@ elif motivo == "potenze":
         for i in range(k):
             q += f'<rect x="{-4.2 + i * 1.05:.2f}" y="{-5 + riga * 2.2:.2f}" width=".85" height=".85" rx=".15" fill="rgba(242,129,29,.25)" stroke="#F2811D" stroke-width=".07"/>'
     corpo = q + '<path d="M-4.8 -5.2V2.6" stroke="#22D3EE" stroke-width=".08"/>'
+    vb = "-6 -10 12 20"
+elif motivo == "multipli":
+    # due file di tacche (passo 3 e passo 4) che coincidono dopo 12
+    q = ""
+    for y, passo, col in ((-3.4, 3, "#F2811D"), (-.8, 4, "#7C6CF9")):
+        q += f'<path d="M-5 {y}H5" stroke="{col}" stroke-width=".1"/>'
+        for v in range(0, 13, passo):
+            q += f'<circle cx="{-5 + v * 10 / 12:.2f}" cy="{y}" r=".3" fill="{col}" stroke="#050B18" stroke-width=".08"/>'
+    corpo = q + '<path d="M-5 -4.4V.2M5 -4.4V.2" stroke="#22D3EE" stroke-width=".1" stroke-dasharray=".3 .2"/>'
+    vb = "-6 -10 12 20"
+elif motivo == "divisibilita":
+    # quattro cifre in riquadri: 4 7 3 1
+    corpo = "".join(f'<rect x="{-5.2 + i * 2.7:.2f}" y="-3.6" width="2.3" height="3.2" rx=".4" fill="rgba(242,129,29,.2)" stroke="#F2811D" stroke-width=".08"/>'
+                    f'<text x="{-4.05 + i * 2.7:.2f}" y="-1.3" font-size="2" text-anchor="middle" fill="#fff">{c}</text>' for i, c in enumerate("4731"))
+    corpo += '<path d="M-5 .6H5" stroke="#22D3EE" stroke-width=".12"/>'
     vb = "-6 -10 12 20"
 else:
     f = lambda t: 2 * t * t

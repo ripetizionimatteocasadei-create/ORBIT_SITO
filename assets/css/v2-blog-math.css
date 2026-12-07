@@ -193,3 +193,16 @@ details.aiuto.soluzione > summary::before{color:var(--cyan);}
 .math-fig .r-m2{fill:var(--violet)}
 .math-fig svg text.r-l1{fill:var(--orange-soft)}
 .math-fig svg text.r-l2{fill:#A89DFB}
+
+/* ---------- Widget divisori/multipli e criteri di divisibilità ---------- */
+.md-blocco{width:100%; margin:6px 0}
+.md-tit{margin:0 0 8px; text-align:center; font-family:var(--mono); font-size:.78rem; color:var(--slate)}
+[data-md='figura']{flex-direction:column}
+.pw-chip.no{background:transparent; border-color:var(--line); color:var(--slate)}
+.pw-chip.comune{background:rgba(124,108,249,.18); border-color:var(--violet)}
+.pw-chip.si{background:rgba(34,211,238,.2); border:2px solid var(--cyan); font-weight:600}
+.dv-cifra{position:relative; min-width:34px; height:52px; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; border-radius:10px; border:1px solid var(--line); font:500 1.3rem var(--mono); color:var(--slate)}
+.dv-cifra.usata{border-color:rgba(242,129,29,.7); background:rgba(242,129,29,.14); color:var(--white)}
+.dv-cifra.meno{border-color:var(--violet); background:rgba(124,108,249,.18)}
+.dv-cifra small{font-size:.75rem; line-height:1; color:var(--slate)}
+.eq-widget input.dv-num{width:100%; min-height:48px; border-radius:12px; border:1px solid var(--line); background:var(--glass); color:var(--white); padding:0 14px; font:500 1.1rem var(--mono)}

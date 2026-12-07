@@ -1,0 +1,16 @@
+{
+  "slug": "multipli-divisori-mcd-mcm",
+  "title": "MCD e mcm: multipli e divisori con esempi | ORBIT",
+  "h1_plain": "Multipli e divisori, MCD e mcm: che cosa sono e come si trovano",
+  "h1_html": "Multipli e divisori, <span class=\"gradient-text\">MCD e mcm</span>: che cosa sono e come si trovano",
+  "description": "MCD e mcm spiegati partendo da multipli e divisori: come trovarli, quando usare l'uno o l'altro nei problemi, errori comuni ed esercizi.",
+  "data": "2026-12-07",
+  "keyword": "MCD e mcm",
+  "keyword_secondarie": ["multipli e divisori", "massimo comune divisore", "minimo comune multiplo", "esercizi MCD e mcm", "numeri primi tra loro"],
+  "tag": ["matematica", "aritmetica", "1ª superiore"],
+  "cluster": "numeri-naturali-interi",
+  "og_image": "/assets/img/blog/multipli-divisori-mcd-mcm-og.png",
+  "og_alt": "Due file di salti di lunghezza diversa che coincidono, con il titolo MCD e mcm",
+  "cta_testo": "Scrivimi su WhatsApp: portami il problema in cui non sai se serve il MCD o il mcm e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["multipli.js", "esercizi.js"]
+}

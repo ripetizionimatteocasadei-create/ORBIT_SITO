@@ -341,7 +341,97 @@
     }
   }
 
+  // ---------------------------------------------------------------- multipli, divisori, MCD e mcm
+  function divs(n) { var v = []; for (var d = 1; d <= n; d++) { if (n % d === 0) { v.push(d); } } return v; }
+  function coppia(r) {                       // a = g·x, b = g·y con x, y primi tra loro: MCD = g, mcm = g·x·y
+    for (;;) {
+      var g = pick(r, [4, 6, 8, 9, 12, 14, 15, 16, 18]), x = ri(r, 2, 7), y = ri(r, 2, 7);
+      if (x < y && gcd(x, y) === 1) { return { a: g * x, b: g * y, g: g, x: x, y: y, m: g * x * y }; }
+    }
+  }
+  function listaMultipli(c) { var v = []; for (var k = 1; k <= c.x; k++) { v.push(c.b * k); } return v.join(",\\ "); }
+  function genMdMcd(r) {
+    var c = coppia(r);
+    return {
+      testo: "Trova il massimo comune divisore di $" + c.a + "$ e $" + c.b + "$.",
+      i1: "Scrivi i divisori del numero più piccolo, $" + c.a + "$. Cercali a coppie: ogni divisore ne porta con sé un altro.",
+      i2: "I divisori di $" + c.a + "$ sono $" + divs(c.a).join(",\\ ") + "$. Parti dal più grande: qual è il primo che divide anche $" + c.b + "$?",
+      sol: "<p>Il più grande divisore di $" + c.a + "$ che divide anche $" + c.b + "$ è $" + c.g + "$. Controllo: $" + c.a + ":" + c.g + "=" + c.x + "$ e $" + c.b + ":" + c.g + "=" + c.y + "$, e i due quozienti non hanno altri divisori comuni oltre a $1$.</p>",
+      ans: { tipo: "mcd", a: c.a, b: c.b, valore: c.g }
+    };
+  }
+  function genMdMcm(r) {
+    var c = coppia(r);
+    return {
+      testo: "Due autobus partono insieme dal capolinea. Uno riparte ogni $" + c.a + "$ minuti, l'altro ogni $" + c.b + "$ minuti. Dopo quanti minuti ripartono di nuovo insieme?",
+      i1: "Il primo parte dopo un multiplo di $" + c.a + "$ minuti, il secondo dopo un multiplo di $" + c.b + "$. Che cosa deve essere il momento in cui partono insieme?",
+      i2: "Serve il più piccolo multiplo comune. Scrivi i multipli di $" + c.b + "$ e fermati al primo divisibile per $" + c.a + "$.",
+      sol: "<p>Multipli di $" + c.b + "$: $" + listaMultipli(c) + "$. Il primo divisibile per $" + c.a + "$ è $" + c.m + "$: ripartono insieme dopo $" + c.m + "$ minuti. Infatti $" + c.m + ":" + c.a + "=" + c.y + "$ e $" + c.m + ":" + c.b + "=" + c.x + "$.</p>",
+      ans: { tipo: "mcm", a: c.a, b: c.b, valore: c.m }
+    };
+  }
+  function genMdSacchetti(r) {
+    var c = coppia(r);
+    return {
+      testo: "Hai $" + c.a + "$ penne e $" + c.b + "$ matite. Vuoi preparare sacchetti tutti uguali, usando ogni pezzo. Qual è il numero massimo di sacchetti, e cosa contiene ciascuno?",
+      i1: "Il numero dei sacchetti deve dividere le penne senza resto. E le matite?",
+      i2: "Cerchi il più grande numero che divide sia $" + c.a + "$ sia $" + c.b + "$: è il loro MCD.",
+      sol: "<p>I sacchetti sono al massimo $" + c.g + "$, il MCD. In ciascuno ci sono $" + c.a + ":" + c.g + "=" + c.x + "$ penne e $" + c.b + ":" + c.g + "=" + c.y + "$ matite.</p>",
+      ans: { tipo: "sacchetti", a: c.a, b: c.b, valore: c.g, x: c.x, y: c.y }
+    };
+  }
+  // ---------------------------------------------------------------- criteri di divisibilità
+  function cifre(n) { return String(n).split("").map(Number); }
+  function sommaC(n) { return cifre(n).reduce(function (s, x) { return s + x; }, 0); }
+  function elenco(v) { return v.length === 1 ? "$" + v[0] + "$" : v.slice(0, -1).map(function (x) { return "$" + x + "$"; }).join(", ") + " e $" + v[v.length - 1] + "$"; }
+  function genCdQuali(r) {
+    for (;;) {
+      var n = ri(r, 102, 999) * pick(r, [2, 3, 4, 5, 6, 9, 10]);
+      var si = [2, 3, 4, 5, 9].filter(function (d) { return n % d === 0; });
+      if (si.length < 1 || si.length > 4) { continue; }
+      var s = sommaC(n), u = n % 10, due = n % 100;
+      return {
+        testo: "Senza fare le divisioni: per quali tra $2$, $3$, $4$, $5$ e $9$ è divisibile il numero $" + n + "$?",
+        i1: "Dividi i criteri in due famiglie: quelli che guardano la fine del numero e quelli che sommano le cifre.",
+        i2: "L'ultima cifra è $" + u + "$, le ultime due formano $" + due + "$, la somma delle cifre è $" + s + "$.",
+        sol: "<p>È divisibile per " + elenco(si) + ". Ultima cifra $" + u + "$, ultime due cifre $" + due + "$, somma delle cifre $" + cifre(n).join("+") + "=" + s + "$.</p>",
+        ans: { tipo: "criteri", n: n, si: si }
+      };
+    }
+  }
+  function genCdCifra(r) {
+    var d = pick(r, [3, 9]), p = ri(r, 11, 98), q = ri(r, 0, 9), base = sommaC(p) + q, sol = [];
+    for (var c = 0; c <= 9; c++) { if ((base + c) % d === 0) { sol.push(c); } }
+    var primo = p * 100 + sol[0] * 10 + q;
+    return {
+      testo: "Quali cifre puoi mettere al posto del quadratino in $" + p + "\\square " + q + "$ per avere un numero divisibile per $" + d + "$?",
+      i1: "Il criterio per $" + d + "$ guarda la somma delle cifre. Quanto fa la somma di quelle che conosci?",
+      i2: "Le cifre note sommano $" + base + "$. Quali valori da $0$ a $9$, aggiunti a $" + base + "$, danno un multiplo di $" + d + "$?",
+      sol: "<p>Le cifre possibili sono " + elenco(sol) + ". Per esempio con $" + sol[0] + "$ ottieni $" + primo + "$, la cui somma delle cifre è $" + base + "+" + sol[0] + "=" + (base + sol[0]) + "$.</p>",
+      ans: { tipo: "cifra", p: p, q: q, d: d, cifre: sol }
+    };
+  }
+  function genCdUndici(r) {
+    var si = r() < 0.5, n;
+    do { n = si ? 11 * ri(r, 100, 900) : ri(r, 1100, 9899); } while ((n % 11 === 0) !== si);
+    var c = cifre(n).reverse(), alt = 0, t = "";
+    c.forEach(function (x, i) { alt += i % 2 ? -x : x; t += (i === 0 ? "" : (i % 2 ? "-" : "+")) + x; });
+    return {
+      testo: "Il numero $" + n + "$ è divisibile per $11$? Rispondi senza fare la divisione.",
+      i1: "Parti dalla cifra delle unità e vai verso sinistra, alternando il segno: più, meno, più, meno.",
+      i2: "Il conto da fare è $" + t + "$.",
+      sol: "<p>$" + t + "=" + alt + "$, che " + (si ? "è" : "non è") + " un multiplo di $11$: la risposta è " + (si ? "sì" : "no") + ".</p>",
+      ans: { tipo: "undici", n: n, si: si }
+    };
+  }
+
   var GEN = {
+    "md-mcd": genMdMcd,
+    "md-mcm": genMdMcm,
+    "md-sacchetti": genMdSacchetti,
+    "cd-quali": genCdQuali,
+    "cd-cifra": genCdCifra,
+    "cd-undici": genCdUndici,
     "op-mente": genOpMente,
     "op-distrib": genOpDistrib,
     "op-segni": genOpSegni,

@@ -86,6 +86,30 @@ def verifica(id, g):
             assert all(sp.simplify(x - parti[0]) == 0 for x in parti), f"catena non coerente: {seg}"
         ultima = re.findall(r"\$([^$]+)\$", g["sol"])
         assert any(tex_sp(x.split("=")[-1]) == v for x in ultima), "valore non presente nella soluzione"
+    elif t in ("mcd", "mcm", "sacchetti", "criteri", "cifra", "undici"):
+        # ogni catena di uguaglianze solo numerica della soluzione deve tornare
+        for seg in re.findall(r"\$([^$]+)\$", g["sol"]):
+            if "=" in seg:
+                parti = [tex_sp(x) for x in seg.split("=")]
+                assert all(x == parti[0] for x in parti), f"catena non coerente: {seg}"
+        numeri = [int(x) for x in re.findall(r"-?\d+", g["sol"])]
+        if t == "mcd" or t == "sacchetti":
+            assert sp.igcd(a["a"], a["b"]) == a["valore"] and a["valore"] in numeri and str(a["a"]) in g["testo"] and str(a["b"]) in g["testo"]
+            if t == "sacchetti":
+                assert a["x"] * a["valore"] == a["a"] and a["y"] * a["valore"] == a["b"]
+        elif t == "mcm":
+            assert sp.ilcm(a["a"], a["b"]) == a["valore"] and a["valore"] in numeri
+            elencati = [int(x) for x in re.findall(r"\d+", g["sol"].split("Il primo")[0])][1:]
+            assert elencati == list(range(max(a["a"], a["b"]), a["valore"] + 1, max(a["a"], a["b"]))), "elenco multipli"
+        elif t == "criteri":
+            assert a["si"] == [d for d in (2, 3, 4, 5, 9) if a["n"] % d == 0] and a["si"]
+            assert [int(x) for x in re.findall(r"\d+", g["sol"].split(". Ultima")[0])] == a["si"]
+        elif t == "cifra":
+            buone = [c for c in range(10) if int(f"{a['p']}{c}{a['q']}") % a["d"] == 0]
+            assert a["cifre"] == buone and buone
+            assert [int(x) for x in re.findall(r"\d+", g["sol"].split(". Per esempio")[0])] == buone
+        else:
+            assert (a["n"] % 11 == 0) == a["si"] and ("la risposta è sì" in g["sol"]) == a["si"]
     else:
         raise AssertionError("tipo sconosciuto " + t)
 

@@ -1,0 +1,201 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>MCD e mcm riguardano due (o più) numeri naturali diversi da zero:</p>
+  <ol>
+    <li>Il <strong>MCD</strong>, massimo comune divisore, è il più grande numero che li divide tutti senza resto.</li>
+    <li>Il <strong>mcm</strong>, minimo comune multiplo, è il più piccolo numero diverso da $0$ che è multiplo di tutti.</li>
+    <li>Nei problemi: se devi <strong>dividere</strong> in parti uguali, il più grandi o il più numerose possibile, serve il MCD; se devi aspettare che cose che si ripetono <strong>coincidano</strong>, serve il mcm.</li>
+  </ol>
+  <p>Qui vedi da dove vengono, come si trovano con gli elenchi e come scegliere tra i due.</p>
+</div>
+
+<p class="skip">Le definizioni le sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Due luci che lampeggiano</h2>
+
+<p>Due luci si accendono insieme. La prima lampeggia ogni $6$ secondi, la seconda ogni $8$ secondi. Dopo quanti secondi lampeggiano di nuovo insieme? Prova a rispondere scrivendo gli istanti in cui si accende ciascuna.</p>
+
+<h2 id="bridging">Cosa hai notato?</h2>
+
+<p>La prima luce si accende ai secondi $<<A_L6>>$ e così via. La seconda ai secondi $<<A_L8>>$ e così via. Il primo istante che compare in tutte e due le file è $<<A_M>>$: la prima luce ha fatto $<<A_K6>>$ lampi, la seconda $<<A_K8>>$.</p>
+
+<p>Anche a $6\cdot 8=<<A_P>>$ secondi le luci coincidono, ma non è la prima volta. La domanda chiedeva il <em>più piccolo</em> numero che sta in entrambe le file: si chiama <strong>minimo comune multiplo</strong>. Per trovarlo hai usato due idee, quella di multiplo e quella di “comune”. Le stesse idee, girate al contrario, portano al massimo comune divisore.</p>
+
+<h2 id="definizione">Multipli e divisori</h2>
+
+<p>Un numero $a$ è <strong>multiplo</strong> di $b$ se si ottiene moltiplicando $b$ per un numero naturale: $a=b\cdot k$. Nello stesso caso si dice che $b$ è un <strong>divisore</strong> di $a$: la divisione $a:b$ dà resto $0$. Sono due modi di leggere la stessa uguaglianza. Per esempio, da $24=6\cdot 4$ leggi che $24$ è multiplo di $6$ e che $6$ è divisore di $24$.</p>
+
+<ul>
+  <li>I <strong>divisori</strong> di un numero sono un elenco che finisce. Quelli di $24$ sono $<<D_DIV>>$. Si cercano a coppie: $1\cdot 24$, $2\cdot 12$, $3\cdot 8$, $4\cdot 6$.</li>
+  <li>I <strong>multipli</strong> di un numero non finiscono mai. Quelli di $7$ cominciano con $<<D_MUL>>$ e continuano.</li>
+  <li>$1$ divide ogni numero, e ogni numero diverso da $0$ è divisore di se stesso.</li>
+</ul>
+
+<p>Un numero maggiore di $1$ che ha solo due divisori, $1$ e se stesso, si chiama <strong>numero primo</strong>: $13$ è primo, $24$ no. Per capire in fretta se un numero ne divide un altro, ci sono i <a href="../criteri-divisibilita/">criteri di divisibilità</a>.</p>
+
+<h2 id="proprieta">Che cosa sono MCD e mcm</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Le due definizioni</span>
+  <p><strong>MCD</strong>$(a,b)$: il più grande tra i numeri che dividono sia $a$ sia $b$.</p>
+  <p><strong>mcm</strong>$(a,b)$: il più piccolo tra i numeri, diversi da $0$, che sono multipli sia di $a$ sia di $b$.</p>
+  <p>Con $a$ e $b$ numeri naturali diversi da $0$.</p>
+</div>
+
+<p>I nomi si leggono da destra a sinistra. In “massimo comune divisore” cerchi prima i <em>divisori</em>, poi tieni quelli <em>comuni</em>, poi prendi il <em>massimo</em>. In “minimo comune multiplo” fai lo stesso con i <em>multipli</em>, e alla fine prendi il <em>minimo</em>.</p>
+
+<p>Da qui viene un controllo utile. Il MCD è un divisore di tutti e due i numeri, quindi non può superare il più piccolo. Il mcm è un multiplo di tutti e due, quindi non può essere più piccolo del più grande. Con $12$ e $18$ il MCD sta tra $1$ e $12$, il mcm è almeno $18$.</p>
+
+<figure class="math-fig eq-widget" id="md-widget">
+  <div class="glass">
+    <p class="eq-titolo">Divisori comuni e primo multiplo comune</p>
+    <div class="q-ops" data-md="controlli" hidden>
+      <button type="button" data-modo="mcd" aria-pressed="true">MCD</button>
+      <button type="button" data-modo="mcm" aria-pressed="false">mcm</button>
+    </div>
+    <div class="pw-fig" data-md="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-md="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-md="controlli" hidden>
+      <div><label for="md-a">primo numero <b data-val="a">12</b></label><input type="range" id="md-a" min="2" max="60" step="1" value="12"></div>
+      <div><label for="md-b">secondo numero <b data-val="b">18</b></label><input type="range" id="md-b" min="2" max="60" step="1" value="18"></div>
+    </div>
+  </div>
+  <figcaption>I divisori di $12$ e di $18$: quelli comuni sono evidenziati, e il più grande è il MCD. Con JavaScript attivo puoi cambiare i numeri e passare al mcm.</figcaption>
+</figure>
+
+<p>Prova una coppia in cui un numero è multiplo dell'altro, per esempio $12$ e $36$. Che cosa diventano il MCD e il mcm? Poi cerca una coppia in cui il mcm è uguale al prodotto dei due numeri.</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua osservazione</summary>
+  <div class="aiuto-corpo">
+    <p>Se un numero è multiplo dell'altro, il MCD è il più piccolo e il mcm è il più grande: con $12$ e $36$ sono proprio $12$ e $36$.</p>
+    <p>Il mcm è uguale al prodotto quando il MCD è $1$, cioè quando i due numeri sono <strong>primi tra loro</strong>: per esempio $8$ e $15$.</p>
+  </div>
+</details>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Troviamo MCD e mcm di $48$ e $180$ e scriviamo il ragionamento che bisogna fare.</p>
+
+<ol class="passi">
+  <li><strong>Stimo.</strong> Il MCD è al massimo $48$. Il mcm è almeno $180$ e al massimo il prodotto, $48\cdot 180=<<E_PROD>>$.</li>
+  <li><strong>MCD: parto dal numero piccolo.</strong> I divisori di $48$ sono $<<E_DIV>>$. Li provo su $180$ dal più grande: $<<E_NO>>$ non lo dividono, $12$ sì, perché $180:12=<<E_QB>>$. Quindi $\text{MCD}=<<E_G>>$.</li>
+  <li><strong>mcm: parto dal numero grande.</strong> I multipli di $180$ sono $<<E_MUL>>$. Li divido per $48$: i primi tre lasciano resto $<<E_R1>>$, $<<E_R2>>$ e $<<E_R3>>$, il quarto no, perché $720:48=<<E_KA>>$. Quindi $\text{mcm}=<<E_M>>$.</li>
+  <li><strong>Controllo.</strong> $48:12=<<E_QA>>$ e $180:12=<<E_QB>>$; $720:48=<<E_KA>>$ e $720:180=<<E_KB>>$. In più, con <em>due</em> numeri vale $\text{MCD}\cdot\text{mcm}=a\cdot b$: infatti $12\cdot 720=<<E_PROD>>$.</li>
+</ol>
+
+<p>Perché partire dal numero piccolo per il MCD e dal grande per il mcm? Perché gli elenchi da controllare vengono più corti: il numero piccolo ha di solito meno divisori, e i multipli del numero grande arrivano prima al traguardo. Con numeri molto grandi esiste una via più veloce, la scomposizione in fattori primi: la vedrai più avanti in questo capitolo.</p>
+
+<h2 id="quale">Come capire quale serve in un problema</h2>
+
+<p>Nei problemi nessuno scrive “calcola il MCD”. Conviene chiedersi che cosa deve essere il numero che cerchi rispetto ai numeri del testo.</p>
+
+<ul>
+  <li>Deve <strong>dividere</strong> i numeri dati (quanti gruppi uguali, quanto lungo un pezzo, quanto grande una piastrella): è un divisore comune, e se lo vuoi il più grande è il MCD.</li>
+  <li>Deve <strong>contenere</strong> un numero intero di volte i numeri dati (quando si ripresentano insieme, quale quantità si può fare con confezioni di due tipi): è un multiplo comune, e se vuoi il primo è il mcm.</li>
+</ul>
+
+<p>Un trucco di controllo: guarda la grandezza della risposta. Se il testo parla di tagliare, la risposta non può essere più lunga dei pezzi di partenza. Se parla di ritrovarsi, non può arrivare prima del periodo più lungo.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Tre esercizi. Prima di calcolare, decidi: la risposta sarà più piccola o più grande dei numeri del testo? Gli aiuti restano chiusi finché non li apri tu: usali solo se ti blocchi.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="md-mcd">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Trova il massimo comune divisore di $36$ e $60$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Scrivi i divisori del numero più piccolo. Cercali a coppie.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Parti dal divisore più grande di $36$: qual è il primo che divide anche $60$?</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\text{MCD}(36,60)=<<P1_R>>$. Controllo: $36:12=<<P1_A>>$ e $60:12=<<P1_B>>$.</p></div></details>
+</div>
+
+<div class="prova" data-es="md-mcm">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Due autobus partono insieme dal capolinea. Uno riparte ogni $12$ minuti, l'altro ogni $18$ minuti. Dopo quanti minuti ripartono di nuovo insieme?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il momento che cerchi, che cosa deve essere per $12$ e per $18$?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Scrivi i multipli di $18$ e fermati al primo divisibile per $12$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\text{mcm}(12,18)=<<P2_R>>$: dopo $36$ minuti. Infatti $36:12=<<P2_A>>$ e $36:18=<<P2_B>>$.</p></div></details>
+</div>
+
+<div class="prova" data-es="md-sacchetti">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Hai $42$ penne e $70$ matite. Vuoi preparare sacchetti tutti uguali, usando ogni pezzo. Qual è il numero massimo di sacchetti, e cosa contiene ciascuno?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il numero dei sacchetti deve dividere le penne senza resto. E le matite?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Cerchi il più grande numero che divide sia $42$ sia $70$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>I sacchetti sono al massimo $<<P3_R>>$. In ciascuno ci sono $42:14=<<P3_A>>$ penne e $70:14=<<P3_B>>$ matite.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Per ognuno vedi cosa succede, perché succede e come accorgertene da solo.</p>
+
+<div class="errore">
+  <h3>1. Scambiare MCD e mcm</h3>
+  <p>Si legge “massimo” e si cerca un numero grande, si legge “minimo” e si cerca un numero piccolo. È il contrario: il MCD è un divisore, quindi è piccolo; il mcm è un multiplo, quindi è grande.</p>
+  <p class="come"><strong>Come accorgertene:</strong> confronta il risultato con i dati. Un MCD più grande di uno dei due numeri è sbagliato di sicuro.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Prendere il prodotto come mcm</h3>
+  <p>Per $4$ e $6$ si risponde $<<ER_P>>$. È un multiplo comune, ma non il più piccolo: il mcm è $<<ER_M>>$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla se i due numeri hanno un divisore comune diverso da $1$. Se c'è, il mcm è più piccolo del prodotto.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Fermarsi al primo divisore comune</h3>
+  <p>Per $24$ e $36$ si vede che sono pari e si risponde $2$. È un divisore comune, ma il massimo è $<<ER_G>>$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> dividi i due numeri per il tuo risultato. Se i quozienti hanno ancora un divisore in comune, non era il massimo.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Confondere multiplo e divisore</h3>
+  <p>Si scrive che $6$ è multiplo di $24$. La relazione va nell'altro verso: $24=6\cdot 4$, quindi $24$ è multiplo di $6$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> tra numeri naturali diversi da $0$, un multiplo non è mai più piccolo del numero di partenza.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Credere che “primi tra loro” voglia dire “numeri primi”</h3>
+  <p>$9$ e $14$ non sono primi, ma non hanno divisori comuni oltre a $1$: sono primi tra loro, e il loro mcm è $<<ER_C>>$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> “primo” è una proprietà di un numero solo, “primi tra loro” riguarda una coppia.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p>Una collezione ha un numero di figurine compreso tra $100$ e $150$. Se le raggruppi a $4$ a $4$, a $5$ a $5$ o a $6$ a $6$, ne avanzano sempre $3$. <strong>Quante sono le figurine?</strong></p>
+
+<p>Prima di iniziare: che cosa succede al numero se togli le $3$ figurine che avanzano?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Tolte le $3$ figurine, il numero che resta si divide esattamente per $4$, per $5$ e per $6$. Che tipo di numero è?</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo">
+    <p>Il numero meno $3$ è un multiplo comune di $4$, $5$ e $6$, quindi un multiplo del loro mcm, che è $<<N_M>>$: le possibilità sono $<<N_MUL>>$ e così via. Aggiungendo $3$, l'unica che cade tra $100$ e $150$ è $<<N_120>>+3=<<N_R>>$.</p>
+    <p>Controllo: $123=4\cdot <<N_Q4>>+3=5\cdot <<N_Q5>>+3=6\cdot <<N_Q6>>+3$. Il mcm serviva anche se il testo non parlava di ripetizioni nel tempo.</p>
+  </div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$a=b\cdot k$ vuol dire che $a$ è multiplo di $b$ e che $b$ è divisore di $a$.</li>
+  <li>I divisori di un numero sono in numero finito, i multipli non finiscono.</li>
+  <li>MCD: il più grande divisore comune; non supera il numero più piccolo.</li>
+  <li>mcm: il più piccolo multiplo comune diverso da $0$; non è più piccolo del numero più grande.</li>
+  <li>Con due numeri, $\text{MCD}\cdot\text{mcm}$ è uguale al loro prodotto.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Scrivi gli elenchi, anche solo per numeri piccoli: i divisori a coppie, i multipli in fila. Poi chiediti se il numero che il problema vuole deve dividere i dati o contenerli. Per capire se hai capito, spiega a un compagno in tre frasi perché il mcm di $6$ e $8$ è $24$ e non $48$. Per le moltiplicazioni a mente può aiutarti la pagina sulle <a href="../operazioni-numeri-naturali-interi-loro-proprieta/">proprietà delle operazioni</a>.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>. Se vuoi sapere <a href="../../index.html#chi-sono">chi sono e come lavoro</a>, o vedere le <a href="../../index.html#materie">materie</a>, trovi tutto sul sito.</p>
+</div>

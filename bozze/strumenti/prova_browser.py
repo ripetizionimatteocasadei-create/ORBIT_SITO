@@ -11,6 +11,8 @@ BASE = f"http://localhost:{sys.argv[1] if len(sys.argv) > 1 else 8765}/blog/"
 PAGINE = {
     "operazioni-numeri-naturali-interi-loro-proprieta": ("prop-widget", "[data-op='*']", "#pr-a", "[data-pr='righe']"),
     "potenze-proprieta-potenze": ("pot-widget", "[data-tipo='quoziente']", "#pw-m", "[data-pw='figura']"),
+    "multipli-divisori-mcd-mcm": ("md-widget", "[data-modo='mcm']", "#md-b", "[data-md='figura']"),
+    "criteri-divisibilita": ("dv-widget", "[data-d='11']", "#dv-n", "[data-dv='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

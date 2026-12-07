@@ -1,0 +1,208 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>I criteri di divisibilità dicono se un numero naturale si divide senza resto per un altro, guardando solo le sue cifre:</p>
+  <ul>
+    <li>per $2$, $5$, $10$: guarda l'ultima cifra;</li>
+    <li>per $4$ e $25$: guarda le ultime due cifre;</li>
+    <li>per $3$ e $9$: somma tutte le cifre;</li>
+    <li>per $11$: somma e sottrai le cifre a turno, partendo da destra;</li>
+    <li>per $6$: il numero deve passare sia il criterio del $2$ sia quello del $3$.</li>
+  </ul>
+  <p>Qui vedi come si usano e perché funzionano, così li puoi ricostruire.</p>
+</div>
+
+<p class="skip">I criteri li sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Tre sacchetti, tante caramelle</h2>
+
+<p>Hai $4731$ caramelle e vuoi metterle in $3$ sacchetti uguali, senza avanzi. Si può fare? Prova a rispondere senza eseguire la divisione: prendi un migliaio, un centinaio o una decina alla volta: quante caramelle si dividono di sicuro per $3$, e quante ne avanzano?</p>
+
+<h2 id="bridging">Cosa hai notato?</h2>
+
+<p>Da un migliaio puoi togliere $999$ caramelle, che si dividono per $3$: ne avanza $1$. Lo stesso vale per un centinaio ($99$, avanza $1$) e per una decina ($9$, avanza $1$). In $4731$ ci sono $4$ migliaia, $7$ centinaia, $3$ decine e $1$ unità:</p>
+
+<p>$$4731=\underbrace{4\cdot 999+7\cdot 99+3\cdot 9}_{<<A_M>>,\ \text{multiplo di }3}+(4+7+3+1)$$</p>
+
+<p>La prima parte si divide per $3$ di sicuro. Resta da controllare $4+7+3+1=<<A_S>>$, che è multiplo di $3$: quindi sì, i sacchetti si possono fare, con $<<A_Q>>$ caramelle ciascuno. Hai appena ricavato un criterio: per il $3$ basta la somma delle cifre.</p>
+
+<p>Tutti i criteri nascono così. Si spezza il numero in due parti: una che è divisibile di sicuro, e una piccola che si controlla a mente. La risposta dipende solo dalla parte piccola.</p>
+
+<h2 id="definizione">Che cosa vuol dire “divisibile”</h2>
+
+<p>Un numero $a$ è <strong>divisibile</strong> per $b$ (diverso da $0$) se la divisione $a:b$ dà resto $0$. È lo stesso che dire che $a$ è un multiplo di $b$ e che $b$ è un divisore di $a$: le tre frasi sono spiegate nella lezione su <a href="../multipli-divisori-mcd-mcm/">multipli, divisori, MCD e mcm</a>. Un <strong>criterio di divisibilità</strong> è una scorciatoia per dare la risposta senza calcolare il quoziente.</p>
+
+<h2 id="proprieta">I criteri di divisibilità</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">I criteri da sapere</span>
+  <p><strong>Per $2$:</strong> l'ultima cifra è pari ($0$, $2$, $4$, $6$, $8$).</p>
+  <p><strong>Per $3$:</strong> la somma delle cifre è multiplo di $3$.</p>
+  <p><strong>Per $4$:</strong> le ultime due cifre formano un multiplo di $4$ (anche $00$).</p>
+  <p><strong>Per $5$:</strong> l'ultima cifra è $0$ o $5$.</p>
+  <p><strong>Per $6$:</strong> è divisibile sia per $2$ sia per $3$.</p>
+  <p><strong>Per $9$:</strong> la somma delle cifre è multiplo di $9$.</p>
+  <p><strong>Per $10$:</strong> l'ultima cifra è $0$.</p>
+  <p><strong>Per $11$:</strong> la somma a segni alterni delle cifre, partendo da destra, è multiplo di $11$ (anche $0$ o negativo).</p>
+  <p><strong>Per $25$:</strong> le ultime due cifre sono $00$, $25$, $50$ o $75$.</p>
+</div>
+
+<h3>Perché funzionano</h3>
+
+<p>Per $2$, $5$ e $10$: ogni decina si divide per tutti e tre, perché $10=2\cdot 5$. Quindi conta solo quello che avanza dalle decine, cioè l'ultima cifra.</p>
+
+<p>Per $4$ e $25$: una decina non basta, ma ogni centinaio sì, perché $100=4\cdot 25$. Quindi contano le ultime due cifre.</p>
+
+<p>Per $3$ e $9$: è il ragionamento delle caramelle. I numeri $9$, $99$, $999$ sono multipli di $9$, e quindi anche di $3$; di ogni cifra resta fuori solo la cifra stessa.</p>
+
+<p>Per $11$: le potenze di $10$ avanzano o mancano di $1$ a turno. Infatti $10=11-1$, $100=99+1$, $1000=1001-1$, e sia $99$ sia $1001$ sono multipli di $11$. Per questo le cifre si prendono una con il più e una con il meno.</p>
+
+<figure class="math-fig eq-widget" id="dv-widget">
+  <div class="glass">
+    <p class="eq-titolo">Quali cifre contano?</p>
+    <div class="q-ops" data-dv="controlli" hidden>
+      <button type="button" data-d="2" aria-pressed="false">2</button>
+      <button type="button" data-d="3" aria-pressed="true">3</button>
+      <button type="button" data-d="4" aria-pressed="false">4</button>
+      <button type="button" data-d="5" aria-pressed="false">5</button>
+      <button type="button" data-d="6" aria-pressed="false">6</button>
+      <button type="button" data-d="9" aria-pressed="false">9</button>
+      <button type="button" data-d="10" aria-pressed="false">10</button>
+      <button type="button" data-d="11" aria-pressed="false">11</button>
+      <button type="button" data-d="25" aria-pressed="false">25</button>
+    </div>
+    <div class="pw-fig" data-dv="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-dv="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-dv="controlli" hidden>
+      <div><label for="dv-num">scrivi un numero</label><input type="text" inputmode="numeric" class="dv-num" id="dv-num" value="4731" maxlength="7" autocomplete="off"></div>
+      <div><label for="dv-n">oppure scorri</label><input type="range" id="dv-n" min="0" max="9999" step="1" value="4731"></div>
+    </div>
+  </div>
+  <figcaption>Il numero $4731$ con il criterio del $3$: contano tutte le cifre. Con JavaScript attivo puoi scrivere il tuo numero e scegliere il divisore.</figcaption>
+</figure>
+
+<p>Prova prima il divisore $4$ e poi il $9$ sullo stesso numero. Quali cifre si accendono nei due casi? Poi scrivi un numero che sia divisibile per $3$ ma non per $9$.</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua osservazione</summary>
+  <div class="aiuto-corpo">
+    <p>Con il $4$ si accendono solo le ultime due cifre, con il $9$ tutte. Sono due famiglie diverse: la fine del numero oppure la somma.</p>
+    <p>Basta una somma delle cifre multipla di $3$ ma non di $9$: per esempio $4731$ (somma $15$), oppure $12$.</p>
+  </div>
+</details>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Per quali tra $2$, $3$, $4$, $5$, $6$, $9$, $10$ e $11$ è divisibile $3570$? Scriviamo il ragionamento che bisogna fare.</p>
+
+<ol class="passi">
+  <li><strong>Guardo l'ultima cifra.</strong> È $0$: il numero è divisibile per $2$, per $5$ e per $10$.</li>
+  <li><strong>Guardo le ultime due.</strong> Formano $70$, che non è multiplo di $4$: per $4$ no.</li>
+  <li><strong>Sommo le cifre.</strong> $3+5+7+0=<<E_S>>$: multiplo di $3$ sì, di $9$ no. Siccome passa anche il $2$, è divisibile per $6$.</li>
+  <li><strong>Segni alterni da destra.</strong> $0-7+5-3=<<E_ALT>>$, che non è multiplo di $11$: per $11$ no.</li>
+  <li><strong>Controllo.</strong> $3570:2=<<E_Q2>>$, $3570:3=<<E_Q3>>$, $3570:5=<<E_Q5>>$, $3570:6=<<E_Q6>>$, $3570:10=<<E_Q10>>$: tutte senza resto. Invece diviso per $4$ avanza $<<E_R4>>$ e diviso per $9$ avanza $<<E_R9>>$.</li>
+</ol>
+
+<p>L'ordine non è obbligatorio, ma conviene: prima i criteri che si leggono con un'occhiata, poi quelli che chiedono un conto.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Tre esercizi. Prima di calcolare, decidi quali cifre ti servono. Gli aiuti restano chiusi finché non li apri tu: usali solo se ti blocchi.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="cd-quali">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Senza fare le divisioni: per quali tra $2$, $3$, $4$, $5$ e $9$ è divisibile il numero $4725$?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Dividi i criteri in due famiglie: quelli che guardano la fine del numero e quelli che sommano le cifre.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>L'ultima cifra è $5$, le ultime due formano $25$. Quanto fa la somma delle cifre?</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>È divisibile per $3$, $5$ e $9$: la somma delle cifre è $<<P1_S>>$ e l'ultima cifra è $5$. Non per $2$ né per $4$.</p></div></details>
+</div>
+
+<div class="prova" data-es="cd-cifra">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Quali cifre puoi mettere al posto del quadratino in $47\square 2$ per avere un numero divisibile per $9$?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il criterio per $9$ guarda la somma delle cifre. Quanto fa la somma di quelle che conosci?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Le cifre note sommano $13$. Che cosa manca per arrivare a un multiplo di $9$?</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Solo la cifra $<<P2_C>>$: ottieni $4752$, con somma delle cifre $<<P2_S>>$.</p></div></details>
+</div>
+
+<div class="prova" data-es="cd-undici">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Il numero $2728$ è divisibile per $11$? Rispondi senza fare la divisione.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Parti dalla cifra delle unità e vai verso sinistra, alternando il segno: più, meno, più, meno.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Il conto da fare è $8-2+7-2$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$8-2+7-2=<<P3_A>>$, che è multiplo di $11$: sì. Infatti $2728:11=<<P3_Q>>$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Quasi sempre nascono dall'usare il criterio di una famiglia per un numero dell'altra. Per ognuno vedi come accorgertene da solo.</p>
+
+<div class="errore">
+  <h3>1. Guardare l'ultima cifra per il 3</h3>
+  <p>$13$ finisce con $3$, quindi si conclude che è divisibile per $3$. Non lo è: la somma delle cifre è $4$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> l'ultima cifra serve solo per $2$, $5$ e $10$. Per $3$ e $9$ servono tutte.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Sommare le cifre per il 4</h3>
+  <p>$1014$ ha somma $6$, e qualcuno applica anche al $4$ il metodo della somma. Per il $4$ contano le ultime due cifre: $14$ non è multiplo di $4$, e infatti resta $<<ER2_R>>$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> chiediti da dove viene il criterio. Il $4$ divide $100$, quindi tutto quello che sta prima delle ultime due cifre non conta.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Unire criteri con divisori in comune</h3>
+  <p>$12$ è divisibile per $2$ e per $4$, e si conclude che lo è per $8$. Falso. Due criteri si uniscono quando i divisori sono primi tra loro, come $2$ e $3$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> prova con un numero piccolo prima di fidarti della regola.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Partire da sinistra con l'11</h3>
+  <p>I segni alterni cominciano dalla cifra delle unità, con il più. Partendo da sinistra il risultato può cambiare segno: la risposta sì o no resta uguale, ma il resto che ne ricavi è sbagliato.</p>
+  <p class="come"><strong>Come accorgertene:</strong> scrivi il segno sopra ogni cifra prima di fare il conto, cominciando da destra.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Confondere “divisibile per” e “divisore di”</h3>
+  <p>$6$ è divisore di $36$, e $36$ è divisibile per $6$. Dire che $6$ è divisibile per $36$ rovescia la relazione.</p>
+  <p class="come"><strong>Come accorgertene:</strong> dopo “divisibile per” va il numero che fa da divisore, di solito il più piccolo.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p>Nel numero $5a3b$, di quattro cifre, $a$ e $b$ sono cifre che non conosci. <strong>Per quali valori il numero è divisibile per $45$?</strong></p>
+
+<p>Prima di iniziare: non c'è un criterio per il $45$. Come lo puoi ricostruire con quelli che hai?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>$45=5\cdot 9$, e $5$ e $9$ sono primi tra loro. Comincia dal criterio che fissa $b$.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo">
+    <p>Per il $5$, $b$ vale $0$ oppure $5$. Per il $9$, la somma $5+a+3+b$ deve essere multiplo di $9$.</p>
+    <p>Con $b=0$ la somma è $8+a$, quindi $a=1$: il numero è $<<N_A>>$. Con $b=5$ la somma è $13+a$, quindi $a=5$: il numero è $<<N_B>>$. Controllo: $5130:45=<<N_QA>>$ e $5535:45=<<N_QB>>$. Le soluzioni sono due, e per trovarle tutte serviva separare i casi.</p>
+  </div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$2$, $5$, $10$: ultima cifra. $4$, $25$: ultime due cifre.</li>
+  <li>$3$, $9$: somma delle cifre.</li>
+  <li>$11$: cifre a segni alterni, partendo da destra.</li>
+  <li>$6$: insieme il criterio del $2$ e quello del $3$.</li>
+  <li>Ogni criterio butta via una parte divisibile di sicuro e controlla quello che resta.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Se non ricordi un criterio, spezza il numero in una parte divisibile di sicuro e una piccola. Per il $4$: $4731=4700+31$. La parte $4700$ è fatta di centinaia, quindi basta controllare $31$. Per capire se hai capito, spiega a un compagno in tre frasi perché per il $9$ si sommano le cifre. Per le scomposizioni come $999+1$ ti può servire la pagina sulle <a href="../potenze-proprieta-potenze/">potenze</a>, perché $10$, $100$, $1000$ sono potenze di $10$.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>. Se vuoi sapere <a href="../../index.html#chi-sono">chi sono e come lavoro</a>, o vedere le <a href="../../index.html#materie">materie</a>, trovi tutto sul sito.</p>
+</div>
