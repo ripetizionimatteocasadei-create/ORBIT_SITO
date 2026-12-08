@@ -37,6 +37,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Rapporti e grandezze proporzionali | `rapporti-grandezze-proporzionali` | Bozza pronta, controlli superati (matematica, frazioni) |
 | Insiemi e modi per rappresentarli | `insiemi-modi-rappresentarli` | Bozza pronta, controlli superati (matematica, insiemi pezzo 1) |
 | Unione, intersezione e differenza tra insiemi | `unione-intersezione-differenza-insiemi` | Bozza pronta, controlli superati (matematica, insiemi pezzo 1) |
+| Forza peso e massa | `forza-peso-massa` | Bozza pronta, controlli superati (fisica, forze pezzo 1) |
+| Forza elastica e legge di Hooke | `forza-elastica-legge-hooke` | Bozza pronta, controlli superati (fisica, forze pezzo 1) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

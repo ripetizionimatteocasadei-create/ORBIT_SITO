@@ -1,0 +1,16 @@
+{
+  "slug": "forza-elastica-legge-hooke",
+  "title": "Forza elastica e legge di Hooke, con esercizi | ORBIT",
+  "h1_plain": "Forza elastica e legge di Hooke: quello che una molla ti racconta",
+  "h1_html": "<span class=\"gradient-text\">Forza elastica e legge di Hooke</span>: quello che una molla ti racconta",
+  "description": "Forza elastica e legge di Hooke: costante elastica, allungamento, grafico, dinamometro, limite di elasticità ed esercizi.",
+  "data": "2026-12-08",
+  "keyword": "forza elastica e legge di hooke",
+  "keyword_secondarie": ["costante elastica", "allungamento della molla", "dinamometro", "grafico forza allungamento", "esercizi sulla molla"],
+  "tag": ["fisica", "forze", "1ª superiore"],
+  "cluster": "le-forze",
+  "og_image": "/assets/img/blog/forza-elastica-legge-hooke-og.png",
+  "og_alt": "Una molla allungata da un blocco con la formula F = kx",
+  "cta_testo": "Scrivimi su WhatsApp: portami il problema sulla molla che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["forze.js", "esercizi.js"]
+}

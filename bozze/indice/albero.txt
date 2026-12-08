@@ -344,8 +344,8 @@
 - ~ Prodotto scalare e prodotto vettoriale
 
 ### Le forze | S
-- Forza peso e massa
-- Forza elastica e legge di Hooke
+- ~ Forza peso e massa
+- ~ Forza elastica e legge di Hooke
 - Attrito statico e dinamico
 - Reazioni vincolari
 - Equilibrio del punto materiale

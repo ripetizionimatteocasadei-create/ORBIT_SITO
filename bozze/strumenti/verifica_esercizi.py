@@ -271,6 +271,24 @@ def verifica(id, g):
             A, B = set(a["A"]), set(a["B"])
             atteso = sorted({"ui-unione": A | B, "ui-intersezione": A & B, "ui-differenza": A - B}[id])
             assert a["v"] == atteso and graf(atteso) in S_ and graf(a["A"]) in te and graf(a["B"]) in te
+    elif t == "forza":
+        S_, te = g["sol"], g["testo"]
+        num = lambda q: f"{float(q):.2f}".rstrip("0").rstrip(".").replace(".", "{,}")
+        if id.startswith("fp-"):
+            P = sp.Rational(a["g"], 10) * a["m"]
+            assert a["g"] == (16 if id == "fp-luna" else 98)
+            if id == "fp-massa":
+                assert f"${num(P)}$ N" in te and f"={a['m']}$" in S_
+            else:
+                assert f"${a['m']}$ kg" in te and f"={num(P)}$" in S_
+        else:
+            m_ = sp.Rational(a["cm"], 100); F = a["k"] * m_
+            if id == "hk-forza":
+                assert f"k={a['k']}$" in te and f"${a['cm']}$ cm" in te and f"={num(F)}$" in S_
+            elif id == "hk-costante":
+                assert f"${num(F)}$ N" in te and f"${a['cm']}$ cm" in te and f"={a['k']}$" in S_
+            else:
+                assert f"k={a['k']}$" in te and f"${num(F)}$ N" in te and f"={num(m_)}$" in S_ and f"${a['cm']}$ cm" in S_
     else:
         raise AssertionError("tipo sconosciuto " + t)
 

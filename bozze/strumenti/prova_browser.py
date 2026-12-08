@@ -33,6 +33,8 @@ PAGINE = {
     "rapporti-grandezze-proporzionali": ("gp-widget", "[data-modo='inversa']", "#gp-x", "[data-gp='figura']"),
     "insiemi-modi-rappresentarli": ("is-widget", "[data-modo='venn']", "#is-n", "[data-is='figura']"),
     "unione-intersezione-differenza-insiemi": ("ui-widget", "[data-modo='differenza']", "#ui-b", "[data-ui='figura']"),
+    "forza-peso-massa": ("fp-widget", "[data-modo='16']", "#fp-m", "[data-fp='figura']"),
+    "forza-elastica-legge-hooke": ("hk-widget", "[data-modo='grafico']", "#hk-f", "[data-hk='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

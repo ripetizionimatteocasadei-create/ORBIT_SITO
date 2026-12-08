@@ -964,7 +964,37 @@
       sol: "<p>$" + nome + "=" + graf(v) + "$</p>", ans: { tipo: "ins", A: A, B: B, v: v } };
   }
 
+  // ---------------------------------------------------------------- forza peso e forza elastica
+  function genFp(r, che) {
+    var m = ri(r, 2, 90), g = che === "luna" ? 16 : 98, P = dec(m * g, -1), gs = dec(g, -1), ans = { tipo: "forza", m: m, g: g };
+    if (che === "massa") {
+      return { testo: "Sulla Terra un oggetto pesa $" + P + "$ N. Qual è la sua massa? Usa $g=9{,}8$ N/kg.", i1: "Il peso è la massa moltiplicata per $g$.", i2: "Per tornare alla massa fai l'operazione inversa.",
+        sol: "<p>$" + P + ":" + gs + "=" + m + "$, quindi $" + m + "$ kg.</p>", ans: ans };
+    }
+    return { testo: "Quanto pesa " + (che === "luna" ? "sulla Luna ($g=1{,}6$ N/kg)" : "sulla Terra ($g=9{,}8$ N/kg)") + " un oggetto di massa $" + m + "$ kg?", i1: "La massa è la stessa ovunque; cambia $g$.", i2: "Moltiplica la massa per $g$.",
+      sol: "<p>$" + m + "\\cdot " + gs + "=" + P + "$, quindi $" + P + "$ N.</p>", ans: ans };
+  }
+  function genHk(r, che) {
+    var k = 20 * ri(r, 1, 20), cm = 5 * ri(r, 1, 8), F = k * cm / 100, m = dec(cm, -2), Fs = dec(k * cm, -2), ans = { tipo: "forza", k: k, cm: cm };
+    if (che === "F") {
+      return { testo: "Una molla ha costante $k=" + k + "$ N/m. Quale forza serve per allungarla di $" + cm + "$ cm?", i1: "Controlla le unità: la costante è in newton al metro.", i2: "Trasforma i centimetri in metri, poi moltiplica per $k$.",
+        sol: "<p>$" + k + "\\cdot " + m + "=" + Fs + "$, quindi $" + Fs + "$ N.</p>", ans: ans };
+    }
+    if (che === "k") {
+      return { testo: "Una forza di $" + Fs + "$ N allunga una molla di $" + cm + "$ cm. Quanto vale la costante elastica?", i1: "La costante dice quanti newton servono per ogni metro.", i2: "Dividi la forza per l'allungamento in metri.",
+        sol: "<p>$" + Fs + ":" + m + "=" + k + "$, quindi $" + k + "$ N/m.</p>", ans: ans };
+    }
+    return { testo: "Una molla con $k=" + k + "$ N/m è tirata con $" + Fs + "$ N. Di quanto si allunga, in centimetri?", i1: "Più la molla è rigida, meno si allunga.", i2: "Dividi la forza per $k$: ottieni metri.",
+      sol: "<p>$" + Fs + ":" + k + "=" + m + "$ m, cioè $" + cm + "$ cm.</p>", ans: ans };
+  }
+
   var GEN = {
+    "fp-peso": function (r) { return genFp(r, "peso"); },
+    "fp-massa": function (r) { return genFp(r, "massa"); },
+    "fp-luna": function (r) { return genFp(r, "luna"); },
+    "hk-forza": function (r) { return genHk(r, "F"); },
+    "hk-costante": function (r) { return genHk(r, "k"); },
+    "hk-allungamento": function (r) { return genHk(r, "x"); },
     "is-elenco": genIsElenco,
     "is-lettere": genIsLettere,
     "is-sottoinsiemi": genIsSotto,

@@ -1,0 +1,219 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Forza elastica e legge di Hooke descrivono come una molla reagisce quando la deformi:</p>
+  <p>$$F=k\,x$$</p>
+  <ol>
+    <li>$x$ è l'allungamento o l'accorciamento rispetto alla lunghezza a riposo, in metri.</li>
+    <li>$k$ è la <strong>costante elastica</strong>, in $\text{N/m}$: più è grande, più la molla è rigida.</li>
+    <li>La forza della molla ha verso opposto alla deformazione: $\overrightarrow{F_e}=-k\,\overrightarrow{x}$.</li>
+  </ol>
+</div>
+
+<p class="skip">La legge la sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Due molle in mano</h2>
+
+<p>Hai la molla di una penna e quella di un materassino da palestra. Le tiri con la stessa forza. Quale si allunga di più? E se su una delle due raddoppi la forza, di quanto pensi che cambi l'allungamento? Scrivi la tua previsione.</p>
+
+<h2 id="bridging">Una proporzione che si può misurare</h2>
+
+<p>La molla della penna cede molto, l'altra quasi niente: ogni molla ha la sua rigidezza. Quanto al raddoppio, l'esperimento si fa con una molla appesa e dei pesetti uguali. Si scopre che due pesetti la allungano il doppio di uno, tre il triplo. Forza e allungamento sono direttamente proporzionali, almeno finché non si esagera.</p>
+
+<h2 id="allungamento">Che cos'è l'allungamento</h2>
+
+<p>Non è la lunghezza della molla. È la <em>differenza</em> tra la lunghezza sotto carico $L$ e quella a riposo $L_0$:</p>
+
+<p>$$x=L-L_0$$</p>
+
+<p>Se la molla è lunga $12\ \text{cm}$ a riposo e $16\ \text{cm}$ quando è tirata, l'allungamento è $16-12=4\ \text{cm}$. Quando viene compressa, $L$ è minore di $L_0$ e $x$ indica di quanto si è accorciata.</p>
+
+<h2 id="legge">La legge di Hooke</h2>
+
+<p>Ecco le misure di una molla:</p>
+
+<ul>
+  <li>$F=1\ \text{N}$, allungamento $x=2\ \text{cm}$;</li>
+  <li>$F=2\ \text{N}$, $x=4\ \text{cm}$;</li>
+  <li>$F=3\ \text{N}$, $x=6\ \text{cm}$;</li>
+  <li>$F=5\ \text{N}$, $x=10\ \text{cm}$.</li>
+</ul>
+
+<p>Il rapporto tra forza e allungamento è sempre lo stesso: con $x$ in metri, $1:0{,}02=50\ \text{N/m}$. Quel numero è la costante elastica. Significa che, in proporzione, servirebbero $50\ \text{N}$ per ogni metro di allungamento.</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Tre forme della stessa legge</span>
+  <p>$F=k\,x$ · $k=\dfrac{F}{x}$ · $x=\dfrac{F}{k}$</p>
+</div>
+
+<p>È un caso di <a href="../rapporti-grandezze-proporzionali/">proporzionalità diretta</a>, con $k$ nel ruolo di costante.</p>
+
+<h2 id="verso">Chi esercita quale forza</h2>
+
+<p>Quando tiri una molla ci sono due forze. Quella che eserciti tu sulla molla, nel verso in cui la allunghi, e quella che la molla esercita sulla tua mano, in verso contrario. Hanno lo stesso modulo $kx$. La seconda si chiama <strong>forza elastica</strong> e tende sempre a riportare la molla alla lunghezza di riposo. Il segno meno nella scrittura $\overrightarrow{F_e}=-k\,\overrightarrow{x}$ dice proprio questo.</p>
+
+<figure class="math-fig eq-widget" id="hk-widget">
+  <div class="glass">
+    <p class="eq-titolo">Tira la molla</p>
+    <div class="q-ops" data-hk="controlli" hidden>
+      <button type="button" data-modo="molla" aria-pressed="true">molla</button>
+      <button type="button" data-modo="grafico" aria-pressed="false">grafico</button>
+    </div>
+    <div class="pw-fig" data-hk="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-hk="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-hk="controlli" hidden>
+      <div><label for="hk-k">costante <b data-val="k">50 N/m</b></label><input type="range" id="hk-k" min="10" max="100" step="10" value="50"></div>
+      <div><label for="hk-f">forza <b data-val="f">3 N</b></label><input type="range" id="hk-f" min="0" max="10" step="1" value="3"></div>
+    </div>
+  </div>
+  <figcaption>Una molla con $k=50\ \text{N/m}$ tirata con $3\ \text{N}$. Nel disegno l'allungamento è limitato a un metro.</figcaption>
+</figure>
+
+<p>Tieni la forza fissa e raddoppia la costante. Che cosa succede all'allungamento? Poi guarda il grafico: quale delle due molle ha la retta più inclinata rispetto all'asse dell'allungamento?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua risposta</summary>
+  <div class="aiuto-corpo"><p>L'allungamento si dimezza. La molla più rigida ha la retta più ripida: per lo stesso allungamento serve più forza.</p></div>
+</details>
+
+<h2 id="rigidezza">Molle rigide e molle morbide</h2>
+
+<p>Con la stessa forza di $2\ \text{N}$, una molla da $20\ \text{N/m}$ si allunga di $10\ \text{cm}$, una da $200\ \text{N/m}$ di appena $1\ \text{cm}$. Per allungare la seconda di $3\ \text{cm}$ servono $200\cdot 0{,}03=6\ \text{N}$.</p>
+
+<h2 id="dinamometro">Il dinamometro</h2>
+
+<p>Proprio la proporzionalità permette di costruire uno strumento per misurare le forze. Si fissa una molla in un tubo, si segna lo zero a riposo e si traccia una scala con tacche equidistanti. Se $k=25\ \text{N/m}$ e l'indice scende di $8\ \text{cm}$, la forza è $25\cdot 0{,}08=2\ \text{N}$. Appendendo un oggetto, il dinamometro ne misura il <a href="../forza-peso-massa/">peso</a>.</p>
+
+<h2 id="limite">Il limite di elasticità</h2>
+
+<p>La legge non vale per sempre. Se tiri troppo, la molla resta deformata anche dopo averla lasciata: hai superato il limite di elasticità. Nel grafico la retta si piega. Per questo ogni dinamometro ha una portata massima indicata, da non superare. La legge di Hooke è quindi un modello: descrive molto bene le piccole deformazioni, e va abbandonato fuori da quel campo.</p>
+
+<h2 id="grafico">Leggere il grafico</h2>
+
+<p>Mettendo l'allungamento sull'asse orizzontale e la forza su quello verticale, le misure di una molla ideale stanno su una retta che parte dall'origine: a forza nulla corrisponde allungamento nullo. Per trovare la costante dal grafico si sceglie un punto della retta, lontano dall'origine per ridurre l'errore di lettura, e si divide il valore della forza per quello dell'allungamento, ricordando di convertire quest'ultimo in metri.</p>
+
+<p>Se invece sull'asse orizzontale c'è la lunghezza della molla, e non l'allungamento, la retta non passa per l'origine: incontra l'asse nel punto che corrisponde alla lunghezza a riposo. È un dettaglio che nei testi dei problemi fa spesso la differenza.</p>
+
+<h2 id="tabella">Completare una tabella</h2>
+
+<p>Un esercizio tipico chiede di riempire i vuoti. Per una molla con $k=40\ \text{N/m}$ basta applicare ogni volta la forma adatta della legge.</p>
+
+<ul>
+  <li>Dato $x=0{,}05\ \text{m}$: $F=40\cdot 0{,}05=2\ \text{N}$.</li>
+  <li>Dato $x=0{,}15\ \text{m}$: $F=40\cdot 0{,}15=6\ \text{N}$.</li>
+  <li>Dato $F=4\ \text{N}$: $x=4:40=0{,}1\ \text{m}$.</li>
+</ul>
+
+<p>Controlla la coerenza tra le righe: passando da $2\ \text{N}$ a $6\ \text{N}$ la forza è triplicata, e anche l'allungamento è passato da $5\ \text{cm}$ a $15\ \text{cm}$. Se una riga non rispetta la proporzione, lì c'è un errore di calcolo o di unità. Lo stesso ragionamento vale con i dati di laboratorio: piccole differenze tra i rapporti sono dovute alle incertezze di misura, differenze grandi indicano che qualcosa non va.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Una molla è lunga $15\ \text{cm}$. Appendendo $300\ \text{g}$ arriva a $21\ \text{cm}$. Quanto vale $k$? Quanto sarà lunga con $500\ \text{g}$?</p>
+
+<ol class="passi">
+  <li><strong>La forza.</strong> È il peso: $0{,}3\cdot 9{,}8=2{,}94\ \text{N}$.</li>
+  <li><strong>L'allungamento.</strong> $21-15=6\ \text{cm}$, cioè $0{,}06\ \text{m}$.</li>
+  <li><strong>La costante.</strong> $k=2{,}94:0{,}06=49\ \text{N/m}$.</li>
+  <li><strong>Nuovo peso.</strong> $0{,}5\cdot 9{,}8=4{,}9\ \text{N}$.</li>
+  <li><strong>Nuovo allungamento.</strong> $4{,}9:49=0{,}1\ \text{m}$, cioè $10\ \text{cm}$.</li>
+  <li><strong>Lunghezza finale.</strong> $15+10=25\ \text{cm}$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Prima di calcolare, scrivi ogni lunghezza in metri.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="hk-forza">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Una molla ha costante $k=80$ N/m. Quale forza serve per allungarla di $5$ cm?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>La costante è in newton al metro.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Trasforma i centimetri in metri, poi moltiplica per $k$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$80\cdot 0{,}05=4$, quindi $4$ N.</p></div></details>
+</div>
+
+<div class="prova" data-es="hk-costante">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Una forza di $6$ N allunga una molla di $10$ cm. Quanto vale la costante elastica?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>La costante dice quanti newton servono per ogni metro.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dividi la forza per l'allungamento in metri.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$6:0{,}1=60$, quindi $60$ N/m.</p></div></details>
+</div>
+
+<div class="prova" data-es="hk-allungamento">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Una molla con $k=100$ N/m è tirata con $3$ N. Di quanto si allunga, in centimetri?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Più la molla è rigida, meno si allunga.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dividi la forza per $k$: ottieni metri.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$3:100=0{,}03$ m, cioè $3$ cm.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque sviste ricorrenti.</p>
+
+<div class="errore">
+  <h3>1. Usare la lunghezza al posto dell'allungamento</h3>
+  <p>Con una molla da $12$ a $16\ \text{cm}$ si mette $x=16\ \text{cm}$ invece di $4\ \text{cm}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> con forza nulla il tuo $x$ deve essere zero.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Lasciare i centimetri</h3>
+  <p>$50\cdot 4=200\ \text{N}$ per allungare di $4\ \text{cm}$. In metri il conto dà $2\ \text{N}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> guarda se il risultato è plausibile per una molla che tieni in mano.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Mettere la massa al posto della forza</h3>
+  <p>Si divide $300\ \text{g}$ per l'allungamento.</p>
+  <p class="come"><strong>Come accorgertene:</strong> nella legge compare una forza, in newton.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Invertire la divisione</h3>
+  <p>$k=x:F$ darebbe un numero piccolo per le molle rigide.</p>
+  <p class="come"><strong>Come accorgertene:</strong> leggi l'unità $\text{N/m}$: i newton stanno sopra.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Applicare la legge senza limiti</h3>
+  <p>Raddoppiare la forza non raddoppia l'allungamento di una molla già sformata.</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla che la molla torni com'era quando la lasci.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Di una molla non conosci la lunghezza a riposo. Con una forza di $2\ \text{N}$ è lunga $12\ \text{cm}$, con $5\ \text{N}$ è lunga $18\ \text{cm}$. Trova $k$ e la lunghezza a riposo.</strong></p>
+
+<p>Che cosa puoi ricavare dalla differenza tra le due situazioni?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Passando dalla prima alla seconda, la forza in più produce l'allungamento in più.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>$3\ \text{N}$ in più danno $6\ \text{cm}$ in più, quindi $k=3:0{,}06=50\ \text{N/m}$. Con $2\ \text{N}$ l'allungamento è $2:50=0{,}04\ \text{m}$: la lunghezza a riposo è $12-4=8\ \text{cm}$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$x=L-L_0$.</li>
+  <li>$F=k\,x$, con $x$ in metri.</li>
+  <li>$k$ in $\text{N/m}$ misura la rigidezza.</li>
+  <li>La forza elastica si oppone alla deformazione.</li>
+  <li>Vale entro il limite di elasticità.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Chiediti quanto si allunga per un solo newton: da lì ogni altro caso si ottiene moltiplicando. Per capire se hai capito, spiega a un compagno perché la lunghezza della molla non è proporzionale alla forza e l'allungamento sì.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

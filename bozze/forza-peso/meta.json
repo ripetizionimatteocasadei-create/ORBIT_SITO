@@ -1,0 +1,16 @@
+{
+  "slug": "forza-peso-massa",
+  "title": "Forza peso e massa: differenza, formula, esercizi | ORBIT",
+  "h1_plain": "Forza peso e massa: perché sulla Luna pesi meno ma resti tu",
+  "h1_html": "<span class=\"gradient-text\">Forza peso e massa</span>: perché sulla Luna pesi meno ma resti tu",
+  "description": "Forza peso e massa: differenza, formula P = m·g, newton e chilogrammi, g sulla Terra e sulla Luna, esercizi svolti.",
+  "data": "2026-12-08",
+  "keyword": "forza peso e massa",
+  "keyword_secondarie": ["differenza tra peso e massa", "formula del peso", "accelerazione di gravità", "newton e chilogrammi", "esercizi sul peso"],
+  "tag": ["fisica", "forze", "1ª superiore"],
+  "cluster": "le-forze",
+  "og_image": "/assets/img/blog/forza-peso-massa-og.png",
+  "og_alt": "Un blocco con una freccia verso il basso e la formula del peso",
+  "cta_testo": "Scrivimi su WhatsApp: portami il problema su peso e massa che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["forze.js", "esercizi.js"]
+}

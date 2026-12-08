@@ -1,0 +1,225 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Forza peso e massa sono due grandezze diverse, legate da una formula:</p>
+  <p>$$P=m\cdot g$$</p>
+  <ol>
+    <li>La <strong>massa</strong> $m$ si misura in $\text{kg}$, è scalare e non cambia da un luogo all'altro.</li>
+    <li>Il <strong>peso</strong> $\overrightarrow{P}$ è una forza: si misura in newton, è verticale e punta verso il basso.</li>
+    <li>Sulla Terra $g\approx 9{,}8\ \text{N/kg}$.</li>
+  </ol>
+</div>
+
+<p class="skip">La differenza la conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">La valigia sulla Luna</h2>
+
+<p>Immagina di portare sulla Luna la tua valigia piena. Sollevarla è più facile o più difficile? E dentro ci sono meno vestiti? Infine: se lassù qualcuno te la lancia contro, fa meno male fermarla? Rispondi a tutte e tre prima di andare avanti.</p>
+
+<h2 id="bridging">Due domande diverse</h2>
+
+<p>Sollevarla è molto più facile. I vestiti sono sempre quelli. Fermarla quando arriva di slancio, invece, richiede lo stesso sforzo che sulla Terra. Il primo fatto riguarda il <strong>peso</strong>, cioè la forza con cui il corpo celeste tira la valigia. Gli altri due riguardano la <strong>massa</strong>: quanta materia c'è e quanto è difficile cambiarne il movimento.</p>
+
+<h2 id="massa">La massa</h2>
+
+<p>La massa è una proprietà dell'oggetto. Si misura in chilogrammi, l'unità base del <a href="../grandezze-fisiche-unita-sistema-internazionale/">Sistema Internazionale</a>, e si confronta con una bilancia a due piatti: se i piatti restano in equilibrio, le due masse sono uguali. Quel confronto darebbe lo stesso esito sulla Terra, sulla Luna o su Marte, perché la gravità agisce su entrambi i piatti.</p>
+
+<p>La massa è uno scalare: bastano un numero e un'unità. Si somma come i numeri: $3\ \text{kg}$ di libri in uno zaino di $1\ \text{kg}$ fanno $4\ \text{kg}$.</p>
+
+<h2 id="peso">Il peso</h2>
+
+<p>Il peso è la forza di attrazione che un pianeta esercita su un corpo. Come ogni forza è un <a href="../grandezze-scalari-vettoriali/">vettore</a>: ha un modulo, una direzione, la verticale, e un verso, verso il centro del pianeta. Il punto in cui si immagina applicato si chiama baricentro.</p>
+
+<div class="formula-box">
+  <span class="callout-tag">La relazione tra i due</span>
+  <p>$\overrightarrow{P}=m\overrightarrow{g}$, in modulo $P=m\,g$</p>
+</div>
+
+<p>Il vettore $\overrightarrow{g}$ si chiama accelerazione di gravità. Il suo modulo si può leggere come «quanti newton di peso per ogni chilogrammo di massa».</p>
+
+<ul>
+  <li>$m=1\ \text{kg}$ pesa $9{,}8\ \text{N}$;</li>
+  <li>$m=5\ \text{kg}$ pesa $49\ \text{N}$;</li>
+  <li>$m=10\ \text{kg}$ pesa $98\ \text{N}$.</li>
+</ul>
+
+<p>Massa e peso, nello stesso luogo, sono direttamente proporzionali: raddoppiando l'una raddoppia l'altro, e il loro rapporto è $g$.</p>
+
+<p>Per farti un'idea di quanto vale un newton: un oggetto di $100\ \text{g}$, come una piccola mela, ha un peso di circa $0{,}98\ \text{N}$.</p>
+
+<h2 id="luoghi">Lo stesso corpo in posti diversi</h2>
+
+<p>Il valore di $g$ dipende dal corpo celeste. Per una persona di $60\ \text{kg}$, con valori arrotondati:</p>
+
+<ul>
+  <li>Terra, $g=9{,}8\ \text{N/kg}$: $P=588\ \text{N}$;</li>
+  <li>Luna, $g=1{,}6\ \text{N/kg}$: $P=96\ \text{N}$;</li>
+  <li>Marte, $g=3{,}7\ \text{N/kg}$: $P=222\ \text{N}$;</li>
+  <li>Giove, $g=24{,}8\ \text{N/kg}$: $P=1488\ \text{N}$.</li>
+</ul>
+
+<p>La massa è sempre $60\ \text{kg}$. Il peso sulla Luna è circa sei volte più piccolo che sulla Terra.</p>
+
+<figure class="math-fig eq-widget" id="fp-widget">
+  <div class="glass">
+    <p class="eq-titolo">Cambia pianeta</p>
+    <div class="q-ops" data-fp="controlli" hidden>
+      <button type="button" data-modo="98" aria-pressed="true">Terra</button>
+      <button type="button" data-modo="16" aria-pressed="false">Luna</button>
+      <button type="button" data-modo="37" aria-pressed="false">Marte</button>
+      <button type="button" data-modo="248" aria-pressed="false">Giove</button>
+    </div>
+    <div class="pw-fig" data-fp="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-fp="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-fp="controlli" hidden>
+      <div><label for="fp-m">massa <b data-val="m">60 kg</b></label><input type="range" id="fp-m" min="1" max="100" step="1" value="60"></div>
+    </div>
+  </div>
+  <figcaption>Il peso di $60\ \text{kg}$ sulla Terra. Con JavaScript attivo puoi cambiare massa e pianeta.</figcaption>
+</figure>
+
+<p>Quale massa bisogna avere sulla Luna per pesare quanto una persona di $16\ \text{kg}$ sulla Terra? Prevedi, poi prova con lo slider.</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Sulla Terra $16\ \text{kg}$ pesano circa $157\ \text{N}$. Sulla Luna serve una massa vicina a $98\ \text{kg}$, circa sei volte tanto.</p></div>
+</details>
+
+<h2 id="inverso">Dal peso alla massa</h2>
+
+<p>La formula si può usare al contrario: $m=P:g$. Se un oggetto pesa $49\ \text{N}$ sulla Terra, la sua massa è $49:9{,}8=5\ \text{kg}$. Se pesa $588\ \text{N}$, la massa è $588:9{,}8=60\ \text{kg}$.</p>
+
+<p>Prima di sostituire i numeri porta la massa in chilogrammi. Per $250\ \text{g}$ si usa $m=0{,}25\ \text{kg}$, e il peso è $0{,}25\cdot 9{,}8=2{,}45\ \text{N}$. Se le conversioni ti creano dubbi, ripassa le <a href="../equivalenze-unita-misura/">equivalenze tra unità</a>.</p>
+
+<h2 id="strumenti">Due strumenti, due misure</h2>
+
+<p>La bilancia a due piatti confronta masse. Il <strong>dinamometro</strong>, una molla con una scala graduata, misura forze: appendendo un oggetto si legge direttamente il suo peso in newton. Portato sulla Luna, il dinamometro segnerebbe un valore più piccolo, mentre la bilancia a due piatti darebbe lo stesso risultato di prima.</p>
+
+<h2 id="vita">Perché la confusione nasce</h2>
+
+<p>Al mercato si dice «un chilo di mele» e sulla bilancia di casa si legge «il peso» in chili. Funziona perché sulla Terra $g$ è quasi lo stesso ovunque: a ogni massa corrisponde un peso preciso, e si può nominare l'una per indicare l'altro senza creare problemi pratici. La distinzione diventa indispensabile quando $g$ cambia, oppure quando si studiano le forze: in un disegno con le frecce puoi mettere il peso, che spinge verso il basso, ma non la massa, che non ha né direzione né verso.</p>
+
+<h2 id="ordini">Quanto pesa quello che hai intorno</h2>
+
+<p>Allenarsi con oggetti familiari aiuta a riconoscere un risultato sbagliato a colpo d'occhio. Ecco alcuni casi sulla Terra, sempre con $g=9{,}8\ \text{N/kg}$.</p>
+
+<ul>
+  <li>Un telefono, $m=200\ \text{g}=0{,}2\ \text{kg}$: $P=1{,}96\ \text{N}$.</li>
+  <li>Un litro d'acqua, $m=1\ \text{kg}$: $P=9{,}8\ \text{N}$.</li>
+  <li>Uno zaino, $m=8\ \text{kg}$: $P=78{,}4\ \text{N}$.</li>
+  <li>Una bicicletta, $m=15\ \text{kg}$: $P=147\ \text{N}$.</li>
+  <li>Un'utilitaria, $m=1000\ \text{kg}$: $P=9800\ \text{N}$.</li>
+</ul>
+
+<p>Se un tuo calcolo dà $1960\ \text{N}$ per un telefono, il confronto con questo elenco segnala subito che hai lasciato la massa in grammi. Quando serve soltanto una stima, si può usare $g\approx 10\ \text{N/kg}$: lo zaino di $8\ \text{kg}$ pesa circa $80\ \text{N}$, con un errore piccolo rispetto a $78{,}4\ \text{N}$.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Un astronauta ha massa $80\ \text{kg}$ e indossa una tuta di $40\ \text{kg}$. Quanto pesa tutto l'insieme sulla Terra e sulla Luna?</p>
+
+<ol class="passi">
+  <li><strong>Massa totale.</strong> $80+40=120\ \text{kg}$.</li>
+  <li><strong>Sulla Terra.</strong> $P=120\cdot 9{,}8=1176\ \text{N}$.</li>
+  <li><strong>Sulla Luna.</strong> $P=120\cdot 1{,}6=192\ \text{N}$.</li>
+  <li><strong>La massa lassù.</strong> Resta $120\ \text{kg}$.</li>
+  <li><strong>Conseguenza.</strong> L'astronauta si solleva con facilità, ma per fermarsi mentre saltella deve faticare come per una massa di $120\ \text{kg}$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio chiediti prima se cerchi chilogrammi o newton.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="fp-peso">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Quanto pesa sulla Terra ($g=9{,}8$ N/kg) un oggetto di massa $12$ kg?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>La massa è la stessa ovunque; il peso dipende da $g$.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Moltiplica la massa per $g$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$12\cdot 9{,}8=117{,}6$, quindi $117{,}6$ N.</p></div></details>
+</div>
+
+<div class="prova" data-es="fp-massa">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Sulla Terra un oggetto pesa $196$ N. Qual è la sua massa? Usa $g=9{,}8$ N/kg.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il peso è la massa moltiplicata per $g$.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Per tornare alla massa fai l'operazione inversa.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$196:9{,}8=20$, quindi $20$ kg.</p></div></details>
+</div>
+
+<div class="prova" data-es="fp-luna">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Quanto pesa sulla Luna ($g=1{,}6$ N/kg) un oggetto di massa $30$ kg?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>La massa è la stessa; cambia $g$.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Moltiplica la massa per il valore lunare di $g$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$30\cdot 1{,}6=48$, quindi $48$ N.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque inciampi da evitare.</p>
+
+<div class="errore">
+  <h3>1. Dare il peso in chilogrammi</h3>
+  <p>Si scrive $P=60\ \text{kg}$. Il peso corrispondente è $588\ \text{N}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> ogni forza si misura in newton.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Cambiare la massa insieme al pianeta</h3>
+  <p>Si calcola che sulla Luna una persona abbia massa $10\ \text{kg}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> la materia del corpo è sempre quella.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Usare i grammi nella formula</h3>
+  <p>Con $250\ \text{g}$ si scrive $250\cdot 9{,}8$ e si ottiene un peso mille volte troppo grande.</p>
+  <p class="come"><strong>Come accorgertene:</strong> una confezione di burro non può pesare quanto un pianoforte.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Moltiplicare per tornare alla massa</h3>
+  <p>Da $P=196\ \text{N}$ si calcola $196\cdot 9{,}8$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> sulla Terra la massa in chilogrammi è un numero circa dieci volte più piccolo del peso in newton.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Disegnare il peso perpendicolare al terreno inclinato</h3>
+  <p>Su una rampa il peso resta verticale.</p>
+  <p class="come"><strong>Come accorgertene:</strong> punta verso il centro della Terra, qualunque sia l'appoggio.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Sulla Terra riesci a sollevare al massimo uno scatolone che pesa $588\ \text{N}$. Quale massa potresti sollevare sulla Luna, con la stessa forza?</strong></p>
+
+<p>Prima di calcolare: di più o di meno?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>La forza che sai esercitare resta quella; cambia quanti newton pesa ogni chilogrammo.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>$m=588:1{,}6=367{,}5\ \text{kg}$, contro i $60\ \text{kg}$ sulla Terra. Riusciresti a sollevarla, ma fermarla una volta in movimento sarebbe un altro discorso.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Massa: $\text{kg}$, scalare, uguale ovunque.</li>
+  <li>Peso: newton, vettore verticale verso il basso.</li>
+  <li>$P=m\,g$ e $m=P:g$.</li>
+  <li>Terra $g\approx 9{,}8\ \text{N/kg}$, Luna $g\approx 1{,}6\ \text{N/kg}$.</li>
+  <li>Il dinamometro misura forze, la bilancia a due piatti confronta masse.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Chiediti se la risposta cambierebbe trasportando l'oggetto sulla Luna: se cambia, stai parlando di peso; se resta uguale, di massa. Per capire se hai capito, spiega a un compagno perché dire «peso sessanta chili» è una scorciatoia.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>
