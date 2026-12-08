@@ -36,8 +36,8 @@
 - ~ Polinomi e operazioni con i polinomi
 - ~ Prodotti notevoli: quadrato di binomio e differenza di quadrati
 - ~ Cubo di binomio e altri prodotti notevoli
-- Divisione tra polinomi
-- Regola di Ruffini
+- ~ Divisione tra polinomi
+- ~ Regola di Ruffini
 - Scomposizione: raccoglimento totale e parziale
 - Scomposizione con i prodotti notevoli
 - Scomposizione del trinomio di secondo grado

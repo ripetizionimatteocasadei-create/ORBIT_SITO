@@ -1,0 +1,233 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>La divisione tra polinomi trova un quoziente $Q$ e un resto $R$ tali che $A=B\cdot Q+R$.</p>
+  <ol>
+    <li>Ordina $A$ e $B$ per grado decrescente, lasciando il posto ai termini mancanti.</li>
+    <li>Dividi il primo termine di $A$ per il primo di $B$.</li>
+    <li>Moltiplica per $B$, sottrai, e ripeti.</li>
+    <li>Fermati quando il grado di $R$ è minore del grado di $B$.</li>
+  </ol>
+</div>
+
+<p class="skip">L'algoritmo lo conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Come alle elementari</h2>
+
+<p>Quanto fa $47$ diviso $5$? Rispondi $9$ con resto $2$, e controlli: $5\cdot 9+2=47$. Se al posto delle cifre ci fossero potenze di $x$, si potrebbe fare lo stesso? Prova a pensare: quante volte «sta» $x+2$ in $x^2+5x+7$?</p>
+
+<h2 id="bridging">Un passo alla volta, dal termine più grande</h2>
+
+<p>Nella divisione tra numeri si comincia dalle cifre che pesano di più. Con i polinomi si comincia dal termine di grado più alto: ci si chiede per che cosa va moltiplicato il primo termine del divisore per ottenere il primo del dividendo. Il resto del lavoro sono <a href="../polinomi-operazioni-polinomi/">prodotti e sottrazioni tra polinomi</a>.</p>
+
+<h2 id="definizione">Che cosa cerchiamo</h2>
+
+<p>Dati un dividendo $A$ e un divisore $B\ne 0$, esistono e sono unici due polinomi $Q$ e $R$ tali che</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Relazione fondamentale</span>
+  <p>$A=B\cdot Q+R$</p>
+</div>
+
+<p>con $R=0$ oppure grado di $R$ minore del grado di $B$. Quando il grado di $A$ è almeno quello di $B$, il grado di $Q$ è la differenza dei due gradi. Se $R=0$ si dice che $A$ è <strong>divisibile</strong> per $B$.</p>
+
+<h2 id="primo">Il primo esempio, riga per riga</h2>
+
+<p>Dividiamo $x^2+5x+7$ per $x+2$.</p>
+
+<ol class="passi">
+  <li><strong>Primo termine del quoziente.</strong> $x^2:x=x$.</li>
+  <li><strong>Moltiplica.</strong> $x\cdot(x+2)=x^2+2x$.</li>
+  <li><strong>Sottrai.</strong> $(x^2+5x+7)-(x^2+2x)=3x+7$.</li>
+  <li><strong>Secondo termine.</strong> $3x:x=3$.</li>
+  <li><strong>Moltiplica.</strong> $3\cdot(x+2)=3x+6$.</li>
+  <li><strong>Sottrai.</strong> $(3x+7)-(3x+6)=1$.</li>
+</ol>
+
+<p>Il numero $1$ ha grado $0$, minore del grado del divisore: ci fermiamo. Quoziente $x+3$, resto $1$, e infatti $(x+2)(x+3)+1=x^2+5x+7$.</p>
+
+<h2 id="secondo">Un divisore di secondo grado</h2>
+
+<p>Siano $A=2x^3+x^2-3x+4$ e $B=x^2-x+1$. Il quoziente avrà grado $3-2=1$.</p>
+
+<p>Primo passo: $2x^3:x^2=2x$. Il prodotto è $2x\cdot B=2x^3-2x^2+2x$. Sottraendo:</p>
+
+<p>$$A-2x\cdot B=3x^2-5x+4$$</p>
+
+<p>Secondo passo: $3x^2:x^2=3$. Il prodotto è $3\cdot B=3x^2-3x+3$. Sottraendo:</p>
+
+<p>$$(3x^2-5x+4)-(3x^2-3x+3)=-2x+1$$</p>
+
+<p>Il grado è $1$, minore di $2$. Quindi $Q=2x+3$ e $R=-2x+1$. Nella sottrazione il segno meno vale per tutti i termini: $-5x-(-3x)=-2x$.</p>
+
+<figure class="math-fig eq-widget" id="dv-widget">
+  <div class="glass">
+    <p class="eq-titolo">Cambia dividendo e divisore</p>
+    <div class="q-ops" data-dv="controlli" hidden>
+      <button type="button" data-modo="meno1" aria-pressed="true">: (x − 1)</button>
+      <button type="button" data-modo="piu2" aria-pressed="false">: (x + 2)</button>
+      <button type="button" data-modo="quad" aria-pressed="false">: (x² + 1)</button>
+    </div>
+    <div class="pw-fig" data-dv="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-dv="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-dv="controlli" hidden>
+      <div><label for="dv-b">b, in x³ + bx + c <b data-val="b">−2</b></label><input type="range" id="dv-b" min="-9" max="9" step="1" value="-2"></div>
+      <div><label for="dv-c">c <b data-val="c">5</b></label><input type="range" id="dv-c" min="-9" max="9" step="1" value="5"></div>
+    </div>
+  </div>
+  <figcaption>La divisione di $x^3-2x+5$ per $x-1$. Con JavaScript attivo puoi cambiare coefficienti e divisore.</figcaption>
+</figure>
+
+<p>Prima di muovere gli slider, prevedi: dividendo per $x^2+1$, di che grado saranno quoziente e resto?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Il quoziente ha grado $3-2=1$; il resto ha grado al massimo $1$.</p></div>
+</details>
+
+<h2 id="mancanti">I termini mancanti</h2>
+
+<p>Quando nel dividendo manca una potenza, conviene scriverla con coefficiente zero, per tenere le colonne allineate. Per $x^3-8$ diviso $x-2$ si scrive $x^3+0x^2+0x-8$. Il risultato è $Q=x^2+2x+4$ con resto $0$: è la differenza di cubi vista nei <a href="../cubo-binomio-altri-prodotti-notevoli/">prodotti notevoli</a>.</p>
+
+<p>Un altro caso: $x^4+1$ diviso $x^2+1$ dà $Q=x^2-1$ e $R=2$. Il quoziente ha grado $4-2=2$.</p>
+
+<h2 id="coefficienti">Quando il divisore non comincia con 1</h2>
+
+<p>Nulla cambia, tranne che possono comparire frazioni. Per $6x^2+x-5$ diviso $2x+1$: $6x^2:2x=3x$, si sottrae $6x^2+3x$ e resta $-2x-5$; poi $-2x:2x=-1$, si sottrae $-2x-1$ e resta $-4$. Quindi $Q=3x-1$ e $R=-4$.</p>
+
+<h2 id="verifica">La verifica</h2>
+
+<p>Ogni divisione si controlla da sola con la relazione fondamentale. Per l'esempio di secondo grado:</p>
+
+<p>$$(x^2-x+1)(2x+3)+(-2x+1)=2x^3+x^2-3x+4$$</p>
+
+<p>Un controllo ancora più rapido è sostituire un numero. Con $x=2$ si ha $A=18$, $B=3$, $Q=7$ e $R=-3$: infatti $3\cdot 7-3=18$. Se i conti non tornano, rileggi le sottrazioni, che sono il punto più delicato.</p>
+
+<h2 id="ordine">Come impaginare il lavoro</h2>
+
+<p>La maggior parte degli errori non nasce da regole sbagliate ma da un foglio disordinato. Scrivi il dividendo a sinistra, il divisore a destra e il quoziente sotto il divisore. Ogni prodotto va sotto il dividendo con i termini dello stesso grado in colonna. Prima di sommare, cambia i segni di tutta la riga: trasformare la sottrazione in addizione riduce il rischio di dimenticarne uno. Tira una riga, somma, e controlla che il termine di grado più alto si sia cancellato: se non è così, il termine del quoziente era sbagliato. Lascia spazio sotto, perché i passaggi sono tanti quanti i termini del quoziente.</p>
+
+<h2 id="perche">Perché il procedimento finisce sempre</h2>
+
+<p>A ogni giro scegli il termine del quoziente in modo che il termine più alto del polinomio rimasto si cancelli. Quello che resta ha quindi un grado più basso di prima. Il grado è un numero naturale e non può scendere all'infinito: prima o poi diventa minore del grado del divisore, e lì ti fermi. Non serve decidere in anticipo quanti passaggi fare, basta confrontare i due gradi alla fine di ogni giro.</p>
+
+<p>Questo spiega anche perché non si può continuare oltre. Con resto $1$ e divisore $x+2$ dovresti moltiplicare $x$ per qualcosa che dia $1$: servirebbe $\dfrac1x$, che non è un monomio. Il quoziente smetterebbe di essere un polinomio. È la stessa situazione dei numeri interi, dove con resto $2$ e divisore $5$ non si va avanti senza passare ai decimali.</p>
+
+<h2 id="casi">Due casi particolari</h2>
+
+<p>Se il dividendo ha grado minore del divisore, non c'è nessun conto da fare: per $(x+4):(x^2+1)$ si ha $Q=0$ e $R=x+4$. Infatti $x+4=(x^2+1)\cdot 0+(x+4)$ rispetta la relazione fondamentale.</p>
+
+<p>Se invece il divisore è un numero diverso da zero, per esempio $2$, si divide ogni coefficiente per quel numero e il resto è nullo: $(4x^2+6x):2=2x^2+3x$. Quando il divisore è un monomio si procede allo stesso modo, termine per termine, come nelle <a href="../monomi-operazioni-monomi/">operazioni tra monomi</a>, purché ogni termine del dividendo sia divisibile per quel monomio.</p>
+
+<h2 id="esempio">Un esempio svolto per intero</h2>
+
+<p>Dividi $x^3-x+6$ per $x+2$.</p>
+
+<ol class="passi">
+  <li><strong>Completa.</strong> $x^3+0x^2-x+6$.</li>
+  <li><strong>Primo termine.</strong> $x^2$; sottrai $x^3+2x^2$, resta $-2x^2-x+6$.</li>
+  <li><strong>Secondo.</strong> $-2x$; sottrai $-2x^2-4x$, resta $3x+6$.</li>
+  <li><strong>Terzo.</strong> $+3$; sottrai $3x+6$, resta $0$.</li>
+  <li><strong>Conclusione.</strong> $Q=x^2-2x+3$, $R=0$: il dividendo è divisibile per $x+2$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, scrivi prima il grado che ti aspetti per il quoziente.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="dv-primo">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Esegui la divisione: $\left(2x^{2}-x-1\right):\left(x-2\right)$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Dividi il primo termine per il primo.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Moltiplica, sottrai e ripeti.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Quoziente $2x+3$, resto $5$.</p></div></details>
+</div>
+
+<div class="prova" data-es="dv-secondo">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Esegui la divisione: $\left(x^{3}+3x^{2}+4x-1\right):\left(x^{2}+x-1\right)$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il quoziente ha grado 1.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Ti fermi quando resta un grado al massimo 1.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Quoziente $x+2$, resto $3x+1$.</p></div></details>
+</div>
+
+<div class="prova" data-es="dv-dividendo">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Un polinomio diviso per $x+3$ dà quoziente $2x-1$ e resto $4$. Qual è il polinomio?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Dividendo uguale a divisore per quoziente più resto.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Fai prima il prodotto.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Il polinomio è $2x^{2}+5x+1$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque sviste tipiche.</p>
+
+<div class="errore">
+  <h3>1. Sottrarre solo il primo termine</h3>
+  <p>Nel prodotto da togliere si cambia un solo segno.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il grado più alto sparisce, ma la verifica non torna.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Saltare i termini mancanti</h3>
+  <p>In $x^3-8$ il $-8$ finisce nella colonna di $x^2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla di avere un posto per ogni grado.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Fermarsi troppo presto</h3>
+  <p>Il resto ha lo stesso grado del divisore.</p>
+  <p class="come"><strong>Come accorgertene:</strong> confronta i due gradi: il resto deve essere più basso.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Dividere tutti i termini per il primo del divisore</h3>
+  <p>Si calcola $(x^2+5x+7):x$ e si ignora il $+2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> rimoltiplica per tutto il divisore.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Dimenticare il resto nella verifica</h3>
+  <p>Si controlla se $B\cdot Q$ è uguale ad $A$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> la differenza che trovi è proprio $R$.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Per quale valore di $h$ il polinomio $x^2+5x+h$ si divide esattamente per $x+2$?</strong></p>
+
+<p>Si può fare la divisione senza conoscere $h$?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Sì: tratta $h$ come un numero e guarda che resto esce.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Il quoziente è $x+3$ e il resto è $h-6$. Per avere resto zero serve $h=6$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$A=B\cdot Q+R$.</li>
+  <li>Grado di $R$ minore del grado di $B$.</li>
+  <li>Grado di $Q$: differenza dei gradi.</li>
+  <li>Termini mancanti: coefficiente $0$.</li>
+  <li>Verifica sempre con la relazione fondamentale.</li>
+</ul>
+
+<p>Quando il divisore è del tipo $x-k$ c'è una scorciatoia: la <a href="../regola-ruffini/">regola di Ruffini</a>.</p>
+
+<h3>Se ti blocchi</h3>
+
+<p>Concentrati su una sola domanda: per che cosa moltiplico il primo termine del divisore per ottenere quello che ho davanti? Il resto è moltiplicare e sottrarre. Per capire se hai capito, spiega a un compagno perché ci si ferma con un resto di grado più basso.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

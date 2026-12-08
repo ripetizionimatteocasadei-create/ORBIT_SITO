@@ -67,6 +67,21 @@ for r, t in o2["cb"]:
     atteso = expand((a * x + b) ** 3 if r["modo"] == "cubo" else (a * x + b) * val(r["T"]))
     err += not (val(r["ris"]) == atteso and val(r["T"]) == expand(a * a * x ** 2 - a * b * x + b * b) and f"= {r['ris']}" in t)
 o.update(o2)
+js3 = f"""
+const M = require({json.dumps(str(JS))}); const o = {{ dv: [], rf: [] }};
+for (let b = -9; b <= 9; b++) for (let c = -9; c <= 9; c++) for (const s of ['meno1', 'piu2', 'quad']) o.dv.push(M.divisione(b, c, s));
+for (let b = -5; b <= 5; b++) for (let c = -5; c <= 5; c++) for (let d = -6; d <= 6; d++) for (const k of [1, 2, -1]) o.rf.push(M.ruffini(b, c, d, k));
+process.stdout.write(JSON.stringify(o));
+"""
+o3 = json.loads(subprocess.run(["node", "-e", js3], capture_output=True, text=True, check=True, encoding="utf-8").stdout)
+from sympy import div
+for r in o3["dv"]:
+    q, resto = div(val(r["A"]), val(r["B"]), x)
+    err += not (val(r["Q"]) == q and val(r["R"]) == resto)
+for r in o3["rf"]:
+    q, resto = div(val(r["P"]), x - r["k"], x)
+    err += not (val(r["Q"]) == q and r["R"] == resto)
+o.update(o3)
 print({k: len(v) for k, v in o.items()}, "differenze con sympy =", err)
 print("ESITO:", "tutto corretto" if err == 0 else "ERRORI")
 sys.exit(1 if err else 0)

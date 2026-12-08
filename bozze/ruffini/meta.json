@@ -1,0 +1,16 @@
+{
+ "slug": "regola-ruffini",
+ "title": "Regola di Ruffini: schema, resto ed esempi",
+ "h1_plain": "Regola di Ruffini: come si usa lo schema",
+ "h1_html": "<span class=\"gradient-text\">Regola di Ruffini</span>: come si usa lo schema",
+ "description": "Regola di Ruffini spiegata con lo schema: divisione per x − k, termini mancanti, teorema del resto, divisibilità ed esercizi guidati.",
+ "data": "2026-12-08",
+ "keyword": "regola di Ruffini",
+ "keyword_secondarie": ["schema di Ruffini", "teorema del resto", "teorema di Ruffini", "divisione per x meno k", "zeri di un polinomio"],
+ "tag": ["matematica", "calcolo letterale", "1ª superiore"],
+ "cluster": "calcolo-letterale",
+ "og_image": "/assets/img/blog/regola-ruffini-og.png",
+ "og_alt": "Regola di Ruffini per dividere un polinomio per x meno k",
+ "cta_testo": "Scrivimi su WhatsApp: portami lo schema di Ruffini che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["letterale.js", "esercizi.js"]
+}

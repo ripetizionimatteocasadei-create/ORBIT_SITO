@@ -1244,7 +1244,49 @@
       sol: "<p>È una leva di " + GENERI[o[1] - 1] + " genere: " + o[2] + ".</p>", ans: { tipo: "baric", ogg: o[0], v: o[1] } };
   }
 
+  // ---------------------------------------------------------------- divisione tra polinomi e Ruffini (coefficienti dal grado 0 in su)
+  function ltPer(a, b) { var p = [], i, j; for (i = 0; i < a.length + b.length - 1; i++) { p.push(0); } for (i = 0; i < a.length; i++) { for (j = 0; j < b.length; j++) { p[i + j] += a[i] * b[j]; } } return p; }
+  function dvEs(testo, D, d, q, resto, i1, i2) {
+    return { testo: testo + " $\\left(" + ltPoli(D) + "\\right):\\left(" + ltPoli(d) + "\\right)$.", i1: i1, i2: i2,
+      sol: "<p>Quoziente $" + ltPoli(q) + "$, resto $" + ltPoli(resto) + "$.</p>", ans: { tipo: "divp", D: D, d: d, q: q, r: resto } };
+  }
+  function dvCostruisci(d, q, resto) { var D = ltPer(d, q), i; for (i = 0; i < resto.length; i++) { D[i] += resto[i]; } return D; }
+  function genDvPrimo(r) {
+    var d = [ltNz(r, 5), 1], q = [ltNz(r, 6), ri(r, 1, 3)], resto = [ltNz(r, 9)];
+    return dvEs("Esegui la divisione:", dvCostruisci(d, q, resto), d, q, resto, "Dividi il primo termine del dividendo per il primo del divisore.", "Moltiplica, sottrai e ripeti finché il grado del resto è minore di quello del divisore.");
+  }
+  function genDvSecondo(r) {
+    var d = [ltNz(r, 4), ltNz(r, 3), 1], q = [ltNz(r, 4), 1], resto = [ltNz(r, 5), ltNz(r, 4)];
+    return dvEs("Esegui la divisione:", dvCostruisci(d, q, resto), d, q, resto, "Il quoziente avrà grado 1.", "Ti fermi quando resta un polinomio di grado al massimo 1.");
+  }
+  function genDvDividendo(r) {
+    var d = [ltNz(r, 6), 1], q = [ltNz(r, 6), ri(r, 1, 4)], resto = ltNz(r, 8), D = dvCostruisci(d, q, [resto]);
+    return { testo: "Un polinomio diviso per $" + ltPoli(d) + "$ dà quoziente $" + ltPoli(q) + "$ e resto $" + resto + "$. Qual è il polinomio?", i1: "Dividendo uguale a divisore per quoziente più resto.", i2: "Fai prima il prodotto, poi aggiungi il resto.",
+      sol: "<p>Il polinomio è $" + ltPoli(D) + "$.</p>", ans: { tipo: "divp", D: D, d: d, q: q, r: [resto] } };
+  }
+  function genRfQuoziente(r) {
+    var k = ltNz(r, 4), d = [-k, 1], q = [ltNz(r, 6), ltNz(r, 5), 1], resto = [ltNz(r, 9)];
+    return dvEs("Usa la regola di Ruffini:", dvCostruisci(d, q, resto), d, q, resto, "Il numero da mettere a sinistra è l'opposto del termine noto del divisore.", "Abbassa il primo coefficiente, poi moltiplica e somma.");
+  }
+  function genRfResto(r) {
+    var k = ltNz(r, 3), P = [ltNz(r, 9), ltNz(r, 6), ltNz(r, 5), 1], v = P[0] + P[1] * k + P[2] * k * k + P[3] * k * k * k, d = ltPoli([-k, 1]);
+    return { testo: "Senza fare la divisione, trova il resto di $\\left(" + ltPoli(P) + "\\right):\\left(" + d + "\\right)$.", i1: "Il teorema del resto dice che basta un valore del polinomio.", i2: "Calcola il polinomio per $x=" + k + "$.",
+      sol: "<p>Il resto è $P(" + k + ")=" + v + "$.</p>", ans: { tipo: "divp", P: P, k: k, v: v } };
+  }
+  function genRfParametro(r) {
+    var k = ltNz(r, 3), b = ltNz(r, 5), c = ltNz(r, 6), h = -(k * k * k + b * k * k + c * k);
+    if (h === 0) { return genRfParametro(r); }
+    return { testo: "Per quale valore di $h$ il polinomio $" + ltPoli([0, c, b, 1]) + "+h$ è divisibile per $" + ltPoli([-k, 1]) + "$?", i1: "Divisibile significa resto zero.", i2: "Imponi che il polinomio valga zero per $x=" + k + "$.",
+      sol: "<p>Il valore è $h=" + h + "$.</p>", ans: { tipo: "divp", P: [h, c, b, 1], k: k, v: h } };
+  }
+
   var GEN = {
+    "dv-primo": genDvPrimo,
+    "dv-secondo": genDvSecondo,
+    "dv-dividendo": genDvDividendo,
+    "rf-quoziente": genRfQuoziente,
+    "rf-resto": genRfResto,
+    "rf-parametro": genRfParametro,
     "br-due": genBrDue,
     "br-tre": genBrTre,
     "br-massa": genBrMassa,

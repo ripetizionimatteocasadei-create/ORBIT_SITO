@@ -1,0 +1,230 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>La regola di Ruffini divide un polinomio per $x-k$ usando solo i coefficienti.</p>
+  <ol>
+    <li>Scrivi i coefficienti in ordine, con $0$ per i termini mancanti.</li>
+    <li>A sinistra metti $k$, il numero che annulla il divisore.</li>
+    <li>Abbassa il primo coefficiente; poi moltiplica per $k$ e somma, colonna dopo colonna.</li>
+    <li>L'ultimo numero è il resto, gli altri sono i coefficienti del quoziente.</li>
+  </ol>
+</div>
+
+<p class="skip">Lo schema lo conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Troppe lettere</h2>
+
+<p>Dividi in colonna $2x^3-3x^2-5x+6$ per $x-2$: dovrai riscrivere le potenze di $x$ una decina di volte. Eppure a ogni passo i conti veri riguardano solo i numeri. E se scrivessimo soltanto quelli, che cosa dovremmo conservare per non perderci?</p>
+
+<h2 id="bridging">La posizione al posto della lettera</h2>
+
+<p>Nella <a href="../divisione-polinomi/">divisione tra polinomi</a> in colonna, il grado di ogni coefficiente si capisce dalla sua posizione, un po' come il valore di una cifra in un numero. Se il divisore è $x-k$, ogni passo consiste nel moltiplicare per $k$ il coefficiente appena trovato e aggiungerlo al successivo. È tutto qui.</p>
+
+<h2 id="schema">Lo schema</h2>
+
+<p>Per $(2x^3-3x^2-5x+6):(x-2)$ si ha $k=2$. Nella prima riga i coefficienti, nella seconda i prodotti, nella terza le somme:</p>
+
+<p>$$\begin{array}{c|ccc|c} & 2 & -3 & -5 & 6 \\ 2 & & 4 & 2 & -6 \\ \hline & 2 & 1 & -3 & 0 \end{array}$$</p>
+
+<ol class="passi">
+  <li><strong>Abbassa</strong> il $2$.</li>
+  <li><strong>Moltiplica</strong> $2\cdot 2=4$, scrivilo sotto $-3$ e somma: $-3+4=1$.</li>
+  <li><strong>Moltiplica</strong> $2\cdot 1=2$, somma: $-5+2=-3$.</li>
+  <li><strong>Moltiplica</strong> $2\cdot(-3)=-6$, somma: $6-6=0$.</li>
+  <li><strong>Leggi.</strong> Quoziente $2x^2+x-3$, resto $0$.</li>
+</ol>
+
+<p>Il quoziente ha un grado in meno del dividendo: i numeri $2$, $1$, $-3$ sono i coefficienti di $x^2$, $x$ e del termine noto.</p>
+
+<h2 id="segno">Il segno di k e i termini mancanti</h2>
+
+<p>Il numero a sinistra è quello che rende nullo il divisore: per $x-2$ è $2$, per $x+3$ è $-3$. Dividiamo $x^3-7x+1$ per $x+3$. Manca il termine in $x^2$, quindi i coefficienti sono $1$, $0$, $-7$, $1$:</p>
+
+<p>$$\begin{array}{c|ccc|c} & 1 & 0 & -7 & 1 \\ -3 & & -3 & 9 & -6 \\ \hline & 1 & -3 & 2 & -5 \end{array}$$</p>
+
+<p>Quoziente $x^2-3x+2$, resto $-5$.</p>
+
+<figure class="math-fig eq-widget" id="rf-widget">
+  <div class="glass">
+    <p class="eq-titolo">Guarda lo schema che si riempie</p>
+    <div class="q-ops" data-rf="controlli" hidden>
+      <button type="button" data-modo="1" aria-pressed="false">k = 1</button>
+      <button type="button" data-modo="2" aria-pressed="true">k = 2</button>
+      <button type="button" data-modo="-1" aria-pressed="false">k = −1</button>
+    </div>
+    <div class="pw-fig" data-rf="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-rf="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-rf="controlli" hidden>
+      <div><label for="rf-b">b, in x³ + bx² + cx + d <b data-val="b">−4</b></label><input type="range" id="rf-b" min="-5" max="5" step="1" value="-4"></div>
+      <div><label for="rf-c">c <b data-val="c">1</b></label><input type="range" id="rf-c" min="-5" max="5" step="1" value="1"></div>
+      <div><label for="rf-d">d <b data-val="d">6</b></label><input type="range" id="rf-d" min="-6" max="6" step="1" value="6"></div>
+    </div>
+  </div>
+  <figcaption>La divisione di $x^3-4x^2+x+6$ per $x-2$. Con JavaScript attivo puoi cambiare coefficienti e $k$.</figcaption>
+</figure>
+
+<p>Prima di toccare i pulsanti, prevedi: lo stesso polinomio è divisibile anche per $x+1$?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Sì: con $k=-1$ il resto è $0$, perché $-1-4-1+6=0$.</p></div>
+</details>
+
+<h2 id="resto">Il teorema del resto</h2>
+
+<p>Dalla relazione fondamentale della divisione, con divisore $x-k$, il resto è un numero $R$:</p>
+
+<p>$$P(x)=(x-k)\cdot Q(x)+R$$</p>
+
+<p>Sostituendo $x=k$ il primo addendo si annulla, perché $k-k=0$. Resta:</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Teorema del resto</span>
+  <p>$R=P(k)$</p>
+</div>
+
+<p>Si può quindi conoscere il resto senza dividere. Per $x^3-7x+1$ e $k=-3$: $(-3)^3-7\cdot(-3)+1=-27+21+1=-5$, lo stesso numero trovato con lo schema.</p>
+
+<h2 id="divisibile">Il teorema di Ruffini</h2>
+
+<p>Se $P(k)=0$ il resto è zero, quindi $x-k$ è un fattore del polinomio; e viceversa. Un numero che annulla un polinomio si chiama <strong>zero</strong> del polinomio. Per cercare un fattore si provano i valori $k$ che dividono il termine noto (quando il primo coefficiente è $1$ e i coefficienti sono interi, gli zeri interi stanno tra quelli). Per $2x^3-3x^2-5x+6$ si ha $P(2)=0$ e anche $P(1)=0$, mentre $P(-1)=6$ e $P(3)=18$. Infatti</p>
+
+<p>$$2x^3-3x^2-5x+6=(x-2)(x-1)(2x+3)$$</p>
+
+<p>Questa è la strada con cui si scompongono polinomi di grado alto, usando i <a href="../multipli-divisori-mcd-mcm/">divisori</a> del termine noto come candidati.</p>
+
+<h2 id="coefficiente">Se il divisore è del tipo ax − b</h2>
+
+<p>Per dividere per $2x-4=2(x-2)$ si applica Ruffini con $k=2$ e poi si divide il quoziente per $2$; il resto non cambia. Con il polinomio di prima il quoziente diventa $x^2+\dfrac{x}{2}-\dfrac32$, resto $0$. Dividere anche il resto per $2$ è un errore: dalla relazione $P=(x-2)Q+R=(2x-4)\cdot\dfrac{Q}{2}+R$ si vede che $R$ resta com'è.</p>
+
+<h2 id="quando">Quando conviene</h2>
+
+<p>La regola serve solo per divisori di primo grado. Se il divisore è $x^2+1$ o ha grado più alto, si torna alla divisione in colonna. In compenso, per $x-k$ è molto più rapida e produce meno errori di segno, perché si fanno soltanto moltiplicazioni e addizioni: non c'è nessuna sottrazione di righe intere. Anche per calcolare il valore di un polinomio in un punto lo schema è comodo, perché evita di elevare $k$ a potenze alte.</p>
+
+<h2 id="perche">Perché lo schema funziona</h2>
+
+<p>Prendiamo un polinomio di terzo grado con coefficienti $a$, $b$, $c$, $d$ e scriviamo il quoziente come $q_2x^2+q_1x+q_0$. Se moltiplichiamo il quoziente per $x-k$ e aggiungiamo il resto, ogni potenza raccoglie due contributi: uno che viene dalla $x$ e uno che viene da $-k$. Uguagliando i coefficienti con quelli del dividendo si ottiene:</p>
+
+<p>$$q_2=a,\qquad q_1=b+kq_2,\qquad q_0=c+kq_1,\qquad R=d+kq_0$$</p>
+
+<p>Sono esattamente le istruzioni dello schema: abbassa il primo, poi moltiplica per $k$ quello appena trovato e sommalo al coefficiente successivo. Non c'è niente da imparare a memoria che non si possa ricostruire da questo confronto. E si vede anche da dove viene il segno: il divisore contiene $-k$, ma quando porti quel termine dall'altra parte dell'uguaglianza diventa $+k$, ed è per questo che nello schema si somma.</p>
+
+<h2 id="controllo">Come controllare il risultato</h2>
+
+<p>Hai due verifiche indipendenti. La prima è il teorema del resto: calcola $P(k)$ e confrontalo con l'ultimo numero dello schema. Se coincidono, è molto probabile che anche il resto della terza riga sia giusto, perché ogni numero dipende dal precedente. La seconda è moltiplicare il quoziente per il divisore e aggiungere il resto, come in ogni divisione. Per il primo esempio:</p>
+
+<p>$$(x-2)(2x^2+x-3)=2x^3-3x^2-5x+6$$</p>
+
+<p>Bastano pochi secondi e ti accorgi subito di un segno sbagliato.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Scomponi $x^3-6x^2+11x-6$.</p>
+
+<ol class="passi">
+  <li><strong>Candidati.</strong> I divisori di $-6$: $\pm1$, $\pm2$, $\pm3$, $\pm6$.</li>
+  <li><strong>Prova</strong> $x=1$: $1-6+11-6=0$. Quindi $x-1$ è un fattore.</li>
+  <li><strong>Ruffini</strong> con $k=1$: coefficienti in basso $1$, $-5$, $6$, resto $0$.</li>
+  <li><strong>Quoziente.</strong> $x^2-5x+6$.</li>
+  <li><strong>Di nuovo</strong> con $k=2$: quoziente $x-3$, resto $0$.</li>
+  <li><strong>Risultato.</strong> $(x-1)(x-2)(x-3)$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, scrivi $k$ prima di tutto.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="rf-quoziente">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Usa la regola di Ruffini: $\left(x^{3}+x^{2}-7x+7\right):\left(x-2\right)$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>A sinistra va il numero che annulla il divisore.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Abbassa, moltiplica, somma.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Quoziente $x^{2}+3x-1$, resto $5$.</p></div></details>
+</div>
+
+<div class="prova" data-es="rf-resto">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Senza fare la divisione, trova il resto di $\left(x^{3}-2x^{2}+3x-5\right):\left(x-2\right)$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Basta un valore del polinomio.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Calcola il polinomio per $x=2$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Il resto è $P(2)=1$.</p></div></details>
+</div>
+
+<div class="prova" data-es="rf-parametro">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Per quale valore di $h$ il polinomio $x^{3}+2x^{2}-5x+h$ è divisibile per $x-1$?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Divisibile significa resto zero.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Imponi che il polinomio valga zero per $x=1$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Il valore è $h=2$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque confusioni tipiche.</p>
+
+<div class="errore">
+  <h3>1. Mettere il segno sbagliato a k</h3>
+  <p>Per $x+3$ si usa $3$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> sostituisci il numero nel divisore: deve dare $0$.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Saltare lo zero</h3>
+  <p>In $x^3-7x+1$ si scrivono solo tre coefficienti.</p>
+  <p class="come"><strong>Come accorgertene:</strong> un polinomio di terzo grado ha quattro posti.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Sottrarre invece di sommare</h3>
+  <p>Nella terza riga si calcola $-3-4$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> nello schema ci sono solo addizioni.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Leggere male il grado del quoziente</h3>
+  <p>I numeri $2$, $1$, $-3$ diventano $2x^3+x^2-3x$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il quoziente ha un grado in meno.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Usare lo schema con un divisore di secondo grado</h3>
+  <p>Si cerca un solo $k$ per $x^2-4$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla il grado del divisore prima di cominciare.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Senza fare conti lunghi: il polinomio $x^5-1$ è divisibile per $x-1$? Qual è il quoziente? Prova a indovinare che cosa succede con $x^n-1$.</strong></p>
+
+<p>Quali coefficienti devi scrivere nello schema?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Sono sei: $1$, quattro zeri, $-1$.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>$P(1)=0$, quindi sì. Lo schema abbassa $1$ e lo ripete: $Q=x^4+x^3+x^2+x+1$. Per $x^n-1$ il quoziente è la somma di tutte le potenze fino a $x^{n-1}$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Vale per divisori $x-k$.</li>
+  <li>Abbassa, moltiplica per $k$, somma.</li>
+  <li>$R=P(k)$.</li>
+  <li>$P(k)=0$ se e solo se $x-k$ è un fattore.</li>
+  <li>Quoziente con un grado in meno.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Rifai la stessa divisione in colonna e confronta riga per riga: vedrai comparire gli stessi numeri. Per capire se hai capito, spiega a un compagno perché il resto è il valore del polinomio in $k$.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

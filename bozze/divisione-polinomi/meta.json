@@ -1,0 +1,16 @@
+{
+ "slug": "divisione-polinomi",
+ "title": "Divisione tra polinomi: metodo passo passo",
+ "h1_plain": "Divisione tra polinomi: il metodo passo passo",
+ "h1_html": "<span class=\"gradient-text\">Divisione tra polinomi</span>: il metodo passo passo",
+ "description": "Divisione tra polinomi spiegata passo passo: quoziente e resto, algoritmo in colonna, termini mancanti, verifica ed esercizi guidati.",
+ "data": "2026-12-08",
+ "keyword": "divisione tra polinomi",
+ "keyword_secondarie": ["quoziente e resto", "divisione in colonna tra polinomi", "polinomio divisibile", "grado del quoziente", "esercizi divisione polinomi"],
+ "tag": ["matematica", "calcolo letterale", "1ª superiore"],
+ "cluster": "calcolo-letterale",
+ "og_image": "/assets/img/blog/divisione-polinomi-og.png",
+ "og_alt": "Divisione tra polinomi: dividendo, divisore, quoziente e resto",
+ "cta_testo": "Scrivimi su WhatsApp: portami la divisione tra polinomi che ti blocca e la guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["letterale.js", "esercizi.js"]
+}

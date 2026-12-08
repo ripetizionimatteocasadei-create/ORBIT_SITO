@@ -82,7 +82,36 @@
     return "Quattro termini, con coefficienti 1, 3, 3, 1.";
   }
 
-  var API = { notevole: notevole, pnFigura: pnFigura, pnLettura: pnLettura, cubo: cubo, cbFigura: cbFigura, cbLettura: cbLettura, termine: termine, polinomio: polinomio, monomi: monomi, mnFigura: mnFigura, mnLettura: mnLettura, polinomi: polinomi, plFigura: plFigura, plLettura: plLettura };
+  // ---------------------------------------------------------------- divisione: coefficienti dal grado 0 in su, divisore monico
+  function dividi(a, b) {
+    var r = a.slice(), q = [], g = b.length - 1, i, j, c;
+    for (i = 0; i < a.length - g; i++) { q.push(0); }
+    for (i = a.length - 1; i >= g; i--) {
+      c = r[i]; q[i - g] = c;
+      for (j = 0; j <= g; j++) { r[i - g + j] -= c * b[j]; }
+    }
+    return { q: q, r: r.slice(0, g) };
+  }
+  var DIVISORI = { meno1: [-1, 1], piu2: [2, 1], quad: [1, 0, 1] };
+  function divisione(b, c, modo) {
+    var D = [c, b, 0, 1], d = DIVISORI[modo], o = dividi(D, d);
+    return { D: D, d: d, q: o.q, r: o.r, A: polinomio(D), B: polinomio(d), Q: polinomio(o.q), R: polinomio(o.r) };
+  }
+  function dvFigura(r) { return "<div><p class=\"fz-grande\">(" + r.A + ") : (" + r.B + ")</p><p class=\"fz-grande\">quoziente " + r.Q + "</p><p class=\"fz-grande\">resto " + r.R + "</p></div>"; }
+  function dvLettura(r) { return r.R === "0" ? "Resto zero: il dividendo è divisibile per il divisore." : "Il resto ha grado minore del divisore: qui la divisione si ferma."; }
+  // ---------------------------------------------------------------- Ruffini: x³ + b x² + c x + d diviso (x − k)
+  function ruffini(b, c, d, k) {
+    var coeff = [1, b, c, d], sotto = [1], prod = [], i;
+    for (i = 1; i < 4; i++) { prod.push(k * sotto[i - 1]); sotto.push(coeff[i] + prod[i - 1]); }
+    return { k: k, coeff: coeff, prod: prod, sotto: sotto, P: polinomio([d, c, b, 1]), Q: polinomio([sotto[2], sotto[1], sotto[0]]), R: sotto[3] };
+  }
+  function meno(n) { return String(n).replace("-", "−"); }
+  function rfFigura(r) {
+    return "<div><p class=\"fz-grande\">(" + r.P + ") : (" + polinomio([-r.k, 1]) + ")</p><p class=\"fz-grande\">coefficienti " + r.coeff.map(meno).join("  ") + "</p><p class=\"fz-grande\">riga in basso " + r.sotto.map(meno).join("  ") + "</p><p class=\"fz-grande\">quoziente " + r.Q + ", resto " + meno(r.R) + "</p></div>";
+  }
+  function rfLettura(r) { return "Si abbassa il primo coefficiente, poi si moltiplica per " + meno(r.k) + " e si somma, colonna dopo colonna." + (r.R === 0 ? " Resto zero: " + polinomio([-r.k, 1]) + " è un fattore." : ""); }
+
+  var API = { dividi: dividi, divisione: divisione, dvFigura: dvFigura, dvLettura: dvLettura, ruffini: ruffini, rfFigura: rfFigura, rfLettura: rfLettura, notevole: notevole, pnFigura: pnFigura, pnLettura: pnLettura, cubo: cubo, cbFigura: cbFigura, cbLettura: cbLettura, termine: termine, polinomio: polinomio, monomi: monomi, mnFigura: mnFigura, mnLettura: mnLettura, polinomi: polinomi, plFigura: plFigura, plLettura: plLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -115,6 +144,8 @@
     render();
   }
   function init() {
+    widget("dv-widget", "dv", ["b", "c"], "meno1", function (v, m) { var r = divisione(v[0], v[1], m); return [dvFigura(r), dvLettura(r)]; });
+    widget("rf-widget", "rf", ["b", "c", "d"], "2", function (v, m) { var r = ruffini(v[0], v[1], v[2], +m); return [rfFigura(r), rfLettura(r)]; });
     widget("pn-widget", "pn", ["a", "b"], "quadrato", function (v, m) { var r = notevole(v[0], v[1], m); return [pnFigura(r), pnLettura(r)]; });
     widget("cb-widget", "cb", ["a", "b"], "cubo", function (v, m) { var r = cubo(v[0], v[1], m); return [cbFigura(r), cbLettura(r)]; });
     widget("mn-widget", "mn", ["a", "m", "b", "n"], "prodotto", function (v, m) { var r = monomi(v[0], v[1], v[2], v[3], m); return [mnFigura(r), mnLettura(r)]; });

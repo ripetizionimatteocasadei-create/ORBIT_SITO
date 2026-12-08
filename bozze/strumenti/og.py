@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo", "punto", "piano", "monomi", "polinomi", "momento", "coppia", "quadrato", "cubo", "baricentro", "leve")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo", "punto", "piano", "monomi", "polinomi", "momento", "coppia", "quadrato", "cubo", "baricentro", "leve", "divisione", "ruffini")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -152,8 +152,8 @@ elif motivo in ("momento", "coppia"):
     else:
         corpo += '<circle cx="0" cy="-2" r=".7" fill="#fff"/>' + freccia(4.4, -2, 2.5, "#F2811D") + freccia(-4.4, -2, -6.5, "#F2811D")
     vb = "-6 -10 12 20"
-elif motivo in ("monomi", "polinomi", "quadrato", "cubo"):
-    righe = {"monomi": ("3x²y", "−2xy³"), "polinomi": ("(x+3)", "(2x−5)"), "quadrato": ("(a+b)²", "a²−b²"), "cubo": ("(a+b)³", "a³+b³")}[motivo]
+elif motivo in ("monomi", "polinomi", "quadrato", "cubo", "divisione", "ruffini"):
+    righe = {"divisione": ("P : D", "Q, R"), "ruffini": ("x − k", "resto"), "monomi": ("3x²y", "−2xy³"), "polinomi": ("(x+3)", "(2x−5)"), "quadrato": ("(a+b)²", "a²−b²"), "cubo": ("(a+b)³", "a³+b³")}[motivo]
     corpo = "".join(f'<rect x="-5" y="{-6.5 + i * 4.4:.1f}" width="10" height="3.6" rx=".6" fill="rgba(255,255,255,.07)" stroke="{c}" stroke-width=".14"/><text x="0" y="{-3.9 + i * 4.4:.1f}" font-size="2.2" text-anchor="middle" fill="#fff">{t}</text>'
                     for i, (t, c) in enumerate(zip(righe, ("#22D3EE", "#F2811D"))))
     vb = "-6 -10 12 20"

@@ -271,6 +271,28 @@ def verifica(id, g):
             A, B = set(a["A"]), set(a["B"])
             atteso = sorted({"ui-unione": A | B, "ui-intersezione": A & B, "ui-differenza": A - B}[id])
             assert a["v"] == atteso and graf(atteso) in S_ and graf(a["A"]) in te and graf(a["B"]) in te
+    elif t == "divp":
+        from sympy import symbols, div
+        from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application
+        X = symbols("x")
+        pol = lambda c: sum(v_ * X ** i_ for i_, v_ in enumerate(c))
+
+        def leggi(s):
+            s = s.replace("\\left", "").replace("\\right", "")
+            s = re.sub(r"\^\{(\d+)\}", r"**\1", s)
+            return parse_expr(s, transformations=standard_transformations + (implicit_multiplication_application,), local_dict={"x": X})
+        mat = re.findall(r"\$([^$]+)\$", g["sol"])
+        if id in ("dv-primo", "dv-secondo", "rf-quoziente"):
+            q_, r_ = div(pol(a["D"]), pol(a["d"]), X)
+            assert q_ == pol(a["q"]) == leggi(mat[0]).expand() and r_ == pol(a["r"]) == leggi(mat[1]).expand(), (id, g)
+            D_, d_ = g["testo"].split("$")[1].split(":")
+            assert leggi(D_).expand() == pol(a["D"]) and leggi(d_).expand() == pol(a["d"])
+        elif id == "dv-dividendo":
+            assert leggi(mat[0]).expand() == (pol(a["d"]) * pol(a["q"]) + pol(a["r"])).expand()
+        elif id == "rf-resto":
+            assert pol(a["P"]).subs(X, a["k"]) == a["v"] and mat[0].endswith(f"={a['v']}")
+        else:
+            assert pol(a["P"]).subs(X, a["k"]) == 0 and mat[0] == f"h={a['v']}"
     elif t == "baric":
         from sympy import Rational as R
         S_ = g["sol"].replace("{,}", ".")
