@@ -1,0 +1,228 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Incertezza di una misura e cifre significative dicono fin dove un numero è affidabile. Il risultato di una misura si scrive così:</p>
+  <p>$$x=(\overline{x}\pm\Delta x)\ \text{unità}$$</p>
+  <ol>
+    <li>$\overline{x}$ è il valore più attendibile, di solito la media delle misure.</li>
+    <li>$\Delta x$ è l'incertezza: con poche misure, metà della differenza fra la più grande e la più piccola.</li>
+    <li>L'incertezza si arrotonda a una cifra, e il valore si ferma alla stessa posizione.</li>
+  </ol>
+</div>
+
+<p class="skip">La teoria la sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Tre cronometri, tre risposte</h2>
+
+<p>Lasci cadere una gomma dal banco e misuri il tempo di caduta tre volte: $0{,}41\ \text{s}$, $0{,}46\ \text{s}$, $0{,}42\ \text{s}$. Se ti chiedono «quanto ci mette?», quale dei tre numeri dai? E perché non sono uguali, se la gomma e il banco sono gli stessi?</p>
+
+<h2 id="bridging">Misurare non è leggere la verità</h2>
+
+<p>Non sono uguali perché ogni misura porta con sé piccole variazioni: il dito che preme il pulsante un istante prima o dopo, l'occhio che guarda da un angolo diverso, lo strumento che si ferma a una certa tacca. Nessuno dei tre valori è «quello sbagliato». La risposta onesta è un intervallo: un valore centrale e quanto ci si può discostare.</p>
+
+<h2 id="sensibilita">Una sola misura: conta lo strumento</h2>
+
+<p>La <strong>sensibilità</strong> di uno strumento è la più piccola variazione che riesce a indicare. Un righello da cartoleria ha tacche di un millimetro, un cronometro del telefono arriva al centesimo di secondo. Se misuri una volta sola, o se le ripetizioni danno sempre lo stesso valore, l'incertezza è la sensibilità:</p>
+
+<p>$$L=(21{,}4\pm 0{,}1)\ \text{cm}$$</p>
+
+<p>Vuol dire che la lunghezza è ragionevolmente compresa fra $21{,}3\ \text{cm}$ e $21{,}5\ \text{cm}$. Scrivere $21{,}40000\ \text{cm}$ sarebbe fingere una precisione che il righello non ha.</p>
+
+<h2 id="serie">Più misure: media e semidispersione</h2>
+
+<p>Quando le misure ripetute sono diverse, il valore più attendibile è la <strong>media</strong>: si sommano e si divide per il loro numero. Per l'incertezza, con poche misure, si usa la <strong>semidispersione</strong>:</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Con poche misure ripetute</span>
+  <p>$\overline{x}=\dfrac{x_1+x_2+\dots+x_n}{n}$</p>
+  <p>$\Delta x=\dfrac{x_{\max}-x_{\min}}{2}$</p>
+</div>
+
+<p>Per la gomma: la media è $(0{,}41+0{,}46+0{,}42):3=0{,}43\ \text{s}$ e la semidispersione è $(0{,}46-0{,}41):2=0{,}025\ \text{s}$. Arrotondata a una cifra diventa $0{,}03\ \text{s}$, quindi il risultato è $(0{,}43\pm 0{,}03)\ \text{s}$.</p>
+
+<p>Se la semidispersione viene più piccola della sensibilità, si tiene la sensibilità: non si può conoscere una grandezza meglio di quanto lo strumento permetta.</p>
+
+<figure class="math-fig eq-widget" id="in-widget">
+  <div class="glass">
+    <p class="eq-titolo">Tre misure di un tempo</p>
+    <div class="q-ops" data-in="controlli" hidden>
+      <button type="button" data-modo="dati" aria-pressed="true">le misure</button>
+      <button type="button" data-modo="risultato" aria-pressed="false">il risultato</button>
+    </div>
+    <div class="pw-fig" data-in="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-in="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-in="controlli" hidden>
+      <div><label for="in-a">prima <b data-val="a">2,02</b></label><input type="range" id="in-a" min="180" max="230" step="1" value="202"></div>
+      <div><label for="in-b">seconda <b data-val="b">2,08</b></label><input type="range" id="in-b" min="180" max="230" step="1" value="208"></div>
+      <div><label for="in-c">terza <b data-val="c">2,05</b></label><input type="range" id="in-c" min="180" max="230" step="1" value="205"></div>
+    </div>
+  </div>
+  <figcaption>Tre tempi misurati con un cronometro al centesimo. Con JavaScript attivo puoi cambiarli e leggere il risultato.</figcaption>
+</figure>
+
+<p>Allontana una sola delle tre misure dalle altre. Che cosa succede all'incertezza, e perché una sola misura riesce a cambiarla così tanto?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua osservazione</summary>
+  <div class="aiuto-corpo"><p>L'incertezza cresce, perché la semidispersione guarda soltanto i due estremi. Una misura presa male si vede subito, e conviene ripeterla.</p></div>
+</details>
+
+<h2 id="relativa">Incertezza relativa e percentuale</h2>
+
+<p>Un'incertezza di $1\ \text{cm}$ è tanta o poca? Dipende. Su una matita di $10\ \text{cm}$ è molta, sul corridoio di $20\ \text{m}$ è pochissima. Per confrontare si divide l'incertezza per il valore:</p>
+
+<p>$$\varepsilon_r=\dfrac{\Delta x}{\overline{x}}\qquad \varepsilon_{\%}=\varepsilon_r\cdot 100$$</p>
+
+<p>Per la matita $1:10=0{,}1$, cioè il $10\%$. Per il corridoio, scritto in centimetri, $1:2000=0{,}0005$, cioè lo $0{,}05\%$. La seconda misura è molto più precisa, anche se l'incertezza assoluta è identica. L'incertezza relativa non ha unità, perché è un quoziente fra due grandezze uguali.</p>
+
+<h2 id="cifre">Le cifre significative</h2>
+
+<p>Le cifre significative di una misura sono quelle note con certezza più la prima incerta. Le regole per contarle sono poche.</p>
+
+<ul>
+  <li>Le cifre diverse da zero contano sempre: $347$ ne ha $3$.</li>
+  <li>Gli zeri in mezzo contano: $5{,}08$ ne ha $3$.</li>
+  <li>Gli zeri iniziali non contano: $0{,}0042$ ne ha $2$.</li>
+  <li>Gli zeri finali dopo la virgola contano: $3{,}50$ ne ha $3$.</li>
+</ul>
+
+<p>Perciò $3{,}5\ \text{m}$ e $3{,}50\ \text{m}$ in fisica non dicono la stessa cosa: la seconda scrittura dichiara che hai controllato anche i centimetri. Per un numero intero come $1500$ non si capisce se gli zeri contino; la <a href="../notazione-scientifica-ordine-grandezza/">notazione scientifica</a> toglie il dubbio, perché $1{,}5\cdot 10^{3}$ ha due cifre e $1{,}500\cdot 10^{3}$ ne ha quattro.</p>
+
+<h2 id="arrotondare">Come si arrotonda</h2>
+
+<p>Guarda la prima cifra che elimini. Se è minore di $5$, la cifra precedente resta com'è; se è $5$ o più, aumenta di uno. Così $4{,}3728$ con tre cifre significative diventa $4{,}37$, e $4{,}376$ diventa $4{,}38$.</p>
+
+<p>Nel risultato di una misura l'ordine è sempre questo: prima si arrotonda l'incertezza, poi il valore alla stessa posizione decimale. Da $\overline{x}=12{,}4682$ e $\Delta x=0{,}0731$ si ottiene $12{,}47\pm 0{,}07$.</p>
+
+<h2 id="calcoli">Cifre significative nei calcoli</h2>
+
+<p>La calcolatrice mostra dieci cifre, ma il calcolo non può inventare precisione. Due regole pratiche:</p>
+
+<ul>
+  <li><strong>Prodotti e quozienti:</strong> il risultato ha tante cifre significative quante il dato che ne ha meno. Un rettangolo di $4{,}2\ \text{cm}$ per $3{,}16\ \text{cm}$ ha area $13{,}272\ \text{cm}^2$, che si scrive $13\ \text{cm}^2$.</li>
+  <li><strong>Somme e differenze:</strong> contano i decimali, non le cifre. In $12{,}3\ \text{g}+0{,}456\ \text{g}=12{,}756\ \text{g}$ si tiene un solo decimale: $12{,}8\ \text{g}$.</li>
+</ul>
+
+<p>Arrotonda soltanto alla fine. Se arrotondi a ogni passaggio, piccoli scarti si accumulano.</p>
+
+<h2 id="confronto">Due risultati sono d'accordo?</h2>
+
+<p>Tu trovi per la stessa lunghezza $(35{,}2\pm 0{,}3)\ \text{cm}$, un compagno $(35{,}6\pm 0{,}2)\ \text{cm}$. I due valori centrali sono diversi: uno di voi ha sbagliato? Non è detto. Bisogna guardare gli intervalli. Il tuo va da $34{,}9$ a $35{,}5$, il suo da $35{,}4$ a $35{,}8$.</p>
+
+<p>I due tratti hanno una parte in comune, fra $35{,}4$ e $35{,}5$: le misure si dicono <strong>compatibili</strong>. Se il compagno avesse scritto $(36{,}0\pm 0{,}2)\ \text{cm}$, il suo intervallo sarebbe partito da $35{,}8$, senza toccare il tuo. In quel caso conviene cercare la causa: uno strumento diverso, un punto di partenza sbagliato, oppure due oggetti che non sono davvero uguali.</p>
+
+<p>Questo è il motivo pratico per cui l'incertezza va scritta. Con i soli numeri $35{,}2$ e $35{,}6$ non avresti modo di decidere se la differenza conta.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Misuri cinque volte la larghezza di un banco, in centimetri: $70{,}2$, $70{,}5$, $70{,}1$, $70{,}4$, $70{,}3$. Scrivi il risultato e di' quanto è precisa la misura.</p>
+
+<ol class="passi">
+  <li><strong>Media.</strong> $$\overline{x}=\dfrac{70{,}2+70{,}5+70{,}1+70{,}4+70{,}3}{5}=\dfrac{351{,}5}{5}=70{,}3$$</li>
+  <li><strong>Estremi.</strong> La più grande è $70{,}5$, la più piccola $70{,}1$.</li>
+  <li><strong>Semidispersione.</strong> $(70{,}5-70{,}1):2=0{,}2$.</li>
+  <li><strong>Confronto con lo strumento.</strong> La sensibilità è $0{,}1\ \text{cm}$: l'incertezza è più grande, quindi resta $0{,}2$.</li>
+  <li><strong>Risultato.</strong> $L=(70{,}3\pm 0{,}2)\ \text{cm}$.</li>
+  <li><strong>Precisione.</strong> $0{,}2:70{,}3\approx 0{,}003$, cioè circa lo $0{,}3\%$.</li>
+</ol>
+
+<p>Nota che media e incertezza hanno lo stesso numero di decimali. Se non fosse così, uno dei due numeri direbbe più di quanto sappiamo.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Mettiti alla prova. Prima di fare i conti, prova a dire se l'incertezza che troverai sarà grande o piccola rispetto al valore.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="ic-semi">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Tre misure di un tempo: $12{,}4$ s, $11{,}8$ s, $12{,}0$ s. Quanto vale la semidispersione?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Servono soltanto la misura più grande e la più piccola.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>La più grande è $12{,}4$ s, la più piccola $11{,}8$ s.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$(12{,}4-11{,}8):2=0{,}3$, quindi $0{,}3$ s.</p></div></details>
+</div>
+
+<div class="prova" data-es="ic-relativa">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Una lunghezza vale $(50\pm 1)$ cm. Qual è l'incertezza percentuale?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Prima l'incertezza relativa: incertezza diviso valore.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Calcola $1:50$ e poi moltiplica per $100$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$1:50\cdot 100=2$, quindi l'incertezza è del $2$%.</p></div></details>
+</div>
+
+<div class="prova" data-es="ic-cifre">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Quante cifre significative ha la misura $0{,}0036$?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Gli zeri all'inizio servono solo a mettere la virgola al posto giusto.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Comincia a contare dalla prima cifra diversa da zero e arriva fino in fondo.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Le cifre significative sono $2$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque abitudini che compaiono spesso nelle relazioni di laboratorio.</p>
+
+<div class="errore">
+  <h3>1. Copiare tutte le cifre della calcolatrice</h3>
+  <p>Si scrive una media di $0{,}4333333\ \text{s}$ partendo da misure al centesimo. Ha senso fermarsi a $0{,}43\ \text{s}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> confronta i decimali del risultato con quelli dei dati.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Dare all'incertezza troppe cifre</h3>
+  <p>Si scrive $\pm 0{,}0731$. Un'incertezza così «precisa» non ha senso: basta $0{,}07$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> nell'incertezza deve restare una sola cifra diversa da zero.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Dimenticare di dividere per due</h3>
+  <p>Come incertezza si dà la differenza fra massimo e minimo. La semidispersione ne è la metà.</p>
+  <p class="come"><strong>Come accorgertene:</strong> valore più incertezza dovrebbe arrivare circa alla misura massima, non molto oltre.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Togliere uno zero che conta</h3>
+  <p>$2{,}50\ \text{m}$ viene riscritto $2{,}5\ \text{m}$. Si perde l'informazione sui centimetri.</p>
+  <p class="come"><strong>Come accorgertene:</strong> chiediti se quello zero è stato misurato.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Confondere precisione e valore piccolo</h3>
+  <p>Si pensa che un'incertezza di $1\ \text{mm}$ sia sempre ottima. Su uno spessore di $2\ \text{mm}$ è il $50\%$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> calcola l'incertezza relativa prima di giudicare.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Hai un righello al millimetro e vuoi lo spessore di un foglio di quaderno. Come puoi ottenere un valore con un'incertezza molto più piccola di un millimetro?</strong></p>
+
+<p>Misurare un foglio solo non serve: che cos'altro potresti misurare?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Prendi tanti fogli uguali insieme, per esempio cento.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Misuri la pila e dividi per il numero di fogli. Se cento fogli misurano $(10\pm 1)\ \text{mm}$, un foglio misura $(0{,}10\pm 0{,}01)\ \text{mm}$: anche l'incertezza si divide per cento.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Una misura è un valore con la sua incertezza e la sua unità.</li>
+  <li>Una sola misura: l'incertezza è la sensibilità dello strumento.</li>
+  <li>Più misure: media e semidispersione.</li>
+  <li>Incertezza relativa: $\Delta x:\overline{x}$, utile per confrontare.</li>
+  <li>L'incertezza ha una cifra; il valore si ferma alla stessa posizione.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Disegna una retta, segna le tue misure e guarda dove si addensano: la media sta in mezzo, l'incertezza è circa metà dello spazio che occupano. Per capire se hai capito, prova a spiegare a un compagno la differenza fra $4\ \text{kg}$ e $4{,}00\ \text{kg}$.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Prima di questa lezione: <a href="../grandezze-fisiche-unita-sistema-internazionale/">grandezze e unità</a>. Altri articoli nel <a href="../">blog di ORBIT</a>, e per sapere come lavoro c'è la pagina <a href="../../index.html#chi-sono">chi sono</a>.</p>
+</div>

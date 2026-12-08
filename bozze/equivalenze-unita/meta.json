@@ -1,0 +1,16 @@
+{
+  "slug": "equivalenze-unita-misura",
+  "title": "Equivalenze tra unità di misura: come si fanno | ORBIT",
+  "h1_plain": "Equivalenze tra unità di misura: un metodo che funziona sempre",
+  "h1_html": "<span class=\"gradient-text\">Equivalenze tra unità di misura</span>: un metodo che funziona sempre",
+  "description": "Equivalenze tra unità di misura: lunghezze, superfici, volumi, tempi e velocità con un solo metodo, errori ed esercizi.",
+  "data": "2026-12-08",
+  "keyword": "equivalenze tra unità di misura",
+  "keyword_secondarie": ["come fare le equivalenze", "equivalenze di superficie e volume", "da km/h a m/s", "fattore di conversione", "esercizi equivalenze"],
+  "tag": ["fisica", "misure", "1ª superiore"],
+  "cluster": "misure-e-grandezze",
+  "og_image": "/assets/img/blog/equivalenze-unita-misura-og.png",
+  "og_alt": "Una scala di unità di lunghezza dal metro al millimetro",
+  "cta_testo": "Scrivimi su WhatsApp: portami l'equivalenza che continua a venirti sbagliata e la guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["misure.js", "esercizi.js"]
+}

@@ -25,6 +25,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Potenze con esponente negativo | `potenze-esponente-negativo` | Bozza pronta, controlli superati (capitolo frazioni) |
 | Grandezze fisiche e unità del Sistema Internazionale | `grandezze-fisiche-unita-sistema-internazionale` | Bozza pronta, controlli superati (fisica, misure pezzo 1) |
 | Notazione scientifica e ordine di grandezza | `notazione-scientifica-ordine-grandezza` | Bozza pronta, controlli superati (fisica, misure pezzo 1) |
+| Incertezza di una misura e cifre significative | `incertezza-misura-cifre-significative` | Bozza pronta, controlli superati (fisica, misure pezzo 2) |
+| Equivalenze tra unità di misura | `equivalenze-unita-misura` | Bozza pronta, controlli superati (fisica, misure pezzo 2) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

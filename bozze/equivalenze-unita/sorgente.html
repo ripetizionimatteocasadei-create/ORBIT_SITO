@@ -1,0 +1,226 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Fare le equivalenze tra unità di misura significa riscrivere la stessa grandezza cambiando unità. Il metodo che non tradisce è uno solo:</p>
+  <ol>
+    <li>Scrivi quanto vale <strong>una</strong> unità di partenza nell'unità di arrivo, per esempio $1\ \text{km}=1000\ \text{m}$.</li>
+    <li>Sostituisci l'unità con quel valore dentro la misura.</li>
+    <li>Controlla: unità più piccola, numero più grande, e viceversa.</li>
+  </ol>
+</div>
+
+<p class="skip">Il metodo lo conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Moltiplico o divido?</h2>
+
+<p>Devi trasformare $3{,}5\ \text{m}$ in centimetri. Senza ricordare nessuna regola: ti aspetti un numero più grande o più piccolo di $3{,}5$? Che cosa te lo fa dire?</p>
+
+<h2 id="bridging">La risposta è nell'immagine</h2>
+
+<p>Un centimetro è molto più corto di un metro, quindi per coprire la stessa lunghezza ne servono di più. Il numero deve crescere: $3{,}5\ \text{m}=350\ \text{cm}$. Questa sola osservazione evita la maggior parte degli sbagli, perché ti dice in che verso andare prima di fare i conti.</p>
+
+<h2 id="fattore">Il fattore di conversione</h2>
+
+<p>Il prefisso di un'unità è un fattore, come nella lezione su <a href="../grandezze-fisiche-unita-sistema-internazionale/">grandezze e unità del Sistema Internazionale</a>. Per convertire basta sostituire:</p>
+
+<p>$$3{,}5\ \text{km}=3{,}5\cdot 1000\ \text{m}=3500\ \text{m}$$</p>
+
+<p>Nel verso opposto si scrive quanto vale un metro in chilometri, cioè $0{,}001\ \text{km}$:</p>
+
+<p>$$250\ \text{m}=250\cdot 0{,}001\ \text{km}=0{,}25\ \text{km}$$</p>
+
+<p>La stessa idea vale per le masse: $2{,}4\ \text{kg}=2400\ \text{g}$ e $750\ \text{mg}=0{,}75\ \text{g}$. E per le capacità: $1{,}5\ \text{L}=1500\ \text{mL}$.</p>
+
+<h2 id="scala">La scala delle unità</h2>
+
+<p>Nel sistema decimale le unità di lunghezza stanno su una scala: $\text{km}$, $\text{hm}$, $\text{dam}$, $\text{m}$, $\text{dm}$, $\text{cm}$, $\text{mm}$. Ogni gradino vale un fattore $10$. Scendendo di due gradini si moltiplica per $100$, salendo di due si divide per $100$.</p>
+
+<figure class="math-fig eq-widget" id="um-widget">
+  <div class="glass">
+    <p class="eq-titolo">Un metro, un metro quadrato, un metro cubo</p>
+    <div class="q-ops" data-um="controlli" hidden>
+      <button type="button" data-modo="1" aria-pressed="true">lunghezza</button>
+      <button type="button" data-modo="2" aria-pressed="false">superficie</button>
+      <button type="button" data-modo="3" aria-pressed="false">volume</button>
+    </div>
+    <div class="pw-fig" data-um="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-um="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-um="controlli" hidden>
+      <div><label for="um-u">unità di arrivo <b data-val="u">cm</b></label><input type="range" id="um-u" min="0" max="6" step="1" value="5"></div>
+    </div>
+  </div>
+  <figcaption>Quanti centimetri ci sono in un metro. Con JavaScript attivo puoi cambiare unità e passare a superfici e volumi.</figcaption>
+</figure>
+
+<p>Tieni fermo il centimetro e passa da lunghezza a superficie e poi a volume. Come cambiano gli zeri? Riesci a spiegare da dove vengono?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua spiegazione</summary>
+  <div class="aiuto-corpo"><p>Si va da $10^{2}$ a $10^{4}$ a $10^{6}$: il fattore delle lunghezze è usato una volta per ogni dimensione.</p></div>
+</details>
+
+<h2 id="superfici">Superfici: il gradino vale cento</h2>
+
+<p>Un quadrato di lato $1\ \text{m}$ ha lato $10\ \text{dm}$, quindi contiene $10\cdot 10$ quadratini da un decimetro:</p>
+
+<p>$$1\ \text{m}^2=100\ \text{dm}^2=10\,000\ \text{cm}^2$$</p>
+
+<p>Per esempio $2{,}3\ \text{m}^2=23\,000\ \text{cm}^2$ e $4500\ \text{cm}^2=0{,}45\ \text{m}^2$. Per i terreni si usa anche l'ettaro: è un quadrato di lato $100\ \text{m}$, cioè $10\,000\ \text{m}^2$.</p>
+
+<h2 id="volumi">Volumi: il gradino vale mille</h2>
+
+<p>Con tre dimensioni il fattore si usa tre volte. Un cubo di spigolo $1\ \text{m}$ contiene $10\cdot 10\cdot 10$ cubetti da un decimetro:</p>
+
+<p>$$1\ \text{m}^3=1000\ \text{dm}^3=1\,000\,000\ \text{cm}^3$$</p>
+
+<p>Le capacità si agganciano qui: $1\ \text{L}=1\ \text{dm}^3$ e $1\ \text{mL}=1\ \text{cm}^3$. Una lattina da $330\ \text{mL}$ occupa quindi $330\ \text{cm}^3$, e $2{,}5\ \text{m}^3$ di acqua sono $2500\ \text{L}$.</p>
+
+<h2 id="tempo">Tempi: qui non si va di dieci in dieci</h2>
+
+<p>Un'ora è fatta di $60$ minuti, un minuto di $60$ secondi. Il metodo non cambia, cambia soltanto il fattore:</p>
+
+<p>$$2{,}25\ \text{h}=2{,}25\cdot 60\ \text{min}=135\ \text{min}$$</p>
+
+<p>Nel verso opposto, $90\ \text{s}=1{,}5\ \text{min}$. Quando devi tornare a ore e minuti, separa la parte intera: $135\ \text{min}$ sono $2$ ore e ne avanzano $15$.</p>
+
+<h2 id="composte">Unità composte: velocità e densità</h2>
+
+<p>Se l'unità è un quoziente, si sostituiscono tutte e due, una sopra e una sotto. Per una velocità:</p>
+
+<p>$$72\ \dfrac{\text{km}}{\text{h}}=72\cdot\dfrac{1000\ \text{m}}{3600\ \text{s}}=20\ \dfrac{\text{m}}{\text{s}}$$</p>
+
+<p>Da qui nasce la scorciatoia: da $\text{km/h}$ a $\text{m/s}$ si divide per $3{,}6$; nel verso opposto si moltiplica. Se la dimentichi, la ricostruisci in due righe. Sul significato della velocità c'è la lezione su <a href="../velocita-media-velocita-istantanea/">velocità media e istantanea</a>.</p>
+
+<p>Per la densità funziona allo stesso modo, con un volume al denominatore:</p>
+
+<p>$$1\ \dfrac{\text{g}}{\text{cm}^3}=\dfrac{0{,}001\ \text{kg}}{0{,}000001\ \text{m}^3}=1000\ \dfrac{\text{kg}}{\text{m}^3}$$</p>
+
+<p>Perciò un materiale con densità $2{,}7\ \text{g/cm}^3$, come l'alluminio, ha densità $2700\ \text{kg/m}^3$.</p>
+
+<h2 id="potenze">Con numeri scomodi: le potenze di dieci</h2>
+
+<p>Quando gli zeri diventano tanti conviene usare la <a href="../notazione-scientifica-ordine-grandezza/">notazione scientifica</a>. Per portare $4\ \text{mm}^3$ in metri cubi: un millimetro è $10^{-3}\ \text{m}$, e per un volume il fattore va elevato alla terza.</p>
+
+<p>$$4\ \text{mm}^3=4\cdot(10^{-3}\ \text{m})^3=4\cdot 10^{-9}\ \text{m}^3$$</p>
+
+<h2 id="confrontare">Confrontare e sommare misure diverse</h2>
+
+<p>Quale tragitto è più lungo, $0{,}8\ \text{km}$ o $750\ \text{m}$? Così come sono scritti, i numeri ingannano: $750$ sembra molto più grande di $0{,}8$. Prima si sceglie un'unità comune, poi si confronta. In metri il primo tragitto è $800\ \text{m}$, quindi è il più lungo, di $50\ \text{m}$.</p>
+
+<p>Per le somme il procedimento è identico. Una ricetta chiede $0{,}25\ \text{L}$ di latte e $150\ \text{mL}$ di acqua: in millilitri sono $250+150=400\ \text{mL}$, cioè $0{,}4\ \text{L}$ di liquido.</p>
+
+<p>Quale unità conviene scegliere? Quella che rende i numeri comodi da leggere. Per la lunghezza di un'aula vanno bene i metri, per lo spessore di un vetro i millimetri, per la distanza fra due città i chilometri. Se un problema chiede il risultato in un'unità precisa, converti i dati all'inizio verso unità compatibili con quella richiesta, così alla fine non resta nulla da aggiustare.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Una piscina è lunga $25\ \text{m}$, larga $12{,}5\ \text{m}$ e profonda $160\ \text{cm}$. Una pompa versa $500$ litri al minuto. In quante ore si riempie?</p>
+
+<ol class="passi">
+  <li><strong>Stessa unità.</strong> La profondità è $160\ \text{cm}=1{,}6\ \text{m}$.</li>
+  <li><strong>Volume.</strong> $$V=25\cdot 12{,}5\cdot 1{,}6=500\ \text{m}^3$$</li>
+  <li><strong>In litri.</strong> Un metro cubo sono mille litri: $500\ \text{m}^3=500\,000\ \text{L}$.</li>
+  <li><strong>Tempo.</strong> $500\,000:500=1000\ \text{min}$.</li>
+  <li><strong>In ore.</strong> $1000:60$ dà $16$ ore con il resto di $40$ minuti.</li>
+  <li><strong>Controllo.</strong> Mezzo metro cubo al minuto per mezzo migliaio di metri cubi: circa mille minuti, tutto torna.</li>
+</ol>
+
+<p>Le conversioni sono tre, ciascuna fatta quando serviva. Convertire tutto subito in centimetri avrebbe prodotto numeri enormi e più occasioni di sbagliare uno zero.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Mettiti alla prova. Di' prima se il numero deve aumentare o diminuire, poi calcola.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="um-lunghezza">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Quanto vale $3{,}5$ km in m?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>L'unità di arrivo è più piccola o più grande? Il numero si muove al contrario.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$1$ km vale $10^{3}$ m.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$3{,}5\cdot 10^{3}=3500$, quindi $3500$ m.</p></div></details>
+</div>
+
+<div class="prova" data-es="um-area">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Quanto vale $2{,}4$ m² in cm²?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Con le superfici il fattore delle lunghezze va elevato alla seconda.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$1$ m² vale $10^{4}$ cm².</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$2{,}4\cdot 10^{4}=24000$, quindi $24000$ cm².</p></div></details>
+</div>
+
+<div class="prova" data-es="um-velocita">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Converti $90$ km/h in m/s.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Un'ora ha $3600$ secondi e un chilometro $1000$ metri.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Si divide per $3{,}6$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$90:3{,}6=25$, quindi $25$ m/s.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque scivoloni classici nelle conversioni, con il modo di fermarli in tempo.</p>
+
+<div class="errore">
+  <h3>1. Andare nel verso sbagliato</h3>
+  <p>Si scrive $3\ \text{m}=0{,}03\ \text{cm}$. Il valore giusto è $300\ \text{cm}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> i centimetri sono più piccoli dei metri, quindi ne servono di più.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Usare dieci per le superfici</h3>
+  <p>Si scrive $5\ \text{m}^2=50\ \text{dm}^2$. Sono $500\ \text{dm}^2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> guarda l'esponente dell'unità: due significa due zeri per gradino.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Contare cento minuti in un'ora</h3>
+  <p>$1{,}5\ \text{h}$ diventa $150\ \text{min}$. Sono $90\ \text{min}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> un'ora e mezza è meno di due ore, cioè meno di $120$ minuti.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Moltiplicare per 3,6 quando si deve dividere</h3>
+  <p>$36\ \text{km/h}$ diventa $129{,}6\ \text{m/s}$. Il risultato giusto è $10\ \text{m/s}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il numero in metri al secondo è sempre più piccolo di quello in chilometri orari.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Convertire solo il numeratore</h3>
+  <p>In $\text{g/cm}^3$ si trasformano i grammi in chilogrammi e si lascia il volume com'è.</p>
+  <p class="come"><strong>Come accorgertene:</strong> scrivi la frazione per intero e controlla che entrambe le unità siano cambiate.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Su un tetto piano di $80\ \text{m}^2$ cadono $15\ \text{mm}$ di pioggia. Quanti litri d'acqua ha ricevuto il tetto?</strong></p>
+
+<p>I millimetri di pioggia sono un'altezza: che solido forma l'acqua sul tetto?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>È uno strato: area di base per altezza, con la stessa unità di lunghezza.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>$15\ \text{mm}=0{,}015\ \text{m}$, quindi $V=80\cdot 0{,}015=1{,}2\ \text{m}^3$, cioè $1200\ \text{L}$. Un millimetro di pioggia porta un litro su ogni metro quadrato.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Sostituisci l'unità di partenza con il suo valore in quella di arrivo.</li>
+  <li>Unità più piccola, numero più grande.</li>
+  <li>Lunghezze: $10$ a gradino. Superfici: $100$. Volumi: $1000$.</li>
+  <li>Tempi: fattore $60$, non $100$.</li>
+  <li>Da $\text{km/h}$ a $\text{m/s}$ si divide per $3{,}6$.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Parti da una sola unità: scrivi quanto vale $1$ e disegna, se serve, il quadrato o il cubo. Poi moltiplica per il numero che avevi. Per capire se hai capito, prova a spiegare a un compagno perché in un metro cubo ci sono mille litri.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>, e per sapere come lavoro c'è la pagina <a href="../../index.html#chi-sono">chi sono</a>.</p>
+</div>

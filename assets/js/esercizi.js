@@ -707,7 +707,70 @@
       ans: { tipo: "ordine", c: c, n: n, o: o } };
   }
 
+  function genIcSemi(r) {
+    var m = ri(r, 80, 300), d = 2 * ri(r, 1, 6), mezzo = m + ri(r, 1, d - 1), t = [m + d, m, mezzo], e = d / 2;
+    if (r() < 0.5) { t = [mezzo, m + d, m]; }
+    return { testo: "Tre misure di un tempo: $" + t.map(function (x) { return dec(x, -1); }).join("$ s, $") + "$ s. Quanto vale la semidispersione?",
+      i1: "Servono soltanto la misura più grande e la più piccola.",
+      i2: "La più grande è $" + dec(m + d, -1) + "$ s, la più piccola $" + dec(m, -1) + "$ s.",
+      sol: "<p>$(" + dec(m + d, -1) + "-" + dec(m, -1) + "):2=" + dec(e, -1) + "$, quindi $" + dec(e, -1) + "$ s.</p>",
+      ans: { tipo: "mis", v: q10(e, -1), semi: t } };
+  }
+  function genIcRelativa(r) {
+    var L = pick(r, [50, 100, 200]), p = pick(r, [1, 2, 4, 5]), e = dec(L * p, -2);
+    return { testo: "Una lunghezza vale $(" + L + "\\pm " + e + ")$ cm. Qual è l'incertezza percentuale?",
+      i1: "Prima l'incertezza relativa: incertezza diviso valore.",
+      i2: "Calcola $" + e + ":" + L + "$ e poi moltiplica per $100$.",
+      sol: "<p>$" + e + ":" + L + "\\cdot 100=" + p + "$, quindi l'incertezza è del $" + p + "$%.</p>",
+      ans: { tipo: "mis", v: [p, 1], rel: [L * p, L * 100] } };
+  }
+  function genIcCifre(r) {
+    var c = mant(r), forma = ri(r, 0, 2), s;
+    if (forma === 0) { s = dec(c, -ri(r, 3, 5)); }                       // zeri iniziali
+    else if (forma === 1) { s = ri(r, 2, 9) + "{,}" + ri(r, 1, 9) + "0"; } // zero finale dopo la virgola
+    else { s = ri(r, 1, 9) + "0" + ri(r, 1, 9) + "{,}" + ri(r, 1, 9); }   // zero in mezzo
+    var n = s.replace("{,}", "").replace(/^0+/, "").length;
+    return { testo: "Quante cifre significative ha la misura $" + s + "$?",
+      i1: "Gli zeri all'inizio servono solo a mettere la virgola al posto giusto.",
+      i2: "Comincia a contare dalla prima cifra diversa da zero e arriva fino in fondo.",
+      sol: "<p>Le cifre significative sono $" + n + "$.</p>",
+      ans: { tipo: "cifre", s: s, n: n } };
+  }
+  var LUN = { km: 3, m: 0, dm: -1, cm: -2, mm: -3 };
+  function genUmLunghezza(r) {
+    var a, b; do { a = pick(r, Object.keys(LUN)); b = pick(r, Object.keys(LUN)); } while (a === b);
+    var c = mant(r), k = LUN[a] - LUN[b], x = dec(c, -1), y = dec(c, k - 1);
+    return { testo: "Quanto vale $" + x + "$ " + a + " in " + b + "?",
+      i1: "L'unità di arrivo è più piccola o più grande? Il numero si muove al contrario.",
+      i2: "$1$ " + a + " vale $10^{" + k + "}$ " + b + ".",
+      sol: "<p>$" + x + "\\cdot 10^{" + k + "}=" + y + "$, quindi $" + y + "$ " + b + ".</p>",
+      ans: { tipo: "mis", v: q10(c, k - 1), da: a, in_: b, c: c } };
+  }
+  function genUmArea(r) {
+    var p = pick(r, [2, 3]), a, b; do { a = pick(r, ["m", "dm", "cm"]); b = pick(r, ["m", "dm", "cm"]); } while (a === b);
+    var c = mant(r), k = (LUN[a] - LUN[b]) * p, x = dec(c, -1), y = dec(c, k - 1), s = p === 2 ? "²" : "³";
+    return { testo: "Quanto vale $" + x + "$ " + a + s + " in " + b + s + "?",
+      i1: "Con " + (p === 2 ? "le superfici" : "i volumi") + " il fattore delle lunghezze va elevato alla " + (p === 2 ? "seconda" : "terza") + ".",
+      i2: "$1$ " + a + s + " vale $10^{" + k + "}$ " + b + s + ".",
+      sol: "<p>$" + x + "\\cdot 10^{" + k + "}=" + y + "$, quindi $" + y + "$ " + b + s + ".</p>",
+      ans: { tipo: "mis", v: q10(c, k - 1), da: a, in_: b, c: c, p: p } };
+  }
+  function genUmVelocita(r) {
+    var n = ri(r, 2, 30), kmh = 18 * n, ms = 5 * n, avanti = r() < 0.5;
+    return avanti
+      ? { testo: "Converti $" + kmh + "$ km/h in m/s.", i1: "Un'ora ha $3600$ secondi e un chilometro $1000$ metri.",
+          i2: "Si divide per $3{,}6$.", sol: "<p>$" + kmh + ":3{,}6=" + ms + "$, quindi $" + ms + "$ m/s.</p>", ans: { tipo: "mis", v: [ms, 1], vel: [kmh, ms] } }
+      : { testo: "Converti $" + ms + "$ m/s in km/h.", i1: "In un'ora si fanno $3600$ volte i metri di un secondo.",
+          i2: "Si moltiplica per $3{,}6$.", sol: "<p>$" + ms + "\\cdot 3{,}6=" + kmh + "$, quindi $" + kmh + "$ km/h.</p>", ans: { tipo: "mis", v: [kmh, 1], vel: [kmh, ms] } };
+  }
+
   var GEN = {
+    "ic-semi": genIcSemi,
+    "ic-relativa": genIcRelativa,
+    "ic-cifre": genIcCifre,
+    "um-lunghezza": genUmLunghezza,
+    "um-area": genUmArea,
+    "um-velocita": genUmVelocita,
     "si-prefisso": genSiPrefisso,
     "si-area": genSiArea,
     "si-somma": genSiSomma,

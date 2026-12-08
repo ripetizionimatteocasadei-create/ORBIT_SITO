@@ -333,8 +333,8 @@
 ### Misure e grandezze | G, S
 - ~ Grandezze fisiche e unità del Sistema Internazionale
 - ~ Notazione scientifica e ordine di grandezza
-- Incertezza di una misura e cifre significative
-- Equivalenze tra unità di misura
+- ~ Incertezza di una misura e cifre significative
+- ~ Equivalenze tra unità di misura
 - Densità
 
 ### I vettori | S

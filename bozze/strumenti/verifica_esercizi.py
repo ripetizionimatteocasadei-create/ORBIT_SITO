@@ -191,6 +191,17 @@ def verifica(id, g):
             assert v == sp.Rational(c_.replace("{,}", ".")) * sp.Integer(10) ** k_
         if id == "ns-scrivi":
             assert v == sp.Rational(re.search(r"\$(.+?)\$", g["testo"])[1].replace("{,}", "."))
+        if "semi" in a:
+            assert v == sp.Rational(max(a["semi"]) - min(a["semi"]), 20)
+        if "rel" in a:
+            assert v == sp.Rational(a["rel"][0], a["rel"][1]) * 100
+        if "da" in a:
+            L_ = {"km": 3, "m": 0, "dm": -1, "cm": -2, "mm": -3}
+            assert v == sp.Rational(a["c"], 10) * sp.Integer(10) ** ((L_[a["da"]] - L_[a["in_"]]) * a.get("p", 1))
+        if "vel" in a:
+            assert sp.Rational(a["vel"][0] * 1000, 3600) == a["vel"][1]
+    elif t == "cifre":
+        assert a["n"] == len(a["s"].replace("{,}", "").lstrip("0")) and f"${a['n']}$" in g["sol"] and f"${a['s']}$" in g["testo"]
     elif t == "ordine":
         assert a["o"] == a["n"] + (1 if a["c"] >= 50 else 0) and f"$10^{{{a['o']}}}$" in g["sol"]
     else:

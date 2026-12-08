@@ -1,0 +1,16 @@
+{
+  "slug": "incertezza-misura-cifre-significative",
+  "title": "Incertezza di una misura e cifre significative | ORBIT",
+  "h1_plain": "Incertezza di una misura e cifre significative: quanto ti puoi fidare di un numero",
+  "h1_html": "<span class=\"gradient-text\">Incertezza di una misura e cifre significative</span>: quanto ti puoi fidare di un numero",
+  "description": "Incertezza di una misura e cifre significative: media, semidispersione, errore relativo, arrotondamenti ed esercizi svolti.",
+  "data": "2026-12-08",
+  "keyword": "incertezza di una misura e cifre significative",
+  "keyword_secondarie": ["semidispersione", "incertezza relativa e percentuale", "cifre significative regole", "come arrotondare una misura", "esercizi incertezza"],
+  "tag": ["fisica", "misure", "1ª superiore"],
+  "cluster": "misure-e-grandezze",
+  "og_image": "/assets/img/blog/incertezza-misura-cifre-significative-og.png",
+  "og_alt": "Un valore centrale con la sua barra di incertezza",
+  "cta_testo": "Scrivimi su WhatsApp: portami la relazione di laboratorio che non ti torna e la guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["misure.js", "esercizi.js"]
+}

@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -78,6 +78,17 @@ elif motivo == "scala10":
     # potenze di dieci sempre più grandi
     corpo = "".join(f'<rect x="-5" y="{y}" width="{w}" height="1.3" rx=".25" fill="{c}"/><text x="{-5 + w + .3}" y="{y + 1}" font-size=".9" fill="#fff">{t}</text>'
                     for y, w, t, c in ((-7, 1, "10⁻³", "#22D3EE"), (-5, 2.5, "10⁰", "#7C6CF9"), (-3, 5, "10³", "#F2811D"), (-1, 8, "10⁶", "#F9A752")))
+    vb = "-6 -10 12 20"
+elif motivo == "incertezza":
+    # un intervallo: valore centrale e barra di incertezza
+    corpo = ('<path d="M-5 -3H5" stroke="rgba(255,255,255,.5)" stroke-width=".1"/><path d="M-2.5 -3H2.5" stroke="#22D3EE" stroke-width=".35"/>'
+             '<path d="M-2.5 -4.2V-1.8M2.5 -4.2V-1.8" stroke="#22D3EE" stroke-width=".2"/><circle cx="0" cy="-3" r=".55" fill="#F2811D"/>'
+             '<text x="0" y="-5.6" font-size="1.5" text-anchor="middle" fill="#fff">2,05 ± 0,03</text>')
+    vb = "-6 -10 12 20"
+elif motivo == "scalini":
+    # scala delle equivalenze
+    corpo = "".join(f'<rect x="{-5 + i * 2}" y="{-6 + i * 1.5}" width="2" height="1.5" fill="rgba(242,129,29,.25)" stroke="#F2811D" stroke-width=".08"/><text x="{-4 + i * 2}" y="{-4.9 + i * 1.5}" font-size=".8" text-anchor="middle" fill="#fff">{t}</text>'
+                    for i, t in enumerate(("m", "dm", "cm", "mm")))
     vb = "-6 -10 12 20"
 elif motivo == "frazioni":
     # tre barre divise in 2, 3 e 6 parti

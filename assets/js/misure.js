@@ -60,7 +60,44 @@
     return "Partendo da " + r.mantissa + " la virgola si sposta di " + q + (q === 1 ? " posto" : " posti") + " verso " + (r.n > 0 ? "destra: il numero è grande." : "sinistra: il numero è piccolo.");
   }
 
-  var API = { decimale: decimale, prefisso: prefisso, siFigura: siFigura, siLettura: siLettura, notazione: notazione, nsFigura: nsFigura, nsLettura: nsLettura };
+  // ---------------------------------------------------------------- incertezza: tre tempi in centesimi di secondo (interi)
+  // strumento con sensibilità di 1 centesimo: l'incertezza non può essere più piccola
+  function incertezza(a, b, c) {
+    var max = Math.max(a, b, c), min = Math.min(a, b, c), somma = a + b + c, semi = (max - min) / 2, e = Math.max(semi, 1);
+    var passo = e < 9.5 ? 1 : 10, E = Math.floor(e / passo + 0.5) * passo, V = Math.floor((2 * somma + 3 * passo) / (6 * passo)) * passo;
+    return { t: [a, b, c], max: max, min: min, somma: somma, semi: semi, errore: E, valore: V, cifre: passo === 1 ? 2 : 1 };
+  }
+  function sec(n, cifre) { return (n / 100).toFixed(cifre).replace(".", ","); }
+  function inFigura(r, modo) {
+    if (modo === "risultato") {
+      return "<div><p class=\"fz-grande\">t = (" + sec(r.valore, r.cifre) + " ± " + sec(r.errore, r.cifre) + ") s</p></div>";
+    }
+    var media = (r.somma / 300).toFixed(3).replace(".", ",");
+    return "<div><p class=\"fz-grande\">" + r.t.map(function (x) { return sec(x, 2); }).join(" · ") + " s</p><p class=\"fz-grande\">media ≈ " + media + " s</p></div>";
+  }
+  function inLettura(r, modo) {
+    var s = (r.semi / 100).toFixed(3).replace(".", ",");
+    if (modo === "risultato") {
+      return "Semidispersione " + s + " s" + (r.semi < 1 ? ", più piccola della sensibilità: si tiene 0,01 s" : "") + ". La media si arrotonda alla stessa posizione dell’incertezza.";
+    }
+    return "La misura più grande è " + sec(r.max, 2) + " s, la più piccola " + sec(r.min, 2) + " s: la semidispersione è " + s + " s.";
+  }
+
+  // ---------------------------------------------------------------- equivalenze: 1 m, 1 m² o 1 m³ nelle altre unità
+  var SCALINI = ["km", "hm", "dam", "m", "dm", "cm", "mm"];
+  var APICE = { 1: "", 2: "²", 3: "³" };
+  function equivalenza(i, p) { var k = (i - 3) * p; return { i: i, p: p, unita: SCALINI[i] + APICE[p], k: k, valore: decimale(1, k) }; }
+  function umFigura(r) {
+    return "<ol class=\"fz-scala\">" + SCALINI.map(function (u, j) {
+      return "<li" + (j === r.i ? " class=\"qui\"" : "") + "><span>" + u + APICE[r.p] + "</span><b>10" + esp((j - 3) * r.p) + "</b></li>";
+    }).join("") + "</ol>";
+  }
+  function umLettura(r) {
+    return "1 m" + APICE[r.p] + " = " + r.valore + " " + r.unita + ". Ogni gradino vale un fattore " + Math.pow(10, r.p) + ".";
+  }
+
+  var API = { incertezza: incertezza, inFigura: inFigura, inLettura: inLettura, equivalenza: equivalenza, umFigura: umFigura, umLettura: umLettura,
+     decimale: decimale, prefisso: prefisso, siFigura: siFigura, siLettura: siLettura, notazione: notazione, nsFigura: nsFigura, nsLettura: nsLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -97,6 +134,11 @@
       function (v, u) { var r = prefisso(v[0], u); return [siFigura(r), siLettura(r)]; });
     widget("ns-widget", "ns", [["c", function (c) { return decimale(c, -1); }], ["n", function (n) { return n < 0 ? M + (-n) : String(n); }]], "scrittura",
       function (v, m) { var r = notazione(v[0], v[1]); return [nsFigura(r, m), nsLettura(r, m)]; });
+    var secondi = function (x) { return sec(x, 2); };
+    widget("in-widget", "in", [["a", secondi], ["b", secondi], ["c", secondi]], "dati",
+      function (v, m) { var r = incertezza(v[0], v[1], v[2]); return [inFigura(r, m), inLettura(r, m)]; });
+    widget("um-widget", "um", [["u", function (i) { return SCALINI[i]; }]], "1",
+      function (v, m) { var r = equivalenza(v[0], +m); return [umFigura(r), umLettura(r)]; });
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();
