@@ -71,6 +71,27 @@ for r, t in o3["pi"]:
     atteso = max(0.0, float(par) - (0.5 * float(perp) if r["modo"] == "ruvido" else 0))
     err += abs(r["serve"] - atteso) > 1e-9
 o.update(o3)
+js4 = f"""
+const M = require({json.dumps(str(JS))}); const o = {{ mo: [], cp: [] }};
+for (let F = 0; F <= 50; F++) for (let d = 0; d <= 100; d += 5) {{ for (const s of ['perp', 'obliqua', 'parallela']) {{ const r = M.momento(F, d, s); o.mo.push([r, M.moFigura(r)]); }}
+  for (const s of ['antiorario', 'orario']) {{ const r = M.coppia(F, d, s); o.cp.push([r, M.cpFigura(r)]); }} }}
+process.stdout.write(JSON.stringify(o));
+"""
+o4 = json.loads(subprocess.run(["node", "-e", js4], capture_output=True, text=True, check=True, encoding="utf-8").stdout)
+
+
+def due(q):
+    c = int(floor(abs(q) * 100 + R(1, 2)))
+    s = f"{c // 100},{c % 100:02d}".rstrip("0").rstrip(",")
+    return ("−" if q < 0 and c else "") + s
+
+
+for r, t in o4["mo"]:
+    seno = {"perp": R(1), "obliqua": R(1, 2), "parallela": R(0)}[r["modo"]]
+    err += not (f"braccio {due(R(r['cm'], 100) * seno)} m" in t and f"M = {due(R(r['F'] * r['cm'], 100) * seno)} N·m" in t)
+for r, t in o4["cp"]:
+    err += f"M = {due(R(r['F'] * r['cm'], 100) * (-1 if r['verso'] == 'orario' else 1))} N·m" not in t
+o.update(o4)
 print({k: len(v) for k, v in o.items()}, "differenze con sympy =", err)
 print("ESITO:", "tutto corretto" if err == 0 else "ERRORI")
 sys.exit(1 if err else 0)

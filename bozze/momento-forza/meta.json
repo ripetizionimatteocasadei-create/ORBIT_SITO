@@ -1,0 +1,16 @@
+{
+ "slug": "momento-forza",
+ "title": "Momento di una forza: formula, braccio ed esempi",
+ "h1_plain": "Momento di una forza: braccio, formula ed esempi",
+ "h1_html": "<span class=\"gradient-text\">Momento di una forza</span>: braccio, formula ed esempi",
+ "description": "Momento di una forza spiegato con esempi: che cos'è il braccio, la formula M = F·b, il verso di rotazione, l'equilibrio ed esercizi.",
+ "data": "2026-12-08",
+ "keyword": "momento di una forza",
+ "keyword_secondarie": ["braccio di una forza", "formula del momento", "newton per metro", "momento orario e antiorario", "esercizi sul momento"],
+ "tag": ["fisica", "equilibrio del corpo rigido", "1ª superiore"],
+ "cluster": "equilibrio-corpo-rigido",
+ "og_image": "/assets/img/blog/momento-forza-og.png",
+ "og_alt": "Momento di una forza: un'asta con un perno",
+ "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sul momento che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["forze.js", "esercizi.js"]
+}

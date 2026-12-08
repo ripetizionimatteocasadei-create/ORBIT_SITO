@@ -1,0 +1,244 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Le coppie di forze sono due forze di uguale intensità, parallele e opposte, che agiscono su rette diverse e fanno ruotare un corpo.</p>
+  <ol>
+    <li>La risultante è nulla: il corpo non viene trascinato.</li>
+    <li>Il momento vale $M=F\cdot d$, con $d$ distanza tra le due rette d'azione.</li>
+    <li>Il valore non dipende dal punto rispetto a cui si calcola.</li>
+  </ol>
+</div>
+
+<p class="skip">La formula la conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Due mani sul volante</h2>
+
+<p>Per girare il volante una mano spinge in su e l'altra tira in giù, con la stessa forza. Due forze uguali e contrarie: la loro somma è zero. Allora perché il volante si muove? Non dovrebbe essere in equilibrio?</p>
+
+<h2 id="bridging">Somma nulla non basta</h2>
+
+<p>Per un <a href="../equilibrio-punto-materiale/">punto materiale</a> somma delle forze nulla significa equilibrio. Un corpo esteso, però, può ruotare restando dov'è. Le due forze sul volante non lo spostano né in su né in giù, ma lo fanno girare: agiscono su rette diverse e le loro tendenze a far ruotare non si cancellano, si sommano.</p>
+
+<h2 id="definizione">Che cos'è una coppia</h2>
+
+<p>Si chiama <strong>coppia</strong> l'insieme di due forze che hanno:</p>
+
+<ul>
+  <li>la stessa intensità $F$;</li>
+  <li>rette d'azione parallele e distinte;</li>
+  <li>versi opposti.</li>
+</ul>
+
+<p>La distanza $d$ tra le due rette si chiama <strong>braccio della coppia</strong>. Se le due rette coincidessero, le forze si annullerebbero del tutto e non ci sarebbe rotazione.</p>
+
+<h2 id="momento">Il momento della coppia</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Momento di una coppia</span>
+  <p>$M=F\cdot d$</p>
+</div>
+
+<p>Con $15\ \text{N}$ per mano e un volante di diametro $36\ \text{cm}$:</p>
+
+<p>$$M=15\cdot 0{,}36=5{,}4\ \text{N}\cdot\text{m}$$</p>
+
+<p>Si può ritrovare sommando i <a href="../momento-forza/">momenti delle due forze</a> rispetto al centro: ciascuna ha braccio $0{,}18\ \text{m}$ e dà $2{,}7\ \text{N}\cdot\text{m}$, nello stesso verso. In tutto $2{,}7+2{,}7=5{,}4\ \text{N}\cdot\text{m}$.</p>
+
+<p>Come per ogni momento, il segno è positivo in senso antiorario e negativo in senso orario.</p>
+
+<h2 id="punto">Perché il punto non conta</h2>
+
+<p>Scegli un punto qualsiasi tra le due rette, a distanza $x$ dalla prima. La seconda dista $d-x$, e le due forze fanno girare nello stesso verso:</p>
+
+<p>$$M=F\cdot x+F\cdot(d-x)=F\cdot d$$</p>
+
+<p>La $x$ sparisce. Con $x=0{,}1\ \text{m}$ si ha $1{,}5+3{,}9=5{,}4\ \text{N}\cdot\text{m}$. Anche con un punto esterno il risultato resta: se $x=0{,}5\ \text{m}$, oltre la seconda retta, una forza dà $7{,}5\ \text{N}\cdot\text{m}$ e l'altra $2{,}1\ \text{N}\cdot\text{m}$ in verso opposto, e $7{,}5-2{,}1=5{,}4$.</p>
+
+<p>È una proprietà che la singola forza non ha: il momento di una forza sola cambia con il punto, quello di una coppia no.</p>
+
+<figure class="math-fig eq-widget" id="cp-widget">
+  <div class="glass">
+    <p class="eq-titolo">Costruisci una coppia</p>
+    <div class="q-ops" data-cp="controlli" hidden>
+      <button type="button" data-modo="antiorario" aria-pressed="true">antiorario</button>
+      <button type="button" data-modo="orario" aria-pressed="false">orario</button>
+    </div>
+    <div class="pw-fig" data-cp="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-cp="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-cp="controlli" hidden>
+      <div><label for="cp-f">ciascuna forza <b data-val="f">15 N</b></label><input type="range" id="cp-f" min="1" max="50" step="1" value="15"></div>
+      <div><label for="cp-d">distanza tra le rette <b data-val="d">35 cm</b></label><input type="range" id="cp-d" min="5" max="100" step="5" value="35"></div>
+    </div>
+  </div>
+  <figcaption>Due forze di $15\ \text{N}$ distanti $35\ \text{cm}$. Con JavaScript attivo puoi cambiare forza, distanza e verso.</figcaption>
+</figure>
+
+<p>Prima di muovere gli slider, prevedi: se raddoppi la distanza e dimezzi le forze, che cosa succede al momento?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Non cambia: nel prodotto $F\cdot d$ un fattore raddoppia e l'altro si dimezza.</p></div>
+</details>
+
+<h2 id="stesso">Lo stesso momento in tanti modi</h2>
+
+<p>Quattro coppie diverse, tutte con $M=6\ \text{N}\cdot\text{m}$:</p>
+
+<ul>
+  <li>$F=10\ \text{N}$ e $d=60\ \text{cm}$;</li>
+  <li>$F=20\ \text{N}$ e $d=30\ \text{cm}$;</li>
+  <li>$F=30\ \text{N}$ e $d=20\ \text{cm}$;</li>
+  <li>$F=60\ \text{N}$ e $d=10\ \text{cm}$.</li>
+</ul>
+
+<p>Sul corpo rigido producono lo stesso effetto rotatorio. A momento fissato, forza e distanza sono inversamente proporzionali: più il volante è grande, meno forza serve. Per questo i camion senza servosterzo avevano volanti enormi.</p>
+
+<h2 id="esempi">Dove le incontri</h2>
+
+<p>Aprire un rubinetto a due alette è una coppia: con $8\ \text{N}$ per dito a $6\ \text{cm}$ si ottiene $0{,}48\ \text{N}\cdot\text{m}$. Girare il manubrio di una bicicletta con $40\ \text{N}$ per mano, a $50\ \text{cm}$, dà $20\ \text{N}\cdot\text{m}$. Sono coppie anche il gesto di avvitare il tappo di una bottiglia, di usare un cavatappi o una chiave a croce per le ruote. In tutti questi casi usare due forze opposte ha un vantaggio pratico: l'oggetto gira senza essere tirato di lato, e il perno non deve reggere uno sforzo.</p>
+
+<h2 id="equilibrare">Equilibrare una coppia</h2>
+
+<p>Una sola forza non può annullare una coppia: aggiungendola, la risultante non sarebbe più zero e il corpo si sposterebbe. Serve un'altra coppia, di momento uguale e verso contrario. Le forze possono essere diverse da quelle di partenza, purché il prodotto sia lo stesso:</p>
+
+<p>$$F_1\cdot d_1=F_2\cdot d_2$$</p>
+
+<p>Quando il corpo ha un perno, anche la reazione del perno insieme a una forza può formare la coppia che serve. È ciò che accade con una chiave inglese: la tua mano spinge da una parte, il dado reagisce dall'altra.</p>
+
+<h2 id="tabella">Come cresce il momento</h2>
+
+<p>Tieni fisse le forze a $F=15\ \text{N}$ e allarga le mani. Il momento $M$ è direttamente proporzionale a $d$:</p>
+
+<ul>
+  <li>$d=0{,}1\ \text{m}$: $M=1{,}5\ \text{N}\cdot\text{m}$;</li>
+  <li>$d=0{,}2\ \text{m}$: $M=3\ \text{N}\cdot\text{m}$;</li>
+  <li>$d=0{,}4\ \text{m}$: $M=6\ \text{N}\cdot\text{m}$;</li>
+  <li>$d=0{,}8\ \text{m}$: $M=12\ \text{N}\cdot\text{m}$.</li>
+</ul>
+
+<p>Ora tieni fissa la distanza a $d=0{,}4\ \text{m}$ e aumenta le forze:</p>
+
+<ul>
+  <li>$F=5\ \text{N}$: $M=2\ \text{N}\cdot\text{m}$;</li>
+  <li>$F=10\ \text{N}$: $M=4\ \text{N}\cdot\text{m}$;</li>
+  <li>$F=20\ \text{N}$: $M=8\ \text{N}\cdot\text{m}$;</li>
+  <li>$F=40\ \text{N}$: $M=16\ \text{N}\cdot\text{m}$.</li>
+</ul>
+
+<p>Se raddoppi insieme $F$ e $d$, il momento diventa quattro volte più grande: da $M=15\cdot 0{,}2=3\ \text{N}\cdot\text{m}$ si passa a $M=30\cdot 0{,}4=12\ \text{N}\cdot\text{m}$.</p>
+
+<p>Dalla formula si ricavano le due inverse, $F=\dfrac{M}{d}$ e $d=\dfrac{M}{F}$. La prima risponde alla domanda «con questo volante, quanto devo spingere?», la seconda a «quanto deve essere largo il volante, se le mie braccia arrivano a questa forza?».</p>
+
+<h2 id="chiave">La chiave a croce</h2>
+
+<p>Con la chiave a croce di un'auto le mani distano $d=40\ \text{cm}$. Se il bullone richiede $M=100\ \text{N}\cdot\text{m}$, ogni mano deve esercitare $F=\dfrac{100}{0{,}4}=250\ \text{N}$, una verso il basso e l'altra verso l'alto. Con una chiave larga $d=50\ \text{cm}$ ne bastano $F=\dfrac{100}{0{,}5}=200\ \text{N}$.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Su un disco agiscono due coppie. La prima, antioraria, ha $F_1=25\ \text{N}$ e $d_1=40\ \text{cm}$. La seconda, oraria, ha $F_2=40\ \text{N}$ e $d_2=15\ \text{cm}$. Che coppia con forze distanti $20\ \text{cm}$ serve per avere equilibrio?</p>
+
+<ol class="passi">
+  <li><strong>Prima coppia.</strong> $M_1=+25\cdot 0{,}4=+10\ \text{N}\cdot\text{m}$.</li>
+  <li><strong>Seconda coppia.</strong> $M_2=-40\cdot 0{,}15=-6\ \text{N}\cdot\text{m}$.</li>
+  <li><strong>Somma.</strong> $10-6=4\ \text{N}\cdot\text{m}$, antioraria.</li>
+  <li><strong>Serve.</strong> Una coppia oraria di $4\ \text{N}\cdot\text{m}$.</li>
+  <li><strong>Forze.</strong> $F=\dfrac{4}{0{,}2}=20\ \text{N}$ ciascuna.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, ricorda: una sola forza, per la distanza tra le rette.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="cp-momento">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Due forze opposte di $20\ \text{N}$ ciascuna, con rette d'azione distanti $30\ \text{cm}$, ruotano un volante. Quanto vale il momento della coppia?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Conta una sola delle due forze.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Moltiplicala per la distanza in metri.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$M=20\cdot 0{,}3=6\ \text{N}\cdot\text{m}$</p></div></details>
+</div>
+
+<div class="prova" data-es="cp-distanza">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Una coppia di forze da $30\ \text{N}$ ha momento $12\ \text{N}\cdot\text{m}$. Quanti metri distano le rette d'azione?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il momento è forza per distanza.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Ricava la distanza dividendo.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$d=\dfrac{12}{30}=0{,}4\ \text{m}$</p></div></details>
+</div>
+
+<div class="prova" data-es="cp-equilibrio">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Una coppia di forze da $24\ \text{N}$ distanti $10\ \text{cm}$ va equilibrata con una coppia di verso opposto, con forze distanti $40\ \text{cm}$. Quanto vale ciascuna di queste forze?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>I due momenti hanno la stessa intensità.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Calcola il primo, poi dividi per la seconda distanza.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$F=\dfrac{24\cdot 0{,}1}{0{,}4}=6\ \text{N}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque confusioni tipiche.</p>
+
+<div class="errore">
+  <h3>1. Raddoppiare la forza</h3>
+  <p>Si calcola $M=2F\cdot d=10{,}8\ \text{N}\cdot\text{m}$ per il volante.</p>
+  <p class="come"><strong>Come accorgertene:</strong> rispetto al centro ogni forza ha braccio $d/2$, non $d$.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Concludere che non succede nulla</h3>
+  <p>La somma delle forze è zero, quindi «è in equilibrio».</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla anche la somma dei momenti.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Misurare la distanza tra i punti di applicazione</h3>
+  <p>Con forze oblique si usa la lunghezza della sbarra.</p>
+  <p class="come"><strong>Come accorgertene:</strong> $d$ si misura in perpendicolare alle due rette.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Chiamare coppia due forze qualsiasi</h3>
+  <p>Forze di intensità diversa, o nello stesso verso, vengono trattate con $F\cdot d$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> ripassa le tre condizioni della definizione.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Equilibrare con una forza sola</h3>
+  <p>Si aggiunge un'unica forza con il momento giusto.</p>
+  <p class="come"><strong>Come accorgertene:</strong> la risultante diventa diversa da zero.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Per svitare il coperchio di un barattolo di diametro $6\ \text{cm}$ servono $90\ \text{N}$ applicati con due dita opposte, e non ce la fai. Appoggi allora due listelli che portano la presa a un diametro di $24\ \text{cm}$. Quanta forza ti serve adesso?</strong></p>
+
+<p>Che cosa resta uguale nelle due situazioni?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Il momento necessario a vincere la tenuta del coperchio.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>$M=90\cdot 0{,}06=5{,}4\ \text{N}\cdot\text{m}$, quindi $F=\dfrac{5{,}4}{0{,}24}=22{,}5\ \text{N}$: un quarto.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Coppia: stessa intensità, rette parallele, versi opposti.</li>
+  <li>Risultante nulla.</li>
+  <li>$M=F\cdot d$, indipendente dal punto.</li>
+  <li>Si equilibra solo con un'altra coppia opposta.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Calcola i momenti delle due forze separatamente rispetto a un punto a tua scelta e sommali: devi ritrovare $F\cdot d$. Per capire se hai capito, spiega a un compagno perché il volante gira anche se le forze si annullano.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

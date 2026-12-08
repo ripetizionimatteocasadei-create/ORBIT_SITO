@@ -47,6 +47,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Il piano inclinato: equilibrio | `piano-inclinato-equilibrio` | Bozza pronta, controlli superati (fisica, forze pezzo 3) |
 | Monomi e operazioni con i monomi | `monomi-operazioni-monomi` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 1) |
 | Polinomi e operazioni con i polinomi | `polinomi-operazioni-polinomi` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 1) |
+| Momento di una forza | `momento-forza` | Bozza pronta, controlli superati (fisica, corpo rigido pezzo 1) |
+| Coppie di forze | `coppie-forze` | Bozza pronta, controlli superati (fisica, corpo rigido pezzo 1) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

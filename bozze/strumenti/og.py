@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo", "punto", "piano", "monomi", "polinomi")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo", "punto", "piano", "monomi", "polinomi", "momento", "coppia")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -136,6 +136,14 @@ elif motivo in ("insieme", "venn"):
     else:
         corpo = ('<circle cx="-1.8" cy="-3" r="3.6" fill="rgba(34,211,238,.2)" stroke="#22D3EE" stroke-width=".14"/><circle cx="1.8" cy="-3" r="3.6" fill="rgba(242,129,29,.2)" stroke="#F2811D" stroke-width=".14"/>'
                  '<text x="0" y="3" font-size="1.7" text-anchor="middle" fill="#fff">A ∪ B   A ∩ B</text>')
+    vb = "-6 -10 12 20"
+elif motivo in ("momento", "coppia"):
+    freccia = lambda x, y1, y2, c: f'<path d="M{x} {y1}V{y2}" stroke="{c}" stroke-width=".3"/><circle cx="{x}" cy="{y2}" r=".38" fill="{c}"/>'
+    corpo = '<rect x="-5" y="-2.4" width="10" height=".8" rx=".3" fill="rgba(124,108,249,.5)"/>'
+    if motivo == "momento":
+        corpo += '<circle cx="-4.6" cy="-2" r=".8" fill="#22D3EE"/>' + freccia(4.4, -2, 2.5, "#F2811D")
+    else:
+        corpo += '<circle cx="0" cy="-2" r=".7" fill="#fff"/>' + freccia(4.4, -2, 2.5, "#F2811D") + freccia(-4.4, -2, -6.5, "#F2811D")
     vb = "-6 -10 12 20"
 elif motivo in ("monomi", "polinomi"):
     righe = ("3x²y", "−2xy³") if motivo == "monomi" else ("(x+3)", "(2x−5)")

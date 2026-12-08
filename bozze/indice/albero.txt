@@ -352,8 +352,8 @@
 - ~ Il piano inclinato: equilibrio
 
 ### L'equilibrio del corpo rigido | S
-- Momento di una forza
-- Coppie di forze
+- ~ Momento di una forza
+- ~ Coppie di forze
 - Baricentro
 - Le leve
 - Equilibrio di un corpo rigido

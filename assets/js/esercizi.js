@@ -1146,7 +1146,42 @@
     return ltEs("Calcola il prodotto:", "\\left(" + ltPoli([b, a]) + "\\right)\\left(" + ltPoli([d, c]) + "\\right)", ltPoli([b * d, a * d + b * c, a * c]), "Sono quattro prodotti: ogni termine per ogni termine.", "Alla fine riduci i due termini di primo grado.");
   }
 
+  // ---------------------------------------------------------------- corpo rigido: momento e coppie (distanze in centimetri)
+  function genMo(r, che) {
+    var F = ri(r, 2, 80), cm = 5 * ri(r, 2, 24), M = F * cm / 100, d = num(cm / 100, 2);
+    if (che === "momento") {
+      return { testo: "Una forza di $" + F + "\\ \\text{N}$ agisce perpendicolarmente a un'asta, a $" + cm + "\\ \\text{cm}$ dal perno. Quanto vale il momento?", i1: "Trasforma la distanza in metri.", i2: "Moltiplica forza e braccio.",
+        sol: "<p>$M=" + F + "\\cdot " + d + "=" + num(M, 2) + "\\ \\text{N}\\cdot\\text{m}$</p>", ans: { tipo: "momento", F: F, cm: cm, v: M } };
+    }
+    if (che === "forza") {
+      return { testo: "Per allentare un dado serve un momento di $" + num(M, 2) + "\\ \\text{N}\\cdot\\text{m}$. Spingi perpendicolarmente alla chiave, a $" + cm + "\\ \\text{cm}$ dal dado. Quale forza ti serve?", i1: "Il braccio va in metri.", i2: "Dividi il momento per il braccio.",
+        sol: "<p>$F=\\dfrac{" + num(M, 2) + "}{" + d + "}=" + F + "\\ \\text{N}$</p>", ans: { tipo: "momento", M: M, cm: cm, v: F } };
+    }
+    return { testo: "Una forza di $" + F + "\\ \\text{N}$ perpendicolare a un'asta produce un momento di $" + num(M, 2) + "\\ \\text{N}\\cdot\\text{m}$. A quanti metri dal perno è applicata?", i1: "Hai momento e forza.", i2: "Dividi il momento per la forza.",
+      sol: "<p>$b=\\dfrac{" + num(M, 2) + "}{" + F + "}=" + d + "\\ \\text{m}$</p>", ans: { tipo: "momento", M: M, F: F, v: cm / 100 } };
+  }
+  function genCp(r, che) {
+    var F = ri(r, 2, 60), cm = 5 * ri(r, 2, 20), M = F * cm / 100, d = num(cm / 100, 2);
+    if (che === "momento") {
+      return { testo: "Due forze opposte di $" + F + "\\ \\text{N}$ ciascuna, con rette d'azione distanti $" + cm + "\\ \\text{cm}$, ruotano un volante. Quanto vale il momento della coppia?", i1: "Conta una sola delle due forze.", i2: "Moltiplicala per la distanza tra le rette, in metri.",
+        sol: "<p>$M=" + F + "\\cdot " + d + "=" + num(M, 2) + "\\ \\text{N}\\cdot\\text{m}$</p>", ans: { tipo: "momento", F: F, cm: cm, v: M } };
+    }
+    if (che === "distanza") {
+      return { testo: "Una coppia di forze da $" + F + "\\ \\text{N}$ ha momento $" + num(M, 2) + "\\ \\text{N}\\cdot\\text{m}$. Quanti metri distano le rette d'azione?", i1: "Il momento è forza per distanza.", i2: "Ricava la distanza dividendo.",
+        sol: "<p>$d=\\dfrac{" + num(M, 2) + "}{" + F + "}=" + d + "\\ \\text{m}$</p>", ans: { tipo: "momento", M: M, F: F, v: cm / 100 } };
+    }
+    var k = pick(r, [2, 4, 5]), F1 = ri(r, 2, 20) * k, c1 = 5 * ri(r, 2, 12), c2 = c1 * k, F2 = F1 / k;
+    return { testo: "Una coppia di forze da $" + F1 + "\\ \\text{N}$ distanti $" + c1 + "\\ \\text{cm}$ va equilibrata con una coppia di verso opposto, con forze distanti $" + c2 + "\\ \\text{cm}$. Quanto vale ciascuna di queste forze?", i1: "I due momenti devono avere la stessa intensità.", i2: "Calcola il primo momento, poi dividi per la seconda distanza.",
+      sol: "<p>$F=\\dfrac{" + F1 + "\\cdot " + num(c1 / 100, 2) + "}{" + num(c2 / 100, 2) + "}=" + F2 + "\\ \\text{N}$</p>", ans: { tipo: "momento", F1: F1, c1: c1, c2: c2, v: F2 } };
+  }
+
   var GEN = {
+    "mo-momento": function (r) { return genMo(r, "momento"); },
+    "mo-forza": function (r) { return genMo(r, "forza"); },
+    "mo-braccio": function (r) { return genMo(r, "braccio"); },
+    "cp-momento": function (r) { return genCp(r, "momento"); },
+    "cp-distanza": function (r) { return genCp(r, "distanza"); },
+    "cp-equilibrio": function (r) { return genCp(r, "equilibrio"); },
     "mn-somma": genMnSomma,
     "mn-prodotto": genMnProdotto,
     "mn-potenza": genMnPotenza,

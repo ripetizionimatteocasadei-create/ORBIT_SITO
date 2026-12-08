@@ -83,7 +83,23 @@
     return "Per tenerlo fermo devi tirare verso monte con " + (r.modo === "ruvido" ? "almeno " : "") + n1(r.serve) + " N.";
   }
 
-  var API = { punto: punto, pmFigura: pmFigura, pmLettura: pmLettura, piano: piano, piFigura: piFigura, piLettura: piLettura, attrito: attrito, atFigura: atFigura, atLettura: atLettura, vincolo: vincolo, rvFigura: rvFigura, rvLettura: rvLettura, peso: peso, fpFigura: fpFigura, fpLettura: fpLettura, molla: molla, hkFigura: hkFigura, hkLettura: hkLettura };
+  // ---------------------------------------------------------------- momento: forza in N, distanza dal perno in cm
+  function n2(x) { return num(Math.round(x * 100 + (x < 0 ? -1e-7 : 1e-7)) / 100); }
+  function momento(F, cm, modo) {
+    var k = modo === "perp" ? 1 : modo === "obliqua" ? 0.5 : 0;        // obliqua: 30 gradi con l'asta
+    return { F: F, cm: cm, modo: modo, b: cm * k / 100, M: F * cm * k / 100 };
+  }
+  function moFigura(r) { return "<div><p class=\"fz-grande\">forza " + r.F + " N a " + r.cm + " cm</p><p class=\"fz-grande\">braccio " + n2(r.b) + " m</p><p class=\"fz-grande\">M = " + n2(r.M) + " N·m</p></div>"; }
+  function moLettura(r) {
+    if (r.M === 0) { return r.modo === "parallela" ? "La retta della forza passa per il perno: il braccio è zero e l’asta non ruota." : "Senza forza, o spingendo sul perno, non c’è rotazione."; }
+    return r.modo === "perp" ? "Forza perpendicolare all’asta: il braccio coincide con la distanza dal perno." : "A 30° il braccio è metà della distanza: serve il doppio della forza per lo stesso momento.";
+  }
+  // ---------------------------------------------------------------- coppia: due forze opposte di F newton a distanza cm
+  function coppia(F, cm, verso) { return { F: F, cm: cm, verso: verso, M: (verso === "orario" ? -1 : 1) * F * cm / 100 }; }
+  function cpFigura(r) { return "<div><p class=\"fz-grande\">due forze di " + r.F + " N</p><p class=\"fz-grande\">distanti " + r.cm + " cm</p><p class=\"fz-grande\">M = " + n2(r.M).replace("-", "−") + " N·m</p></div>"; }
+  function cpLettura(r) { return "Risultante nulla, ma rotazione in senso " + r.verso + ": il momento è " + (r.verso === "orario" ? "negativo." : "positivo."); }
+
+  var API = { momento: momento, moFigura: moFigura, moLettura: moLettura, coppia: coppia, cpFigura: cpFigura, cpLettura: cpLettura, punto: punto, pmFigura: pmFigura, pmLettura: pmLettura, piano: piano, piFigura: piFigura, piLettura: piLettura, attrito: attrito, atFigura: atFigura, atLettura: atLettura, vincolo: vincolo, rvFigura: rvFigura, rvLettura: rvLettura, peso: peso, fpFigura: fpFigura, fpLettura: fpLettura, molla: molla, hkFigura: hkFigura, hkLettura: hkLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -116,6 +132,8 @@
     render();
   }
   function init() {
+    widget("mo-widget", "mo", [["f", " N"], ["d", " cm"]], "perp", function (v, m) { var r = momento(v[0], v[1], m); return [moFigura(r), moLettura(r)]; });
+    widget("cp-widget", "cp", [["f", " N"], ["d", " cm"]], "antiorario", function (v, m) { var r = coppia(v[0], v[1], m); return [cpFigura(r), cpLettura(r)]; });
     widget("pm-widget", "pm", [["a", " N"], ["b", " N"]], "perp", function (v, m) { var r = punto(v[0], v[1], m); return [pmFigura(r), pmLettura(r)]; });
     widget("pi-widget", "pi", [["m", " kg"], ["h", " cm"]], "liscio", function (v, m) { var r = piano(v[0], v[1], m); return [piFigura(r), piLettura(r)]; });
     widget("at-widget", "at", [["m", " kg"], ["f", " N"]], "legno", function (v, m) { var r = attrito(v[0], v[1], m); return [atFigura(r), atLettura(r)]; });

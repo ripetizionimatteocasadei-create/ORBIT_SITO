@@ -271,6 +271,20 @@ def verifica(id, g):
             A, B = set(a["A"]), set(a["B"])
             atteso = sorted({"ui-unione": A | B, "ui-intersezione": A & B, "ui-differenza": A - B}[id])
             assert a["v"] == atteso and graf(atteso) in S_ and graf(a["A"]) in te and graf(a["B"]) in te
+    elif t == "momento":
+        from sympy import Rational as R
+        S_ = g["sol"].replace("{,}", ".")
+        fine = R(S_.split("=")[-1].split("\\ ")[0])
+        cent = lambda v: R(int(round(v * 100)), 100)
+        if id in ("mo-momento", "cp-momento"):
+            atteso = R(a["F"] * a["cm"], 100)
+        elif id == "mo-forza":
+            atteso = cent(a["M"]) * 100 / a["cm"]
+        elif id in ("mo-braccio", "cp-distanza"):
+            atteso = cent(a["M"]) / a["F"]
+        else:
+            atteso = R(a["F1"] * a["c1"], a["c2"])
+        assert fine == atteso and atteso > 0, (id, S_, atteso)
     elif t == "lett":
         from sympy import expand, symbols
         from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application

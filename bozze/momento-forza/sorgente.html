@@ -1,0 +1,224 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Il momento di una forza misura quanto la forza riesce a far ruotare un corpo attorno a un punto.</p>
+  <ol>
+    <li>Formula: $M=F\cdot b$.</li>
+    <li>Il <strong>braccio</strong> $b$ è la distanza perpendicolare tra il punto e la retta della forza.</li>
+    <li>Unità: $\text{N}\cdot\text{m}$.</li>
+    <li>Segno: positivo se ruota in senso antiorario, negativo se orario.</li>
+  </ol>
+</div>
+
+<p class="skip">La formula la conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">La porta che non si apre</h2>
+
+<p>Prova a spingere una porta vicino alla maniglia e poi vicino ai cardini, con la stessa forza. Nel primo caso si apre senza fatica, nel secondo quasi non si muove. La <a href="../forza-peso-massa/">forza</a> è la stessa: che cosa è cambiato? E se spingessi la porta di taglio, dritto verso i cardini?</p>
+
+<h2 id="bridging">Conta dove spingi, e in che direzione</h2>
+
+<p>Per spostare un oggetto bastano intensità, direzione e verso della forza. Per farlo ruotare serve sapere anche <em>dove</em> la forza è applicata rispetto al perno. Un corpo che ha dimensioni e che non si deforma si chiama <strong>corpo rigido</strong>: a differenza del <a href="../equilibrio-punto-materiale/">punto materiale</a>, può girare.</p>
+
+<h2 id="braccio">Il braccio</h2>
+
+<p>La <strong>retta d'azione</strong> di una forza è la retta su cui giace la sua freccia, prolungata da entrambe le parti. Il <strong>braccio</strong> $b$ è la distanza tra il punto di rotazione $O$ e questa retta, cioè la lunghezza del segmento perpendicolare.</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Momento di una forza rispetto a O</span>
+  <p>$M=F\cdot b$</p>
+</div>
+
+<p>Per la porta, spingendo con $F=10\ \text{N}$ perpendicolarmente a $80\ \text{cm}$ dai cardini:</p>
+
+<p>$$M=10\cdot 0{,}8=8\ \text{N}\cdot\text{m}$$</p>
+
+<p>A $10\ \text{cm}$ dai cardini, con la stessa forza, $M=10\cdot 0{,}1=1\ \text{N}\cdot\text{m}$. Per ottenere lì gli stessi $8\ \text{N}\cdot\text{m}$ servirebbero $80\ \text{N}$.</p>
+
+<h2 id="proporzione">Più lontano, più effetto</h2>
+
+<p>A forza fissata il momento è direttamente proporzionale al braccio. Con $F=20\ \text{N}$:</p>
+
+<ul>
+  <li>$b=10\ \text{cm}$: $M=2\ \text{N}\cdot\text{m}$;</li>
+  <li>$b=20\ \text{cm}$: $M=4\ \text{N}\cdot\text{m}$;</li>
+  <li>$b=40\ \text{cm}$: $M=8\ \text{N}\cdot\text{m}$;</li>
+  <li>$b=80\ \text{cm}$: $M=16\ \text{N}\cdot\text{m}$.</li>
+</ul>
+
+<p>È il motivo per cui una chiave lunga allenta un dado ostinato. Per un momento di $30\ \text{N}\cdot\text{m}$ con una chiave di $15\ \text{cm}$ devi spingere con $200\ \text{N}$; con una di $30\ \text{cm}$ ne bastano $100$.</p>
+
+<h2 id="obliqua">Forze oblique e forze inutili</h2>
+
+<p>Se la forza non è perpendicolare all'asta, il braccio è più corto della distanza dal perno. Spingendo la porta a $80\ \text{cm}$ dai cardini con un angolo di $30^\circ$ rispetto al suo piano, il braccio vale la metà, $b=0{,}4\ \text{m}$, e $M=10\cdot 0{,}4=4\ \text{N}\cdot\text{m}$.</p>
+
+<p>Se spingi lungo la porta, verso i cardini, la retta d'azione passa per $O$: $b=0$ e $M=0$. Puoi spingere quanto vuoi, non ruota. In alternativa si può scomporre la forza con le <a href="../scomposizione-vettore-componenti/">componenti</a>: solo quella perpendicolare all'asta fa girare.</p>
+
+<figure class="math-fig eq-widget" id="mo-widget">
+  <div class="glass">
+    <p class="eq-titolo">Spingi sull'asta</p>
+    <div class="q-ops" data-mo="controlli" hidden>
+      <button type="button" data-modo="perp" aria-pressed="true">a 90°</button>
+      <button type="button" data-modo="obliqua" aria-pressed="false">a 30°</button>
+      <button type="button" data-modo="parallela" aria-pressed="false">lungo l'asta</button>
+    </div>
+    <div class="pw-fig" data-mo="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-mo="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-mo="controlli" hidden>
+      <div><label for="mo-f">forza <b data-val="f">10 N</b></label><input type="range" id="mo-f" min="0" max="50" step="1" value="10"></div>
+      <div><label for="mo-d">distanza dal perno <b data-val="d">80 cm</b></label><input type="range" id="mo-d" min="0" max="100" step="5" value="80"></div>
+    </div>
+  </div>
+  <figcaption>Una forza di $10\ \text{N}$ perpendicolare, a $80\ \text{cm}$ dal perno. Con JavaScript attivo puoi cambiare forza, distanza e angolo.</figcaption>
+</figure>
+
+<p>Prima di muovere gli slider, prevedi: con $20\ \text{N}$ a $50\ \text{cm}$, quanto vale il momento a $90^\circ$ e a $30^\circ$?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>$10\ \text{N}\cdot\text{m}$ a $90^\circ$ e $5\ \text{N}\cdot\text{m}$ a $30^\circ$.</p></div>
+</details>
+
+<h2 id="segno">Il segno e la somma dei momenti</h2>
+
+<p>Le rotazioni possibili in un piano sono due. Per convenzione il momento è positivo se tende a far girare in senso <strong>antiorario</strong>, negativo se in senso <strong>orario</strong>. Con più forze i momenti, riferiti allo stesso punto, si sommano con il loro segno.</p>
+
+<p>Esempio: una forza di $30\ \text{N}$ con braccio $0{,}4\ \text{m}$ spinge in senso antiorario, una di $10\ \text{N}$ con braccio $0{,}5\ \text{m}$ in senso orario.</p>
+
+<p>$$M_{\text{tot}}=+30\cdot 0{,}4-10\cdot 0{,}5=12-5=7\ \text{N}\cdot\text{m}$$</p>
+
+<p>Il corpo comincia a ruotare in senso antiorario. Un corpo fermo rimane senza ruotare quando $M_{\text{tot}}=0$.</p>
+
+<h2 id="altalena">L'altalena</h2>
+
+<p>Un bambino di $30\ \text{kg}$ siede a $2\ \text{m}$ dal fulcro di un'altalena. Un compagno di $40\ \text{kg}$ si siede dall'altra parte a $1{,}5\ \text{m}$. I pesi sono $30\cdot 9{,}8=294\ \text{N}$ e $40\cdot 9{,}8=392\ \text{N}$. I momenti:</p>
+
+<p>$$294\cdot 2=588\ \text{N}\cdot\text{m}\qquad 392\cdot 1{,}5=588\ \text{N}\cdot\text{m}$$</p>
+
+<p>Sono uguali e di verso opposto: l'altalena è in equilibrio, anche se i due pesi sono diversi. Il più leggero compensa stando più lontano.</p>
+
+<h2 id="leve">Lo stesso principio negli oggetti di casa</h2>
+
+<p>Forbici, schiaccianoci, apribottiglie e carriole funzionano tutti sul confronto tra due momenti. In uno schiaccianoci la mano agisce lontano dal perno, per esempio a $b_1=12\ \text{cm}$, mentre la noce sta vicino, a $b_2=3\ \text{cm}$. Stringendo con $F_1=50\ \text{N}$ il momento è $50\cdot 0{,}12=6\ \text{N}\cdot\text{m}$, e sulla noce arriva una forza</p>
+
+<p>$$F_2=\frac{6}{0{,}03}=200\ \text{N}$$</p>
+
+<p>cioè quattro volte tanto, perché $12:3=4$. La forza cresce nello stesso rapporto in cui diminuisce il braccio. Non si crea niente dal nulla: la mano compie un tratto più lungo di quello percorso dal punto che schiaccia la noce.</p>
+
+<p>Anche il nostro corpo usa i momenti, spesso a svantaggio della forza. Il muscolo del braccio si attacca all'avambraccio molto vicino al gomito, mentre l'oggetto che tieni in mano è lontano: per reggere pochi chili il muscolo deve tirare con una forza molto maggiore del loro peso. In cambio la mano si muove in fretta e su un arco ampio.</p>
+
+<p>Per questo conviene portare i pesi vicino al corpo. Una borsa di $40\ \text{N}$ tenuta a $50\ \text{cm}$ dalla spalla richiede $20\ \text{N}\cdot\text{m}$; la stessa borsa a $10\ \text{cm}$ ne richiede $4\ \text{N}\cdot\text{m}$.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Un'asta è incernierata in $O$. Agiscono, tutte perpendicolari: $12\ \text{N}$ a $0{,}5\ \text{m}$ in senso antiorario, $20\ \text{N}$ a $0{,}2\ \text{m}$ in senso orario, $5\ \text{N}$ a $0{,}8\ \text{m}$ in senso orario. Che forza serve a $0{,}4\ \text{m}$ per tenerla ferma?</p>
+
+<ol class="passi">
+  <li><strong>Primo momento.</strong> $+12\cdot 0{,}5=+6\ \text{N}\cdot\text{m}$.</li>
+  <li><strong>Secondo.</strong> $-20\cdot 0{,}2=-4\ \text{N}\cdot\text{m}$.</li>
+  <li><strong>Terzo.</strong> $-5\cdot 0{,}8=-4\ \text{N}\cdot\text{m}$.</li>
+  <li><strong>Somma.</strong> $6-4-4=-2\ \text{N}\cdot\text{m}$: ruoterebbe in senso orario.</li>
+  <li><strong>Che cosa manca.</strong> $+2\ \text{N}\cdot\text{m}$.</li>
+  <li><strong>Forza.</strong> $F=\dfrac{2}{0{,}4}=5\ \text{N}$, in senso antiorario.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, controlla di avere le distanze in metri.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="mo-momento">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Una forza di $25\ \text{N}$ agisce perpendicolarmente a un'asta, a $40\ \text{cm}$ dal perno. Quanto vale il momento?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Trasforma la distanza in metri.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Moltiplica forza e braccio.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$M=25\cdot 0{,}4=10\ \text{N}\cdot\text{m}$</p></div></details>
+</div>
+
+<div class="prova" data-es="mo-forza">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Per allentare un dado serve un momento di $24\ \text{N}\cdot\text{m}$. Spingi perpendicolarmente alla chiave, a $20\ \text{cm}$ dal dado. Quale forza ti serve?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il braccio va in metri.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dividi il momento per il braccio.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$F=\dfrac{24}{0{,}2}=120\ \text{N}$</p></div></details>
+</div>
+
+<div class="prova" data-es="mo-braccio">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Una forza di $60\ \text{N}$ perpendicolare a un'asta produce un momento di $18\ \text{N}\cdot\text{m}$. A quanti metri dal perno è applicata?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Hai momento e forza.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dividi il momento per la forza.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$b=\dfrac{18}{60}=0{,}3\ \text{m}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque sviste tipiche.</p>
+
+<div class="errore">
+  <h3>1. Prendere come braccio la distanza dal punto di applicazione</h3>
+  <p>Con una forza obliqua si moltiplica per tutta la lunghezza.</p>
+  <p class="come"><strong>Come accorgertene:</strong> disegna la perpendicolare dal perno alla retta della forza.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Lasciare i centimetri</h3>
+  <p>$10\cdot 80=800$ viene scritto in $\text{N}\cdot\text{m}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> chiediti se una mano può davvero dare quel momento a una porta.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Sommare i momenti senza segno</h3>
+  <p>$12+4+4=20$ invece di $6-4-4$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> segna su ogni forza una freccia curva con il verso.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Cambiare punto a metà del conto</h3>
+  <p>Un braccio è misurato dal perno, un altro dall'estremità.</p>
+  <p class="come"><strong>Come accorgertene:</strong> tutti i bracci partono dallo stesso punto $O$.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Dividere invece di moltiplicare</h3>
+  <p>Il momento viene calcolato come $F/b$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> allontanandoti dal perno l'effetto deve crescere.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Su un pedale a $18\ \text{cm}$ dall'asse un ciclista spinge in verticale con $300\ \text{N}$. Quanto vale il momento quando la pedivella è orizzontale? E quando è verticale? In quale posizione conviene spingere?</strong></p>
+
+<p>Come cambia il braccio mentre la pedivella gira?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>La forza è sempre verticale: il braccio è la distanza orizzontale del pedale dall'asse.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Orizzontale: $b=0{,}18\ \text{m}$ e $M=300\cdot 0{,}18=54\ \text{N}\cdot\text{m}$. Verticale: la retta della forza passa per l'asse, $M=0$. Si spinge bene a pedivella quasi orizzontale.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$M=F\cdot b$, in $\text{N}\cdot\text{m}$.</li>
+  <li>Braccio: distanza perpendicolare dalla retta d'azione.</li>
+  <li>Antiorario $+$, orario $-$.</li>
+  <li>Retta per il perno: $M=0$.</li>
+  <li>Niente rotazione se $M_{\text{tot}}=0$.</li>
+</ul>
+
+<p>Il caso di due forze uguali e opposte è speciale: lo trovi in <a href="../coppie-forze/">coppie di forze</a>.</p>
+
+<h3>Se ti blocchi</h3>
+
+<p>Segna il punto $O$, prolunga ogni forza con una linea tratteggiata e traccia la perpendicolare da $O$: quella è $b$. Per capire se hai capito, spiega a un compagno perché la maniglia sta lontana dai cardini.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

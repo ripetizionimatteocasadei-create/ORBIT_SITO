@@ -1,0 +1,16 @@
+{
+ "slug": "coppie-forze",
+ "title": "Coppie di forze: momento, esempi ed esercizi",
+ "h1_plain": "Coppie di forze: che cosa sono e quanto vale il momento",
+ "h1_html": "<span class=\"gradient-text\">Coppie di forze</span>: che cosa sono e quanto vale il momento",
+ "description": "Coppie di forze spiegate con esempi: due forze opposte che fanno ruotare, momento della coppia M = F·d, volante, equilibrio ed esercizi.",
+ "data": "2026-12-08",
+ "keyword": "coppie di forze",
+ "keyword_secondarie": ["momento di una coppia", "braccio della coppia", "forze uguali e opposte", "rotazione di un corpo rigido", "esercizi coppia di forze"],
+ "tag": ["fisica", "equilibrio del corpo rigido", "1ª superiore"],
+ "cluster": "equilibrio-corpo-rigido",
+ "og_image": "/assets/img/blog/coppie-forze-og.png",
+ "og_alt": "Coppie di forze: un'asta con due forze opposte",
+ "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sulle coppie che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["forze.js", "esercizi.js"]
+}

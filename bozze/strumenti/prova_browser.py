@@ -43,6 +43,8 @@ PAGINE = {
     "piano-inclinato-equilibrio": ("pi-widget", "[data-modo='ruvido']", "#pi-h", "[data-pi='figura']"),
     "monomi-operazioni-monomi": ("mn-widget", "[data-modo='quoziente']", "#mn-a", "[data-mn='figura']"),
     "polinomi-operazioni-polinomi": ("pl-widget", "[data-modo='differenza']", "#pl-a", "[data-pl='figura']"),
+    "momento-forza": ("mo-widget", "[data-modo='obliqua']", "#mo-f", "[data-mo='figura']"),
+    "coppie-forze": ("cp-widget", "[data-modo='orario']", "#cp-d", "[data-cp='figura']"),
 }
 ok = True
 with sync_playwright() as pw:
