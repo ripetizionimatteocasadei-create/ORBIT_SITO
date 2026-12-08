@@ -1417,7 +1417,27 @@
     return flEs("Un corpo di densità $" + d + "\\ \\text{kg/m}^3$ e volume $" + V + "\\ \\text{dm}^3$ è appeso a un dinamometro e immerso in acqua ($g=9{,}8\\ \\text{N/kg}$). Che cosa segna lo strumento?", "F=" + num(Pa, 3) + "\\ \\text{N}", "Il dinamometro regge il peso meno la spinta.", "Puoi calcolare direttamente la differenza delle densità.", { d: d, V: V });
   }
 
+  function faFr(n, d) { return "\\frac{" + n + "}{" + d + "}"; }
+  function faEs(testo, expr, ris, i1, i2) { return { testo: testo + " $" + expr + "$.", i1: i1, i2: i2, sol: "<p>$" + expr + "=" + ris + "$</p>", ans: { tipo: "frazalg", expr: expr, ris: ris } }; }
+  function faTre(r) { var a = ri(r, 1, 6), b; do { b = ri(r, 1, 8); } while (b === a); return [a, b]; }
+  function genFaSemplifica(r) {
+    var c = faTre(r), a = c[0], b = c[1];
+    return faEs("Semplifica:", faFr(ltPoli([-a * a, 0, 1]), ltPoli(ltPer([a, 1], [b, 1]))), faFr(ltPoli([-a, 1]), ltPoli([b, 1])), "Scomponi numeratore e denominatore.", "Cancella il fattore comune, non i singoli termini.");
+  }
+  function genFaSomma(r) {
+    var a = ri(r, 1, 6), p = ri(r, 1, 5), q = ri(r, 1, 5), N = [a * (p - q), p + q], g = gcd(N[0], N[1]);
+    if (p * 2 * a === 0 || q === 0) { return genFaSomma(r); }
+    return faEs("Calcola:", faFr(p, ltPoli([-a, 1])) + "+" + faFr(q, ltPoli([a, 1])), faFr(ltPoli(N), ltPoli([-a * a, 0, 1])), "Il denominatore comune è il prodotto dei due binomi.", "Moltiplica ogni numeratore per il fattore che manca al suo denominatore.");
+  }
+  function genFaProdotto(r) {
+    var c = faTre(r), a = c[0], b = c[1];
+    return faEs("Calcola e semplifica:", faFr(ltPoli([-a * a, 0, 1]), ltPoli([b, 1])) + "\\cdot" + faFr(1, ltPoli([-a, 1])), faFr(ltPoli([a, 1]), ltPoli([b, 1])), "Scomponi la differenza di quadrati.", "Semplifica prima di moltiplicare.");
+  }
+
   var GEN = {
+    "fa-semplifica": genFaSemplifica,
+    "fa-somma": genFaSomma,
+    "fa-prodotto": genFaProdotto,
     "vc-altezza": genVcAltezza,
     "vc-densita": genVcDensita,
     "vc-pressione": genVcPressione,

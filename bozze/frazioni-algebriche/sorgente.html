@@ -1,0 +1,258 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Le frazioni algebriche e operazioni seguono le regole delle frazioni numeriche, con due attenzioni: scomporre prima di tutto e scrivere quali valori della lettera sono esclusi.</p>
+  <ol>
+    <li>Scomponi numeratori e denominatori.</li>
+    <li>Scrivi le condizioni di esistenza.</li>
+    <li>Per somme: denominatore comune. Per prodotti: semplifica in croce.</li>
+    <li>Semplifica il risultato.</li>
+  </ol>
+</div>
+
+<p class="skip">Le regole le conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Una cancellazione che non vale</h2>
+
+<p>Un compagno scrive che $\dfrac{x+3}{x}$ fa $3$, perché «le $x$ si cancellano». Prova con $x=1$: il valore è $\dfrac{1+3}{1}=4$, non $3$. Che cosa si può davvero cancellare in una frazione con le lettere?</p>
+
+<h2 id="bridging">Come le frazioni di sempre</h2>
+
+<p>In $\dfrac{6}{8}=\dfrac{3}{4}$ hai diviso sopra e sotto per $2$, un fattore di entrambi: $\dfrac{2\cdot 3}{2\cdot 4}$. Con le <a href="../frazioni-operazioni-frazioni/">operazioni tra frazioni</a> numeriche hai già tutte le regole. La novità è che al posto dei numeri primi ci sono fattori come $x-3$, che si trovano con la <a href="../scomposizione-prodotti-notevoli/">scomposizione</a>.</p>
+
+<h2 id="definizione">Che cos'è e quando esiste</h2>
+
+<p>Una <strong>frazione algebrica</strong> è un quoziente $\dfrac{A}{B}$ tra polinomi, con $B$ diverso dal polinomio nullo. Per i valori della lettera che rendono $B=0$ la frazione non ha significato.</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Condizione di esistenza</span>
+  <p>$\dfrac{A}{B}\quad\text{esiste se}\quad B\ne 0$</p>
+</div>
+
+<p>Per $\dfrac{1}{x-2}$ serve $x\ne 2$. Per $\dfrac{x}{x^2-9}$ conviene scomporre: $x^2-9=(x-3)(x+3)$, quindi $x\ne 3$ e $x\ne -3$. Un prodotto è diverso da zero quando lo sono tutti i fattori. Il numeratore invece può annullarsi: la frazione vale semplicemente $0$.</p>
+
+<h2 id="semplificare">Semplificare</h2>
+
+<p>Si scompongono numeratore e denominatore e si dividono entrambi per i fattori comuni:</p>
+
+<p>$$\frac{x^2-9}{x^2+3x}=\frac{(x-3)(x+3)}{x(x+3)}=\frac{x-3}{x}$$</p>
+
+<p>Le condizioni si scrivono sulla frazione di partenza: $x\ne 0$ e $x\ne -3$. La seconda va conservata anche se nel risultato il fattore $x+3$ non si vede più.</p>
+
+<p>Un altro caso, con un <a href="../prodotti-notevoli-quadrato-binomio-differenza-quadrati/">quadrato di binomio</a>:</p>
+
+<p>$$\frac{x^2-4x+4}{x^2-4}=\frac{(x-2)^2}{(x-2)(x+2)}=\frac{x-2}{x+2}$$</p>
+
+<p>Quando i fattori sono opposti si raccoglie un meno: poiché $3-x=-(x-3)$, si ha $\dfrac{2x-6}{3-x}=\dfrac{2(x-3)}{-(x-3)}=-2$, per $x\ne 3$.</p>
+
+<h2 id="somma">Somma e differenza</h2>
+
+<p>Serve lo stesso denominatore. Il più comodo è il <a href="../mcd-mcm-polinomi/">mcm dei denominatori</a>. Poi ogni numeratore si moltiplica per ciò che manca al suo denominatore per diventare il mcm.</p>
+
+<p>$$\frac{1}{x-1}+\frac{1}{x+1}=\frac{(x+1)+(x-1)}{(x-1)(x+1)}=\frac{2x}{x^2-1}$$</p>
+
+<p>Con la differenza, il segno meno agisce su tutto il numeratore che segue, quindi serve la parentesi:</p>
+
+<p>$$\frac{3}{x}-\frac{2}{x+1}=\frac{3(x+1)-2x}{x(x+1)}=\frac{x+3}{x(x+1)}$$</p>
+
+<p>Se i denominatori sono opposti, basta cambiare segno a una frazione: $\dfrac{x}{x-2}+\dfrac{4}{2-x}=\dfrac{x}{x-2}-\dfrac{4}{x-2}=\dfrac{x-4}{x-2}$.</p>
+
+<figure class="math-fig eq-widget" id="fa-widget">
+  <div class="glass">
+    <p class="eq-titolo">Combina due frazioni</p>
+    <div class="q-ops" data-fa="controlli" hidden>
+      <button type="button" data-modo="somma" aria-pressed="true">somma</button>
+      <button type="button" data-modo="differenza" aria-pressed="false">differenza</button>
+      <button type="button" data-modo="quoziente" aria-pressed="false">quoziente</button>
+    </div>
+    <div class="pw-fig" data-fa="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-fa="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-fa="controlli" hidden>
+      <div><label for="fa-a">a <b data-val="a">1</b></label><input type="range" id="fa-a" min="1" max="6" step="1" value="1"></div>
+      <div><label for="fa-b">b <b data-val="b">2</b></label><input type="range" id="fa-b" min="1" max="6" step="1" value="2"></div>
+    </div>
+  </div>
+  <figcaption>La somma di $\dfrac{1}{x+1}$ e $\dfrac{1}{x+2}$. Con JavaScript attivo puoi cambiare numeri e operazione.</figcaption>
+</figure>
+
+<p>Prima di premere «differenza», prevedi: nel numeratore comparirà ancora la $x$?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>No: $(x+2)-(x+1)=1$. Le $x$ si annullano e resta un numero.</p></div>
+</details>
+
+<h2 id="prodotto">Prodotto e quoziente</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Regole</span>
+  <p>$\dfrac{A}{B}\cdot\dfrac{C}{D}=\dfrac{AC}{BD}\qquad \dfrac{A}{B}:\dfrac{C}{D}=\dfrac{A}{B}\cdot\dfrac{D}{C}$</p>
+</div>
+
+<p>Conviene semplificare prima di moltiplicare, anche in croce:</p>
+
+<p>$$\frac{x^2-1}{2x}\cdot\frac{4x^2}{x+1}=\frac{(x-1)(x+1)\cdot 4x^2}{2x\,(x+1)}=2x(x-1)$$</p>
+
+<p>Nel quoziente si moltiplica per il reciproco del divisore. Le condizioni sono tre: $B\ne 0$, $D\ne 0$ e anche $C\ne 0$, perché non si divide per zero.</p>
+
+<p>$$\frac{x+3}{x-5}:\frac{x^2-9}{x-5}=\frac{x+3}{x-5}\cdot\frac{x-5}{(x-3)(x+3)}=\frac{1}{x-3}$$</p>
+
+<p>Qui si escludono $x=5$, $x=3$ e $x=-3$.</p>
+
+<h2 id="potenze">Potenze e interi</h2>
+
+<p>La potenza si applica sopra e sotto: $\left(\dfrac{x-2}{x}\right)^2=\dfrac{(x-2)^2}{x^2}$. Un polinomio da solo si pensa con denominatore $1$:</p>
+
+<p>$$1+\frac{1}{x}=\frac{x}{x}+\frac{1}{x}=\frac{x+1}{x}$$</p>
+
+<h2 id="controllo">Controllare con un numero</h2>
+
+<p>Scegli un valore non escluso e calcola sia l'espressione sia il risultato. Per $\dfrac{1}{x-1}+\dfrac{1}{x+1}=\dfrac{2x}{x^2-1}$ con $x=2$: a sinistra $1+\dfrac13=\dfrac43$, a destra $\dfrac{4}{3}$. Se i valori differiscono, c'è un errore. Se coincidono è un buon segno, non ancora una dimostrazione.</p>
+
+<h2 id="ordine">Un'espressione intera</h2>
+
+<p>Quando le operazioni sono più d'una valgono le precedenze di sempre: prima le parentesi, poi potenze, prodotti e quozienti, infine somme e differenze. Conviene risolvere un blocco alla volta, semplificarlo, e solo dopo combinarlo con il resto. Riscrivi ogni riga per intero invece di fare correzioni sopra quella precedente: costa qualche secondo e permette di ritrovare un errore. Raccogli in un angolo del foglio tutte le condizioni di esistenza man mano che compaiono i denominatori, compresi quelli che diventano tali per via di un quoziente.</p>
+
+<h2 id="mcm">Costruire il denominatore comune con calma</h2>
+
+<p>Il passaggio più delicato è la somma con denominatori che hanno un fattore in comune. Prendi:</p>
+
+<p>$$\frac{1}{x^2-x}+\frac{1}{x^2-1}$$</p>
+
+<p>Prima si scompone: $x^2-x=x(x-1)$ e $x^2-1=(x-1)(x+1)$. Il fattore $x-1$ è in entrambi e va preso una volta sola, quindi il mcm è $x(x-1)(x+1)$. Al primo denominatore manca $x+1$, al secondo manca $x$:</p>
+
+<p>$$\frac{(x+1)+x}{x(x-1)(x+1)}=\frac{2x+1}{x(x-1)(x+1)}$$</p>
+
+<p>I valori esclusi sono $x=0$, $x=1$ e $x=-1$. Se avessi moltiplicato semplicemente i due denominatori, avresti ottenuto $x(x-1)^2(x+1)$: un risultato corretto ma più pesante, da semplificare alla fine dividendo sopra e sotto per $x-1$. Il mcm ti risparmia quel giro.</p>
+
+<h2 id="segni">I tre segni di una frazione</h2>
+
+<p>In una frazione ci sono tre posti in cui può stare un meno: davanti, al numeratore, al denominatore. Valgono le uguaglianze:</p>
+
+<p>$$-\frac{A}{B}=\frac{-A}{B}=\frac{A}{-B}$$</p>
+
+<p>Cambiando due di questi tre segni il valore resta uguale. Così $\dfrac{1}{1-x}=-\dfrac{1}{x-1}$, e $\dfrac{x-5}{5-x}=-1$ per $x\ne 5$. Quando due denominatori differiscono solo per il segno, usa questa proprietà invece di moltiplicarli tra loro.</p>
+
+<h2 id="torre">Frazioni di frazioni</h2>
+
+<p>Una linea di frazione lunga indica un quoziente. Per esempio:</p>
+
+<p>$$\frac{1+\dfrac1x}{1-\dfrac1x}=\frac{x+1}{x}:\frac{x-1}{x}=\frac{x+1}{x}\cdot\frac{x}{x-1}=\frac{x+1}{x-1}$$</p>
+
+<p>Si riducono prima numeratore e denominatore a una frazione sola, poi si divide. Le condizioni sono $x\ne 0$, per le frazioni interne, e $x\ne 1$, perché il denominatore grande non può essere nullo. Con $x=2$ il controllo dà $\dfrac32:\dfrac12=3$, uguale a $\dfrac{2+1}{2-1}=3$.</p>
+
+<h2 id="serve">A che cosa servono</h2>
+
+<p>Le frazioni con le lettere compaiono ogni volta che una grandezza è un rapporto. Nel moto, il tempo è spazio diviso velocità; in fisica la <a href="../densita/">densità</a> è massa diviso volume. Quando una formula va risolta rispetto a una lettera che sta sotto, si lavora proprio con queste regole. Ritroverai le condizioni di esistenza nelle equazioni fratte e nello studio delle funzioni, dove i valori esclusi diventano punti in cui il grafico si interrompe.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Calcola $\dfrac{2}{x-3}-\dfrac{12}{x^2-9}$.</p>
+
+<ol class="passi">
+  <li><strong>Scomponi.</strong> $x^2-9=(x-3)(x+3)$.</li>
+  <li><strong>Condizioni.</strong> $x\ne 3$ e $x\ne -3$.</li>
+  <li><strong>Denominatore comune.</strong> $(x-3)(x+3)$.</li>
+  <li><strong>Numeratore.</strong> $2(x+3)-12=2x-6$.</li>
+  <li><strong>Raccogli.</strong> $2x-6=2(x-3)$.</li>
+  <li><strong>Semplifica.</strong> $\dfrac{2}{x+3}$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio scrivi anche i valori esclusi.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="fa-semplifica">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Semplifica: $\frac{x^{2}-4}{x^{2}+5x+6}$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Scomponi sopra e sotto.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Cancella il fattore comune.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\frac{x^{2}-4}{x^{2}+5x+6}=\frac{x-2}{x+3}$</p></div></details>
+</div>
+
+<div class="prova" data-es="fa-somma">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Calcola: $\frac{2}{x-1}+\frac{3}{x+1}$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il denominatore comune è il prodotto.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Moltiplica ogni numeratore per il fattore mancante.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\frac{2}{x-1}+\frac{3}{x+1}=\frac{5x-1}{x^{2}-1}$</p></div></details>
+</div>
+
+<div class="prova" data-es="fa-prodotto">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Calcola e semplifica: $\frac{x^{2}-16}{x+2}\cdot\frac{1}{x-4}$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Scomponi la differenza di quadrati.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Semplifica prima di moltiplicare.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\frac{x^{2}-16}{x+2}\cdot\frac{1}{x-4}=\frac{x+4}{x+2}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque sviste tipiche.</p>
+
+<div class="errore">
+  <h3>1. Cancellare un addendo</h3>
+  <p>Si scrive $\dfrac{x+3}{x}=3$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> sostituisci un numero e confronta.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Sommare numeratori e denominatori</h3>
+  <p>Si scrive $\dfrac1x+\dfrac1y=\dfrac{2}{x+y}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> con $x=y=2$ otterresti $\dfrac12$ invece di $1$.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Dimenticare il meno davanti a una parentesi</h3>
+  <p>In $3(x+1)-(x-2)$ si lascia $-2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il secondo termine deve diventare $+2$.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Scrivere le condizioni dopo aver semplificato</h3>
+  <p>Si perde il valore escluso dal fattore cancellato.</p>
+  <p class="come"><strong>Come accorgertene:</strong> guarda sempre i denominatori di partenza.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Capovolgere la frazione sbagliata</h3>
+  <p>Nel quoziente si inverte la prima.</p>
+  <p class="come"><strong>Come accorgertene:</strong> si inverte quella che sta dopo i due punti.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Un'auto percorre $d$ chilometri all'andata a velocità $v$ e gli stessi $d$ chilometri al ritorno a velocità $2v$. Qual è la velocità media sull'intero viaggio?</strong></p>
+
+<p>Perché non è la media tra $v$ e $2v$?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Velocità media: spazio totale diviso tempo totale. I due tempi sono $\dfrac{d}{v}$ e $\dfrac{d}{2v}$.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Il tempo totale è $\dfrac{3d}{2v}$, quindi $2d:\dfrac{3d}{2v}=\dfrac{4}{3}v$. Si passa più tempo alla velocità bassa, che perciò conta di più.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Esiste se il denominatore è diverso da $0$.</li>
+  <li>Si semplificano fattori, non addendi.</li>
+  <li>Somme: mcm dei denominatori.</li>
+  <li>Prodotti: numeratori per numeratori, denominatori per denominatori.</li>
+  <li>Quoziente: si moltiplica per il reciproco.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Rifai lo stesso passaggio con i numeri: se la mossa non vale per $\dfrac{2+3}{2}$, non vale nemmeno con le lettere. Per capire se hai capito, spiega a un compagno perché $x\ne -3$ resta scritto anche quando $x+3$ è sparito.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

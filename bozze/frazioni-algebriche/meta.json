@@ -1,0 +1,16 @@
+{
+ "slug": "frazioni-algebriche-operazioni",
+ "title": "Frazioni algebriche e operazioni: guida",
+ "h1_plain": "Frazioni algebriche e operazioni: semplificare e calcolare",
+ "h1_html": "<span class=\"gradient-text\">Frazioni algebriche e operazioni</span>: semplificare e calcolare",
+ "description": "Frazioni algebriche e operazioni: condizioni di esistenza, semplificazione, somma, prodotto, quoziente, esempi ed esercizi.",
+ "data": "2026-12-08",
+ "keyword": "frazioni algebriche e operazioni",
+ "keyword_secondarie": ["condizioni di esistenza", "semplificare frazioni algebriche", "somma di frazioni algebriche", "prodotto e quoziente", "esercizi frazioni algebriche"],
+ "tag": ["matematica", "calcolo letterale", "1ª superiore"],
+ "cluster": "calcolo-letterale",
+ "og_image": "/assets/img/blog/frazioni-algebriche-operazioni-og.png",
+ "og_alt": "Somma di due frazioni algebriche con denominatore comune",
+ "cta_testo": "Scrivimi su WhatsApp: portami la frazione algebrica che ti blocca e la guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["letterale.js", "esercizi.js"]
+}

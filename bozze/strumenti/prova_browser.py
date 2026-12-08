@@ -58,6 +58,7 @@ PAGINE = {
     "mcd-mcm-polinomi": ("mm-widget", "[data-modo='numeri']", "#mm-b", "[data-mm='figura']"),
     "vasi-comunicanti": ("vc-widget", "[data-modo='13600']", "#vc-h", "[data-vc='figura']"),
     "spinta-archimede-galleggiamento": ("ar-widget", "[data-modo='920']", "#ar-d", "[data-ar='figura']"),
+    "frazioni-algebriche-operazioni": ("fa-widget", "[data-modo='quoziente']", "#fa-b", "[data-fa='figura']"),
     "divisione-polinomi": ("dv-widget", "[data-modo='quad']", "#dv-b", "[data-dv='figura']"),
     "regola-ruffini": ("rf-widget", "[data-modo='-1']", "#rf-d", "[data-rf='figura']"),
 }

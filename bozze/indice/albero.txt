@@ -42,7 +42,7 @@
 - ~ Scomposizione con i prodotti notevoli
 - ~ Scomposizione del trinomio di secondo grado
 - ~ MCD e mcm tra polinomi
-- Frazioni algebriche e operazioni
+- ~ Frazioni algebriche e operazioni
 
 ### Equazioni di primo grado | S
 - Principi di equivalenza e come si risolve un'equazione lineare

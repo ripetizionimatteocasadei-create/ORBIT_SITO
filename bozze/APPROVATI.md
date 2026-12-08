@@ -64,6 +64,7 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Scomposizione con i prodotti notevoli | `scomposizione-prodotti-notevoli` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 4) |
 | Scomposizione del trinomio di secondo grado | `scomposizione-trinomio-secondo-grado-1a-superiore` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 5) |
 | MCD e mcm tra polinomi | `mcd-mcm-polinomi` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 5) |
+| Frazioni algebriche e operazioni | `frazioni-algebriche-operazioni` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 6) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

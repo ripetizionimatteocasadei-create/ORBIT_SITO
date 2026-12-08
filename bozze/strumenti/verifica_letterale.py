@@ -96,6 +96,13 @@ for r in o5["mm"]:
     A_, B_ = ex_(val(r["A"])), ex_(val(r["B"]))
     err += not (ex_(val(r["D"])) == ex_(gc_(A_, B_)) and ex_(val(r["M"])) == ex_(lc_(A_, B_)))
 o.update(o5)
+o6 = J_.loads(S_.run(["node", "-e", "const M=require('./assets/js/letterale.js'),o={fa:[]};for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)for(const m of ['somma','differenza','quoziente'])o.fa.push([a,b,m,M.frazalg(a,b,m)]);console.log(JSON.stringify(o))"], capture_output=True, text=True, encoding="utf-8", check=True, cwd=P_.Path(__file__).resolve().parents[2]).stdout)
+from sympy import cancel as ca_
+for a_, b_, m_, r in o6["fa"]:
+    A_, B_ = 1 / (x + a_), 1 / (x + b_)
+    atteso_ = A_ + B_ if m_ == "somma" else A_ - B_ if m_ == "differenza" else A_ / B_
+    err += not (ca_(val(r["R"]) - atteso_) == 0 and ca_(val(r["A"]) - A_) == 0 and sorted(r["esclusi"]) == sorted({-a_, -b_}))
+o.update(o6)
 print({k: len(v) for k, v in o.items()}, "differenze con sympy =", err)
 print("ESITO:", "tutto corretto" if err == 0 else "ERRORI")
 sys.exit(1 if err else 0)

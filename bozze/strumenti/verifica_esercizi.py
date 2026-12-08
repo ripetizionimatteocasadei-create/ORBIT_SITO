@@ -271,6 +271,20 @@ def verifica(id, g):
             A, B = set(a["A"]), set(a["B"])
             atteso = sorted({"ui-unione": A | B, "ui-intersezione": A & B, "ui-differenza": A - B}[id])
             assert a["v"] == atteso and graf(atteso) in S_ and graf(a["A"]) in te and graf(a["B"]) in te
+    elif t == "frazalg":
+        from sympy import symbols, cancel
+        from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application
+        X = symbols("x")
+
+        def leggi(s):
+            s = re.sub(r"\^\{(\d+)\}", r"**\1", s).replace("\\cdot", "*")
+            s = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))", s)
+            return parse_expr(s, transformations=standard_transformations + (implicit_multiplication_application,), local_dict={"x": X})
+        assert cancel(leggi(a["expr"]) - leggi(a["ris"])) == 0, (id, a)
+        n_, d_ = re.match(r"\\frac\{(.*?)\}\{(.*)\}$", re.sub(r"\^\{(\d+)\}", r"**\1", a["ris"])).groups()
+        from sympy import gcd
+        assert gcd(leggi(n_), leggi(d_)) == 1, (id, a)
+        assert a["expr"] in g["testo"] and g["sol"] == "<p>$" + a["expr"] + "=" + a["ris"] + "$</p>"
     elif t == "mcdp":
         from sympy import symbols, expand, gcd, lcm
         from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application

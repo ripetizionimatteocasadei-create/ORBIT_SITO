@@ -168,7 +168,23 @@
   function mmFigura(r) { return "<div><p class=\"fz-grande\">A = " + r.A + "</p><p class=\"fz-grande\">B = " + r.B + "</p><p class=\"fz-grande\">MCD = " + r.D + "</p><p class=\"fz-grande\">mcm = " + r.M + "</p></div>"; }
   function mmLettura(r) { return r.D === "1" ? "Nessun fattore in comune: il MCD è 1 e il mcm è il prodotto." : "MCD: solo i fattori comuni, con l’esponente minore. mcm: tutti, con l’esponente maggiore."; }
 
-  var API = { trinomio: trinomio, trFigura: trFigura, trLettura: trLettura, comuni: comuni, mmFigura: mmFigura, mmLettura: mmLettura, raccogli: raccogli, rcFigura: rcFigura, rcLettura: rcLettura, scompone: scompone, snFigura: snFigura, snLettura: snLettura, dividi: dividi, divisione: divisione, dvFigura: dvFigura, dvLettura: dvLettura, ruffini: ruffini, rfFigura: rfFigura, rfLettura: rfLettura, notevole: notevole, pnFigura: pnFigura, pnLettura: pnLettura, cubo: cubo, cbFigura: cbFigura, cbLettura: cbLettura, termine: termine, polinomio: polinomio, monomi: monomi, mnFigura: mnFigura, mnLettura: mnLettura, polinomi: polinomi, plFigura: plFigura, plLettura: plLettura };
+  // 1/(x+a) con 1/(x+b)
+  function frazalg(a, b, modo) {
+    function bin(c) { return "(" + polinomio([c, 1]) + ")"; }
+    var den = a === b ? bin(a) + "²" : bin(Math.min(a, b)) + bin(Math.max(a, b)), segno = modo === "somma" ? "+" : modo === "differenza" ? "−" : ":", R;
+    if (modo === "somma") { R = a === b ? "2 / " + bin(a) : "(" + polinomio([a + b, 2]) + ") / (" + den + ")"; }
+    else if (modo === "differenza") { R = a === b ? "0" : meno(b - a) + " / (" + den + ")"; }
+    else { R = a === b ? "1" : bin(b) + " / " + bin(a); }
+    var esclusi = a === b ? [-a] : [-Math.min(a, b), -Math.max(a, b)];
+    return { A: "1 / " + bin(a), B: "1 / " + bin(b), segno: segno, R: R, esclusi: esclusi };
+  }
+  function faFigura(r) {
+    function unito(t) { return t.split(" / ").map(function (p) { return p.replace(/ /g, " "); }).join(" / "); }
+    return "<div><p class=\"fz-grande\">" + unito(r.A) + "</p><p class=\"fz-grande\">" + r.segno + " " + unito(r.B) + "</p><p class=\"fz-grande\">= " + unito(r.R) + "</p></div>";
+  }
+  function faLettura(r) { return "Valori esclusi: x diverso da " + r.esclusi.map(meno).join(" e da ") + "."; }
+
+  var API = { frazalg: frazalg, faFigura: faFigura, faLettura: faLettura, trinomio: trinomio, trFigura: trFigura, trLettura: trLettura, comuni: comuni, mmFigura: mmFigura, mmLettura: mmLettura, raccogli: raccogli, rcFigura: rcFigura, rcLettura: rcLettura, scompone: scompone, snFigura: snFigura, snLettura: snLettura, dividi: dividi, divisione: divisione, dvFigura: dvFigura, dvLettura: dvLettura, ruffini: ruffini, rfFigura: rfFigura, rfLettura: rfLettura, notevole: notevole, pnFigura: pnFigura, pnLettura: pnLettura, cubo: cubo, cbFigura: cbFigura, cbLettura: cbLettura, termine: termine, polinomio: polinomio, monomi: monomi, mnFigura: mnFigura, mnLettura: mnLettura, polinomi: polinomi, plFigura: plFigura, plLettura: plLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -201,6 +217,7 @@
     render();
   }
   function init() {
+    widget("fa-widget", "fa", ["a", "b"], "somma", function (v, m) { var r = frazalg(v[0], v[1], m); return [faFigura(r), faLettura(r)]; });
     widget("tr-widget", "tr", ["a", "b"], "1", function (v, m) { var r = trinomio(v[0], v[1], m); return [trFigura(r), trLettura(r)]; });
     widget("mm-widget", "mm", ["a", "b"], "quadrati", function (v, m) { var r = comuni(v[0], v[1], m); return [mmFigura(r), mmLettura(r)]; });
     widget("rc-widget", "rc", ["a", "b"], "parziale", function (v, m) { var r = raccogli(v[0], v[1], m); return [rcFigura(r), rcLettura(r)]; });
