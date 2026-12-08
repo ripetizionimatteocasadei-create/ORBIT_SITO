@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -123,6 +123,11 @@ elif motivo in ("percento", "proporzione"):
     else:
         corpo = ('<text x="0" y="-3" font-size="2.2" text-anchor="middle" fill="#fff">2 : 3 = 8 : 12</text>'
                  '<path d="M-4.6 -1.8Q0 1.4 4.6 -1.8" fill="none" stroke="#22D3EE" stroke-width=".14"/><path d="M-1.8 -1.8Q0 -.4 1.8 -1.8" fill="none" stroke="#F2811D" stroke-width=".14"/>')
+    vb = "-6 -10 12 20"
+elif motivo == "grandezze":
+    corpo = '<path d="M-5 1H5M-5 1V-8" stroke="rgba(255,255,255,.4)" stroke-width=".08"/><path d="M-5 1L4 -7" stroke="#22D3EE" stroke-width=".14"/>'
+    corpo += "".join(f'<circle cx="{-5 + x}" cy="{1 - x * 8 / 9:.2f}" r=".28" fill="#22D3EE"/>' for x in range(1, 10))
+    corpo += "".join(f'<circle cx="{-5 + x}" cy="{1 - 8 / x:.2f}" r=".28" fill="#F2811D"/>' for x in range(1, 10))
     vb = "-6 -10 12 20"
 elif motivo == "frazioni":
     # tre barre divise in 2, 3 e 6 parti

@@ -902,7 +902,30 @@
       sol: "<p>$x=" + S + "\\cdot " + a + ":" + (a + b) + "=" + x + "$ e $y=" + S + "-" + x + "=" + (S - x) + "$.</p>", ans: { tipo: "pp", a: a, b: b, S: S, x: x } };
   }
 
+  // ---------------------------------------------------------------- rapporti e grandezze proporzionali
+  function genGpRapporto(r) {
+    var m = ri(r, 2, 9), cm = 5 * ri(r, 2, 18), a = m * 100, d = gcd(a, cm);
+    return { testo: "Scrivi nella forma più semplice il rapporto tra $" + m + "$ m e $" + cm + "$ cm.", i1: "Per fare un rapporto le due lunghezze devono avere la stessa unità.", i2: "Trasforma i metri in centimetri, poi semplifica.",
+      sol: "<p>$" + m + "$ m sono $" + a + "$ cm. Il rapporto è $" + a + ":" + cm + "=" + (a / d) + ":" + (cm / d) + "$.</p>", ans: { tipo: "gp", m: m, cm: cm, p: a / d, q: cm / d } };
+  }
+  function genGpDiretta(r) {
+    var n = ri(r, 2, 9), u = ri(r, 2, 15), k = ri(r, 2, 12);
+    if (k === n) { k += 1; }
+    return { testo: "$" + n + "$ quaderni uguali costano $" + (n * u) + "$ euro. Quanto costano $" + k + "$ quaderni?", i1: "Il doppio dei quaderni costa il doppio.", i2: "Trova il prezzo di uno solo, poi moltiplica.",
+      sol: "<p>Uno costa $" + (n * u) + ":" + n + "=" + u + "$ euro; $" + k + "$ costano $" + u + "\\cdot " + k + "=" + (u * k) + "$ euro.</p>", ans: { tipo: "gp", n: n, u: u, k: k, x: u * k } };
+  }
+  function genGpInversa(r) {
+    var o1 = ri(r, 2, 8), o2 = ri(r, 2, 8), f = ri(r, 1, 4);
+    if (o1 === o2) { o2 += 1; }
+    var g1 = o2 * f, g2 = o1 * f;
+    return { testo: "$" + o1 + "$ operai, che lavorano allo stesso ritmo, finiscono un lavoro in $" + g1 + "$ giorni. Quanti giorni impiegano $" + o2 + "$ operai?", i1: "Più operai ci sono, meno giorni servono: che cosa resta costante?", i2: "Il prodotto tra operai e giorni è lo stesso nei due casi.",
+      sol: "<p>$" + o1 + "\\cdot " + g1 + "=" + (o1 * g1) + "$ giornate di lavoro; $" + (o1 * g1) + ":" + o2 + "=" + g2 + "$ giorni.</p>", ans: { tipo: "gp", o1: o1, o2: o2, g1: g1, x: g2 } };
+  }
+
   var GEN = {
+    "gp-rapporto": genGpRapporto,
+    "gp-diretta": genGpDiretta,
+    "gp-inversa": genGpInversa,
     "pc-parte": genPcParte,
     "pc-intero": genPcIntero,
     "pc-sconto": genPcSconto,

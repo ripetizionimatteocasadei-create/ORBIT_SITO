@@ -250,6 +250,14 @@ def verifica(id, g):
         else:
             y = a["S"] - x_
             assert sp.Rational(x_, y) == sp.Rational(a["a"], a["b"]) and f"={x_}$" in S_ and f"={y}$" in S_ and f"${a['S']}$" in te
+    elif t == "gp":
+        S_, te = g["sol"], g["testo"]
+        if id == "gp-rapporto":
+            assert sp.Rational(a["m"] * 100, a["cm"]) == sp.Rational(a["p"], a["q"]) and sp.igcd(a["p"], a["q"]) == 1 and f"={a['p']}:{a['q']}$" in S_ and f"${a['m']}$ m" in te and f"${a['cm']}$ cm" in te
+        elif id == "gp-diretta":
+            assert sp.Rational(a["n"] * a["u"], a["n"]) * a["k"] == a["x"] and f"={a['x']}$" in S_ and f"${a['n'] * a['u']}$" in te and f"${a['k']}$" in te
+        else:
+            assert a["o1"] * a["g1"] == a["o2"] * a["x"] and f"={a['x']}$" in S_ and f"${a['o2']}$ operai" in te and f"${a['g1']}$ giorni" in te
     else:
         raise AssertionError("tipo sconosciuto " + t)
 

@@ -1,0 +1,209 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Rapporti e grandezze proporzionali si riconoscono cercando ciò che non cambia.</p>
+  <ol>
+    <li>Il <strong>rapporto</strong> tra $a$ e $b$, con $b\neq 0$, è il quoziente $a:b$.</li>
+    <li><strong>Proporzionalità diretta:</strong> $\dfrac{y}{x}=k$, cioè $y=k\cdot x$.</li>
+    <li><strong>Proporzionalità inversa:</strong> $x\cdot y=k$, cioè $y=\dfrac{k}{x}$.</li>
+  </ol>
+</div>
+
+<p class="skip">Le distingui già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Il doppio di tutto?</h2>
+
+<p>Tre domande rapide. Se $1$ chilo di pane costa $4$ euro, quanto costano $2$ chili? Se in auto impieghi $4$ ore andando a $30\ \text{km/h}$, quanto impieghi andando al doppio della velocità? Se un uovo cuoce in $8$ minuti, quanto ci mettono due uova nella stessa pentola?</p>
+
+<h2 id="bridging">Tre comportamenti diversi</h2>
+
+<p>Il pane raddoppia: $8$ euro. Il tempo di viaggio si dimezza: $2$ ore. Le uova cuociono sempre in $8$ minuti. Raddoppiare un dato non produce sempre lo stesso effetto sull'altro: prima di calcolare bisogna capire quale legame c'è.</p>
+
+<h2 id="rapporto">Il rapporto</h2>
+
+<p>Il rapporto confronta due quantità per divisione. Dire che in una classe ci sono $12$ ragazzi e $18$ ragazze significa che il rapporto è:</p>
+
+<p>$$12:18=2:3$$</p>
+
+<p>Si semplifica come una <a href="../frazioni-operazioni-frazioni/">frazione</a>: ogni due ragazzi ci sono tre ragazze.</p>
+
+<p>Se le grandezze sono dello stesso tipo vanno portate alla stessa unità, e il risultato è un numero puro. Tra $3\ \text{m}$ e $40\ \text{cm}$ il rapporto è $300:40=15:2$, non $3:40$. Se invece sono di tipo diverso, il rapporto è una grandezza nuova: $150\ \text{km}$ percorsi in $2$ ore danno $75\ \text{km/h}$; $90$ euro per $45$ litri danno $2$ euro al litro.</p>
+
+<h2 id="diretta">Proporzionalità diretta</h2>
+
+<p>Due grandezze sono direttamente proporzionali quando il loro rapporto è costante. Con il pane a $4$ euro al chilo:</p>
+
+<ul>
+  <li>$x=1$ chilo, $y=4$ euro;</li>
+  <li>$x=2$, $y=8$;</li>
+  <li>$x=3$, $y=12$;</li>
+  <li>$x=5$, $y=20$.</li>
+</ul>
+
+<p>Ogni volta $\dfrac{y}{x}=4$, per esempio $\dfrac{12}{3}=4$. Il numero $4$ è la <strong>costante di proporzionalità</strong>, e qui è il prezzo al chilo. Sul piano cartesiano i punti stanno su una retta che parte dall'origine.</p>
+
+<p>Prendendo due coppie qualsiasi si ottiene una <a href="../proporzioni-proprieta-proporzioni/">proporzione</a>: $4:1=12:3$.</p>
+
+<h2 id="inversa">Proporzionalità inversa</h2>
+
+<p>Due grandezze sono inversamente proporzionali quando il loro prodotto è costante. Per coprire $120\ \text{km}$:</p>
+
+<ul>
+  <li>a $30\ \text{km/h}$ servono $4$ ore;</li>
+  <li>a $40\ \text{km/h}$ servono $3$ ore;</li>
+  <li>a $60\ \text{km/h}$ servono $2$ ore;</li>
+  <li>a $120\ \text{km/h}$ serve $1$ ora.</li>
+</ul>
+
+<p>Velocità per tempo dà sempre $120$: per esempio $30\cdot 4=120$. Raddoppiando una grandezza l'altra si dimezza, triplicandola diventa un terzo. I punti non sono allineati: stanno su una curva che scende, un ramo di iperbole.</p>
+
+<figure class="math-fig eq-widget" id="gp-widget">
+  <div class="glass">
+    <p class="eq-titolo">Retta o curva?</p>
+    <div class="q-ops" data-gp="controlli" hidden>
+      <button type="button" data-modo="diretta" aria-pressed="true">diretta</button>
+      <button type="button" data-modo="inversa" aria-pressed="false">inversa</button>
+    </div>
+    <div class="pw-fig" data-gp="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-gp="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-gp="controlli" hidden>
+      <div><label for="gp-k">costante <b data-val="k">2</b></label><input type="range" id="gp-k" min="1" max="6" step="1" value="2"></div>
+      <div><label for="gp-x">x <b data-val="x">3</b></label><input type="range" id="gp-x" min="1" max="12" step="1" value="3"></div>
+    </div>
+  </div>
+  <figcaption>La proporzionalità diretta $y=2x$, con il punto $x=3$. Nel caso inverso la costante mostrata è $12$ volte il valore dello slider.</figcaption>
+</figure>
+
+<p>Nel caso diretto, porta $x$ da $3$ a $6$ e guarda $y$. Poi passa a «inversa» e ripeti. Che cosa succede a $y$ nei due casi?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua osservazione</summary>
+  <div class="aiuto-corpo"><p>Nella diretta $y$ raddoppia, nell'inversa si dimezza. Nel primo caso resta fisso il quoziente, nel secondo il prodotto.</p></div>
+</details>
+
+<h2 id="nessuna">Quando non c'è proporzionalità</h2>
+
+<p>Un taxi chiede $3$ euro alla partenza più $2$ euro a chilometro. Per $1$, $2$ e $4$ chilometri paghi $5$, $7$ e $11$ euro. Il prezzo cresce con la strada, ma raddoppiando i chilometri non raddoppia: il rapporto cambia. Non è proporzionalità diretta.</p>
+
+<p>Anche in un quadrato bisogna fare attenzione. Passando dal lato $2$ al lato $4$ il perimetro va da $8$ a $16$: è proporzionale al lato. L'area va da $4$ a $16$: diventa quattro volte più grande, quindi è proporzionale al quadrato del lato, non al lato.</p>
+
+<h2 id="tabelle">Riconoscerle da una tabella</h2>
+
+<p>Davanti a coppie di numeri, fai due prove. Calcola i quozienti: con le coppie $(2;7)$, $(4;14)$ e $(6;21)$ valgono sempre $3{,}5$, quindi la proporzionalità è diretta. Calcola i prodotti: con $(2;18)$, $(3;12)$ e $(9;4)$ valgono sempre $36$, quindi è inversa. Se non è costante né il quoziente né il prodotto, il legame è di altro tipo.</p>
+
+<h2 id="problemi">Il percorso per un problema</h2>
+
+<p>Quando leggi un testo, non partire dai numeri. Individua le due grandezze che variano e quelle che restano ferme: nel problema degli operai, per esempio, sono fermi il tipo di lavoro e il ritmo di ciascuno. Poi chiediti che cosa succede alla seconda grandezza se raddoppi la prima. Se raddoppia, cerca il quoziente costante; se si dimezza, cerca il prodotto costante.</p>
+
+<p>Il valore della costante di solito ha un significato concreto, e vale la pena dirlo a parole: un prezzo al chilo, una velocità, un numero totale di giornate di lavoro, una distanza. Se riesci a dargli un nome, sai che il modello scelto ha senso. Infine confronta il risultato con la tua previsione: doveva essere più grande o più piccolo del dato di partenza? Questo controllo richiede pochi secondi e scopre subito gli scambi tra i due tipi di proporzionalità.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Una stampante produce $90$ pagine in $6$ minuti, a ritmo costante. Quante pagine in $10$ minuti? In quanto tempo ne stampa $240$?</p>
+
+<ol class="passi">
+  <li><strong>Che legame c'è.</strong> Doppio tempo, doppie pagine: proporzionalità diretta.</li>
+  <li><strong>Costante.</strong> $90:6=15$ pagine al minuto.</li>
+  <li><strong>In dieci minuti.</strong> $15\cdot 10=150$ pagine.</li>
+  <li><strong>Per duecentoquaranta pagine.</strong> $240:15=16$ minuti.</li>
+  <li><strong>Controllo.</strong> Più pagine di $90$ richiedono più di $6$ minuti: torna.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio decidi prima che cosa resta costante.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="gp-rapporto">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Scrivi nella forma più semplice il rapporto tra $3$ m e $40$ cm.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Per fare un rapporto le due lunghezze devono avere la stessa unità.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Trasforma i metri in centimetri, poi semplifica.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$3$ m sono $300$ cm. Il rapporto è $300:40=15:2$.</p></div></details>
+</div>
+
+<div class="prova" data-es="gp-diretta">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">$5$ quaderni uguali costano $15$ euro. Quanto costano $8$ quaderni?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il doppio dei quaderni costa il doppio.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Trova il prezzo di uno solo, poi moltiplica.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Uno costa $15:5=3$ euro; $8$ costano $3\cdot 8=24$ euro.</p></div></details>
+</div>
+
+<div class="prova" data-es="gp-inversa">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">$4$ operai, che lavorano allo stesso ritmo, finiscono un lavoro in $6$ giorni. Quanti giorni impiegano $8$ operai?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Più operai ci sono, meno giorni servono: che cosa resta costante?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Il prodotto tra operai e giorni è lo stesso nei due casi.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$4\cdot 6=24$ giornate di lavoro; $24:8=3$ giorni.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque passi falsi da riconoscere.</p>
+
+<div class="errore">
+  <h3>1. Trattare come diretta una proporzionalità inversa</h3>
+  <p>Con il doppio degli operai si risponde con il doppio dei giorni.</p>
+  <p class="come"><strong>Come accorgertene:</strong> immagina la scena: più persone finiscono prima.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Fare il rapporto con unità diverse</h3>
+  <p>Tra $3\ \text{m}$ e $40\ \text{cm}$ si scrive $3:40$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il metro è molto più lungo di quaranta centimetri, il rapporto deve superare uno.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Pensare che «cresce» voglia dire «proporzionale»</h3>
+  <p>Il prezzo del taxi cresce ma non raddoppia insieme ai chilometri.</p>
+  <p class="come"><strong>Come accorgertene:</strong> calcola due quozienti e confrontali.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Invertire l'ordine del rapporto</h3>
+  <p>Il rapporto tra ragazzi e ragazze è $2:3$, quello tra ragazze e ragazzi è $3:2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> rileggi quale quantità è nominata per prima.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Dimenticare le condizioni</h3>
+  <p>La regola degli operai vale se tutti lavorano allo stesso ritmo senza ostacolarsi.</p>
+  <p class="come"><strong>Come accorgertene:</strong> chiediti se la risposta resta sensata con numeri molto grandi.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Due ruote dentate sono ingranate. La prima ha $24$ denti e fa $10$ giri; la seconda ha $16$ denti. Quanti giri compie la seconda?</strong></p>
+
+<p>Prima di calcolare: girerà di più o di meno?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Conta i denti che passano nel punto di contatto: sono gli stessi per le due ruote.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Passano $24\cdot 10=240$ denti. La seconda compie $240:16=15$ giri. Numero di denti e numero di giri sono inversamente proporzionali.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Rapporto: quoziente tra due grandezze.</li>
+  <li>Diretta: $\dfrac{y}{x}=k$, retta per l'origine.</li>
+  <li>Inversa: $x\cdot y=k$, curva decrescente.</li>
+  <li>Se nessuna delle due prove è costante, non c'è proporzionalità.</li>
+  <li>Dai un significato alla costante.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Raddoppia mentalmente il primo dato e racconta che cosa succede al secondo. Per capire se hai capito, spiega a un compagno perché il perimetro di un quadrato è proporzionale al lato e l'area no.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

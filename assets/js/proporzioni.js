@@ -34,7 +34,28 @@
     return "Estremi: " + t[0] + " · " + t[3] + " = " + r.estremi + ". Medi: " + t[1] + " · " + t[2] + " = " + r.medi + ". I due prodotti sono uguali: la proporzione è vera.";
   }
 
-  var API = { percento: percento, pcFigura: pcFigura, pcLettura: pcLettura, proporzione: proporzione, ppFigura: ppFigura, ppLettura: ppLettura };
+  // ---------------------------------------------------------------- grandezze: diretta y = k·x, inversa y = 12k / x
+  function grandezze(k, x, modo) {
+    var inv = modo === "inversa", c = inv ? 12 * k : k;
+    return { k: k, x: x, inv: inv, c: c, y: inv ? c / x : c * x };
+  }
+  function y1(v) { return num(Math.round(v * 10) / 10); }
+  function gpFigura(r) {
+    var ymax = r.inv ? r.c : r.c * 12, X = function (x) { return 20 + x * 22; }, Y = function (y) { return 200 - y / ymax * 180; };
+    var punti = "";
+    for (var x = 1; x <= 12; x++) {
+      var y = r.inv ? r.c / x : r.c * x;
+      punti += "<circle cx=\"" + X(x) + "\" cy=\"" + Y(y).toFixed(1) + "\" r=\"" + (x === r.x ? 8 : 4) + "\" fill=\"" + (x === r.x ? "#F2811D" : "#22D3EE") + "\"/>";
+    }
+    return "<svg viewBox=\"0 0 300 220\" role=\"img\" aria-label=\"Grafico della proporzionalità " + (r.inv ? "inversa" : "diretta") + "\" style=\"width:100%;max-width:420px;height:auto\">" +
+      "<path d=\"M20 10V200H292\" fill=\"none\" stroke=\"rgba(255,255,255,.4)\"/>" + punti + "</svg>";
+  }
+  function gpLettura(r) {
+    var segno = Math.abs(r.y - Math.round(r.y * 10) / 10) < 1e-9 ? " = " : " ≈ ";
+    return "x = " + r.x + ", y" + segno + y1(r.y) + ". " + (r.inv ? "Il prodotto x · y vale sempre " + r.c + "." : "Il rapporto y : x vale sempre " + r.c + ".");
+  }
+
+  var API = { grandezze: grandezze, gpFigura: gpFigura, gpLettura: gpLettura, percento: percento, pcFigura: pcFigura, pcLettura: pcLettura, proporzione: proporzione, ppFigura: ppFigura, ppLettura: ppLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -67,6 +88,8 @@
     render();
   }
   function init() {
+    widget("gp-widget", "gp", [["k", num], ["x", num]], "diretta",
+      function (v, m) { var r = grandezze(v[0], v[1], m); return [gpFigura(r), gpLettura(r)]; });
     widget("pc-widget", "pc", [["p", function (p) { return p + "%"; }], ["n", num]], "parte",
       function (v, m) { var r = percento(v[0], v[1], m); return [pcFigura(r), pcLettura(r)]; });
     widget("pp-widget", "pp", [["a", num], ["b", num], ["k", num]], "base",

@@ -34,6 +34,7 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Prodotto scalare e prodotto vettoriale | `prodotto-scalare-prodotto-vettoriale` | Bozza pronta, controlli superati (fisica, vettori pezzo 2) |
 | Percentuali: come si calcolano | `percentuali-calcolano` | Bozza pronta, controlli superati (matematica, frazioni) |
 | Proporzioni e proprietà delle proporzioni | `proporzioni-proprieta-proporzioni` | Bozza pronta, controlli superati (matematica, frazioni) |
+| Rapporti e grandezze proporzionali | `rapporti-grandezze-proporzionali` | Bozza pronta, controlli superati (matematica, frazioni) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

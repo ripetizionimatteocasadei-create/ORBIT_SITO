@@ -23,7 +23,7 @@
 - ~ Potenze con esponente negativo
 - ~ Percentuali: come si calcolano
 - ~ Proporzioni e proprietà delle proporzioni
-- Rapporti e grandezze proporzionali
+- ~ Rapporti e grandezze proporzionali
 
 ### Insiemi e logica | G
 - Insiemi e modi per rappresentarli

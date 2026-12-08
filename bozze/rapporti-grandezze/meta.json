@@ -1,0 +1,16 @@
+{
+  "slug": "rapporti-grandezze-proporzionali",
+  "title": "Rapporti e grandezze proporzionali: esercizi | ORBIT",
+  "h1_plain": "Rapporti e grandezze proporzionali: che cosa resta costante",
+  "h1_html": "<span class=\"gradient-text\">Rapporti e grandezze proporzionali</span>: che cosa resta costante",
+  "description": "Rapporti e grandezze proporzionali: proporzionalità diretta e inversa, costante, tabelle, grafici ed esercizi svolti.",
+  "data": "2026-12-08",
+  "keyword": "rapporti e grandezze proporzionali",
+  "keyword_secondarie": ["proporzionalità diretta", "proporzionalità inversa", "costante di proporzionalità", "rapporto tra grandezze", "esercizi proporzionalità"],
+  "tag": ["matematica", "frazioni", "1ª superiore"],
+  "cluster": "frazioni-e-razionali",
+  "og_image": "/assets/img/blog/rapporti-grandezze-proporzionali-og.png",
+  "og_alt": "Punti su una retta e punti su una curva che scende",
+  "cta_testo": "Scrivimi su WhatsApp: portami il problema di proporzionalità che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["proporzioni.js", "esercizi.js"]
+}
