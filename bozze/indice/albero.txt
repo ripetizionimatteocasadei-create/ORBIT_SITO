@@ -38,8 +38,8 @@
 - ~ Cubo di binomio e altri prodotti notevoli
 - ~ Divisione tra polinomi
 - ~ Regola di Ruffini
-- Scomposizione: raccoglimento totale e parziale
-- Scomposizione con i prodotti notevoli
+- ~ Scomposizione: raccoglimento totale e parziale
+- ~ Scomposizione con i prodotti notevoli
 - Scomposizione del trinomio di secondo grado
 - MCD e mcm tra polinomi
 - Frazioni algebriche e operazioni

@@ -1,0 +1,240 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>La scomposizione con i prodotti notevoli consiste nel riconoscere in un polinomio il risultato di uno sviluppo noto e tornare al prodotto.</p>
+  <ol>
+    <li>Raccogli l'eventuale fattore comune.</li>
+    <li>Conta i termini.</li>
+    <li>Cerca quadrati e cubi, e individua le basi.</li>
+    <li>Controlla i termini che restano, poi verifica.</li>
+  </ol>
+</div>
+
+<p class="skip">Le formule le sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Un calcolo a mente</h2>
+
+<p>Quanto fa $51^2-49^2$? Elevare al quadrato i due numeri richiede un po' di tempo. Eppure il risultato è $100\cdot 2=200$. Da dove arrivano quel $100$, somma dei due numeri, e quel $2$, la loro differenza?</p>
+
+<h2 id="bridging">Le stesse formule, percorse al contrario</h2>
+
+<p>I <a href="../prodotti-notevoli-quadrato-binomio-differenza-quadrati/">prodotti notevoli</a> si usano di solito per sviluppare: da $(a-b)(a+b)$ si passa a $a^2-b^2$. Scomporre significa fare il viaggio di ritorno. La difficoltà non sta nei conti ma nel riconoscere la forma, perché $a$ e $b$ possono essere numeri, monomi o intere parentesi.</p>
+
+<p>Se nessuna formula si vede subito, controlla di avere già fatto il <a href="../scomposizione-raccoglimento-totale-parziale/">raccoglimento totale</a>.</p>
+
+<h2 id="differenza">Due termini: differenza di quadrati</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Differenza di quadrati</span>
+  <p>$a^2-b^2=(a-b)(a+b)$</p>
+</div>
+
+<p>Servono due quadrati separati da un segno meno. In $25x^2-16y^2$ le basi sono $5x$ e $4y$, quindi il risultato è $(5x-4y)(5x+4y)$.</p>
+
+<p>A volte la formula si applica due volte. Per $x^4-81$ le basi sono $x^2$ e $9$: si ottiene $(x^2-9)(x^2+9)$. Il primo fattore è ancora una differenza di quadrati:</p>
+
+<p>$$x^4-81=(x-3)(x+3)(x^2+9)$$</p>
+
+<p>Il fattore $x^2+9$ è una somma di quadrati e resta così. Una base può anche essere un binomio: $(x+1)^2-4$ ha basi $x+1$ e $2$, perciò diventa $(x+1-2)(x+1+2)=(x-1)(x+3)$.</p>
+
+<h2 id="quadrato">Tre termini: quadrato di binomio</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Trinomio quadrato</span>
+  <p>$a^2\pm 2ab+b^2=(a\pm b)^2$</p>
+</div>
+
+<p>Prima cerca due termini che siano quadrati, con il segno più. Poi calcola il doppio prodotto delle basi e confrontalo col terzo termine. In $4x^2+12x+9$ le basi sono $2x$ e $3$, e $2\cdot 2x\cdot 3=12x$: il controllo riesce, quindi il trinomio è $(2x+3)^2$. In $x^2-10x+25$ il doppio prodotto ha segno meno, e si scrive $(x-5)^2$.</p>
+
+<p>Se il controllo fallisce, la formula non vale. In $x^2+5x+9$ le basi sarebbero $x$ e $3$, ma il doppio prodotto è $6x$ e non $5x$: non è un quadrato.</p>
+
+<p>Con sei termini si può avere il quadrato di un trinomio: tre quadrati e tre doppi prodotti. Per esempio $a^2+b^2+1+2ab+2a+2b=(a+b+1)^2$.</p>
+
+<figure class="math-fig eq-widget" id="sn-widget">
+  <div class="glass">
+    <p class="eq-titolo">Dal polinomio al prodotto</p>
+    <div class="q-ops" data-sn="controlli" hidden>
+      <button type="button" data-modo="differenza" aria-pressed="true">differenza</button>
+      <button type="button" data-modo="quadrato" aria-pressed="false">quadrato</button>
+      <button type="button" data-modo="cubi" aria-pressed="false">cubi</button>
+    </div>
+    <div class="pw-fig" data-sn="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-sn="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-sn="controlli" hidden>
+      <div><label for="sn-a">a <b data-val="a">3</b></label><input type="range" id="sn-a" min="1" max="6" step="1" value="3"></div>
+      <div><label for="sn-b">b <b data-val="b">2</b></label><input type="range" id="sn-b" min="1" max="6" step="1" value="2"></div>
+    </div>
+  </div>
+  <figcaption>La scomposizione di $9x^2-4$. Con JavaScript attivo puoi cambiare le basi e la formula.</figcaption>
+</figure>
+
+<p>Prima di muovere i cursori, prevedi: che cosa succede se scegli $a=4$ e $b=2$?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Le basi hanno in comune il $2$: $16x^2-4=4(2x-1)(2x+1)$. Il numero va raccolto prima.</p></div>
+</details>
+
+<h2 id="cubi">Cubi: quattro termini oppure due</h2>
+
+<p>Quattro termini con due cubi fanno pensare al cubo di binomio. In $x^3+6x^2+12x+8$ le basi sono $x$ e $2$; i termini centrali devono essere $3x^2\cdot 2=6x^2$ e $3x\cdot 2^2=12x$. Tornano, quindi il polinomio è $(x+2)^3$. Allo stesso modo $x^3-3x^2+3x-1=(x-1)^3$.</p>
+
+<p>Due cubi sommati o sottratti si scompongono con le formule viste nella lezione sul <a href="../cubo-binomio-altri-prodotti-notevoli/">cubo di binomio e altri prodotti</a>:</p>
+
+<p>$$a^3-b^3=(a-b)(a^2+ab+b^2)$$</p>
+
+<p>$$a^3+b^3=(a+b)(a^2-ab+b^2)$$</p>
+
+<p>Il trinomio si chiama <strong>falso quadrato</strong>: il prodotto $ab$ compare una volta sola. Per ricordare i segni: il binomio ha lo stesso segno dell'espressione di partenza, il termine $ab$ ha quello opposto. Per $8x^3+27$ le basi sono $2x$ e $3$:</p>
+
+<p>$$8x^3+27=(2x+3)(4x^2-6x+9)$$</p>
+
+<h2 id="tabella">Come orientarsi</h2>
+
+<p>Il numero dei termini restringe subito le possibilità. Con <strong>due</strong> termini prova la differenza di quadrati, poi la somma o la differenza di cubi. Con <strong>tre</strong> prova il quadrato di binomio. Con <strong>quattro</strong> prova il cubo di binomio e, se non funziona, il raccoglimento parziale. Con <strong>sei</strong> pensa al quadrato di trinomio. È una guida, non una garanzia: non tutti i polinomi si scompongono con queste formule.</p>
+
+<h2 id="combinare">Più metodi insieme</h2>
+
+<p>In $18x^2-8$ nessuno dei due termini è un quadrato, ma raccogliendo $2$ rimane $9x^2-4$:</p>
+
+<p>$$18x^2-8=2(3x-2)(3x+2)$$</p>
+
+<p>In $3x^3-18x^2+27x$ si raccoglie $3x$ e compare un quadrato: $3x(x-3)^2$. Un caso più nascosto è $x^2+6x+9-y^2$: i primi tre termini formano $(x+3)^2$, e ciò che resta è una differenza di quadrati, $(x+3-y)(x+3+y)$.</p>
+
+<h2 id="basi">Riconoscere le basi</h2>
+
+<p>Molti dubbi spariscono se conosci a memoria i primi quadrati e i primi cubi. Tra i quadrati: $1$, $4$, $9$, $16$, $25$, $36$, $49$, $64$, $81$, $100$, $121$, $144$. Tra i cubi: $1$, $8$, $27$, $64$, $125$, $216$. Il numero $64$ sta in entrambe le liste, perché $64=8^2=4^3$.</p>
+
+<p>Per le lettere si guarda l'esponente. Un monomio è un quadrato se il coefficiente è un quadrato e tutti gli esponenti sono pari: $49a^4b^2=(7a^2b)^2$. È un cubo se il coefficiente è un cubo e gli esponenti sono multipli di $3$: $27x^6=(3x^2)^3$. Così $x^6-64$ si può leggere come $(x^3)^2-8^2$ e diventa $(x^3-8)(x^3+8)$, dove ciascun fattore si scompone ancora con le formule dei cubi.</p>
+
+<h2 id="frazioni">Coefficienti frazionari</h2>
+
+<p>Le formule valgono anche con le frazioni. Poiché $\dfrac14x^2=\left(\dfrac{x}{2}\right)^2$ e $\dfrac19=\left(\dfrac13\right)^2$, si ha:</p>
+
+<p>$$\frac14x^2-\frac19=\left(\frac{x}{2}-\frac13\right)\left(\frac{x}{2}+\frac13\right)$$</p>
+
+<p>Allo stesso modo $x^2+x+\dfrac14=\left(x+\dfrac12\right)^2$, perché il doppio prodotto è $2\cdot x\cdot\dfrac12=x$.</p>
+
+<h2 id="perche">Perché conviene scomporre</h2>
+
+<p>Un prodotto permette cose che una somma non permette. L'equazione $x^2-9=0$ diventa $(x-3)(x+3)=0$, e le soluzioni sono $x=3$ e $x=-3$. La frazione $\dfrac{x^2-4}{x-2}$, per $x\ne 2$, si semplifica in $x+2$. E il calcolo iniziale si risolve in una riga: $51^2-49^2=(51-49)(51+49)$.</p>
+
+<h2 id="verifica">La verifica</h2>
+
+<p>Per controllare, sviluppa il prodotto che hai scritto. Un controllo più rapido è sostituire un numero in entrambe le forme: con $x=1$ il trinomio $4x^2+12x+9$ vale $25$, e $(2x+3)^2$ vale $5^2=25$. Un solo numero non dimostra l'uguaglianza, ma un valore diverso ti avvisa con certezza che c'è un errore.</p>
+
+<h2 id="segno">Quando il segno inganna</h2>
+
+<p>Non sempre i termini arrivano nell'ordine delle formule. Un binomio come $-x^2+16$ è ancora una differenza di quadrati: basta riscriverlo come $16-x^2$, cioè $(4-x)(4+x)$. Un trinomio con i due quadrati negativi, come $-x^2+2x-1$, si riconosce dopo aver raccolto il segno meno: diventa $-(x-1)^2$. Prima di concludere che nessuna formula si applica, conviene quindi riordinare i termini per grado decrescente e controllare se un segno comune nasconde la forma che cerchi. Anche l'ordine delle basi nel quadrato non conta, perché $(x-1)^2$ e $(1-x)^2$ hanno lo stesso valore.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Scomponi $x^4-81$.</p>
+
+<ol class="passi">
+  <li><strong>Fattore comune.</strong> Non c'è.</li>
+  <li><strong>Termini.</strong> Due, con il meno.</li>
+  <li><strong>Basi.</strong> $x^2$ e $9$.</li>
+  <li><strong>Prima scomposizione.</strong> $(x^2-9)(x^2+9)$.</li>
+  <li><strong>Ancora.</strong> $x^2-9=(x-3)(x+3)$.</li>
+  <li><strong>Risultato.</strong> $(x-3)(x+3)(x^2+9)$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio scrivi prima quali sono le basi.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="sp-differenza">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Scomponi in fattori: $9x^{2}-25$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Di che cosa sono i quadrati?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Somma per differenza delle basi.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$9x^{2}-25=\left(3x-5\right)\left(3x+5\right)$</p></div></details>
+</div>
+
+<div class="prova" data-es="sp-quadrato">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Scomponi in fattori: $4x^{2}-20x+25$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Primo e ultimo termine sono quadrati.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Controlla il doppio prodotto e il suo segno.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$4x^{2}-20x+25=\left(2x-5\right)^{2}$</p></div></details>
+</div>
+
+<div class="prova" data-es="sp-cubi">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Scomponi in fattori: $x^{3}-8$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Entrambi i termini sono cubi.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Binomio per falso quadrato.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$x^{3}-8=\left(x-2\right)\left(x^{2}+2x+4\right)$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque confusioni tipiche.</p>
+
+<div class="errore">
+  <h3>1. Scomporre una somma di quadrati</h3>
+  <p>Si scrive $x^2+9=(x+3)^2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> sviluppando il quadrato compare $6x$.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Non controllare il doppio prodotto</h3>
+  <p>Due quadrati bastano per gridare al quadrato di binomio.</p>
+  <p class="come"><strong>Come accorgertene:</strong> calcola sempre $2ab$ e confrontalo.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Mettere il doppio nel falso quadrato</h3>
+  <p>Per i cubi si scrive $a^2+2ab+b^2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> moltiplicando non si cancellano i termini intermedi.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Sbagliare le basi</h3>
+  <p>In $25x^2-16$ si prende $25x$ come base.</p>
+  <p class="come"><strong>Come accorgertene:</strong> eleva la base al quadrato: devi riottenere il termine.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Fermarsi troppo presto</h3>
+  <p>La risposta resta $(x^2-9)(x^2+9)$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> guarda ogni fattore e chiediti se si scompone ancora.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Se $n$ è un numero naturale, perché la differenza tra i quadrati di $n+1$ e di $n$ è sempre un numero dispari?</strong></p>
+
+<p>Quali basi useresti nella formula?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Le basi sono $n+1$ e $n$: calcola la loro differenza e la loro somma.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>La differenza delle basi è $1$ e la somma è $2n+1$. Il prodotto è $2n+1$, un numero dispari.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Prima il fattore comune.</li>
+  <li>$a^2-b^2=(a-b)(a+b)$.</li>
+  <li>$a^2\pm 2ab+b^2=(a\pm b)^2$.</li>
+  <li>Cubi: binomio per falso quadrato.</li>
+  <li>Controlla se i fattori si scompongono ancora.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Scrivi sopra ogni termine, quando puoi, il monomio che elevato al quadrato o al cubo lo produce. Se non ne trovi almeno due, la formula da cercare è un'altra. Per capire se hai capito, spiega a un compagno perché nel trinomio quadrato non basta guardare il primo e l'ultimo termine.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

@@ -82,6 +82,12 @@ for r in o3["rf"]:
     q, resto = div(val(r["P"]), x - r["k"], x)
     err += not (val(r["Q"]) == q and r["R"] == resto)
 o.update(o3)
+import json as J_, subprocess as S_, pathlib as P_
+from sympy import expand as ex_
+o4 = J_.loads(S_.run(["node", "-e", "const M=require('./assets/js/letterale.js'),o={rc:[],sn:[]};for(let a=1;a<=9;a++)for(let b=1;b<=9;b++){for(const m of ['totale','parziale','segno'])o.rc.push(M.raccogli(a,b,m));for(const m of ['differenza','quadrato','cubi'])o.sn.push(M.scompone(a,b,m))}console.log(JSON.stringify(o))"], capture_output=True, text=True, encoding="utf-8", check=True, cwd=P_.Path(__file__).resolve().parents[2]).stdout)
+for r in o4["rc"] + o4["sn"]:
+    err += not (ex_(val(r["F"])) == ex_(val(r["P"])))
+o.update(o4)
 print({k: len(v) for k, v in o.items()}, "differenze con sympy =", err)
 print("ESITO:", "tutto corretto" if err == 0 else "ERRORI")
 sys.exit(1 if err else 0)

@@ -56,6 +56,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Equilibrio di un corpo rigido | `equilibrio-corpo-rigido` | Bozza pronta, controlli superati (fisica, corpo rigido pezzo 3) |
 | Divisione tra polinomi | `divisione-polinomi` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 3) |
 | Regola di Ruffini | `regola-ruffini` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 3) |
+| Scomposizione: raccoglimento totale e parziale | `scomposizione-raccoglimento-totale-parziale` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 4) |
+| Scomposizione con i prodotti notevoli | `scomposizione-prodotti-notevoli` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 4) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

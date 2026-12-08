@@ -1299,7 +1299,44 @@
       sol: "<p>$F=" + Fz + "\\ \\text{N}$</p>", ans: { tipo: "trave", L: L, P: P, d: d } };
   }
 
+  function scPar(c) { return "\\left(" + ltPoli(c) + "\\right)"; }
+  function scEs(P, ris, i1, i2) {
+    var expr = ltPoli(P);
+    return { testo: "Scomponi in fattori: $" + expr + "$.", i1: i1, i2: i2, sol: "<p>$" + expr + "=" + ris + "$</p>", ans: { tipo: "scomp", expr: expr, ris: ris } };
+  }
+  function scCoppia(r, n) { var a, b; do { a = ri(r, 1, n); b = ri(r, 1, n); } while (gcd(a, b) !== 1); return [a, b]; }
+  function genScTotale(r) {
+    var c = scCoppia(r, 6), k = ri(r, 2, 6), s = r() < 0.5 ? -1 : 1;
+    return scEs([0, 0, k * s * c[1], k * c[0]], k + "x^{2}" + scPar([s * c[1], c[0]]), "Cerca il numero e la potenza di $x$ comuni a tutti i termini.", "Dividi ogni termine per il fattore comune: ciò che resta va in parentesi.");
+  }
+  function genScParziale(r) {
+    var a = ltNz(r, 7), b = ri(r, 1, 7);
+    return scEs([a * b, b, a, 1], scPar([a, 1]) + scPar([b, 0, 1]), "Raggruppa i primi due termini e gli ultimi due.", "Le due parentesi che ottieni devono essere uguali.");
+  }
+  function genScCompleta(r) {
+    var a = ltNz(r, 5), b = ri(r, 1, 5), k = ri(r, 2, 5);
+    return scEs([k * a * b, k * b, k * a, k], k + scPar([a, 1]) + scPar([b, 0, 1]), "Prima guarda se c'è un numero comune a tutti i termini.", "Poi raccogli a coppie dentro la parentesi.");
+  }
+  function genSpDifferenza(r) {
+    var c = scCoppia(r, 9), a = c[0], b = c[1];
+    return scEs([-b * b, 0, a * a], scPar([-b, a]) + scPar([b, a]), "Entrambi i termini sono quadrati: di che cosa?", "Somma delle basi per differenza delle basi.");
+  }
+  function genSpQuadrato(r) {
+    var c = scCoppia(r, 7), a = c[0], b = c[1] * (r() < 0.5 ? -1 : 1);
+    return scEs([b * b, 2 * a * b, a * a], scPar([b, a]) + "^{2}", "Controlla se il primo e l'ultimo termine sono quadrati.", "Il termine di mezzo è il doppio prodotto: il suo segno decide il segno nel binomio.");
+  }
+  function genSpCubi(r) {
+    var c = scCoppia(r, 5), a = c[0], b = c[1] * (r() < 0.5 ? -1 : 1);
+    return scEs([b * b * b, 0, 0, a * a * a], scPar([b, a]) + scPar([b * b, -a * b, a * a]), "Entrambi i termini sono cubi.", "Un binomio per un trinomio: nel trinomio il doppio prodotto non c'è, c'è il prodotto semplice.");
+  }
+
   var GEN = {
+    "sc-totale": genScTotale,
+    "sc-parziale": genScParziale,
+    "sc-completa": genScCompleta,
+    "sp-differenza": genSpDifferenza,
+    "sp-quadrato": genSpQuadrato,
+    "sp-cubi": genSpCubi,
     "er-appoggi": genErAppoggi,
     "er-posizione": genErPosizione,
     "er-contrappeso": genErContrappeso,

@@ -1,0 +1,16 @@
+{
+ "slug": "scomposizione-prodotti-notevoli",
+ "title": "Scomposizione con i prodotti notevoli",
+ "h1_plain": "Scomposizione con i prodotti notevoli: come riconoscerli",
+ "h1_html": "<span class=\"gradient-text\">Scomposizione con i prodotti notevoli</span>: come riconoscerli",
+ "description": "Scomposizione con i prodotti notevoli: differenza di quadrati, quadrato di binomio e trinomio, cubi, indizi ed esercizi guidati.",
+ "data": "2026-12-08",
+ "keyword": "scomposizione con i prodotti notevoli",
+ "keyword_secondarie": ["differenza di quadrati", "quadrato di binomio", "somma e differenza di cubi", "cubo di binomio", "esercizi di scomposizione"],
+ "tag": ["matematica", "calcolo letterale", "1ª superiore"],
+ "cluster": "calcolo-letterale",
+ "og_image": "/assets/img/blog/scomposizione-prodotti-notevoli-og.png",
+ "og_alt": "Scomposizione di una differenza di quadrati in somma per differenza",
+ "cta_testo": "Scrivimi su WhatsApp: portami il polinomio da scomporre che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["letterale.js", "esercizi.js"]
+}

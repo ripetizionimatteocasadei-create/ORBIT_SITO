@@ -271,6 +271,22 @@ def verifica(id, g):
             A, B = set(a["A"]), set(a["B"])
             atteso = sorted({"ui-unione": A | B, "ui-intersezione": A & B, "ui-differenza": A - B}[id])
             assert a["v"] == atteso and graf(atteso) in S_ and graf(a["A"]) in te and graf(a["B"]) in te
+    elif t == "scomp":
+        from sympy import symbols, expand, factor_list
+        from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application
+        X = symbols("x")
+
+        def leggi(s):
+            s = s.replace("\\left", "").replace("\\right", "")
+            s = re.sub(r"\^\{(\d+)\}", r"**\1", s)
+            return parse_expr(s, transformations=standard_transformations + (implicit_multiplication_application,), local_dict={"x": X})
+        assert expand(leggi(a["expr"])) == expand(leggi(a["ris"])), (id, a)
+        gruppi = re.findall(r"\\left\((.*?)\\right\)", a["ris"])
+        assert gruppi, (id, a)
+        for gr in gruppi:
+            co, fatt = factor_list(leggi(gr))
+            assert abs(co) == 1 and len(fatt) == 1 and fatt[0][1] == 1, (id, a, gr)
+        assert a["expr"] in g["testo"] and g["sol"] == "<p>$" + a["expr"] + "=" + a["ris"] + "$</p>"
     elif t == "divp":
         from sympy import symbols, div
         from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application

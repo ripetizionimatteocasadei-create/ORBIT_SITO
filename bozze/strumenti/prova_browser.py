@@ -50,6 +50,8 @@ PAGINE = {
     "baricentro": ("br-widget", "[data-modo='200']", "#br-a", "[data-br='figura']"),
     "leve": ("lv-widget", "[data-modo='120']", "#lv-m", "[data-lv='figura']"),
     "equilibrio-corpo-rigido": ("er-widget", "[data-modo='400']", "#er-x", "[data-er='figura']"),
+    "scomposizione-raccoglimento-totale-parziale": ("rc-widget", "[data-modo='totale']", "#rc-a", "[data-rc='figura']"),
+    "scomposizione-prodotti-notevoli": ("sn-widget", "[data-modo='cubi']", "#sn-b", "[data-sn='figura']"),
     "divisione-polinomi": ("dv-widget", "[data-modo='quad']", "#dv-b", "[data-dv='figura']"),
     "regola-ruffini": ("rf-widget", "[data-modo='-1']", "#rf-d", "[data-rf='figura']"),
 }

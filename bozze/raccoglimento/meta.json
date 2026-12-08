@@ -1,0 +1,16 @@
+{
+ "slug": "scomposizione-raccoglimento-totale-parziale",
+ "title": "Raccoglimento totale e parziale: come si fa",
+ "h1_plain": "Raccoglimento totale e parziale: scomporre un polinomio",
+ "h1_html": "<span class=\"gradient-text\">Raccoglimento totale e parziale</span>: scomporre un polinomio",
+ "description": "Raccoglimento totale e parziale spiegati passo passo: fattore comune, raccolta a coppie, segni, verifica ed esercizi guidati.",
+ "data": "2026-12-08",
+ "keyword": "raccoglimento totale e parziale",
+ "keyword_secondarie": ["scomposizione di polinomi", "fattor comune", "raccoglimento a coppie", "mettere in evidenza", "esercizi sul raccoglimento"],
+ "tag": ["matematica", "calcolo letterale", "1ª superiore"],
+ "cluster": "calcolo-letterale",
+ "og_image": "/assets/img/blog/scomposizione-raccoglimento-totale-parziale-og.png",
+ "og_alt": "Raccoglimento totale: ax più ay diventa a per x più y",
+ "cta_testo": "Scrivimi su WhatsApp: portami la scomposizione che ti blocca e la guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["letterale.js", "esercizi.js"]
+}

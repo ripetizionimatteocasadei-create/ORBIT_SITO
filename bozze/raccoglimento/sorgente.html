@@ -1,0 +1,240 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Il raccoglimento totale e parziale trasforma una somma in un prodotto portando fuori ciò che si ripete: $ax+ay=a(x+y)$.</p>
+  <ol>
+    <li>Cerca un fattore comune a tutti i termini e raccoglilo.</li>
+    <li>Se non c'è, dividi i termini in gruppi.</li>
+    <li>Raccogli in ogni gruppo: deve comparire la stessa parentesi.</li>
+    <li>Raccogli quella parentesi e verifica moltiplicando.</li>
+  </ol>
+</div>
+
+<p class="skip">Il metodo lo conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Un conto a mente</h2>
+
+<p>Quanto fa $7\cdot 13+7\cdot 87$? Si possono calcolare i due prodotti, oppure notare che il $7$ compare due volte: $7\cdot(13+87)=7\cdot 100=700$. La seconda strada è molto più corta. Che cosa succede se al posto dei numeri ci sono lettere?</p>
+
+<h2 id="bridging">La distributiva letta al contrario</h2>
+
+<p>Quando moltiplichi un <a href="../monomi-operazioni-monomi/">monomio</a> per un polinomio usi la proprietà distributiva: $a(x+y)=ax+ay$. Letta da destra a sinistra dice che una somma con un fattore ripetuto si può scrivere come prodotto. Questo passaggio si chiama <strong>scomposizione in fattori</strong>, ed è l'operazione inversa dello sviluppo di un prodotto.</p>
+
+<p>A che serve? Un prodotto vale zero quando almeno un fattore vale zero, e due prodotti con un fattore uguale si possono semplificare in una frazione. Con una somma non si può fare né l'una né l'altra cosa.</p>
+
+<h2 id="totale">Il raccoglimento totale</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Fattore comune</span>
+  <p>$ab+ac+ad=a(b+c+d)$</p>
+</div>
+
+<p>Il fattore da raccogliere è il massimo comune divisore dei termini: per i numeri si prende il MCD dei coefficienti, per ogni lettera presente in <em>tutti</em> i termini si prende l'esponente più piccolo. In $6x^3+9x^2$ il MCD di $6$ e $9$ è $3$ e la potenza di $x$ più bassa è $x^2$:</p>
+
+<p>$$6x^3+9x^2=3x^2(2x+3)$$</p>
+
+<p>Per riempire la parentesi si divide ogni termine per il fattore raccolto: $6x^3:3x^2=2x$ e $9x^2:3x^2=3$. Un esempio con due lettere:</p>
+
+<p>$$12a^3b^2-18a^2b^3+6a^2b^2=6a^2b^2(2a-3b+1)$$</p>
+
+<p>L'ultimo termine coincide con il fattore raccolto: al suo posto resta $1$, non zero. Il numero di termini in parentesi è uguale a quello di partenza.</p>
+
+<h2 id="segni">Raccogliere un segno meno</h2>
+
+<p>Si può raccogliere anche un numero negativo: in questo caso tutti i segni dentro la parentesi cambiano. Per esempio $-4x^2+8x=-4x(x-2)$. È utile quando vuoi che la parentesi cominci con un termine positivo, o quando devi farla coincidere con un'altra.</p>
+
+<p>Il fattore comune può essere un intero binomio. In $x(a+2)+5(a+2)$ la parentesi $(a+2)$ compare due volte, quindi il risultato è $(a+2)(x+5)$. Se le parentesi sono opposte, basta un cambio di segno: poiché $3-y=-(y-3)$, si ha $x(y-3)-2(3-y)=(y-3)(x+2)$.</p>
+
+<h2 id="parziale">Il raccoglimento parziale</h2>
+
+<p>In $ax+ay+bx+by$ non c'è niente che compaia in tutti i termini. Ma i primi due hanno in comune $a$ e gli ultimi due $b$:</p>
+
+<p>$$ax+ay+bx+by=a(x+y)+b(x+y)$$</p>
+
+<p>Ora la parentesi $(x+y)$ è comune ai due blocchi, e si raccoglie:</p>
+
+<p>$$a(x+y)+b(x+y)=(a+b)(x+y)$$</p>
+
+<p>Il metodo riesce solo se le due parentesi sono identiche. Se non lo sono, prova a raggruppare in un altro modo: nello stesso esempio puoi mettere insieme $ax$ con $bx$ e $ay$ con $by$, e arrivi allo stesso prodotto.</p>
+
+<figure class="math-fig eq-widget" id="rc-widget">
+  <div class="glass">
+    <p class="eq-titolo">Guarda che cosa viene raccolto</p>
+    <div class="q-ops" data-rc="controlli" hidden>
+      <button type="button" data-modo="totale" aria-pressed="false">totale</button>
+      <button type="button" data-modo="parziale" aria-pressed="true">parziale</button>
+      <button type="button" data-modo="segno" aria-pressed="false">con il meno</button>
+    </div>
+    <div class="pw-fig" data-rc="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-rc="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-rc="controlli" hidden>
+      <div><label for="rc-a">a <b data-val="a">2</b></label><input type="range" id="rc-a" min="1" max="9" step="1" value="2"></div>
+      <div><label for="rc-b">b <b data-val="b">3</b></label><input type="range" id="rc-b" min="1" max="9" step="1" value="3"></div>
+    </div>
+  </div>
+  <figcaption>La scomposizione di $x^3+2x^2+3x+6$. Con JavaScript attivo puoi cambiare numeri e tipo di raccoglimento.</figcaption>
+</figure>
+
+<p>Prima di premere «con il meno», prevedi: in $x^3-2x^2+3x-6$ quale sarà la parentesi comune?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>È $(x-2)$: infatti $x^2(x-2)+3(x-2)=(x-2)(x^2+3)$.</p></div>
+</details>
+
+<h2 id="gruppi">Come scegliere i gruppi</h2>
+
+<p>I termini si possono dividere in due gruppi da due, in tre gruppi da due o in due gruppi da tre: l'importante è che ogni gruppo abbia lo stesso numero di termini, altrimenti le parentesi non possono coincidere. Guarda i coefficienti: in $2ax-6a-bx+3b$ i primi due danno $2a(x-3)$ e gli ultimi due $-b(x-3)$. Raccogliendo il meno nel secondo gruppo la parentesi diventa quella giusta:</p>
+
+<p>$$2ax-6a-bx+3b=(x-3)(2a-b)$$</p>
+
+<p>A volte bisogna anche riordinare. In $xy+6+3x+2y$, nell'ordine in cui sono scritti, il primo gruppo $xy+6$ non ha fattori comuni; riscrivendo $xy+3x+2y+6$ si ottiene $x(y+3)+2(y+3)=(x+2)(y+3)$.</p>
+
+<h2 id="ordine">Prima il totale, poi il parziale</h2>
+
+<p>I due metodi si usano spesso uno dopo l'altro. Conviene cominciare sempre dal raccoglimento totale, perché rende più piccoli i numeri con cui lavorare:</p>
+
+<p>$$3x^3-6x^2+3x-6=3(x^3-2x^2+x-2)$$</p>
+
+<p>Dentro la parentesi si raccoglie a coppie: $x^2(x-2)+1\cdot(x-2)$, e il risultato è $3(x-2)(x^2+1)$. Nota quell'$1$ scritto in modo esplicito: il secondo gruppo non ha un fattore comune visibile, ma si può sempre raccogliere $1$.</p>
+
+<h2 id="verifica">La verifica</h2>
+
+<p>Ogni scomposizione si controlla con un <a href="../polinomi-operazioni-polinomi/">prodotto tra polinomi</a>. Per $(x+2)(x^2+3)$ si ottiene $x^3+3x+2x^2+6$, che è il polinomio di partenza con i termini in un altro ordine. Se vuoi un controllo ancora più veloce, sostituisci un numero: con $x=1$ il polinomio vale $12$ e il prodotto vale $3\cdot 4=12$.</p>
+
+<h2 id="mcd">Trovare il fattore comune con numeri grandi</h2>
+
+<p>Quando i coefficienti non si leggono a colpo d'occhio, si scompongono in numeri primi. Prendi $24x^4y-36x^3y^2$. Si ha $24=2^3\cdot 3$ e $36=2^2\cdot 3^2$, quindi il MCD è $2^2\cdot 3=12$. Per le lettere, $x$ compare con esponenti $4$ e $3$: si prende $x^3$. La $y$ compare con esponenti $1$ e $2$: si prende $y$.</p>
+
+<p>$$24x^4y-36x^3y^2=12x^3y\,(2x-3y)$$</p>
+
+<p>Dentro la parentesi, $2x$ e $3y$ non hanno più niente in comune: è il segnale che il fattore raccolto era quello giusto. Se una lettera manca anche in un solo termine, non si può raccogliere: in $5ab+10a+3b$ né $a$ né $b$ compaiono ovunque, e il raccoglimento totale non si applica.</p>
+
+<h2 id="semplificare">A che cosa serve: due usi immediati</h2>
+
+<p>Il primo è semplificare. Nella frazione $\dfrac{x^2+3x}{x}$ non si può cancellare la $x$ da un solo addendo. Dopo il raccoglimento invece il numeratore è $x(x+3)$, e per $x\ne 0$ si ottiene $x+3$.</p>
+
+<p>Il secondo è risolvere equazioni. Se $x^2-5x=0$, si scrive $x(x-5)=0$. Un prodotto è nullo quando è nullo almeno un fattore, quindi $x=0$ oppure $x=5$. Senza scomporre, la seconda soluzione si vede molto meno, e dividendo tutto per $x$ si perderebbe la prima.</p>
+
+<h2 id="sei">Sei termini</h2>
+
+<p>Il raccoglimento parziale funziona anche con gruppi più numerosi. In $ax+ay+az+2x+2y+2z$ si possono fare due gruppi da tre:</p>
+
+<p>$$a(x+y+z)+2(x+y+z)=(a+2)(x+y+z)$$</p>
+
+<p>Oppure tre gruppi da due, raccogliendo $x$, $y$ e $z$: $x(a+2)+y(a+2)+z(a+2)$. Il risultato è lo stesso prodotto, con i fattori in ordine diverso. Scegliere i gruppi non è una regola rigida: è un tentativo, che si giudica dal fatto che compaia o no una parentesi ripetuta.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Scomponi $2x^3+6x^2+4x+12$.</p>
+
+<ol class="passi">
+  <li><strong>Fattore comune.</strong> Tutti i coefficienti sono pari: $2(x^3+3x^2+2x+6)$.</li>
+  <li><strong>Gruppi.</strong> $(x^3+3x^2)+(2x+6)$.</li>
+  <li><strong>Raccogli in ciascuno.</strong> $x^2(x+3)+2(x+3)$.</li>
+  <li><strong>Parentesi comune.</strong> $(x+3)(x^2+2)$.</li>
+  <li><strong>Risultato.</strong> $2(x+3)(x^2+2)$.</li>
+</ol>
+
+<p>Il $2$ iniziale non va dimenticato: fa parte del prodotto.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio chiediti per prima cosa che cosa hanno in comune tutti i termini.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="sc-totale">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Scomponi in fattori: $6x^{3}+10x^{2}$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Cerca numero e potenza comuni.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dividi ogni termine per il fattore comune.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$6x^{3}+10x^{2}=2x^{2}\left(3x+5\right)$</p></div></details>
+</div>
+
+<div class="prova" data-es="sc-parziale">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Scomponi in fattori: $x^{3}-4x^{2}+5x-20$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Raggruppa a due a due.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Le due parentesi devono essere uguali.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$x^{3}-4x^{2}+5x-20=\left(x-4\right)\left(x^{2}+5\right)$</p></div></details>
+</div>
+
+<div class="prova" data-es="sc-completa">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Scomponi in fattori: $2x^{3}+6x^{2}+4x+12$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>C'è un numero comune a tutti.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Poi raccogli a coppie.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$2x^{3}+6x^{2}+4x+12=2\left(x+3\right)\left(x^{2}+2\right)$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque sviste tipiche.</p>
+
+<div class="errore">
+  <h3>1. Perdere l'1</h3>
+  <p>Si scrive $a^2+a=a(a)$ invece di $a(a+1)$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> conta i termini in parentesi: devono essere quanti erano.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Non raccogliere tutto</h3>
+  <p>In $6x^3+9x^2$ si porta fuori solo $3x$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> i termini in parentesi hanno ancora qualcosa in comune.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Sbagliare i segni con il meno</h3>
+  <p>Si scrive $-4x^2+8x=-4x(x+2)$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> rimoltiplica: otterresti $-8x$.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Fermarsi a metà</h3>
+  <p>La risposta resta $a(x+y)+b(x+y)$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> c'è ancora un segno più tra due blocchi: non è un prodotto.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Raccogliere parentesi diverse</h3>
+  <p>Si uniscono $(x-3)$ e $(x+3)$ come se fossero uguali.</p>
+  <p class="come"><strong>Come accorgertene:</strong> confronta segno per segno prima di procedere.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Senza calcolare i singoli prodotti: quanto vale $19\cdot 23+19\cdot 77$? E perché, per qualunque numero naturale $n$, il numero $n^2+n$ è pari?</strong></p>
+
+<p>Che forma assume $n^2+n$ dopo il raccoglimento?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Diventa $n(n+1)$. Che numeri sono $n$ e $n+1$?</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>$19\cdot 100=1900$. Poi $n$ e $n+1$ sono consecutivi, quindi uno dei due è pari e lo è anche il prodotto.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$ab+ac=a(b+c)$.</li>
+  <li>Fattore comune: MCD dei numeri, lettere con l'esponente minimo.</li>
+  <li>Se un termine coincide col fattore, resta $1$.</li>
+  <li>Parziale: gruppi, stessa parentesi, nuovo raccoglimento.</li>
+  <li>Verifica moltiplicando.</li>
+</ul>
+
+<p>Quando il polinomio ha la forma di uno sviluppo noto, si passa alla <a href="../scomposizione-prodotti-notevoli/">scomposizione con i prodotti notevoli</a>.</p>
+
+<h3>Se ti blocchi</h3>
+
+<p>Scrivi ogni termine come prodotto di fattori, uno sotto l'altro, e cerchia quelli che si ripetono in tutte le righe. Per capire se hai capito, inventa tu un prodotto di due binomi, sviluppalo, mescola i termini e prova a tornare indietro.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

@@ -111,7 +111,31 @@
   }
   function rfLettura(r) { return "Si abbassa il primo coefficiente, poi si moltiplica per " + meno(r.k) + " e si somma, colonna dopo colonna." + (r.R === 0 ? " Resto zero: " + polinomio([-r.k, 1]) + " è un fattore." : ""); }
 
-  var API = { dividi: dividi, divisione: divisione, dvFigura: dvFigura, dvLettura: dvLettura, ruffini: ruffini, rfFigura: rfFigura, rfLettura: rfLettura, notevole: notevole, pnFigura: pnFigura, pnLettura: pnLettura, cubo: cubo, cbFigura: cbFigura, cbLettura: cbLettura, termine: termine, polinomio: polinomio, monomi: monomi, mnFigura: mnFigura, mnLettura: mnLettura, polinomi: polinomi, plFigura: plFigura, plLettura: plLettura };
+  function mcd2(a, b) { while (b) { var t = b; b = a % b; a = t; } return a; }
+  function raccogli(a, b, modo) {
+    if (modo === "totale") {
+      var g = mcd2(a, b);
+      return { modo: modo, P: polinomio([0, b, a]), F: (g > 1 ? g : "") + "x(" + polinomio([b / g, a / g]) + ")" };
+    }
+    var s = modo === "segno" ? -a : a;
+    return { modo: modo, P: polinomio([s * b, b, s, 1]), F: "(" + polinomio([s, 1]) + ")(" + polinomio([b, 0, 1]) + ")" };
+  }
+  function rcFigura(r) { return "<div><p class=\"fz-grande\">" + r.P + "</p><p class=\"fz-grande\">= " + r.F + "</p></div>"; }
+  function rcLettura(r) { return r.modo === "totale" ? "Si porta fuori ciò che compare in tutti i termini: il massimo dei numeri e la x." : "Si raccoglie a coppie: le due parentesi che compaiono sono uguali e diventano il fattore comune."; }
+  function scompone(a, b, modo) {
+    var g = mcd2(a, b), p = a / g, q = b / g, n = modo === "cubi" ? 3 : 2, k = Math.pow(g, n), pre = k > 1 ? String(k) : "";
+    var meno_ = "(" + polinomio([-q, p]) + ")", piu = "(" + polinomio([q, p]) + ")";
+    if (modo === "differenza") { return { modo: modo, g: g, P: polinomio([-b * b, 0, a * a]), F: pre + meno_ + piu }; }
+    if (modo === "quadrato") { return { modo: modo, g: g, P: polinomio([b * b, 2 * a * b, a * a]), F: pre + piu + "²" }; }
+    return { modo: modo, g: g, P: polinomio([-b * b * b, 0, 0, a * a * a]), F: pre + meno_ + "(" + polinomio([q * q, p * q, p * p]) + ")" };
+  }
+  function snFigura(r) { return rcFigura(r); }
+  function snLettura(r) {
+    var t = { differenza: "Differenza di quadrati: somma per differenza delle basi.", quadrato: "Quadrato di binomio: il termine di mezzo è il doppio prodotto delle basi.", cubi: "Differenza di cubi: un binomio per un trinomio." }[r.modo];
+    return (r.g > 1 ? "Prima si raccoglie il numero comune. " : "") + t;
+  }
+
+  var API = { raccogli: raccogli, rcFigura: rcFigura, rcLettura: rcLettura, scompone: scompone, snFigura: snFigura, snLettura: snLettura, dividi: dividi, divisione: divisione, dvFigura: dvFigura, dvLettura: dvLettura, ruffini: ruffini, rfFigura: rfFigura, rfLettura: rfLettura, notevole: notevole, pnFigura: pnFigura, pnLettura: pnLettura, cubo: cubo, cbFigura: cbFigura, cbLettura: cbLettura, termine: termine, polinomio: polinomio, monomi: monomi, mnFigura: mnFigura, mnLettura: mnLettura, polinomi: polinomi, plFigura: plFigura, plLettura: plLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -144,6 +168,8 @@
     render();
   }
   function init() {
+    widget("rc-widget", "rc", ["a", "b"], "parziale", function (v, m) { var r = raccogli(v[0], v[1], m); return [rcFigura(r), rcLettura(r)]; });
+    widget("sn-widget", "sn", ["a", "b"], "differenza", function (v, m) { var r = scompone(v[0], v[1], m); return [snFigura(r), snLettura(r)]; });
     widget("dv-widget", "dv", ["b", "c"], "meno1", function (v, m) { var r = divisione(v[0], v[1], m); return [dvFigura(r), dvLettura(r)]; });
     widget("rf-widget", "rf", ["b", "c", "d"], "2", function (v, m) { var r = ruffini(v[0], v[1], v[2], +m); return [rfFigura(r), rfLettura(r)]; });
     widget("pn-widget", "pn", ["a", "b"], "quadrato", function (v, m) { var r = notevole(v[0], v[1], m); return [pnFigura(r), pnLettura(r)]; });

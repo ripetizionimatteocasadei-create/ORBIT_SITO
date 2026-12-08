@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo", "punto", "piano", "monomi", "polinomi", "momento", "coppia", "quadrato", "cubo", "baricentro", "leve", "divisione", "ruffini", "corpo-rigido")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo", "punto", "piano", "monomi", "polinomi", "momento", "coppia", "quadrato", "cubo", "baricentro", "leve", "divisione", "ruffini", "corpo-rigido", "raccoglimento", "scompongo")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -136,6 +136,10 @@ elif motivo in ("insieme", "venn"):
     else:
         corpo = ('<circle cx="-1.8" cy="-3" r="3.6" fill="rgba(34,211,238,.2)" stroke="#22D3EE" stroke-width=".14"/><circle cx="1.8" cy="-3" r="3.6" fill="rgba(242,129,29,.2)" stroke="#F2811D" stroke-width=".14"/>'
                  '<text x="0" y="3" font-size="1.7" text-anchor="middle" fill="#fff">A ∪ B   A ∩ B</text>')
+    vb = "-6 -10 12 20"
+elif motivo in ("raccoglimento", "scompongo"):
+    t1, t2 = ("ax + ay", "a(x + y)") if motivo == "raccoglimento" else ("a² − b²", "(a − b)(a + b)")
+    corpo = f'<text x="0" y="-2.2" text-anchor="middle" font-size="2" fill="#fff" font-family="monospace">{t1}</text><path d="M0 -1v2.2" stroke="#F2811D" stroke-width=".3"/><circle cx="0" cy="1.2" r=".35" fill="#F2811D"/><text x="0" y="4" text-anchor="middle" font-size="1.5" fill="#22D3EE" font-family="monospace">{t2}</text>'
     vb = "-6 -10 12 20"
 elif motivo == "corpo-rigido":
     corpo = '<rect x="-5" y="-2.4" width="10" height=".8" rx=".3" fill="rgba(124,108,249,.6)"/><path d="M-4.4 -1.5l-1 2.2h2zM4.4 -1.5l-1 2.2h2z" fill="#fff"/><rect x="1" y="-4.6" width="1.8" height="2.2" fill="#22D3EE"/><path d="M-4.4 5V1M4.4 5V1" stroke="#F2811D" stroke-width=".3"/><circle cx="-4.4" cy="1.2" r=".4" fill="#F2811D"/><circle cx="4.4" cy="1.2" r=".4" fill="#F2811D"/>'
