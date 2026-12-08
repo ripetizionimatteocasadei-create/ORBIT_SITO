@@ -120,7 +120,16 @@
     return "Bracci uguali: la forza motrice pareggia la resistenza.";
   }
 
-  var API = { baricentro: baricentro, brFigura: brFigura, brLettura: brLettura, leva: leva, lvFigura: lvFigura, lvLettura: lvLettura, momento: momento, moFigura: moFigura, moLettura: moLettura, coppia: coppia, cpFigura: cpFigura, cpLettura: cpLettura, punto: punto, pmFigura: pmFigura, pmLettura: pmLettura, piano: piano, piFigura: piFigura, piLettura: piLettura, attrito: attrito, atFigura: atFigura, atLettura: atLettura, vincolo: vincolo, rvFigura: rvFigura, rvLettura: rvLettura, peso: peso, fpFigura: fpFigura, fpLettura: fpLettura, molla: molla, hkFigura: hkFigura, hkLettura: hkLettura };
+  // trave di 400 cm appoggiata agli estremi A e B: peso P nel centro, carico Q a x cm da A
+  function trave(Q, x, P) { var RB = (P * 200 + Q * x) / 400; return { Q: Q, x: x, P: P, RA: P + Q - RB, RB: RB }; }
+  function erFigura(r) { return "<div><p class=\"fz-grande\">appoggio A: " + r.RA + " N</p><p class=\"fz-grande\">appoggio B: " + r.RB + " N</p><p class=\"fz-grande\">somma: " + (r.RA + r.RB) + " N</p></div>"; }
+  function erLettura(r) {
+    if (r.Q === 0) { return "Senza carico i due appoggi si dividono a metà il peso della trave."; }
+    if (r.x === 200) { return "Carico al centro: i due appoggi lavorano allo stesso modo."; }
+    return "Il carico è più vicino ad " + (r.x < 200 ? "A" : "B") + ": è " + (r.x < 200 ? "A" : "B") + " a sostenere di più.";
+  }
+
+  var API = { trave: trave, erFigura: erFigura, erLettura: erLettura, baricentro: baricentro, brFigura: brFigura, brLettura: brLettura, leva: leva, lvFigura: lvFigura, lvLettura: lvLettura, momento: momento, moFigura: moFigura, moLettura: moLettura, coppia: coppia, cpFigura: cpFigura, cpLettura: cpLettura, punto: punto, pmFigura: pmFigura, pmLettura: pmLettura, piano: piano, piFigura: piFigura, piLettura: piLettura, attrito: attrito, atFigura: atFigura, atLettura: atLettura, vincolo: vincolo, rvFigura: rvFigura, rvLettura: rvLettura, peso: peso, fpFigura: fpFigura, fpLettura: fpLettura, molla: molla, hkFigura: hkFigura, hkLettura: hkLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -153,6 +162,7 @@
     render();
   }
   function init() {
+    widget("er-widget", "er", [["q", " N"], ["x", " cm"]], "200", function (v, m) { var r = trave(v[0], v[1], +m); return [erFigura(r), erLettura(r)]; });
     widget("br-widget", "br", [["a", " kg"], ["b", " kg"]], "100", function (v, m) { var r = baricentro(v[0], v[1], +m); return [brFigura(r), brLettura(r)]; });
     widget("lv-widget", "lv", [["m", " cm"], ["r", " cm"]], "60", function (v, m) { var r = leva(v[0], v[1], +m); return [lvFigura(r), lvLettura(r)]; });
     widget("mo-widget", "mo", [["f", " N"], ["d", " cm"]], "perp", function (v, m) { var r = momento(v[0], v[1], m); return [moFigura(r), moLettura(r)]; });

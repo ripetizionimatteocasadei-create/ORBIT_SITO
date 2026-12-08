@@ -293,6 +293,17 @@ def verifica(id, g):
             assert pol(a["P"]).subs(X, a["k"]) == a["v"] and mat[0].endswith(f"={a['v']}")
         else:
             assert pol(a["P"]).subs(X, a["k"]) == 0 and mat[0] == f"h={a['v']}"
+    elif t == "trave":
+        from sympy import Rational as R
+        fine = R(g["sol"].split("=")[-1].split("\\ ")[0])
+        if id == "er-appoggi":
+            atteso = R(a["P"] * a["L"], 2 * a["L"]) + R(a["Q"] * a["x"], a["L"])
+        elif id == "er-posizione":
+            atteso = (a["RB"] - R(a["P"], 2)) * a["L"] / a["Q"]
+            assert 0 < atteso < a["L"]
+        else:
+            atteso = a["P"] * (R(a["L"], 2) - a["d"]) / a["d"]
+        assert fine == atteso and atteso > 0, (id, g["sol"], atteso)
     elif t == "baric":
         from sympy import Rational as R
         S_ = g["sol"].replace("{,}", ".")

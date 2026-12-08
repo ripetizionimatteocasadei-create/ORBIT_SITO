@@ -356,7 +356,7 @@
 - ~ Coppie di forze
 - ~ Baricentro
 - ~ Le leve
-- Equilibrio di un corpo rigido
+- ~ Equilibrio di un corpo rigido
 
 ### I fluidi | S
 - Pressione e legge di Stevin

@@ -1,0 +1,16 @@
+{
+ "slug": "equilibrio-corpo-rigido",
+ "title": "Equilibrio di un corpo rigido: condizioni",
+ "h1_plain": "Equilibrio di un corpo rigido: le due condizioni",
+ "h1_html": "<span class=\"gradient-text\">Equilibrio di un corpo rigido</span>: le due condizioni",
+ "description": "Equilibrio di un corpo rigido: forze risultanti e momenti nulli, scelta del polo, travi su due appoggi, esempi svolti ed esercizi.",
+ "data": "2026-12-08",
+ "keyword": "equilibrio di un corpo rigido",
+ "keyword_secondarie": ["condizioni di equilibrio", "momento risultante nullo", "trave su due appoggi", "scelta del polo", "esercizi corpo rigido"],
+ "tag": ["fisica", "equilibrio del corpo rigido", "1ª superiore"],
+ "cluster": "equilibrio-corpo-rigido",
+ "og_image": "/assets/img/blog/equilibrio-corpo-rigido-og.png",
+ "og_alt": "Equilibrio di un corpo rigido: una trave su due appoggi con un carico",
+ "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sul corpo rigido che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["forze.js", "esercizi.js"]
+}

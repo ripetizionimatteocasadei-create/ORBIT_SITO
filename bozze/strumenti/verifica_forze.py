@@ -115,6 +115,13 @@ for r, t in o5["lv"]:
     tipo = "vantaggiosa" if r["bm"] > r["br"] else "svantaggiosa" if r["bm"] < r["br"] else "indifferente"
     err += not (f"forza motrice {'=' if (q * 10).is_integer else '≈'} {uno(q)} N" in t and f"leva {tipo}" in t)
 o.update(o5)
+o6 = json.loads(subprocess.run(["node", "-e", "const M=require('./assets/js/forze.js'),o=[];for(let q=0;q<=800;q+=80)for(let x=0;x<=400;x+=50)for(const P of [0,200,400]){const r=M.trave(q,x,P);o.push([r,M.erFigura(r)])}console.log(JSON.stringify({er:o}))"], capture_output=True, text=True, encoding="utf-8", check=True, cwd=__import__("pathlib").Path(__file__).resolve().parents[2]).stdout)
+for r, t in o6["er"]:
+    from sympy import symbols as sy, solve as so
+    a_, b_ = sy("a b")
+    s_ = so([a_ + b_ - r["P"] - r["Q"], b_ * 400 - r["P"] * 200 - r["Q"] * r["x"]], [a_, b_])
+    err += not (s_[a_] == r["RA"] and s_[b_] == r["RB"] and f"appoggio A: {s_[a_]} N" in t and f"appoggio B: {s_[b_]} N" in t)
+o.update(o6)
 print({k: len(v) for k, v in o.items()}, "differenze con sympy =", err)
 print("ESITO:", "tutto corretto" if err == 0 else "ERRORI")
 sys.exit(1 if err else 0)

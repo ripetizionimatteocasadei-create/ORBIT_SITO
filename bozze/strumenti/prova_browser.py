@@ -49,6 +49,7 @@ PAGINE = {
     "cubo-binomio-altri-prodotti-notevoli": ("cb-widget", "[data-modo='somma']", "#cb-b", "[data-cb='figura']"),
     "baricentro": ("br-widget", "[data-modo='200']", "#br-a", "[data-br='figura']"),
     "leve": ("lv-widget", "[data-modo='120']", "#lv-m", "[data-lv='figura']"),
+    "equilibrio-corpo-rigido": ("er-widget", "[data-modo='400']", "#er-x", "[data-er='figura']"),
     "divisione-polinomi": ("dv-widget", "[data-modo='quad']", "#dv-b", "[data-dv='figura']"),
     "regola-ruffini": ("rf-widget", "[data-modo='-1']", "#rf-d", "[data-rf='figura']"),
 }

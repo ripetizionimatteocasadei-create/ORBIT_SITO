@@ -1,0 +1,215 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>L'equilibrio di un corpo rigido richiede due condizioni insieme: $\sum\mathbf{F}=0$ e $\sum M=0$. La prima impedisce al corpo fermo di mettersi a traslare, la seconda di mettersi a ruotare.</p>
+  <ol>
+    <li>Disegna tutte le forze nei loro punti di applicazione.</li>
+    <li>Scegli un polo e un verso positivo di rotazione.</li>
+    <li>Scrivi l'equazione dei momenti.</li>
+    <li>Scrivi l'equazione delle forze.</li>
+  </ol>
+</div>
+
+<p class="skip">Le condizioni le conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Un'asse e due persone</h2>
+
+<p>Due persone reggono ai due capi un'asse su cui è appoggiato un secchio, più vicino a una delle due. Chi fa più fatica? E di quanto? Sapere che insieme sostengono tutto il peso non basta: una sola equazione e due forze sconosciute. Quale altra informazione ti dice come si dividono il carico?</p>
+
+<h2 id="bridging">Dal punto al corpo esteso</h2>
+
+<p>Nell'<a href="../equilibrio-punto-materiale/">equilibrio del punto materiale</a> tutte le forze partono dallo stesso punto, e basta che la loro somma sia zero. Un corpo rigido invece ha dimensioni: conta anche dove le forze sono applicate. Un volante spinto da due mani in versi opposti ha risultante nulla e tuttavia gira, perché le due forze formano una <a href="../coppie-forze/">coppia</a>.</p>
+
+<h2 id="condizioni">Le due condizioni</h2>
+
+<p>Un corpo rigido è un corpo che non si deforma: le distanze tra i suoi punti restano le stesse. Se è inizialmente fermo, resta fermo quando valgono:</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Condizioni di equilibrio</span>
+  <p>$\sum\mathbf{F}=0\qquad\text{e}\qquad\sum M=0$</p>
+</div>
+
+<p>Il <a href="../momento-forza/">momento di una forza</a> rispetto a un punto $O$ vale $M=F\cdot b$, dove il braccio $b$ è la distanza di $O$ dalla retta della forza. Nel piano si assegna un segno: positivo se la forza tende a far ruotare in verso antiorario, negativo se in verso orario. Si misura in $\text{N}\cdot\text{m}$.</p>
+
+<p>Quando tutte le forze sono verticali, la prima condizione diventa semplicemente: somma delle forze verso l'alto uguale alla somma delle forze verso il basso. La seconda: somma dei momenti orari uguale alla somma dei momenti antiorari.</p>
+
+<h2 id="polo">La scelta del polo</h2>
+
+<p>Se la risultante delle forze è nulla, la somma dei momenti ha lo stesso valore rispetto a ogni punto. Puoi quindi scegliere il polo che vuoi, anche fuori dal corpo. La scelta furba è un punto in cui è applicata una forza sconosciuta: il suo braccio è $0$, il suo momento è $0$, e quella forza scompare dall'equazione.</p>
+
+<h2 id="trave">La trave su due appoggi</h2>
+
+<p>Una trave uniforme lunga $4\ \text{m}$ pesa $200\ \text{N}$ e poggia agli estremi $A$ e $B$. Un carico di $400\ \text{N}$ si trova a $1\ \text{m}$ da $A$. Le forze verso il basso sono il peso, applicato nel <a href="../baricentro/">baricentro</a> a $2\ \text{m}$ da $A$, e il carico. Verso l'alto agiscono le reazioni $R_A$ e $R_B$.</p>
+
+<ol class="passi">
+  <li><strong>Polo in $A$.</strong> $R_A$ ha braccio nullo.</li>
+  <li><strong>Momenti.</strong> $R_B\cdot 4=200\cdot 2+400\cdot 1$.</li>
+  <li><strong>Risolvi.</strong> $4R_B=800$, quindi $R_B=200\ \text{N}$.</li>
+  <li><strong>Forze.</strong> $R_A+R_B=200+400$.</li>
+  <li><strong>Risultato.</strong> $R_A=600-200=400\ \text{N}$.</li>
+</ol>
+
+<p>L'appoggio più vicino al carico sostiene di più. Per controllare, cambia polo e scegli $B$: $R_A\cdot 4=200\cdot 2+400\cdot 3$, cioè $400\cdot 4=1600$. I conti tornano. Anche rispetto al centro della trave: $R_A\cdot 2=400\cdot 1+R_B\cdot 2$, cioè $800=800$.</p>
+
+<figure class="math-fig eq-widget" id="er-widget">
+  <div class="glass">
+    <p class="eq-titolo">Sposta il carico sulla trave</p>
+    <div class="q-ops" data-er="controlli" hidden>
+      <button type="button" data-modo="0" aria-pressed="false">trave 0 N</button>
+      <button type="button" data-modo="200" aria-pressed="true">trave 200 N</button>
+      <button type="button" data-modo="400" aria-pressed="false">trave 400 N</button>
+    </div>
+    <div class="pw-fig" data-er="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-er="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-er="controlli" hidden>
+      <div><label for="er-q">carico <b data-val="q">400 N</b></label><input type="range" id="er-q" min="0" max="800" step="80" value="400"></div>
+      <div><label for="er-x">distanza da A <b data-val="x">100 cm</b></label><input type="range" id="er-x" min="0" max="400" step="50" value="100"></div>
+    </div>
+  </div>
+  <figcaption>Trave di $4\ \text{m}$ appoggiata agli estremi. Con JavaScript attivo puoi cambiare peso, carico e posizione.</figcaption>
+</figure>
+
+<p>Prima di muovere il cursore, prevedi: se il carico arriva esattamente sopra $B$, quanto sostiene $A$?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Solo metà del peso della trave: con trave da $200\ \text{N}$, $R_A=100\ \text{N}$. Il carico va tutto su $B$.</p></div>
+</details>
+
+<h2 id="mensola">Un'asta incernierata</h2>
+
+<p>Un'asta orizzontale lunga $2\ \text{m}$, di peso $100\ \text{N}$, è fissata al muro con una cerniera. In fondo porta un'insegna di $80\ \text{N}$, e un cavo verticale la tiene a $1{,}6\ \text{m}$ dal muro. Con il polo nella cerniera la sua forza, che non conosciamo, sparisce:</p>
+
+<p>$$T\cdot 1{,}6=100\cdot 1+80\cdot 2=260$$</p>
+
+<p>Quindi $T=162{,}5\ \text{N}$. Le forze verso il basso valgono $180\ \text{N}$, perciò la cerniera deve spingere verso l'alto con $180-162{,}5=17{,}5\ \text{N}$. Se il risultato fosse venuto negativo, avrebbe significato soltanto che la forza ha verso opposto a quello disegnato: non è un errore di calcolo.</p>
+
+<h2 id="vincoli">Che cosa può fare un vincolo</h2>
+
+<p>Le forze incognite vengono quasi sempre dai vincoli. Un semplice appoggio può solo spingere, in direzione perpendicolare alla superficie: non può trattenere il corpo se questo tende a staccarsi. Un cavo può solo tirare, lungo la sua direzione. Una cerniera può esercitare una forza in qualunque direzione, ma non impedisce la rotazione. Un incastro, come quello di un balcone, impedisce anche di ruotare perché fornisce un momento. Ne parla la lezione sulle <a href="../reazioni-vincolari/">reazioni vincolari</a>.</p>
+
+<p>Questa distinzione serve per leggere i risultati. Se in un problema con due appoggi trovi una reazione negativa, l'appoggio dovrebbe tirare verso il basso, cosa che non può fare: significa che la trave si ribalta e l'equilibrio in quella configurazione non esiste.</p>
+
+<h2 id="ribaltamento">Quando si ribalta</h2>
+
+<p>Un'asse che sporge oltre un sostegno resta ferma finché il momento del suo peso, rispetto al bordo, riesce a compensare quello del carico sulla parte sporgente. Nel caso limite l'altro appoggio non spinge più: la sua reazione vale $0$. È il modo giusto di impostare le domande del tipo «fino a dove si può arrivare». La stessa idea vale per un oggetto appoggiato a terra: si ribalta quando la verticale che passa per il baricentro esce dalla base di appoggio.</p>
+
+<h2 id="simboli">Una trave senza numeri</h2>
+
+<p>Conviene risolvere una volta il caso generale. Trave di lunghezza $L$ e peso $P$, carico $Q$ a distanza $x$ da $A$. Con il polo in $A$ si ha $R_B\cdot L=P\cdot\dfrac{L}{2}+Q\cdot x$, da cui:</p>
+
+<p>$$R_B=\frac{P}{2}+Q\cdot\frac{x}{L},\qquad R_A=\frac{P}{2}+Q\cdot\frac{L-x}{L}$$</p>
+
+<p>La formula si legge bene. Il peso $P$ si divide sempre a metà. Del carico $Q$, invece, a $B$ tocca la frazione $\dfrac{x}{L}$ e ad $A$ la frazione rimanente. Per $x=0$ si ottiene $R_B=\dfrac{P}{2}$, per $x=L$ si ottiene $R_B=\dfrac{P}{2}+Q$, per $x=\dfrac{L}{2}$ le due reazioni sono uguali. In ogni posizione vale $R_A+R_B=P+Q$.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Una trave uniforme di $5\ \text{m}$ pesa $300\ \text{N}$ e poggia agli estremi. A $2\ \text{m}$ da $A$ c'è un carico di $500\ \text{N}$. Trova le reazioni.</p>
+
+<ol class="passi">
+  <li><strong>Forze.</strong> Peso a $2{,}5\ \text{m}$, carico a $2\ \text{m}$, $R_A$ e $R_B$ agli estremi.</li>
+  <li><strong>Polo in $A$.</strong> $R_B\cdot 5=300\cdot 2{,}5+500\cdot 2$.</li>
+  <li><strong>Calcola.</strong> $5R_B=750+1000=1750$.</li>
+  <li><strong>Prima reazione.</strong> $R_B=350\ \text{N}$.</li>
+  <li><strong>Seconda.</strong> $R_A=300+500-350=450\ \text{N}$.</li>
+  <li><strong>Controllo di senso.</strong> Il carico è più vicino ad $A$, e infatti $450>350$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio fai prima un disegno e segna il polo che scegli.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="er-appoggi">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Una trave uniforme lunga $4\ \text{m}$, di peso $100\ \text{N}$, poggia agli estremi A e B. Un carico di $200\ \text{N}$ è a $1\ \text{m}$ da A. Quanto vale la reazione in B?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Calcola i momenti rispetto ad A.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Il peso della trave agisce nel punto di mezzo.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$R_B=100\ \text{N}$</p></div></details>
+</div>
+
+<div class="prova" data-es="er-posizione">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Una trave uniforme lunga $4\ \text{m}$, di peso $100\ \text{N}$, poggia agli estremi A e B. Con un carico di $160\ \text{N}$ la reazione in B è $130\ \text{N}$. A che distanza da A si trova il carico?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Scrivi i momenti rispetto ad A.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>L'unica incognita è la distanza.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$x=2\ \text{m}$</p></div></details>
+</div>
+
+<div class="prova" data-es="er-contrappeso">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Un'asse uniforme lunga $6\ \text{m}$, di peso $120\ \text{N}$, è appoggiata su un solo sostegno a $2\ \text{m}$ dall'estremo sinistro. Quale forza verso il basso, applicata a quell'estremo, la tiene in equilibrio?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Scegli come polo il sostegno.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Il peso agisce al centro, dall'altra parte del sostegno.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$F=60\ \text{N}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque sviste tipiche.</p>
+
+<div class="errore">
+  <h3>1. Dimenticare il peso della trave</h3>
+  <p>Si considera solo il carico appoggiato.</p>
+  <p class="come"><strong>Come accorgertene:</strong> rileggi il testo: se dà il peso dell'asta, va disegnato al centro.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Dividere il peso a metà senza guardare le distanze</h3>
+  <p>Si scrive $R_A=R_B$ anche con il carico spostato.</p>
+  <p class="come"><strong>Come accorgertene:</strong> le reazioni sono uguali solo se la disposizione è simmetrica.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Usare come braccio la distanza dall'estremo sbagliato</h3>
+  <p>Con polo in $B$ si usa la distanza da $A$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> ogni braccio parte dal polo scelto.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Sommare momenti di verso opposto</h3>
+  <p>Tutti i momenti finiscono dallo stesso lato dell'uguale.</p>
+  <p class="come"><strong>Come accorgertene:</strong> per ogni forza chiediti da che parte farebbe girare il corpo.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Confondere massa e peso</h3>
+  <p>Si mette nell'equazione una massa in chilogrammi insieme a forze in newton.</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla le unità; il peso si ottiene da $P=m\cdot g$.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Un'asse uniforme di $4\ \text{m}$, che pesa $200\ \text{N}$, poggia su due sostegni posti a $1\ \text{m}$ da ciascun estremo. Una persona di $600\ \text{N}$ cammina oltre il sostegno di destra. Fino a che distanza da quel sostegno può arrivare senza ribaltare l'asse?</strong></p>
+
+<p>Che cosa succede al sostegno di sinistra nell'istante limite?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Non spinge più. Prendi come polo il sostegno di destra.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Il peso dell'asse è a $1\ \text{m}$ dal sostegno di destra: $200\cdot 1=600\cdot d$, quindi $d=\dfrac13\ \text{m}$, circa $33\ \text{cm}$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Servono $\sum\mathbf{F}=0$ e $\sum M=0$.</li>
+  <li>$M=F\cdot b$, con segno secondo il verso di rotazione.</li>
+  <li>Il polo è libero: scegli quello che elimina un'incognita.</li>
+  <li>Il peso si applica nel baricentro.</li>
+  <li>Una reazione di appoggio nulla segna il limite del ribaltamento.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Torna al disegno e conta le frecce: peso, carichi, vincoli. Poi chiediti quale forza non conosci e vorresti far sparire, e metti lì il polo. Per capire se hai capito, spiega a un compagno perché chi è più vicino al secchio fa più fatica. Se ti serve ripartire dal caso con un fulcro, rileggi la lezione sulle leve.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

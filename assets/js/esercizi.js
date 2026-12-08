@@ -1280,7 +1280,29 @@
       sol: "<p>Il valore è $h=" + h + "$.</p>", ans: { tipo: "divp", P: [h, c, b, 1], k: k, v: h } };
   }
 
+  function genErAppoggi(r) {
+    var L = pick(r, [2, 4, 5]), x = ri(r, 1, L - 1), P = 20 * ri(r, 3, 15), Q = 20 * L * ri(r, 1, 5), RB = P / 2 + Q * x / L;
+    return { testo: "Una trave uniforme lunga $" + L + "\\ \\text{m}$, di peso $" + P + "\\ \\text{N}$, poggia agli estremi A e B. Un carico di $" + Q + "\\ \\text{N}$ è a $" + x + "\\ \\text{m}$ da A. Quanto vale la reazione in B?",
+      i1: "Calcola i momenti rispetto ad A: la reazione in A sparisce.", i2: "Il peso della trave agisce nel punto di mezzo.",
+      sol: "<p>$R_B=" + RB + "\\ \\text{N}$</p>", ans: { tipo: "trave", L: L, x: x, P: P, Q: Q } };
+  }
+  function genErPosizione(r) {
+    var L = pick(r, [4, 5, 6]), x = ri(r, 1, L - 1), P = 20 * ri(r, 3, 15), Q = 20 * L * ri(r, 1, 5), RB = P / 2 + Q * x / L;
+    return { testo: "Una trave uniforme lunga $" + L + "\\ \\text{m}$, di peso $" + P + "\\ \\text{N}$, poggia agli estremi A e B. Con un carico di $" + Q + "\\ \\text{N}$ la reazione in B è $" + RB + "\\ \\text{N}$. A che distanza da A si trova il carico?",
+      i1: "Scrivi l'equilibrio dei momenti rispetto ad A.", i2: "L'unica incognita è la distanza del carico.",
+      sol: "<p>$x=" + x + "\\ \\text{m}$</p>", ans: { tipo: "trave", L: L, P: P, Q: Q, RB: RB } };
+  }
+  function genErContrappeso(r) {
+    var L = pick(r, [4, 6, 8]), d = ri(r, 1, L / 2 - 1), P = 10 * d * ri(r, 2, 8), Fz = P * (L / 2 - d) / d;
+    return { testo: "Un'asse uniforme lunga $" + L + "\\ \\text{m}$, di peso $" + P + "\\ \\text{N}$, è appoggiata su un solo sostegno a $" + d + "\\ \\text{m}$ dall'estremo sinistro. Quale forza verso il basso, applicata a quell'estremo, la tiene in equilibrio?",
+      i1: "Scegli come polo il sostegno.", i2: "Il peso agisce al centro dell'asse, dall'altra parte del sostegno.",
+      sol: "<p>$F=" + Fz + "\\ \\text{N}$</p>", ans: { tipo: "trave", L: L, P: P, d: d } };
+  }
+
   var GEN = {
+    "er-appoggi": genErAppoggi,
+    "er-posizione": genErPosizione,
+    "er-contrappeso": genErContrappeso,
     "dv-primo": genDvPrimo,
     "dv-secondo": genDvSecondo,
     "dv-dividendo": genDvDividendo,
