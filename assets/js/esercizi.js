@@ -425,7 +425,107 @@
     };
   }
 
+  // ---------------------------------------------------------------- scomposizione in fattori primi
+  function fatt(n) { var v = [], p = 2; while (n > 1) { if (n % p === 0) { var k = 0; while (n % p === 0) { n /= p; k++; } v.push([p, k]); } p++; } return v; }
+  function ftex(v) { return v.map(function (f) { return f[0] + (f[1] > 1 ? "^{" + f[1] + "}" : ""); }).join("\\cdot "); }
+  function daEsp(e) { return Math.pow(2, e[0]) * Math.pow(3, e[1]) * Math.pow(5, e[2]) * Math.pow(7, e[3]); }
+  function genFfScomponi(r) {
+    for (;;) {
+      var n = daEsp([ri(r, 0, 4), ri(r, 0, 3), ri(r, 0, 2), ri(r, 0, 1)]), v = fatt(n);
+      if (n < 60 || n > 2000 || v.length < 2) { continue; }
+      return {
+        testo: "Scomponi in fattori primi il numero $" + n + "$.",
+        i1: "Parti dal più piccolo numero primo che lo divide. I criteri di divisibilità ti dicono subito se è $2$, $3$ o $5$.",
+        i2: "Il primo passo è $" + n + ":" + v[0][0] + "=" + n / v[0][0] + "$. Ora ripeti con il quoziente, fino ad arrivare a $1$.",
+        sol: "<p>$" + n + "=" + ftex(v) + "$.</p>",
+        ans: { tipo: "fattori", n: n, fattori: v }
+      };
+    }
+  }
+  function genFfMcd(r) {
+    for (;;) {
+      var a = daEsp([ri(r, 1, 4), ri(r, 0, 2), ri(r, 0, 1), 0]), b = daEsp([ri(r, 0, 3), ri(r, 1, 3), ri(r, 0, 1), ri(r, 0, 1)]);
+      var g = gcd(a, b), m = a / g * b;
+      if (a < 24 || b < 24 || a > 400 || b > 400 || a === b || g < 4 || g === a || g === b) { continue; }
+      return {
+        testo: "Con la scomposizione in fattori primi, trova MCD e mcm di $" + a + "$ e $" + b + "$.",
+        i1: "Scomponi i due numeri e scrivi i fattori uguali uno sotto l'altro.",
+        i2: "$" + a + "=" + ftex(fatt(a)) + "$ e $" + b + "=" + ftex(fatt(b)) + "$. Per il MCD: solo i fattori comuni, con l'esponente più piccolo.",
+        sol: "<p>MCD: $" + ftex(fatt(g)) + "=" + g + "$. mcm: $" + ftex(fatt(m)) + "=" + m + "$.</p>",
+        ans: { tipo: "mcdf", a: a, b: b, mcd: g, mcm: m }
+      };
+    }
+  }
+  function genFfQuadrato(r) {
+    for (;;) {
+      var n = daEsp([ri(r, 0, 5), ri(r, 0, 4), ri(r, 0, 3), ri(r, 0, 1)]), v = fatt(n);
+      var k = v.reduce(function (s, f) { return f[1] % 2 ? s * f[0] : s; }, 1);
+      if (n < 12 || n > 1500 || k === 1 || k === n) { continue; }
+      var q = n * k, radice = Math.round(Math.sqrt(q));
+      return {
+        testo: "Qual è il più piccolo numero per cui devi moltiplicare $" + n + "$ per ottenere un quadrato perfetto?",
+        i1: "In un quadrato perfetto, che cosa succede agli esponenti della scomposizione?",
+        i2: "$" + n + "=" + ftex(v) + "$. Quali esponenti sono dispari?",
+        sol: "<p>Serve moltiplicare per $" + k + "$: $" + n + "\\cdot " + k + "=" + q + "=" + radice + "^{2}$.</p>",
+        ans: { tipo: "quadrato", n: n, k: k }
+      };
+    }
+  }
+  // ---------------------------------------------------------------- espressioni con i numeri interi
+  function nz(r, m) { return ri(r, 2, m) * pick(r, [1, -1]); }
+  function genExSegni(r) {                    // a - b·(c - d)
+    for (;;) {
+      var a = nz(r, 20), b = ri(r, 2, 6), c = ri(r, 1, 9), d = ri(r, 2, 12), p = c - d, m = b * p, v = a - m;
+      if (p >= 0 || v === 0) { continue; }
+      var t = a + "-" + b + "\\cdot (" + c + "-" + d + ")";
+      return {
+        testo: "Calcola: $" + t + "$",
+        i1: "Che cosa si calcola per primo: la sottrazione fuori, il prodotto o la parentesi?",
+        i2: "La parentesi vale $" + p + "$. Ora viene la moltiplicazione: che segno ha?",
+        sol: "<p>$" + t + "=" + a + "-" + b + "\\cdot (" + p + ")=" + a + "-(" + m + ")=" + a + "+" + (-m) + "=" + v + "$.</p>",
+        ans: { tipo: "intero", valore: v }
+      };
+    }
+  }
+  function genExPotenze(r) {                  // (-a)^2 - b^2 · c + d : (-e)
+    for (;;) {
+      var a = ri(r, 2, 7), b = ri(r, 2, 5), c = ri(r, 2, 4), e = ri(r, 2, 6), q = ri(r, 2, 9), d = e * q;
+      var v = a * a - b * b * c - q;
+      if (v === 0) { continue; }
+      var t = "(-" + a + ")^{2}-" + b + "^{2}\\cdot " + c + "+" + d + ":(-" + e + ")";
+      return {
+        testo: "Calcola: $" + t + "$",
+        i1: "Prima le potenze. Attenzione: in $(-" + a + ")^{2}$ il meno è dentro la parentesi.",
+        i2: "Dopo le potenze hai $" + a * a + "-" + b * b + "\\cdot " + c + "+" + d + ":(-" + e + ")$. Adesso prodotto e quoziente.",
+        sol: "<p>$" + t + "=" + a * a + "-" + b * b + "\\cdot " + c + "+" + d + ":(-" + e + ")=" + a * a + "-" + b * b * c + "-" + q + "=" + v + "$.</p>",
+        ans: { tipo: "intero", valore: v }
+      };
+    }
+  }
+  function genExQuadre(r) {                   // [a - (b - c)·d] : e
+    for (;;) {
+      var b = ri(r, 1, 6), c = ri(r, 7, 12), d = ri(r, 2, 5), e = pick(r, [2, 3, 4, 5, -2, -3, -4]), q = nz(r, 9);
+      var p = b - c, m = p * d, dentro = q * e, a = dentro + m;
+      if (a === 0 || Math.abs(a) > 60) { continue; }
+      var es = e < 0 ? "(" + e + ")" : String(e);
+      var t = "[" + a + "-(" + b + "-" + c + ")\\cdot " + d + "]:" + es;
+      return {
+        testo: "Calcola: $" + t + "$",
+        i1: "Le parentesi si risolvono dalla più interna. Qual è?",
+        i2: "La tonda vale $" + p + "$. Dentro la quadra viene prima il prodotto.",
+        sol: "<p>$" + t + "=[" + a + "-(" + p + ")\\cdot " + d + "]:" + es + "=[" + a + "+" + (-m) + "]:" + es + "=" + (dentro < 0 ? "(" + dentro + ")" : dentro) + ":" + es + "=" + q + "$.</p>",
+        ans: { tipo: "intero", valore: q }
+      };
+    }
+  }
+
   var GEN = {
+    "ff-scomponi": genFfScomponi,
+    "ff-mcd": genFfMcd,
+    "ff-quadrato": genFfQuadrato,
+    "ex-segni": genExSegni,
+    "ex-potenze": genExPotenze,
+    "ex-quadre": genExQuadre,
     "md-mcd": genMdMcd,
     "md-mcm": genMdMcm,
     "md-sacchetti": genMdSacchetti,

@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -58,6 +58,16 @@ elif motivo == "divisibilita":
     corpo = "".join(f'<rect x="{-5.2 + i * 2.7:.2f}" y="-3.6" width="2.3" height="3.2" rx=".4" fill="rgba(242,129,29,.2)" stroke="#F2811D" stroke-width=".08"/>'
                     f'<text x="{-4.05 + i * 2.7:.2f}" y="-1.3" font-size="2" text-anchor="middle" fill="#fff">{c}</text>' for i, c in enumerate("4731"))
     corpo += '<path d="M-5 .6H5" stroke="#22D3EE" stroke-width=".12"/>'
+    vb = "-6 -10 12 20"
+elif motivo == "fattori":
+    # albero di scomposizione di 60
+    nodi = [(0, -5.2, "60"), (-2.4, -2.6, "2"), (2.4, -2.6, "30"), (.4, 0, "2"), (4.4, 0, "15"), (2.6, 2.6, "3"), (5, 2.6, "5")]
+    corpo = "".join(f'<path d="M{nodi[a][0]} {nodi[a][1]}L{nodi[b][0]} {nodi[b][1]}" stroke="rgba(255,255,255,.5)" stroke-width=".08"/>' for a, b in ((0, 1), (0, 2), (2, 3), (2, 4), (4, 5), (4, 6)))
+    corpo += "".join(f'<circle cx="{x}" cy="{y}" r=".85" fill="#0B1E3D" stroke="{"#22D3EE" if t in "235" else "#F2811D"}" stroke-width=".1"/><text x="{x}" y="{y + .3}" font-size=".85" text-anchor="middle" fill="#fff">{t}</text>' for x, y, t in nodi)
+    vb = "-6 -10 12 20"
+elif motivo == "espressioni":
+    # parentesi annidate
+    corpo = "".join(f'<text x="0" y="{y}" font-size="2" text-anchor="middle" fill="{c}">{t}</text>' for y, c, t in ((-5, "#7C6CF9", "{{ [ ( ) ] }}"), (-1.6, "#F2811D", "[ ( ) ]"), (1.8, "#22D3EE", "( )")))
     vb = "-6 -10 12 20"
 else:
     f = lambda t: 2 * t * t

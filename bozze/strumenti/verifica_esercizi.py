@@ -21,7 +21,7 @@ tfs = lambda f: (("-" if f["n"] < 0 else "") + (f"\\frac{{{abs(f['n'])}}}{{{f['d
 
 def tex_sp(t):
     r"""Espressione TeX dei generatori (interi, potenze, \cdot, :, parentesi) -> numero sympy esatto."""
-    e = t.replace(r"\cdot", "*").replace(":", "/").replace("−", "-")
+    e = t.replace("[", "(").replace("]", ")").replace(r"\cdot", "*").replace(":", "/").replace("−", "-")
     e = e.replace("^", "**").replace("{", "(").replace("}", ")")
     assert re.fullmatch(r"[0-9+\-*/() ]+", e), f"espressione non riconosciuta: {t}"
     return sp.sympify(e, rational=True)
@@ -110,6 +110,18 @@ def verifica(id, g):
             assert [int(x) for x in re.findall(r"\d+", g["sol"].split(". Per esempio")[0])] == buone
         else:
             assert (a["n"] % 11 == 0) == a["si"] and ("la risposta è sì" in g["sol"]) == a["si"]
+    elif t in ("fattori", "mcdf", "quadrato"):
+        for seg in re.findall(r"\$([^$]+)\$", g["sol"]):
+            parti = [tex_sp(x) for x in seg.split("=")]
+            assert all(x == parti[0] for x in parti), f"catena non coerente: {seg}"
+        if t == "fattori":
+            assert [tuple(f) for f in a["fattori"]] == sorted(sp.factorint(a["n"]).items()) and str(a["n"]) in g["testo"]
+        elif t == "mcdf":
+            assert sp.igcd(a["a"], a["b"]) == a["mcd"] and sp.ilcm(a["a"], a["b"]) == a["mcm"]
+            assert f"={a['mcd']}$" in g["sol"] and f"={a['mcm']}$" in g["sol"]
+        else:
+            quadrato = lambda m: sp.integer_nthroot(m, 2)[1]
+            assert next(k for k in range(1, a["n"] + 1) if quadrato(a["n"] * k)) == a["k"] and f"per ${a['k']}$" in g["sol"]
     else:
         raise AssertionError("tipo sconosciuto " + t)
 

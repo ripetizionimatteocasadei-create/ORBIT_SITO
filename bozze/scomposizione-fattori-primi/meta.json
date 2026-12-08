@@ -1,0 +1,16 @@
+{
+  "slug": "scomposizione-fattori-primi",
+  "title": "Scomposizione in fattori primi: come si fa | ORBIT",
+  "h1_plain": "Scomposizione in fattori primi: come si fa e a cosa serve",
+  "h1_html": "<span class=\"gradient-text\">Scomposizione in fattori primi</span>: come si fa e a cosa serve",
+  "description": "Scomposizione in fattori primi passo per passo: numeri primi, metodo in colonna, MCD e mcm con i fattori, errori comuni ed esercizi.",
+  "data": "2026-12-08",
+  "keyword": "scomposizione in fattori primi",
+  "keyword_secondarie": ["numeri primi", "scomporre un numero", "MCD e mcm con la scomposizione", "albero dei fattori", "esercizi sulla scomposizione"],
+  "tag": ["matematica", "aritmetica", "1ª superiore"],
+  "cluster": "numeri-naturali-interi",
+  "og_image": "/assets/img/blog/scomposizione-fattori-primi-og.png",
+  "og_alt": "Albero che scompone 60 in 2, 2, 3 e 5, con il titolo Scomposizione in fattori primi",
+  "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["fattori.js", "esercizi.js"]
+}

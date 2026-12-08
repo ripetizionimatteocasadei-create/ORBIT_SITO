@@ -13,6 +13,8 @@ PAGINE = {
     "potenze-proprieta-potenze": ("pot-widget", "[data-tipo='quoziente']", "#pw-m", "[data-pw='figura']"),
     "multipli-divisori-mcd-mcm": ("md-widget", "[data-modo='mcm']", "#md-b", "[data-md='figura']"),
     "criteri-divisibilita": ("dv-widget", "[data-d='11']", "#dv-n", "[data-dv='figura']"),
+    "scomposizione-fattori-primi": ("ff-widget", "[data-modo='albero']", "#ff-n", "[data-ff='figura']"),
+    "espressioni-numeri-interi-risolvono": ("ex-widget", "[data-es-w='annidate']", "#ex-k", "[data-ex='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

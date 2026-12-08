@@ -1,0 +1,211 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Le espressioni con i numeri interi si risolvono rispettando quest'ordine:</p>
+  <ol>
+    <li>prima le <strong>parentesi</strong>, partendo dalla più interna (di solito tonde, poi quadre, poi graffe);</li>
+    <li>in ogni livello, prima le <strong>potenze</strong>;</li>
+    <li>poi <strong>moltiplicazioni e divisioni</strong>, da sinistra a destra;</li>
+    <li>infine <strong>addizioni e sottrazioni</strong>, da sinistra a destra.</li>
+  </ol>
+  <p>Con i numeri negativi serve in più la regola dei segni. Qui vedi come tenere tutto sotto controllo.</p>
+</div>
+
+<p class="skip">L'ordine lo sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Una scrittura, due risultati</h2>
+
+<p>Due persone calcolano $8-2\cdot 3$. La prima ottiene $<<A_G>>$, la seconda $<<A_S>>$. Che cosa ha fatto ciascuna, e che cosa servirebbe perché chiunque legga la stessa riga trovi lo stesso numero?</p>
+
+<h2 id="bridging">Cosa hai notato?</h2>
+
+<p>La prima ha moltiplicato e poi sottratto: $8-6=<<A_G>>$. La seconda ha seguito l'ordine di lettura, cioè $8-2=6$ e poi $6\cdot 3=<<A_S>>$. Tutti i conti sono giusti, ma una scrittura deve avere un solo significato. Per questo si usa una convenzione: la moltiplicazione viene prima della sottrazione. Chi vuole l'altro significato lo dice con una parentesi, $(8-2)\cdot 3$.</p>
+
+<h2 id="definizione">Che cos'è un'espressione</h2>
+
+<p>Un'<strong>espressione numerica</strong> è una successione di operazioni tra numeri, con eventuali parentesi, che ha un valore. Risolverla vuol dire sostituire, un passo alla volta, un'operazione con il suo risultato, finché resta un solo numero. Ogni riga deve valere quanto quella precedente.</p>
+
+<p>Con i numeri interi i segni $+$ e $-$ hanno due ruoli: indicano un'operazione (addizione, sottrazione) oppure il segno di un numero. In $5-(-2)$ il primo meno è una sottrazione, il secondo è il segno del $2$.</p>
+
+<h2 id="proprieta">L'ordine delle operazioni e i segni</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">La regola dei segni</span>
+  <p><strong>Prodotto e quoziente:</strong> segni uguali danno $+$, segni diversi danno $-$.</p>
+  <p><strong>Parentesi preceduta da $+$:</strong> si toglie lasciando i segni come sono.</p>
+  <p><strong>Parentesi preceduta da $-$:</strong> si toglie cambiando il segno a ogni termine.</p>
+  <p><strong>Potenze:</strong> base negativa con esponente pari dà $+$, con esponente dispari dà $-$.</p>
+</div>
+
+<p>Un punto che inganna: moltiplicazione e divisione sono sullo stesso gradino. In $24:(-6)\cdot 2$ si va da sinistra: prima $24:(-6)=-4$, poi $-4\cdot 2=<<O_G>>$. Facendo prima il prodotto verrebbe $<<O_S>>$, che è sbagliato.</p>
+
+<p>Se i segni ti fanno esitare, ripassa le <a href="../operazioni-numeri-naturali-interi-loro-proprieta/">operazioni con i numeri interi</a>; per le potenze con base negativa c'è la lezione sulle <a href="../potenze-proprieta-potenze/">proprietà delle potenze</a>.</p>
+
+<figure class="math-fig eq-widget" id="ex-widget">
+  <div class="glass">
+    <p class="eq-titolo">Un passo alla volta</p>
+    <div class="q-ops" data-ex="controlli" hidden>
+      <button type="button" data-es-w="tonde" aria-pressed="true">tonde</button>
+      <button type="button" data-es-w="potenze" aria-pressed="false">potenze</button>
+      <button type="button" data-es-w="annidate" aria-pressed="false">graffe</button>
+    </div>
+    <div class="pw-fig" data-ex="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-ex="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-ex="controlli" hidden>
+      <div><label for="ex-k">scorri i passaggi</label><input type="range" id="ex-k" min="0" max="3" step="1" value="0"></div>
+    </div>
+  </div>
+  <figcaption>I passaggi di $12-3\cdot(2-5)$, fino al valore finale. Con JavaScript attivo scorri un passo alla volta: l'operazione che tocca è evidenziata.</figcaption>
+</figure>
+
+<p>Scegli un'espressione e, prima di muovere il cursore, indica quale operazione toccherà. Quando la tua previsione e l'evidenziazione sono diverse, quale regola avevi saltato?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua osservazione</summary>
+  <div class="aiuto-corpo"><p>Le domande da farsi sono sempre due, in quest'ordine: qual è la parentesi più interna? Dentro quella, qual è l'operazione con la precedenza più alta, partendo da sinistra?</p></div>
+</details>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Risolviamo $\{20-[3\cdot(4-6)^2-2]:5\}\cdot(-3)$ e scriviamo il ragionamento che bisogna fare.</p>
+
+<ol class="passi">
+  <li><strong>Previsione sul segno.</strong> Alla fine si moltiplica la graffa per $-3$. Se la graffa viene positiva, il risultato è negativo.</li>
+  <li><strong>Tonda.</strong> $4-6=-2$, quindi $$\{20-[3\cdot(-2)^2-2]:5\}\cdot(-3)$$</li>
+  <li><strong>Quadra: prima la potenza, poi il prodotto, poi la differenza.</strong> $(-2)^2=4$, $3\cdot 4=12$, $12-2=10$: $$\{20-10:5\}\cdot(-3)$$</li>
+  <li><strong>Graffa: prima la divisione.</strong> $20-10:5=20-2=18$.</li>
+  <li><strong>Ultima operazione.</strong> $18\cdot(-3)=<<E_R>>$.</li>
+  <li><strong>Controllo.</strong> La graffa è positiva e il risultato è negativo, come previsto.</li>
+</ol>
+
+<p>Nota il modo di scrivere: a ogni riga si ricopia tutto ciò che non è ancora stato calcolato. Sembra lento, ma rende ogni errore facile da trovare.</p>
+
+<h2 id="secondo-esempio">Un secondo esempio, con le potenze</h2>
+
+<p>Nell'espressione $(-2)^3+4\cdot(-3)^2-10:(-5)$ le parentesi contengono un solo numero: dicono che il segno fa parte della base, non c'è niente da calcolare al loro interno. Si può quindi dividere il lavoro in tre blocchi, separati dal $+$ e dal $-$ esterni.</p>
+
+<ul>
+  <li><strong>Primo blocco:</strong> $(-2)^3=(-2)\cdot(-2)\cdot(-2)=-8$. Esponente dispari, risultato negativo.</li>
+  <li><strong>Secondo blocco:</strong> prima la potenza, $(-3)^2=9$, poi il prodotto, $4\cdot 9=36$.</li>
+  <li><strong>Terzo blocco:</strong> $10:(-5)=-2$. Segni diversi, risultato negativo.</li>
+</ul>
+
+<p>Ora si ricompone, senza perdere il segno meno che precedeva il terzo blocco:</p>
+
+<p>$$-8+36-(-2)=-8+36+2=30$$</p>
+
+<p>Dividere in blocchi è utile quando l'espressione è lunga: ogni blocco è un calcolo breve, e un errore resta chiuso lì dentro. I blocchi si riconoscono guardando i $+$ e i $-$ che <em>non</em> sono dentro una parentesi.</p>
+
+<p>Un controllo veloce: $-8$ e $36$ sommati danno $28$, e aggiungendo $2$ si arriva a $30$. Se il risultato fosse stato $26$, il sospetto cadrebbe subito sull'ultimo segno, cioè su $-(-2)$ letto come $-2$.</p>
+
+<h2 id="segni">Un ripasso lampo sui segni</h2>
+
+<p>Quattro coppie da saper leggere senza esitazioni, con i numeri $12$ e $3$:</p>
+
+<ul>
+  <li>$12\cdot 3=36$ e $(-12)\cdot(-3)=36$: segni uguali, risultato $+$.</li>
+  <li>$12\cdot(-3)=-36$ e $(-12):3=-4$: segni diversi, risultato $-$.</li>
+  <li>$12+(-3)=9$ e $12-(+3)=9$: aggiungere $-3$ o togliere $+3$ è la stessa cosa.</li>
+  <li>$12-(-3)=15$ e $-12-3=-15$: nel primo caso i due meno danno un $+$, nel secondo si sommano due quantità negative.</li>
+</ul>
+
+<p>L'ultima riga è quella da guardare meglio: “due meno fanno più” vale per un prodotto o per un meno davanti a una parentesi, non per $-12-3$.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Tre esercizi. Prima di calcolare, indica quale operazione viene per prima. Gli aiuti restano chiusi finché non li apri tu: usali solo se ti blocchi.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="ex-segni">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Calcola: $7-3\cdot (2-8)$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Che cosa si calcola per primo: la sottrazione fuori, il prodotto o la parentesi?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>La parentesi vale $-6$. Ora la moltiplicazione.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$7-3\cdot (-6)=7+18=<<P1_R>>$.</p></div></details>
+</div>
+
+<div class="prova" data-es="ex-potenze">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Calcola: $(-5)^{2}-3^{2}\cdot 2+12:(-4)$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Prima le potenze. Il meno di $-5$ è dentro la parentesi.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dopo le potenze hai $25-9\cdot 2+12:(-4)$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$25-18-3=<<P2_R>>$.</p></div></details>
+</div>
+
+<div class="prova" data-es="ex-quadre">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Calcola: $[14-(3-7)\cdot 4]:(-5)$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Le parentesi si risolvono dalla più interna. Qual è?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>La tonda vale $-4$. Dentro la quadra viene prima il prodotto.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$[14+16]:(-5)=30:(-5)=<<P3_R>>$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Per ognuno vedi cosa succede e come accorgertene da solo.</p>
+
+<div class="errore">
+  <h3>1. Sommare prima di moltiplicare</h3>
+  <p>In $2+3\cdot(-4)$ si calcola $2+3$ e si ottiene $<<ER1_S>>$. Il valore giusto è $<<ER1_G>>$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> prima di calcolare, sottolinea tutti i prodotti e i quozienti: sono blocchi da risolvere prima.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Confondere $-3^2$ con $(-3)^2$</h3>
+  <p>$-3^2=-9$, perché l'esponente riguarda solo il $3$. $(-3)^2=9$, perché riguarda anche il segno.</p>
+  <p class="come"><strong>Come accorgertene:</strong> guarda se la parentesi racchiude il meno.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Cambiare un solo segno</h3>
+  <p>$5-(3-7)$ diventa $5-3-7=<<ER3_S>>$. Il meno davanti alla parentesi cambia tutti i segni: $5-3+7=<<ER3_G>>$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> prova anche a calcolare prima la parentesi: i due metodi devono dare lo stesso numero.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Saltare l'ordine da sinistra</h3>
+  <p>In $24:(-6)\cdot 2$ si moltiplica per primo. Tra prodotto e quoziente decide la posizione.</p>
+  <p class="come"><strong>Come accorgertene:</strong> se trovi due operazioni dello stesso gradino, leggi come una frase, da sinistra.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Perdere un pezzo nel ricopiare</h3>
+  <p>Un termine o un segno sparisce da una riga all'altra, e tutto il seguito è sbagliato.</p>
+  <p class="come"><strong>Come accorgertene:</strong> a fine riga conta i termini e confrontali con quelli della riga sopra.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p>L'espressione $2\cdot 3-8:2+2$ vale $<<N_B>>$. <strong>Dove puoi mettere una sola coppia di parentesi per ottenere $0$?</strong></p>
+
+<p>Prima di provare a caso: quale parte dell'espressione dovrebbe cambiare valore, e di quanto?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Per ottenere $0$ con il $+2$ finale, tutto ciò che sta prima deve valere $-2$. Che cosa succede se il $2$ iniziale moltiplica una differenza?</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>$2\cdot(3-8:2)+2=2\cdot(3-4)+2=2\cdot(-1)+2=0$. La parentesi ha fatto venire la sottrazione prima della moltiplicazione.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Parentesi dalla più interna.</li>
+  <li>Poi potenze, poi prodotti e quozienti, poi somme e differenze.</li>
+  <li>Sullo stesso gradino si va da sinistra a destra: $24:(-6)\cdot 2=-8$.</li>
+  <li>Meno davanti a una parentesi: cambiano tutti i segni, $-(3-7)=-3+7$.</li>
+  <li>Ogni riga vale quanto la precedente.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Non guardare tutta l'espressione: cerca solo la parentesi più interna e risolvi quella, come se fosse un esercizio a parte. Per trovare un errore, calcola il valore di due righe consecutive: la prima coppia diversa indica il passaggio sbagliato. Per capire se hai capito, spiega a un compagno in tre frasi perché $8-2\cdot 3$ non fa $18$.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>. Se vuoi sapere <a href="../../index.html#chi-sono">chi sono e come lavoro</a>, o vedere le <a href="../../index.html#materie">materie</a>, trovi tutto sul sito.</p>
+</div>

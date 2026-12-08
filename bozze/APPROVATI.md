@@ -17,6 +17,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Potenze e proprietà delle potenze | `potenze-proprieta-potenze` | Bozza pronta, controlli superati (blocco 1 capitolo numeri) |
 | Multipli e divisori, MCD e mcm | `multipli-divisori-mcd-mcm` | Bozza pronta, controlli superati (blocco 2 capitolo numeri) |
 | Criteri di divisibilità | `criteri-divisibilita` | Bozza pronta, controlli superati (blocco 2 capitolo numeri) |
+| Scomposizione in fattori primi | `scomposizione-fattori-primi` | Bozza pronta, controlli superati (blocco 3 capitolo numeri) |
+| Espressioni con i numeri interi: come si risolvono | `espressioni-numeri-interi-risolvono` | Bozza pronta, controlli superati (blocco 3 capitolo numeri) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

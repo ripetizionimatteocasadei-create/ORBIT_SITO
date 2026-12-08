@@ -1,0 +1,205 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>La scomposizione in fattori primi consiste nello scrivere un numero naturale maggiore di $1$ come prodotto di numeri primi:</p>
+  <ol>
+    <li>dividi il numero per il più piccolo primo che lo divide ($2$, poi $3$, $5$, $7$…);</li>
+    <li>ripeti con il quoziente, finché arrivi a $1$;</li>
+    <li>raccogli i fattori uguali in potenze, per esempio $60=2^2\cdot 3\cdot 5$.</li>
+  </ol>
+  <p>Il risultato è unico, e serve per trovare MCD e mcm anche quando i numeri sono grandi.</p>
+</div>
+
+<p class="skip">Come si scompone lo sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">In quanti modi si può spezzare 60?</h2>
+
+<p>Puoi scrivere $60$ come $6\cdot 10$, come $4\cdot 15$ oppure come $2\cdot 30$. Scegline uno e continua a spezzare ogni fattore, finché si può (il fattore $1$ non vale). Che cosa ottieni alla fine, partendo da modi diversi?</p>
+
+<h2 id="bridging">Cosa hai notato?</h2>
+
+<p>Da $6\cdot 10$ ottieni $(2\cdot 3)\cdot(2\cdot 5)$. Da $4\cdot 15$ ottieni $(2\cdot 2)\cdot(3\cdot 5)$. Da $2\cdot 30$ ottieni $2\cdot(2\cdot 3\cdot 5)$. Le strade sono diverse, ma alla fine ci sono sempre gli stessi quattro fattori: due volte $2$, una volta $3$, una volta $5$.</p>
+
+<p>Quei fattori non si possono spezzare ancora. Sono i mattoni del numero: moltiplicandoli ricostruisci $60$, e non puoi ricostruirlo con mattoni diversi.</p>
+
+<h2 id="definizione">Numeri primi e numeri composti</h2>
+
+<p>Un <strong>numero primo</strong> è un numero naturale maggiore di $1$ che ha solo due divisori: $1$ e se stesso. Un numero maggiore di $1$ che non è primo si dice <strong>composto</strong>. I primi minori di $50$ sono: $<<D_PRIMI>>$.</p>
+
+<p>Il numero $1$ non è né primo né composto. E attenzione alle apparenze: $91$ sembra primo, invece $91=7\cdot 13$.</p>
+
+<h2 id="proprieta">Come si scompone un numero</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Il teorema fondamentale dell'aritmetica</span>
+  <p>Ogni numero naturale maggiore di $1$ si scrive come prodotto di numeri primi in <strong>un solo modo</strong>, a parte l'ordine dei fattori. Un numero primo è già il suo unico fattore.</p>
+</div>
+
+<p>Il metodo più ordinato è quello “in colonna”. Scrivi il numero a sinistra di una riga verticale. A destra scrivi il più piccolo primo che lo divide, e sotto il numero scrivi il quoziente. Poi ripeti, fino a ottenere $1$. I fattori primi sono quelli della colonna di destra.</p>
+
+<p>Per scegliere il divisore ti aiutano i <a href="../criteri-divisibilita/">criteri di divisibilità</a>: dicono subito se puoi dividere per $2$, $3$, $5$ o $11$, senza fare prove.</p>
+
+<figure class="math-fig eq-widget" id="ff-widget">
+  <div class="glass">
+    <p class="eq-titolo">Scomponi un numero</p>
+    <div class="q-ops" data-ff="controlli" hidden>
+      <button type="button" data-modo="colonna" aria-pressed="true">colonna</button>
+      <button type="button" data-modo="albero" aria-pressed="false">a passi</button>
+    </div>
+    <div class="pw-fig" data-ff="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-ff="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-ff="controlli" hidden>
+      <div><label for="ff-num">scrivi un numero</label><input type="text" inputmode="numeric" class="dv-num" id="ff-num" value="60" maxlength="6" autocomplete="off"></div>
+      <div><label for="ff-n">oppure scorri</label><input type="range" id="ff-n" min="2" max="2000" step="1" value="60"></div>
+    </div>
+  </div>
+  <figcaption>La scomposizione di $60$ in colonna: a sinistra i quozienti, a destra i fattori primi. Con JavaScript attivo puoi scrivere il tuo numero.</figcaption>
+</figure>
+
+<p>Cerca un numero tra $100$ e $200$ che abbia un solo fattore primo, ripetuto molte volte. Poi cercane uno che sia primo. Come hai ragionato nei due casi?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua osservazione</summary>
+  <div class="aiuto-corpo">
+    <p>Un solo fattore ripetuto vuol dire una potenza di un primo: $128=2^7$, oppure $125=5^3$. Si costruisce moltiplicando.</p>
+    <p>Un primo, per esempio $101$, si riconosce perché nessun primo più piccolo lo divide: bisogna escluderli.</p>
+  </div>
+</details>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Scomponiamo $360$ e scriviamo il ragionamento che bisogna fare.</p>
+
+<ol class="passi">
+  <li><strong>Il numero finisce con $0$:</strong> è divisibile per $2$. $360:2=180$, poi $180:2=90$, poi $90:2=45$.</li>
+  <li><strong>$45$ è dispari.</strong> La somma delle cifre è $9$, quindi si passa al $3$: $45:3=15$, poi $15:3=5$.</li>
+  <li><strong>$5$ è primo:</strong> $5:5=1$, e ci si ferma.</li>
+  <li><strong>Si raccolgono i fattori.</strong> $$360=2^3\cdot 3^2\cdot 5$$</li>
+  <li><strong>Controllo.</strong> $2^3\cdot 3^2\cdot 5=8\cdot 9\cdot 5=<<E_C>>$.</li>
+</ol>
+
+<h2 id="mcd">MCD e mcm con la scomposizione</h2>
+
+<p>Nella lezione su <a href="../multipli-divisori-mcd-mcm/">MCD e mcm</a> si trovavano con gli elenchi. Con numeri grandi gli elenchi diventano lunghi, e la scomposizione è più rapida:</p>
+
+<ul>
+  <li><strong>MCD:</strong> prendi solo i fattori comuni, ciascuno con l'esponente <em>più piccolo</em>.</li>
+  <li><strong>mcm:</strong> prendi tutti i fattori, comuni e non comuni, ciascuno con l'esponente <em>più grande</em>.</li>
+</ul>
+
+<p>Per $360=2^3\cdot 3^2\cdot 5$ e $84=2^2\cdot 3\cdot 7$:</p>
+
+<p>$$\text{MCD}=2^2\cdot 3=<<E_G>>\qquad \text{mcm}=2^3\cdot 3^2\cdot 5\cdot 7=<<E_M>>$$</p>
+
+<p>Il motivo: un divisore comune può usare solo mattoni presenti in tutti e due i numeri, e non più di quanti ne ha il numero che ne ha meno. Un multiplo comune deve contenere tutti i mattoni di ciascuno, quindi almeno quanti ne ha il numero che ne ha di più. Se non ci sono fattori comuni, il MCD è $1$.</p>
+
+<h2 id="divisori">Leggere un numero dalla sua scomposizione</h2>
+
+<p>Una volta scritto $360=2^3\cdot 3^2\cdot 5$, molte domande si risolvono senza fare divisioni.</p>
+
+<ul>
+  <li><strong>$360$ è divisibile per $18$?</strong> Sì, perché $18=2\cdot 3^2$ e tutti questi mattoni ci sono: almeno un $2$ e almeno due $3$.</li>
+  <li><strong>È divisibile per $16$?</strong> No, perché $16=2^4$ chiede quattro fattori $2$, e ce ne sono solo tre.</li>
+  <li><strong>È divisibile per $14$?</strong> No, perché $14=2\cdot 7$ e il $7$ non compare.</li>
+</ul>
+
+<p>La regola è sempre la stessa: un numero ne divide un altro quando ciascun suo fattore primo compare anche nell'altro, con un esponente uguale o più grande. Lo stesso modo di guardare i fattori serve più avanti per semplificare le frazioni: si cancellano i mattoni che numeratore e denominatore hanno in comune.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Tre esercizi. Prima di calcolare, pensa a quali fattori ti aspetti. Gli aiuti restano chiusi finché non li apri tu: usali solo se ti blocchi.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="ff-scomponi">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Scomponi in fattori primi il numero $180$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Parti dal più piccolo numero primo che lo divide.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$180:2=90$. Ora ripeti con $90$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$180=2^2\cdot 3^2\cdot 5$.</p></div></details>
+</div>
+
+<div class="prova" data-es="ff-mcd">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Con la scomposizione in fattori primi, trova MCD e mcm di $72$ e $120$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Scomponi i due numeri e scrivi i fattori uguali uno sotto l'altro.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$72=2^3\cdot 3^2$ e $120=2^3\cdot 3\cdot 5$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>MCD: $2^3\cdot 3=<<P2_G>>$. mcm: $2^3\cdot 3^2\cdot 5=<<P2_M>>$.</p></div></details>
+</div>
+
+<div class="prova" data-es="ff-quadrato">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Qual è il più piccolo numero per cui devi moltiplicare $90$ per ottenere un quadrato perfetto?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>In un quadrato perfetto, che cosa succede agli esponenti della scomposizione?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$90=2\cdot 3^2\cdot 5$. Quali esponenti sono dispari?</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Serve moltiplicare per $10$: $90\cdot 10=<<P3_Q>>=30^2$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Per ognuno vedi cosa succede e come accorgertene da solo.</p>
+
+<div class="errore">
+  <h3>1. Lasciare un fattore composto</h3>
+  <p>Si scrive $48=4\cdot 12$ e ci si ferma. È un prodotto giusto, ma non è una scomposizione in primi: $48=2^4\cdot 3$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla ogni fattore e chiediti se si può dividere ancora.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Mettere 1 tra i fattori</h3>
+  <p>$1$ non è primo: aggiungerlo non cambia il prodotto e non dice nulla sul numero.</p>
+  <p class="come"><strong>Come accorgertene:</strong> nella colonna di destra non deve mai comparire $1$; l'$1$ è solo il punto di arrivo a sinistra.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Leggere l'esponente come una moltiplicazione</h3>
+  <p>$2^3$ viene letto come $2\cdot 3=6$. Invece è $2\cdot 2\cdot 2=8$: l'esponente conta quante volte compare il fattore.</p>
+  <p class="come"><strong>Come accorgertene:</strong> rimoltiplica tutto e verifica di riottenere il numero di partenza.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Scambiare le regole di MCD e mcm</h3>
+  <p>Nel MCD finiscono tutti i fattori con l'esponente più grande. Così si ottiene un numero che non può dividere quelli di partenza.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il MCD non supera il numero più piccolo, il mcm non è più piccolo del più grande.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Giudicare primo un numero “a occhio”</h3>
+  <p>$51$, $57$ e $91$ sembrano primi, ma sono composti.</p>
+  <p class="come"><strong>Come accorgertene:</strong> prova i primi in ordine, usando i criteri, e fermati solo quando il quadrato del primo supera il numero.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p>Moltiplica tutti i numeri da $1$ a $10$. <strong>Con quanti zeri finisce il risultato?</strong> Prova a rispondere senza calcolare il prodotto.</p>
+
+<p>Prima di iniziare: quali fattori primi servono per formare uno zero in fondo a un numero?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Ogni zero finale viene da una coppia $2\cdot 5$. Conta quanti $5$ compaiono scomponendo i numeri da $1$ a $10$.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>I $5$ vengono solo da $5$ e da $10$: sono due. I $2$ sono molti di più, quindi le coppie complete sono $<<N_Z>>$. Il risultato finisce con due zeri: infatti il prodotto è $<<N_F>>$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Un numero primo ha solo due divisori; $1$ non è primo.</li>
+  <li>Si scompone dividendo ogni volta per il più piccolo primo possibile, fino a $1$.</li>
+  <li>La scomposizione è unica.</li>
+  <li>MCD: fattori comuni, esponente più piccolo.</li>
+  <li>mcm: tutti i fattori, esponente più grande.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Prova i primi in ordine, $2$, $3$, $5$, $7$, $11$, senza saltarne nessuno. Per capire se hai capito, spiega a un compagno in tre frasi perché nel MCD si prende l'esponente più piccolo.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>. Se vuoi sapere <a href="../../index.html#chi-sono">chi sono e come lavoro</a>, o vedere le <a href="../../index.html#materie">materie</a>, trovi tutto sul sito.</p>
+</div>

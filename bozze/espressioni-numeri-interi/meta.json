@@ -1,0 +1,16 @@
+{
+  "slug": "espressioni-numeri-interi-risolvono",
+  "title": "Espressioni con i numeri interi: come si fanno | ORBIT",
+  "h1_plain": "Espressioni con i numeri interi: come si risolvono passo per passo",
+  "h1_html": "<span class=\"gradient-text\">Espressioni con i numeri interi</span>: come si risolvono passo per passo",
+  "description": "Espressioni con i numeri interi: ordine delle operazioni, parentesi, segni e potenze, con esempio svolto, errori comuni ed esercizi.",
+  "data": "2026-12-08",
+  "keyword": "espressioni con i numeri interi",
+  "keyword_secondarie": ["ordine delle operazioni", "parentesi tonde quadre graffe", "regola dei segni", "espressioni con le potenze", "esercizi sulle espressioni"],
+  "tag": ["matematica", "aritmetica", "1ª superiore"],
+  "cluster": "numeri-naturali-interi",
+  "og_image": "/assets/img/blog/espressioni-numeri-interi-risolvono-og.png",
+  "og_alt": "Parentesi tonde, quadre e graffe una dentro l'altra, con il titolo Espressioni con i numeri interi",
+  "cta_testo": "Scrivimi su WhatsApp: portami l'espressione che non ti torna e la guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["espressioni.js", "esercizi.js"]
+}
