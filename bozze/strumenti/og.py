@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -68,6 +68,16 @@ elif motivo == "fattori":
 elif motivo == "espressioni":
     # parentesi annidate
     corpo = "".join(f'<text x="0" y="{y}" font-size="2" text-anchor="middle" fill="{c}">{t}</text>' for y, c, t in ((-5, "#7C6CF9", "{{ [ ( ) ] }}"), (-1.6, "#F2811D", "[ ( ) ]"), (1.8, "#22D3EE", "( )")))
+    vb = "-6 -10 12 20"
+elif motivo == "unita":
+    # le sette unità base
+    corpo = "".join(f'<rect x="{x - 1.3}" y="{y - 1.1}" width="2.6" height="2.2" rx=".4" fill="rgba(255,255,255,.07)" stroke="{c}" stroke-width=".1"/><text x="{x}" y="{y + .4}" font-size="1.1" text-anchor="middle" fill="#fff">{t}</text>'
+                    for x, y, t, c in ((-3, -6, "m", "#F2811D"), (0, -6, "kg", "#F2811D"), (3, -6, "s", "#F2811D"), (-1.5, -3.4, "A", "#7C6CF9"), (1.5, -3.4, "K", "#7C6CF9"), (-1.5, -.8, "mol", "#22D3EE"), (1.5, -.8, "cd", "#22D3EE")))
+    vb = "-6 -10 12 20"
+elif motivo == "scala10":
+    # potenze di dieci sempre più grandi
+    corpo = "".join(f'<rect x="-5" y="{y}" width="{w}" height="1.3" rx=".25" fill="{c}"/><text x="{-5 + w + .3}" y="{y + 1}" font-size=".9" fill="#fff">{t}</text>'
+                    for y, w, t, c in ((-7, 1, "10⁻³", "#22D3EE"), (-5, 2.5, "10⁰", "#7C6CF9"), (-3, 5, "10³", "#F2811D"), (-1, 8, "10⁶", "#F9A752")))
     vb = "-6 -10 12 20"
 elif motivo == "frazioni":
     # tre barre divise in 2, 3 e 6 parti

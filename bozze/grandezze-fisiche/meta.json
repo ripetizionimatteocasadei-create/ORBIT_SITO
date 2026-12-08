@@ -1,0 +1,16 @@
+{
+  "slug": "grandezze-fisiche-unita-sistema-internazionale",
+  "title": "Grandezze fisiche e unità del Sistema Internazionale | ORBIT",
+  "h1_plain": "Grandezze fisiche e unità del Sistema Internazionale: che cosa si misura e come",
+  "h1_html": "<span class=\"gradient-text\">Grandezze fisiche e unità del Sistema Internazionale</span>: che cosa si misura e come",
+  "description": "Grandezze fisiche e unità del Sistema Internazionale: le sette grandezze base, quelle derivate, i prefissi, errori ed esercizi.",
+  "data": "2026-12-08",
+  "keyword": "grandezze fisiche e unità del Sistema Internazionale",
+  "keyword_secondarie": ["unità di misura del SI", "grandezze fondamentali e derivate", "sette unità base", "prefissi del Sistema Internazionale", "esercizi unità di misura"],
+  "tag": ["fisica", "misure", "1ª superiore"],
+  "cluster": "misure-e-grandezze",
+  "og_image": "/assets/img/blog/grandezze-fisiche-unita-sistema-internazionale-og.png",
+  "og_alt": "Le sette unità base del Sistema Internazionale in sette riquadri",
+  "cta_testo": "Scrivimi su WhatsApp: portami il problema di fisica che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["misure.js", "esercizi.js"]
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "notazione-scientifica-ordine-grandezza",
+  "title": "Notazione scientifica e ordine di grandezza | ORBIT",
+  "h1_plain": "Notazione scientifica e ordine di grandezza: scrivere numeri enormi e minuscoli",
+  "h1_html": "<span class=\"gradient-text\">Notazione scientifica e ordine di grandezza</span>: scrivere numeri enormi e minuscoli",
+  "description": "Notazione scientifica e ordine di grandezza: come si scrivono i numeri, i calcoli con le potenze di dieci, errori ed esercizi.",
+  "data": "2026-12-08",
+  "keyword": "notazione scientifica e ordine di grandezza",
+  "keyword_secondarie": ["notazione scientifica", "ordine di grandezza", "potenze di dieci", "calcoli in notazione scientifica", "esercizi notazione scientifica"],
+  "tag": ["fisica", "misure", "1ª superiore"],
+  "cluster": "misure-e-grandezze",
+  "og_image": "/assets/img/blog/notazione-scientifica-ordine-grandezza-og.png",
+  "og_alt": "Barre sempre più lunghe etichettate con potenze di dieci",
+  "cta_testo": "Scrivimi su WhatsApp: portami il calcolo che non ti torna e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["misure.js", "esercizi.js"]
+}

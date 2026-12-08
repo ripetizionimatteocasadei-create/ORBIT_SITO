@@ -19,6 +19,8 @@ PAGINE = {
     "confrontare-frazioni": ("cf-widget", "[data-modo='comune']", "#cf-a", "[data-cf='figura']"),
     "numeri-decimali-frazione-generatrice": ("dc-widget", "[data-modo='generatrice']", "#dc-d", "[data-dc='figura']"),
     "potenze-esponente-negativo": ("pn-widget", "[data-modo='3']", "#pn-k", "[data-pn='figura']"),
+    "grandezze-fisiche-unita-sistema-internazionale": ("si-widget", "[data-modo='g']", "#si-p", "[data-si='figura']"),
+    "notazione-scientifica-ordine-grandezza": ("ns-widget", "[data-modo='ordine']", "#ns-n", "[data-ns='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

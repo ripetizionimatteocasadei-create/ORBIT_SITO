@@ -23,6 +23,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Confrontare le frazioni | `confrontare-frazioni` | Bozza pronta, controlli superati (capitolo frazioni) |
 | Numeri decimali e frazione generatrice | `numeri-decimali-frazione-generatrice` | Bozza pronta, controlli superati (capitolo frazioni) |
 | Potenze con esponente negativo | `potenze-esponente-negativo` | Bozza pronta, controlli superati (capitolo frazioni) |
+| Grandezze fisiche e unità del Sistema Internazionale | `grandezze-fisiche-unita-sistema-internazionale` | Bozza pronta, controlli superati (fisica, misure pezzo 1) |
+| Notazione scientifica e ordine di grandezza | `notazione-scientifica-ordine-grandezza` | Bozza pronta, controlli superati (fisica, misure pezzo 1) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

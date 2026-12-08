@@ -169,6 +169,30 @@ def verifica(id, g):
             v_ = sp.Rational(int(str(a["intero"]) + a["anti"]), 10 ** len(a["anti"])) + sp.Rational(int(a["periodo"]), (10 ** len(a["periodo"]) - 1) * 10 ** len(a["anti"]))
             assert v_ == Q_(a["valore"]) and f"\\overline{{{a['periodo']}}}" in g["testo"]
             assert tex_q(re.findall(r"\$([^$]+)\$", g["sol"])[-1].split("=")[-1]) == v_
+    elif t == "mis":
+        v = sp.Rational(a["v"][0], a["v"][1])
+        pulisci = lambda s: re.sub(r"(\d+)\{,\}(\d+)", lambda m: f"\\frac{{{int(m[1] + m[2])}}}{{1{'0' * len(m[2])}}}", s).replace("10^", "(10)^")
+        segmenti = [pulisci(s) for s in re.findall(r"\$([^$]+)\$", g["sol"])]
+        for seg in segmenti:
+            parti = [tex_q(x) for x in seg.split("=")]
+            assert all(x == parti[0] for x in parti), f"catena non coerente: {seg}"
+        assert any(tex_q(seg.split("=")[-1]) == v for seg in segmenti), "valore non presente nella soluzione"
+        if a.get("forma") == "ns":
+            assert 1 <= v / sp.Integer(10) ** a["k"] < 10 and f"10^{{{a['k']}}}" in g["sol"], "non è notazione scientifica"
+        if "lati" in a:
+            assert v == sp.Rational(a["lati"][0] * a["lati"][1], 10000)
+        if "km" in a:
+            assert v == a["km"] * 1000 + a["m"]
+        if "a" in a:
+            assert v == a["a"] * a["b"] * sp.Integer(10) ** (a["m"] + a["n"])
+        if id == "si-prefisso":
+            c_, unita = re.search(r"\$(.+?)\$ (\S+) in", g["testo"]).groups()
+            k_ = {"km": 3, "cm": -2, "mm": -3, "µm": -6, "Mm": 6, "ms": -3, "µs": -6, "mg": -3, "kg": 3}[unita]
+            assert v == sp.Rational(c_.replace("{,}", ".")) * sp.Integer(10) ** k_
+        if id == "ns-scrivi":
+            assert v == sp.Rational(re.search(r"\$(.+?)\$", g["testo"])[1].replace("{,}", "."))
+    elif t == "ordine":
+        assert a["o"] == a["n"] + (1 if a["c"] >= 50 else 0) and f"$10^{{{a['o']}}}$" in g["sol"]
     else:
         raise AssertionError("tipo sconosciuto " + t)
 

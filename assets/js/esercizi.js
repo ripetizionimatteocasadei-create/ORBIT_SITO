@@ -646,7 +646,74 @@
     }
   }
 
+  // ---------------------------------------------------------------- fisica: unità di misura e notazione scientifica
+  // ans = { tipo: "mis", v: [numeratore, denominatore] della risposta, ... }: le uguaglianze nella soluzione sono controllate da sympy
+  function dec(m, k) {                                   // m · 10^k (m intero) scritto in TeX senza errori di virgola
+    var s = String(m), intero = s, dopo = "";
+    if (k >= 0) { intero = s + new Array(k + 1).join("0"); }
+    else { while (s.length <= -k) { s = "0" + s; } intero = s.slice(0, s.length + k); dopo = s.slice(s.length + k).replace(/0+$/, ""); }
+    return intero + (dopo ? "{,}" + dopo : "");
+  }
+  function q10(m, k) { return k >= 0 ? [m * Math.pow(10, k), 1] : [m, Math.pow(10, -k)]; }
+  function mant(r) { var c; do { c = ri(r, 11, 99); } while (c % 10 === 0); return c; }
+  var PREF = [["km", "m", 3], ["cm", "m", -2], ["mm", "m", -3], ["µm", "m", -6], ["Mm", "m", 6], ["ms", "s", -3], ["µs", "s", -6], ["mg", "g", -3], ["kg", "g", 3]];
+  function genSiPrefisso(r) {
+    var p = pick(r, PREF), c = mant(r), k = p[2];
+    return { testo: "Scrivi $" + dec(c, -1) + "$ " + p[0] + " in " + p[1] + ", in notazione scientifica.",
+      i1: "Il prefisso è un fattore: quale potenza di dieci rappresenta?",
+      i2: "$1$ " + p[0] + " equivale a $10^{" + k + "}$ " + p[1] + ".",
+      sol: "<p>La misura vale $" + dec(c, -1) + "\\cdot 10^{" + k + "}$ " + p[1] + ".</p>",
+      ans: { tipo: "mis", v: q10(c, k - 1), forma: "ns", k: k } };
+  }
+  function genSiArea(r) {
+    var a = ri(r, 2, 9) * 10, b = ri(r, 2, 9) * 10, v = a * b;
+    return { testo: "Un foglio è un rettangolo di lati $" + a + "$ cm e $" + b + "$ cm. Quanto vale l'area in metri quadrati?",
+      i1: "Prima porta i due lati in metri, poi moltiplica.",
+      i2: "I lati misurano $" + dec(a, -2) + "$ m e $" + dec(b, -2) + "$ m.",
+      sol: "<p>$" + dec(a, -2) + "\\cdot " + dec(b, -2) + "=" + dec(v, -4) + "$, quindi l'area è $" + dec(v, -4) + "$ m².</p>",
+      ans: { tipo: "mis", v: q10(v, -4), lati: [a, b] } };
+  }
+  function genSiSomma(r) {
+    var km = ri(r, 1, 9), m = ri(r, 2, 9) * 50, tot = km * 1000 + m;
+    return { testo: "Percorri $" + km + "$ km e poi altri $" + m + "$ m. Quanti metri hai fatto in tutto?",
+      i1: "Si possono sommare solo misure scritte con la stessa unità.",
+      i2: "$" + km + "$ km sono $" + km * 1000 + "$ m.",
+      sol: "<p>$" + km * 1000 + "+" + m + "=" + tot + "$, quindi $" + tot + "$ m.</p>",
+      ans: { tipo: "mis", v: [tot, 1], km: km, m: m } };
+  }
+  function genNsScrivi(r) {
+    var c = mant(r), n = pick(r, [-7, -6, -5, -4, -3, -2, 3, 4, 5, 6, 7]), x = dec(c, n - 1);
+    return { testo: "Scrivi in notazione scientifica il numero $" + x + "$.",
+      i1: "La parte davanti alla potenza deve essere almeno $1$ e minore di $10$.",
+      i2: "Conta di quanti posti si sposta la virgola per arrivare a $" + dec(c, -1) + "$.",
+      sol: "<p>Il numero è $" + dec(c, -1) + "\\cdot 10^{" + n + "}$.</p>",
+      ans: { tipo: "mis", v: q10(c, n - 1), forma: "ns", k: n } };
+  }
+  function genNsProdotto(r) {
+    var a = ri(r, 2, 9), b = ri(r, 2, 9), m = ri(r, -6, 8), n = ri(r, -6, 8), p = a * b, alto = p >= 10, k = m + n + (alto ? 1 : 0);
+    var fine = (alto ? dec(p, -1) : String(p)) + "\\cdot 10^{" + k + "}";
+    return { testo: "Calcola e scrivi in notazione scientifica: $(" + a + "\\cdot 10^{" + m + "})\\cdot(" + b + "\\cdot 10^{" + n + "})$",
+      i1: "Moltiplica fra loro i numeri e, a parte, le potenze di dieci.",
+      i2: "Ottieni $" + p + "\\cdot 10^{" + (m + n) + "}$. La parte numerica è minore di $10$?",
+      sol: "<p>$" + p + "\\cdot 10^{" + (m + n) + "}" + (alto ? "=" + fine : "") + "$.</p>",
+      ans: { tipo: "mis", v: q10(p, m + n), forma: "ns", k: k, a: a, b: b, m: m, n: n } };
+  }
+  function genNsOrdine(r) {
+    var c = mant(r), n = ri(r, -9, 12), o = c >= 50 ? n + 1 : n;
+    return { testo: "Qual è l'ordine di grandezza di $" + dec(c, -1) + "\\cdot 10^{" + n + "}$?",
+      i1: "Guarda la parte numerica: è minore di $5$ oppure no?",
+      i2: c >= 50 ? "È almeno $5$: il numero è più vicino alla potenza di dieci successiva." : "È minore di $5$: si tiene la stessa potenza di dieci.",
+      sol: "<p>L'ordine di grandezza è $10^{" + o + "}$.</p>",
+      ans: { tipo: "ordine", c: c, n: n, o: o } };
+  }
+
   var GEN = {
+    "si-prefisso": genSiPrefisso,
+    "si-area": genSiArea,
+    "si-somma": genSiSomma,
+    "ns-scrivi": genNsScrivi,
+    "ns-prodotto": genNsProdotto,
+    "ns-ordine": genNsOrdine,
     "fr-somma": genFrSomma,
     "fr-prodotto": genFrProdotto,
     "fr-resto": genFrResto,
