@@ -1,0 +1,234 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Nei vasi comunicanti un liquido in quiete raggiunge la stessa quota in tutti i rami. Con due liquidi diversi che non si mescolano vale $d_1h_1=d_2h_2$, con le altezze misurate dalla superficie di separazione.</p>
+  <ol>
+    <li>Disegna il livello di riferimento.</li>
+    <li>Scrivi la pressione in due punti a quella quota, uno per ramo.</li>
+    <li>Uguaglia le due pressioni.</li>
+    <li>Semplifica $g$ e ricava l'incognita.</li>
+  </ol>
+</div>
+
+<p class="skip">Il principio lo conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">L'annaffiatoio</h2>
+
+<p>Guarda un annaffiatoio pieno a metà. Il serbatoio è largo, il beccuccio è un tubo sottile: l'acqua nei due sta alla stessa altezza o a quella che «pesa» di più sale di meno? E che cosa succede se lo inclini?</p>
+
+<h2 id="bridging">La pressione guarda solo la profondità</h2>
+
+<p>Con la <a href="../pressione-legge-stevin/">legge di Stevin</a> hai visto che in un liquido fermo la pressione vale $p=p_0+d\cdot g\cdot h$: dipende dalla densità e dalla profondità, non dalla forma o dalla larghezza del recipiente. Tutto ciò che segue è una conseguenza di questa osservazione.</p>
+
+<h2 id="principio">Il principio</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Vasi comunicanti</span>
+  <p>$\text{stesso liquido in quiete}\ \Rightarrow\ h_1=h_2$</p>
+</div>
+
+<p>Considera due recipienti aperti, collegati in basso da un tubo. Prendi un punto nel tubo di collegamento. Visto dal ramo di sinistra la sua pressione è $p_0+d g h_1$, visto dal ramo di destra è $p_0+d g h_2$. Il liquido è fermo, quindi le due pressioni sono uguali, altrimenti si muoverebbe verso il lato in cui è minore:</p>
+
+<p>$$p_0+d g h_1=p_0+d g h_2$$</p>
+
+<p>Si cancellano $p_0$, poi $d$ e $g$, e resta $h_1=h_2$. Non compaiono le aree: un ramo largo contiene molta più acqua di uno stretto, eppure il livello è il medesimo. Anche con un tubo inclinato conta la quota verticale, non la lunghezza di liquido misurata lungo il tubo.</p>
+
+<h2 id="squilibrio">Se i livelli sono diversi</h2>
+
+<p>Immagina di versare acqua in un solo ramo. Per un istante $h_1gt h_2$, quindi in basso la pressione dal lato più alto supera quella dall'altro. Il liquido si sposta finché le due quote si pareggiano. Con rami di uguale sezione, quello che scende da una parte sale dall'altra: partendo da $10\ \text{cm}$ e $30\ \text{cm}$ si arriva a $20\ \text{cm}$ in entrambi. Con sezioni diverse il livello finale non è la semplice media, perché pesa di più il recipiente largo.</p>
+
+<h2 id="diversi">Due liquidi che non si mescolano</h2>
+
+<p>In un tubo a U metti acqua, poi versa in un ramo un liquido meno <a href="../densita/">denso</a> che non si mescola, come l'olio. Le superfici libere non sono più alla stessa quota. Prendi come riferimento la superficie di separazione tra i due liquidi: sotto di essa c'è lo stesso liquido nei due rami, quindi a quella quota le pressioni sono uguali.</p>
+
+<p>$$p_0+d_1 g h_1=p_0+d_2 g h_2$$</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Liquidi diversi</span>
+  <p>$d_1h_1=d_2h_2\qquad \dfrac{h_1}{h_2}=\dfrac{d_2}{d_1}$</p>
+</div>
+
+<p>Le altezze sono <strong>inversamente proporzionali</strong> alle densità: il liquido meno denso forma la colonna più alta. Con $h_1=20\ \text{cm}$ di acqua ($d_1=1000\ \text{kg/m}^3$) e un olio con $d_2=800\ \text{kg/m}^3$ si ha $h_2=\dfrac{1000\cdot 20}{800}=25\ \text{cm}$. Il dislivello tra le due superfici libere è $5\ \text{cm}$. Le due pressioni coincidono: $1000\cdot 9{,}8\cdot 0{,}2=800\cdot 9{,}8\cdot 0{,}25=1960\ \text{Pa}$.</p>
+
+<figure class="math-fig eq-widget" id="vc-widget">
+  <div class="glass">
+    <p class="eq-titolo">Acqua da un lato, un altro liquido dall'altro</p>
+    <div class="q-ops" data-vc="controlli" hidden>
+      <button type="button" data-modo="800" aria-pressed="true">d = 800</button>
+      <button type="button" data-modo="1000" aria-pressed="false">d = 1000</button>
+      <button type="button" data-modo="13600" aria-pressed="false">d = 13600</button>
+    </div>
+    <div class="pw-fig" data-vc="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-vc="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-vc="controlli" hidden>
+      <div><label for="vc-h">altezza dell'acqua <b data-val="h">20 cm</b></label><input type="range" id="vc-h" min="0" max="68" step="1" value="20"></div>
+    </div>
+  </div>
+  <figcaption>Altezze dal livello di separazione. Con JavaScript attivo puoi cambiare l'altezza e la densità, in $\text{kg/m}^3$.</figcaption>
+</figure>
+
+<p>Prima di premere $13600$, la densità del mercurio, prevedi: la sua colonna sarà più alta o più bassa di quella d'acqua?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Molto più bassa: è $13{,}6$ volte più denso. Per bilanciare $136\ \text{mm}$ d'acqua bastano $10\ \text{mm}$ di mercurio.</p></div>
+</details>
+
+<h2 id="densita">Misurare una densità</h2>
+
+<p>La stessa relazione permette di trovare la densità di un liquido sconosciuto con un righello. Si riempie il tubo a U con acqua, si versa il liquido in un ramo e si misurano le due altezze dalla separazione. Poi:</p>
+
+<p>$$d_2=d_1\cdot\frac{h_1}{h_2}$$</p>
+
+<p>Se l'acqua sta a $h_1=27\ \text{cm}$ e il liquido a $h_2=30\ \text{cm}$, allora $d_2=1000\cdot\dfrac{27}{30}=900\ \text{kg/m}^3$. Non serve né bilancia né cilindro graduato.</p>
+
+<h2 id="applicazioni">Dove si incontrano</h2>
+
+<p><strong>Acquedotti.</strong> Un serbatoio posto in alto e le case collegate formano vasi comunicanti: l'acqua tende a risalire fino alla quota del serbatoio, e arriva ai rubinetti senza pompe. Con un dislivello di $30\ \text{m}$ la pressione a rubinetto chiuso è $1000\cdot 9{,}8\cdot 30=294000\ \text{Pa}$.</p>
+
+<p><strong>Sifone dello scarico.</strong> La curva a U sotto il lavandino trattiene un po' d'acqua, alla stessa quota nei due rami, che fa da tappo contro i cattivi odori.</p>
+
+<p><strong>Livella ad acqua.</strong> Un tubo trasparente flessibile pieno d'acqua permette di segnare due punti alla stessa altezza anche in stanze diverse.</p>
+
+<p><strong>Tubo di livello.</strong> Un tubicino trasparente collegato a una cisterna mostra dall'esterno fin dove arriva il liquido.</p>
+
+<h2 id="limiti">Quando il principio non basta</h2>
+
+<p>La regola richiede alcune condizioni. Il liquido deve essere fermo. I rami devono essere aperti alla stessa pressione: se uno è chiuso e contiene gas compresso, i livelli possono restare diversi. Infine i tubi non devono essere sottilissimi: nei capillari le forze tra liquido e vetro alzano o abbassano la superficie, un effetto che in prima superiore di solito si trascura.</p>
+
+<h2 id="ushape">Versare olio in un tubo a U</h2>
+
+<p>Un caso classico chiede di quanto si spostano i livelli. In un tubo a U di sezione uniforme, pieno in parte d'acqua, versi in un ramo una colonna di olio alta $20\ \text{cm}$ con densità $900\ \text{kg/m}^3$. Dalla separazione l'acqua nell'altro ramo si alza fino a $h_1=\dfrac{900\cdot 20}{1000}=18\ \text{cm}$. Rispetto al livello iniziale l'acqua è scesa di $9\ \text{cm}$ da un lato e salita di $9\ \text{cm}$ dall'altro, perché il volume si conserva. La superficie dell'olio resta più alta di quella dell'acqua di $2\ \text{cm}$.</p>
+
+<h2 id="tabella">Leggere la proporzionalità inversa</h2>
+
+<p>Fissa la colonna d'acqua a $h_1=40\ \text{cm}$ e cambia il secondo liquido. Il prodotto $d_1h_1$ vale sempre $1000\cdot 40=40000$, quindi $h_2=\dfrac{40000}{d_2}$:</p>
+
+<ul>
+  <li>con $d_2=500$ si ha $h_2=80\ \text{cm}$;</li>
+  <li>con $d_2=800$ si ha $h_2=50\ \text{cm}$;</li>
+  <li>con $d_2=1000$ si ha $h_2=40\ \text{cm}$;</li>
+  <li>con $d_2=1250$ si ha $h_2=32\ \text{cm}$;</li>
+  <li>con $d_2=2000$ si ha $h_2=20\ \text{cm}$.</li>
+</ul>
+
+<p>Le densità sono in $\text{kg/m}^3$. Raddoppiando $d_2$, da $500$ a $1000$ o da $1000$ a $2000$, l'altezza $h_2$ si dimezza: da $80$ a $40$, da $40$ a $20$. Il prodotto $d_2h_2$ resta uguale a $40000$ in ogni riga, ed è il controllo più rapido sul tuo risultato.</p>
+
+<p>Nota che nel rapporto $\dfrac{h_1}{h_2}$ le unità si semplificano: puoi lasciare le altezze in $\text{cm}$ o in $\text{mm}$, purché siano uguali per entrambe. Anche le densità possono stare in $\text{g/cm}^3$, con $1$ per l'acqua e $0{,}8$ per quel liquido. Per calcolare una pressione in $\text{Pa}$, invece, servono $\text{m}$ e $\text{kg/m}^3$.</p>
+
+<h2 id="simboli">Che cosa indica ogni lettera</h2>
+
+<p>Prima di sostituire i numeri, scrivi il significato dei simboli: $d_1$ e $d_2$ sono le densità dei due liquidi, $h_1$ e $h_2$ le altezze delle due colonne, $p_0$ la pressione dell'aria sulle superfici libere, $g$ l'accelerazione di gravità. Il pedice $1$ va sempre con lo stesso liquido: se $d_1$ è l'acqua, $h_1$ deve essere l'altezza dell'acqua.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>In un tubo a U una colonna di olio alta $15\ \text{cm}$ ($d=800\ \text{kg/m}^3$) è in equilibrio con acqua. Quanto è alta la colonna d'acqua sopra il livello di separazione?</p>
+
+<ol class="passi">
+  <li><strong>Riferimento.</strong> La superficie tra olio e acqua.</li>
+  <li><strong>Uguaglianza.</strong> $1000\cdot h_1=800\cdot 15$.</li>
+  <li><strong>Risolvi.</strong> $h_1=12\ \text{cm}$.</li>
+  <li><strong>Senso.</strong> L'acqua è più densa, quindi la sua colonna è più bassa.</li>
+  <li><strong>Controllo.</strong> Entrambe le pressioni valgono $1176\ \text{Pa}$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio disegna prima il livello di riferimento.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="vc-altezza">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">In un tubo a U una colonna d'acqua alta $16\ \text{cm}$ è in equilibrio con una colonna di olio di densità $800\ \text{kg/m}^3$, entrambe misurate dal livello di separazione. Quanto è alta la seconda?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Le pressioni alla separazione sono uguali.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Densità per altezza è costante.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$h_2=20\ \text{cm}$</p></div></details>
+</div>
+
+<div class="prova" data-es="vc-densita">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">In un tubo a U, rispetto al livello di separazione, l'acqua arriva a $10\ \text{cm}$ e un liquido sconosciuto a $8\ \text{cm}$. Quale densità ha il liquido?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Uguaglia le due pressioni.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>La colonna più bassa è del liquido più denso.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$d_2=1250\ \text{kg/m}^3$</p></div></details>
+</div>
+
+<div class="prova" data-es="vc-pressione">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Due vasi comunicanti contengono acqua (densità $1000\ \text{kg/m}^3$, $g=9{,}8\ \text{N/kg}$). Quale pressione dovuta al liquido c'è in un punto $30\ \text{cm}$ sotto la superficie?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>La forma dei vasi non conta.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Trasforma i centimetri in metri.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$p=2940\ \text{Pa}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque sviste tipiche.</p>
+
+<div class="errore">
+  <h3>1. Pensare che il ramo largo abbia il livello più basso</h3>
+  <p>Si ragiona sul peso totale invece che sulla pressione.</p>
+  <p class="come"><strong>Come accorgertene:</strong> nell'uguaglianza le aree non compaiono.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Misurare le altezze dal fondo</h3>
+  <p>Con due liquidi si parte dalla base del tubo.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il riferimento è la superficie di separazione.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Invertire il rapporto</h3>
+  <p>Si scrive $\dfrac{h_1}{h_2}=\dfrac{d_1}{d_2}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il liquido leggero deve risultare il più alto.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Misurare lungo il tubo inclinato</h3>
+  <p>Si usa la lunghezza del liquido.</p>
+  <p class="come"><strong>Come accorgertene:</strong> nella legge di Stevin c'è la quota verticale.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Applicare la regola a un ramo chiuso</h3>
+  <p>Si trascura il gas intrappolato.</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla che sopra i due liquidi ci sia la stessa pressione.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Due recipienti cilindrici collegati hanno basi di $100\ \text{cm}^2$ e $300\ \text{cm}^2$. Un rubinetto sul collegamento è chiuso: nel primo l'acqua è alta $40\ \text{cm}$, il secondo è vuoto. A che altezza si porta l'acqua quando apri?</strong></p>
+
+<p>Che cosa resta uguale prima e dopo?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Il volume d'acqua. Alla fine l'altezza è la stessa nei due recipienti.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Il volume è $100\cdot 40=4000\ \text{cm}^3$, ripartito su una base totale di $400\ \text{cm}^2$: l'altezza finale è $10\ \text{cm}$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Stesso liquido fermo: stessa quota in tutti i rami.</li>
+  <li>Forma e larghezza non contano.</li>
+  <li>Liquidi diversi: $d_1h_1=d_2h_2$.</li>
+  <li>Altezze dalla superficie di separazione.</li>
+  <li>Il volume si conserva quando i livelli si spostano.</li>
+</ul>
+
+<p>Per vedere che cosa succede premendo dall'esterno c'è il <a href="../principio-pascal/">principio di Pascal</a>.</p>
+
+<h3>Se ti blocchi</h3>
+
+<p>Traccia una linea orizzontale alla quota della separazione e chiediti che cosa c'è sopra quella linea in ciascun ramo. Le due «colonne» devono premere allo stesso modo. Per capire se hai capito, spiega a un compagno perché l'acqua di un annaffiatoio non esce dal beccuccio finché non lo inclini.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

@@ -56,6 +56,8 @@ PAGINE = {
     "principio-pascal": ("ps-widget", "[data-modo='50']", "#ps-f", "[data-ps='figura']"),
     "scomposizione-trinomio-secondo-grado-1a-superiore": ("tr-widget", "[data-modo='2']", "#tr-a", "[data-tr='figura']"),
     "mcd-mcm-polinomi": ("mm-widget", "[data-modo='numeri']", "#mm-b", "[data-mm='figura']"),
+    "vasi-comunicanti": ("vc-widget", "[data-modo='13600']", "#vc-h", "[data-vc='figura']"),
+    "spinta-archimede-galleggiamento": ("ar-widget", "[data-modo='920']", "#ar-d", "[data-ar='figura']"),
     "divisione-polinomi": ("dv-widget", "[data-modo='quad']", "#dv-b", "[data-dv='figura']"),
     "regola-ruffini": ("rf-widget", "[data-modo='-1']", "#rf-d", "[data-rf='figura']"),
 }

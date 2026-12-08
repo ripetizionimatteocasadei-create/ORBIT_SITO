@@ -1,0 +1,16 @@
+{
+ "slug": "vasi-comunicanti",
+ "title": "Vasi comunicanti: principio, tubo a U, esempi",
+ "h1_plain": "Vasi comunicanti: perché il livello è lo stesso",
+ "h1_html": "<span class=\"gradient-text\">Vasi comunicanti</span>: perché il livello è lo stesso",
+ "description": "Vasi comunicanti spiegati con la legge di Stevin: stesso livello, tubo a U, liquidi diversi, densità, applicazioni ed esercizi.",
+ "data": "2026-12-08",
+ "keyword": "vasi comunicanti",
+ "keyword_secondarie": ["principio dei vasi comunicanti", "tubo a U", "liquidi immiscibili", "densità e altezza", "esercizi sui vasi comunicanti"],
+ "tag": ["fisica", "fluidi", "1ª superiore"],
+ "cluster": "fluidi",
+ "og_image": "/assets/img/blog/vasi-comunicanti-og.png",
+ "og_alt": "Vasi comunicanti: recipienti collegati con il liquido alla stessa quota",
+ "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sui vasi comunicanti che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["forze.js", "esercizi.js"]
+}

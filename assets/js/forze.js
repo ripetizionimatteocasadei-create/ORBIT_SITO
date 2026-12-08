@@ -138,7 +138,17 @@
   function psFigura(r) { return "<div><p class=\"fz-grande\">forza sul grande: " + r.F2 + " N</p><p class=\"fz-grande\">il grande sale di " + n1(r.d2) + " cm</p></div>"; }
   function psLettura(r) { return "Forza moltiplicata per " + r.n + ", spostamento diviso per " + r.n + ": il lavoro non cambia."; }
 
-  var API = { stevin: stevin, stFigura: stFigura, stLettura: stLettura, pascal: pascal, psFigura: psFigura, psLettura: psLettura, trave: trave, erFigura: erFigura, erLettura: erLettura, baricentro: baricentro, brFigura: brFigura, brLettura: brLettura, leva: leva, lvFigura: lvFigura, lvLettura: lvLettura, momento: momento, moFigura: moFigura, moLettura: moLettura, coppia: coppia, cpFigura: cpFigura, cpLettura: cpLettura, punto: punto, pmFigura: pmFigura, pmLettura: pmLettura, piano: piano, piFigura: piFigura, piLettura: piLettura, attrito: attrito, atFigura: atFigura, atLettura: atLettura, vincolo: vincolo, rvFigura: rvFigura, rvLettura: rvLettura, peso: peso, fpFigura: fpFigura, fpLettura: fpLettura, molla: molla, hkFigura: hkFigura, hkLettura: hkLettura };
+  // vasi comunicanti: h1 cm di acqua in un ramo, liquido di densità d2 nell'altro (sopra il livello di separazione)
+  function vasi(h1, d2) { return { h1: h1, d2: d2, h2: 1000 * h1 / d2 }; }
+  function cm1(x) { return (Math.abs(x * 10 - Math.round(x * 10)) < 1e-9 ? "" : "circa ") + n1(x); }
+  function vcFigura(r) { return "<div><p class=\"fz-grande\">acqua: " + r.h1 + " cm</p><p class=\"fz-grande\">altro liquido: " + cm1(r.h2) + " cm</p></div>"; }
+  function vcLettura(r) { return r.d2 === 1000 ? "Stesso liquido: le due altezze sono uguali." : r.d2 < 1000 ? "Il liquido meno denso deve salire più in alto per premere allo stesso modo." : "Il liquido più denso si ferma più in basso."; }
+  // corpo di densità d e volume V litri nel liquido di densità dl, g = 9,8
+  function archimede(d, V, dl) { return { d: d, V: V, dl: dl, P: d * V * 98 / 10000, S: dl * V * 98 / 10000, esito: d < dl ? "galleggia" : d > dl ? "affonda" : "resta sospeso", imm: d < dl ? 100 * d / dl : 100 }; }
+  function arFigura(r) { return "<div><p class=\"fz-grande\">peso: " + cm1(r.P) + " N</p><p class=\"fz-grande\">spinta se tutto immerso: " + cm1(r.S) + " N</p><p class=\"fz-grande\">il corpo " + r.esito + "</p></div>"; }
+  function arLettura(r) { return r.d < r.dl ? "Resta immerso per " + cm1(r.imm) + "% del volume." : r.d > r.dl ? "Il peso supera la spinta anche a corpo tutto immerso." : "Peso e spinta si equivalgono: il corpo sta fermo a qualunque profondità."; }
+
+  var API = { vasi: vasi, vcFigura: vcFigura, vcLettura: vcLettura, archimede: archimede, arFigura: arFigura, arLettura: arLettura, stevin: stevin, stFigura: stFigura, stLettura: stLettura, pascal: pascal, psFigura: psFigura, psLettura: psLettura, trave: trave, erFigura: erFigura, erLettura: erLettura, baricentro: baricentro, brFigura: brFigura, brLettura: brLettura, leva: leva, lvFigura: lvFigura, lvLettura: lvLettura, momento: momento, moFigura: moFigura, moLettura: moLettura, coppia: coppia, cpFigura: cpFigura, cpLettura: cpLettura, punto: punto, pmFigura: pmFigura, pmLettura: pmLettura, piano: piano, piFigura: piFigura, piLettura: piLettura, attrito: attrito, atFigura: atFigura, atLettura: atLettura, vincolo: vincolo, rvFigura: rvFigura, rvLettura: rvLettura, peso: peso, fpFigura: fpFigura, fpLettura: fpLettura, molla: molla, hkFigura: hkFigura, hkLettura: hkLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -171,6 +181,8 @@
     render();
   }
   function init() {
+    widget("vc-widget", "vc", [["h", " cm"]], "800", function (v, m) { var r = vasi(v[0], +m); return [vcFigura(r), vcLettura(r)]; });
+    widget("ar-widget", "ar", [["d", " kg/m³"], ["v", " L"]], "1000", function (v, m) { var r = archimede(v[0], v[1], +m); return [arFigura(r), arLettura(r)]; });
     widget("st-widget", "st", [["h", " m"]], "1000", function (v, m) { var r = stevin(v[0], +m); return [stFigura(r), stLettura(r)]; });
     widget("ps-widget", "ps", [["f", " N"], ["d", " cm"]], "20", function (v, m) { var r = pascal(v[0], v[1], +m); return [psFigura(r), psLettura(r)]; });
     widget("er-widget", "er", [["q", " N"], ["x", " cm"]], "200", function (v, m) { var r = trave(v[0], v[1], +m); return [erFigura(r), erLettura(r)]; });

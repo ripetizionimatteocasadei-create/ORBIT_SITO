@@ -1,0 +1,229 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Spinta di Archimede e galleggiamento in una formula: un corpo immerso riceve verso l'alto $S=d_f\cdot g\cdot V_i$, il peso del fluido spostato. Galleggia se la sua densità media è minore di $d_f$.</p>
+  <ol>
+    <li>Trova il volume immerso, in $\text{m}^3$.</li>
+    <li>Calcola la spinta con la densità del fluido.</li>
+    <li>Confrontala con il peso del corpo.</li>
+    <li>Decidi se sale, scende o resta fermo.</li>
+  </ol>
+</div>
+
+<p class="skip">La formula la conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Un amico in piscina</h2>
+
+<p>In piscina riesci a sollevare un amico che fuori dall'acqua non muoveresti. Il suo peso è diminuito? E perché un sassolino va a fondo mentre una nave di migliaia di tonnellate resta a galla?</p>
+
+<h2 id="bridging">Sotto si preme di più che sopra</h2>
+
+<p>Con la <a href="../pressione-legge-stevin/">legge di Stevin</a> la pressione cresce con la profondità. Un corpo immerso ha la faccia inferiore più in basso di quella superiore, quindi riceve da sotto una spinta maggiore di quella che riceve da sopra. La differenza è una forza rivolta verso l'alto.</p>
+
+<p>Prendi un cubo di lato $10\ \text{cm}$ con la faccia superiore a $20\ \text{cm}$ di profondità. Ogni faccia misura $0{,}01\ \text{m}^2$. Sopra la pressione è $1960\ \text{Pa}$ e la forza verso il basso $19{,}6\ \text{N}$; sotto, a $30\ \text{cm}$, la pressione è $2940\ \text{Pa}$ e la forza verso l'alto $29{,}4\ \text{N}$. Le spinte sulle facce laterali si annullano a due a due. Resta $29{,}4-19{,}6=9{,}8\ \text{N}$ verso l'alto: esattamente il peso di un litro d'acqua.</p>
+
+<h2 id="principio">Il principio</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Principio di Archimede</span>
+  <p>$S=d_f\cdot g\cdot V_i$</p>
+</div>
+
+<p>$d_f$ è la <a href="../densita/">densità</a> del fluido, non del corpo; $V_i$ è il volume della parte immersa; $g=9{,}8\ \text{N/kg}$. Il prodotto $d_f\cdot V_i$ è la massa del fluido spostato, e moltiplicata per $g$ ne dà il <a href="../forza-peso-massa/">peso</a>. La spinta non dipende dal materiale del corpo, né, una volta immerso del tutto, dalla profondità.</p>
+
+<p>Attenzione ai volumi: $1\ \text{dm}^3=1\ \text{L}=0{,}001\ \text{m}^3$.</p>
+
+<h2 id="casi">Tre casi</h2>
+
+<p>Su un corpo tutto immerso agiscono il peso $P=d_c\cdot g\cdot V$ e la spinta $S=d_f\cdot g\cdot V$. Differiscono solo per la densità, quindi basta confrontare $d_c$ e $d_f$.</p>
+
+<ul>
+  <li>$d_cgt d_f$: $Pgt S$, il corpo affonda.</li>
+  <li>$d_c=d_f$: $P=S$, resta in equilibrio a qualunque quota.</li>
+  <li>$d_ct d_f$: $Pt S$, risale fino a emergere in parte.</li>
+</ul>
+
+<p>Per un corpo non omogeneo o cavo conta la densità <strong>media</strong>: massa totale diviso volume totale.</p>
+
+<h2 id="galleggiamento">Il galleggiamento</h2>
+
+<p>Quando il corpo emerge, la parte immersa si riduce e con essa la spinta, finché $S=P$. All'equilibrio:</p>
+
+<p>$$d_f\cdot g\cdot V_i=d_c\cdot g\cdot V$$</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Frazione immersa</span>
+  <p>$\dfrac{V_i}{V}=\dfrac{d_c}{d_f}$</p>
+</div>
+
+<p>Un legno di densità $600\ \text{kg/m}^3$ in acqua dolce resta immerso per il $60\%$ del volume. Il ghiaccio ($917\ \text{kg/m}^3$) in mare ($1030\ \text{kg/m}^3$) ha sott'acqua circa l'$89\%$: per questo di un iceberg si vede solo la punta.</p>
+
+<figure class="math-fig eq-widget" id="ar-widget">
+  <div class="glass">
+    <p class="eq-titolo">Galleggia o affonda?</p>
+    <div class="q-ops" data-ar="controlli" hidden>
+      <button type="button" data-modo="920" aria-pressed="false">olio</button>
+      <button type="button" data-modo="1000" aria-pressed="true">acqua</button>
+      <button type="button" data-modo="1030" aria-pressed="false">mare</button>
+    </div>
+    <div class="pw-fig" data-ar="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-ar="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-ar="controlli" hidden>
+      <div><label for="ar-d">densità del corpo <b data-val="d">600 kg/m³</b></label><input type="range" id="ar-d" min="200" max="2000" step="100" value="600"></div>
+      <div><label for="ar-v">volume <b data-val="v">10 L</b></label><input type="range" id="ar-v" min="1" max="20" step="1" value="10"></div>
+    </div>
+  </div>
+  <figcaption>Un corpo di $10\ \text{L}$ e densità $600\ \text{kg/m}^3$ in acqua. Con JavaScript attivo puoi cambiare corpo e liquido.</figcaption>
+</figure>
+
+<p>Prima di spostare il volume, prevedi: raddoppiandolo, un corpo che affonda può cominciare a galleggiare?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>No: peso e spinta raddoppiano insieme. Decide la densità, non la grandezza.</p></div>
+</details>
+
+<h2 id="apparente">Il peso apparente</h2>
+
+<p>Appendi un corpo a un dinamometro e immergilo: lo strumento segna meno. Misura la forza che serve a reggerlo, cioè $P-S$. Un blocco di alluminio ($2700\ \text{kg/m}^3$) di $2\ \text{dm}^3$ ha massa $5{,}4\ \text{kg}$ e peso $52{,}92\ \text{N}$. In acqua riceve $19{,}6\ \text{N}$ di spinta, quindi il dinamometro segna $33{,}32\ \text{N}$. Il peso non è cambiato: è comparsa un'altra forza.</p>
+
+<p>Questa è la risposta per l'amico in piscina. Ed è anche un modo per misurare il volume di un oggetto irregolare: la diminuzione di lettura, divisa per $d_f\cdot g$, dà $V$.</p>
+
+<h2 id="navi">Navi, sottomarini, palloni</h2>
+
+<p>L'acciaio è molto più denso dell'acqua, ma una nave è soprattutto aria. Conta la densità media dello scafo con ciò che contiene. Una nave di $5000$ tonnellate in mare affonda fino a spostare $5000$ tonnellate d'acqua, circa $4854\ \text{m}^3$. Caricandola si abbassa, e così sposta più acqua.</p>
+
+<p>Un sottomarino regola la propria densità media facendo entrare o uscire acqua da apposite casse. Una mongolfiera applica lo stesso principio in un gas: l'aria calda all'interno è meno densa di quella fredda attorno.</p>
+
+<h2 id="zattera">Quanto carico regge una zattera</h2>
+
+<p>Una zattera di legno ($600\ \text{kg/m}^3$) ha volume $0{,}5\ \text{m}^3$, quindi massa $300\ \text{kg}$. Immersa fino al bordo sposta $0{,}5\ \text{m}^3$ d'acqua, cioè $500\ \text{kg}$. Il carico massimo è la differenza, $200\ \text{kg}$, prima che l'acqua la ricopra. Nella pratica si resta ben al di sotto.</p>
+
+<h2 id="liquidi">Lo stesso corpo in liquidi diversi</h2>
+
+<p>Prendi un legno con $d_c=800\ \text{kg/m}^3$ e volume $V=5\ \text{L}$. In tutti i liquidi in cui galleggia la spinta è la stessa, perché deve uguagliare il peso: $P=800\cdot 9{,}8\cdot 0{,}005=39{,}2\ \text{N}$. Cambia invece il volume immerso, $V_i=V\cdot\dfrac{d_c}{d_f}$:</p>
+
+<ul>
+  <li>in acqua, $d_f=1000$: $V_i=4\ \text{L}$, cioè l'$80\%$;</li>
+  <li>in un liquido con $d_f=1250$: $V_i=3{,}2\ \text{L}$, cioè il $64\%$;</li>
+  <li>in un liquido con $d_f=1600$: $V_i=2{,}5\ \text{L}$, cioè il $50\%$.</li>
+</ul>
+
+<p>Più il liquido è denso, meno il corpo affonda. In un liquido con $d_f\lt 800$ andrebbe invece a fondo, e la spinta, con tutto il volume immerso, sarebbe minore di $39{,}2\ \text{N}$. È il motivo per cui si usa il densimetro: un galleggiante graduato che sprofonda di più nei liquidi leggeri e di meno in quelli pesanti, così che la densità si legge direttamente sulla scala, al livello della superficie.</p>
+
+<p>Una persona ha una densità media vicina a quella dell'acqua, e cambia un poco quando respira: con i polmoni pieni il volume aumenta, la massa quasi no, e si resta a galla più facilmente. Il salvagente fa la stessa cosa in modo più deciso, aggiungendo molto volume e pochissima massa.</p>
+
+<h2 id="simboli">Che cosa indica ogni lettera</h2>
+
+<p>Prima di sostituire i numeri, scrivi il significato dei simboli: $d_f$ è la densità del fluido, $d_c$ quella del corpo, $V$ il volume totale, $V_i$ il volume immerso, $S$ la spinta, $P$ il peso. Il volume che emerge è $V-V_i$. Per un corpo tutto sommerso $V_i=V$, e solo in quel caso nella spinta puoi usare $V$.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Un corpo di $10\ \text{L}$ e densità $600\ \text{kg/m}^3$ è tenuto tutto sott'acqua e poi lasciato. Che cosa succede?</p>
+
+<ol class="passi">
+  <li><strong>Volume.</strong> $10\ \text{L}=0{,}01\ \text{m}^3$.</li>
+  <li><strong>Peso.</strong> $600\cdot 9{,}8\cdot 0{,}01=58{,}8\ \text{N}$.</li>
+  <li><strong>Spinta.</strong> $1000\cdot 9{,}8\cdot 0{,}01=98\ \text{N}$.</li>
+  <li><strong>Confronto.</strong> $Sgt P$: il corpo sale.</li>
+  <li><strong>Equilibrio.</strong> Resta immerso $\dfrac{600}{1000}\cdot 10=6\ \text{L}$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio decidi prima quali forze agiscono sul corpo.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="ar-spinta">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Un corpo di volume $3\ \text{dm}^3$ è completamente immerso in acqua (densità $1000\ \text{kg/m}^3$, $g=9{,}8\ \text{N/kg}$). Quanto vale la spinta di Archimede?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>È il peso del liquido spostato.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Trasforma in metri cubi.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$S=29{,}4\ \text{N}$</p></div></details>
+</div>
+
+<div class="prova" data-es="ar-frazione">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Un blocco di densità $750\ \text{kg/m}^3$ galleggia in acqua. Quale percentuale del suo volume resta immersa?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Spinta e peso sono uguali.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Fai il rapporto tra le densità.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$f=75\ \%$</p></div></details>
+</div>
+
+<div class="prova" data-es="ar-apparente">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Un corpo di densità $2700\ \text{kg/m}^3$ e volume $2\ \text{dm}^3$ è appeso a un dinamometro e immerso in acqua ($g=9{,}8\ \text{N/kg}$). Che cosa segna lo strumento?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Peso meno spinta.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Usa la differenza delle densità.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$F=33{,}32\ \text{N}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque confusioni tipiche.</p>
+
+<div class="errore">
+  <h3>1. Usare la densità del corpo nella spinta</h3>
+  <p>Si scrive $S=d_c\cdot g\cdot V$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> così verrebbe sempre uguale al peso.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Usare il volume totale per un corpo che galleggia</h3>
+  <p>La parte emersa non sposta acqua.</p>
+  <p class="come"><strong>Come accorgertene:</strong> la spinta risulterebbe maggiore del peso, e il corpo non starebbe fermo.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Dire che ciò che è pesante affonda</h3>
+  <p>Si guarda la massa invece della densità.</p>
+  <p class="come"><strong>Come accorgertene:</strong> pensa a una nave e a un chiodo.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Far crescere la spinta con la profondità</h3>
+  <p>Si confonde la spinta con la pressione.</p>
+  <p class="come"><strong>Come accorgertene:</strong> nella formula non c'è $h$.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Sbagliare i volumi</h3>
+  <p>Si scrive $1\ \text{dm}^3=0{,}01\ \text{m}^3$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> in un metro cubo stanno mille litri.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>In un bicchiere pieno fino all'orlo galleggia un cubetto di ghiaccio. Quando si scioglie, l'acqua trabocca, scende o resta dov'è?</strong></p>
+
+<p>Quanta acqua sposta il ghiaccio mentre galleggia?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Ne sposta una quantità che pesa quanto il cubetto. E quanta acqua diventa il cubetto sciolto?</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Resta dov'è: il ghiaccio sciolto occupa proprio il volume che prima spostava, perché ha la stessa massa.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$S=d_f\cdot g\cdot V_i$, verso l'alto.</li>
+  <li>Decide il confronto tra le densità.</li>
+  <li>Se galleggia: $S=P$ e $\dfrac{V_i}{V}=\dfrac{d_c}{d_f}$.</li>
+  <li>Peso apparente: $P-S$.</li>
+  <li>Per i corpi cavi si usa la densità media.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Disegna il corpo con due frecce, peso in giù e spinta in su, e scrivi accanto a ciascuna la densità e il volume che le competono: sono diversi. Per capire se hai capito, spiega a un compagno perché in mare si galleggia meglio che in piscina.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

@@ -56,6 +56,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Equilibrio di un corpo rigido | `equilibrio-corpo-rigido` | Bozza pronta, controlli superati (fisica, corpo rigido pezzo 3) |
 | Pressione e legge di Stevin | `pressione-legge-stevin` | Bozza pronta, controlli superati (fisica, fluidi pezzo 1) |
 | Principio di Pascal | `principio-pascal` | Bozza pronta, controlli superati (fisica, fluidi pezzo 1) |
+| Vasi comunicanti | `vasi-comunicanti` | Bozza pronta, controlli superati (fisica, fluidi pezzo 2) |
+| Spinta di Archimede e galleggiamento | `spinta-archimede-galleggiamento` | Bozza pronta, controlli superati (fisica, fluidi pezzo 2) |
 | Divisione tra polinomi | `divisione-polinomi` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 3) |
 | Regola di Ruffini | `regola-ruffini` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 3) |
 | Scomposizione: raccoglimento totale e parziale | `scomposizione-raccoglimento-totale-parziale` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 4) |

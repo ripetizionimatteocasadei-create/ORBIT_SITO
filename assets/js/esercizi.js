@@ -1390,7 +1390,40 @@
     return mcdEs("il mcm", [a * a, 2 * a, 1], ltPer([a, 1], [b, 1]), mcdF([[a, 2], [b, 1]]), "mcm", "Uno dei due è un quadrato di binomio.", "Il fattore comune va preso con l'esponente maggiore.");
   }
 
+  var VC_L = [["olio", 800], ["olio", 900], ["glicerina", 1250], ["un liquido", 500]];
+  function genVcAltezza(r) {
+    var l = pick(r, VC_L), h1 = ri(r, 2, 12) * l[1] / 50;
+    var h2 = h1 * 1000 / l[1];
+    return flEs("In un tubo a U una colonna d'acqua alta $" + num(h1, 1) + "\\ \\text{cm}$ è in equilibrio con una colonna di " + l[0] + " di densità $" + l[1] + "\\ \\text{kg/m}^3$, entrambe misurate dal livello di separazione. Quanto è alta la seconda?", "h_2=" + num(h2, 2) + "\\ \\text{cm}", "Le pressioni al livello di separazione sono uguali.", "Il prodotto densità per altezza è lo stesso nei due rami.", { h1: h1, d: l[1] });
+  }
+  function genVcDensita(r) {
+    var d = pick(r, [500, 800, 1250, 2000]), h2 = ri(r, 2, 12) * 4, h1 = h2 * d / 1000;
+    return flEs("In un tubo a U, rispetto al livello di separazione, l'acqua arriva a $" + num(h1, 1) + "\\ \\text{cm}$ e un liquido sconosciuto a $" + h2 + "\\ \\text{cm}$. Quale densità ha il liquido?", "d_2=" + d + "\\ \\text{kg/m}^3", "Scrivi l'uguaglianza delle due pressioni.", "La colonna più alta appartiene al liquido meno denso.", { h1: h1, h2: h2 });
+  }
+  function genVcPressione(r) {
+    var h = ri(r, 5, 50);
+    return flEs("Due vasi comunicanti contengono acqua (densità $1000\\ \\text{kg/m}^3$, $g=9{,}8\\ \\text{N/kg}$). Quale pressione dovuta al liquido c'è in un punto $" + h + "\\ \\text{cm}$ sotto la superficie?", "p=" + 98 * h + "\\ \\text{Pa}", "La forma dei vasi non conta.", "Trasforma i centimetri in metri.", { h: h });
+  }
+  function genArSpinta(r) {
+    var l = pick(r, FL_D), V = ri(r, 1, 30), S = l[1] * V * 98 / 10000;
+    return flEs("Un corpo di volume $" + V + "\\ \\text{dm}^3$ è completamente immerso in " + l[0] + " (densità $" + l[1] + "\\ \\text{kg/m}^3$, $g=9{,}8\\ \\text{N/kg}$). Quanto vale la spinta di Archimede?", "S=" + num(S, 3) + "\\ \\text{N}", "La spinta è il peso del liquido spostato.", "Trasforma i decimetri cubi in metri cubi.", { d: l[1], V: V });
+  }
+  function genArFrazione(r) {
+    var d = 50 * ri(r, 4, 19);
+    return flEs("Un blocco di densità $" + d + "\\ \\text{kg/m}^3$ galleggia in acqua. Quale percentuale del suo volume resta immersa?", "f=" + num(d / 10, 1) + "\\ \\%", "Quando galleggia, spinta e peso sono uguali.", "La frazione immersa è il rapporto tra le densità.", { d: d });
+  }
+  function genArApparente(r) {
+    var d = 100 * ri(r, 20, 90), V = ri(r, 1, 10), Pa = (d - 1000) * V * 98 / 10000;
+    return flEs("Un corpo di densità $" + d + "\\ \\text{kg/m}^3$ e volume $" + V + "\\ \\text{dm}^3$ è appeso a un dinamometro e immerso in acqua ($g=9{,}8\\ \\text{N/kg}$). Che cosa segna lo strumento?", "F=" + num(Pa, 3) + "\\ \\text{N}", "Il dinamometro regge il peso meno la spinta.", "Puoi calcolare direttamente la differenza delle densità.", { d: d, V: V });
+  }
+
   var GEN = {
+    "vc-altezza": genVcAltezza,
+    "vc-densita": genVcDensita,
+    "vc-pressione": genVcPressione,
+    "ar-spinta": genArSpinta,
+    "ar-frazione": genArFrazione,
+    "ar-apparente": genArApparente,
     "tri-stesso": function (r) { return genTri(r, "uguali"); },
     "tri-diversi": function (r) { return genTri(r, "diversi"); },
     "tri-composto": genTriComposto,

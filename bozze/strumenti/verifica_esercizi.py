@@ -323,8 +323,11 @@ def verifica(id, g):
             assert pol(a["P"]).subs(X, a["k"]) == 0 and mat[0] == f"h={a['v']}"
     elif t == "fluidi":
         from sympy import Rational as R
-        fine = R(g["sol"].split("=")[1].split("\\ ")[0])
-        atteso = {"st-pressione": lambda: a["d"] * R(98, 10) * a["h"], "st-profondita": lambda: a["p"] / (a["d"] * R(98, 10)), "st-forza": lambda: R(a["F"], a["S"]),
+        fine = R(g["sol"].replace("{,}", ".").split("=")[1].split("\\ ")[0])
+        h_ = lambda v: R(int(round(v * 1000)), 1000)
+        atteso = {"vc-altezza": lambda: h_(a["h1"]) * 1000 / a["d"], "vc-densita": lambda: h_(a["h1"]) * 1000 / a["h2"], "vc-pressione": lambda: R(1000 * 98 * a["h"], 1000),
+                  "ar-spinta": lambda: R(a["d"] * a["V"] * 98, 10000), "ar-frazione": lambda: R(a["d"], 10), "ar-apparente": lambda: R((a["d"] - 1000) * a["V"] * 98, 10000),
+                  "st-pressione": lambda: a["d"] * R(98, 10) * a["h"], "st-profondita": lambda: a["p"] / (a["d"] * R(98, 10)), "st-forza": lambda: R(a["F"], a["S"]),
                   "psc-forza": lambda: R(a["F1"] * a["S2"], a["S1"]), "psc-sezione": lambda: R(a["S1"] * a["F2"], a["F1"]), "psc-corsa": lambda: R(a["n"] * a["d2"])}[id]()
         assert fine == atteso and atteso > 0, (id, g["sol"], atteso)
     elif t == "trave":

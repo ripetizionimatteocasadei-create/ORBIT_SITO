@@ -1,0 +1,16 @@
+{
+ "slug": "spinta-archimede-galleggiamento",
+ "title": "Spinta di Archimede e galleggiamento",
+ "h1_plain": "Spinta di Archimede e galleggiamento: quando un corpo sta a galla",
+ "h1_html": "<span class=\"gradient-text\">Spinta di Archimede e galleggiamento</span>: quando un corpo sta a galla",
+ "description": "Spinta di Archimede e galleggiamento: formula, liquido spostato, densità, volume immerso, peso apparente, esempi ed esercizi.",
+ "data": "2026-12-08",
+ "keyword": "spinta di Archimede e galleggiamento",
+ "keyword_secondarie": ["principio di Archimede", "volume immerso", "peso apparente", "perché le navi galleggiano", "esercizi sulla spinta di Archimede"],
+ "tag": ["fisica", "fluidi", "1ª superiore"],
+ "cluster": "fluidi",
+ "og_image": "/assets/img/blog/spinta-archimede-galleggiamento-og.png",
+ "og_alt": "Spinta di Archimede su un corpo in acqua: peso in basso e spinta in alto",
+ "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sulla spinta di Archimede che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["forze.js", "esercizi.js"]
+}

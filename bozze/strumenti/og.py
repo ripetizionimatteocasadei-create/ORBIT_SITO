@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo", "punto", "piano", "monomi", "polinomi", "momento", "coppia", "quadrato", "cubo", "baricentro", "leve", "divisione", "ruffini", "corpo-rigido", "raccoglimento", "scompongo", "stevin", "pascal", "trinomio", "mcdpoli")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo", "punto", "piano", "monomi", "polinomi", "momento", "coppia", "quadrato", "cubo", "baricentro", "leve", "divisione", "ruffini", "corpo-rigido", "raccoglimento", "scompongo", "stevin", "pascal", "trinomio", "mcdpoli", "vasi", "archimede")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -140,6 +140,12 @@ elif motivo in ("insieme", "venn"):
 elif motivo in ("raccoglimento", "scompongo", "trinomio", "mcdpoli"):
     t1, t2 = ("x² + sx + p", "(x + a)(x + b)") if motivo == "trinomio" else ("MCD · mcm", "fattori e potenze") if motivo == "mcdpoli" else ("ax + ay", "a(x + y)") if motivo == "raccoglimento" else ("a² − b²", "(a − b)(a + b)")
     corpo = f'<text x="0" y="-2.2" text-anchor="middle" font-size="2" fill="#fff" font-family="monospace">{t1}</text><path d="M0 -1v2.2" stroke="#F2811D" stroke-width=".3"/><circle cx="0" cy="1.2" r=".35" fill="#F2811D"/><text x="0" y="4" text-anchor="middle" font-size="1.5" fill="#22D3EE" font-family="monospace">{t2}</text>'
+    vb = "-6 -10 12 20"
+elif motivo == "vasi":
+    corpo = '<path d="M-5 -1V3H5V-1H3V1H1V-1H-1V1H-3V-1z" fill="rgba(34,211,238,.4)" stroke="#22D3EE" stroke-width=".25"/><path d="M-5 -5V-1M-3 -5V-1M-1 -5V-1M1 -5V-1M3 -5V-1M5 -5V-1" stroke="#fff" stroke-width=".2"/><path d="M-5.8 -1H5.8" stroke="#F2811D" stroke-width=".25" stroke-dasharray=".6 .4"/>'
+    vb = "-6 -10 12 20"
+elif motivo == "archimede":
+    corpo = '<rect x="-5" y="-1" width="10" height="6" rx=".3" fill="rgba(34,211,238,.3)" stroke="#22D3EE" stroke-width=".2"/><rect x="-1.8" y="-2.4" width="3.6" height="3.4" rx=".2" fill="#7C6CF9"/><path d="M0 4.5V1.4M0 -3V-6" stroke="#F2811D" stroke-width=".35"/><circle cx="0" cy="1.5" r=".4" fill="#F2811D"/><circle cx="0" cy="-3.2" r=".4" fill="#F2811D"/>'
     vb = "-6 -10 12 20"
 elif motivo == "stevin":
     corpo = '<rect x="-4" y="-5" width="8" height="10" rx=".3" fill="rgba(34,211,238,.25)" stroke="#22D3EE" stroke-width=".25"/>' + "".join(f'<path d="M-2.5 {y}h{l}" stroke="#F2811D" stroke-width=".3"/><circle cx="{-2.5 + l}" cy="{y}" r=".35" fill="#F2811D"/>' for y, l in ((-3, 1.2), (0, 2.8), (3, 4.6)))

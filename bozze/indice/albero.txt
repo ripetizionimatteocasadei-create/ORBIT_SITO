@@ -361,8 +361,8 @@
 ### I fluidi | S
 - ~ Pressione e legge di Stevin
 - ~ Principio di Pascal
-- Vasi comunicanti
-- Spinta di Archimede e galleggiamento
+- ~ Vasi comunicanti
+- ~ Spinta di Archimede e galleggiamento
 - La pressione atmosferica
 
 ## 2ª superiore

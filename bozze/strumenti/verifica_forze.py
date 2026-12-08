@@ -133,6 +133,24 @@ for r, t in o7["ps"]:
     assert (s2 * 10).is_integer
     err += not (r["F2"] == r["f"] * r["n"] and f"grande: {r['f'] * r['n']} N" in t and f"sale di {uno_} cm" in t)
 o.update(o7)
+o8 = json.loads(subprocess.run(["node", "-e", "const M=require('./assets/js/forze.js'),o={vc:[],ar:[]};for(let h=0;h<=68;h++)for(const d of [800,1000,13600]){const r=M.vasi(h,d);o.vc.push([r,M.vcFigura(r)])}for(let d=200;d<=2000;d+=100)for(let V=1;V<=20;V++)for(const l of [920,1000,1030]){const r=M.archimede(d,V,l);o.ar.push([r,M.arFigura(r)+M.arLettura(r)])}console.log(JSON.stringify(o))"], capture_output=True, text=True, encoding="utf-8", check=True, cwd=__import__("pathlib").Path(__file__).resolve().parents[2]).stdout)
+
+
+def cm_(q):
+    n = int(q * 10 + Q_(1, 2))
+    return ("" if (q * 10).is_integer else "circa ") + (str(n // 10) if n % 10 == 0 else f"{n // 10},{n % 10}")
+
+
+for r, t in o8["vc"]:
+    err += not (f"altro liquido: {cm_(Q_(1000 * r['h1'], r['d2']))} cm" in t and f"acqua: {r['h1']} cm" in t)
+for r, t in o8["ar"]:
+    P_, S_ = Q_(r["d"] * r["V"] * 98, 10000), Q_(r["dl"] * r["V"] * 98, 10000)
+    e_ = "galleggia" if P_ < S_ else "affonda" if P_ > S_ else "resta sospeso"
+    ok_ = f"peso: {cm_(P_)} N" in t and f"immerso: {cm_(S_)} N" in t and f"il corpo {e_}" in t
+    if e_ == "galleggia":
+        ok_ = ok_ and f"per {cm_(Q_(100 * r['d'], r['dl']))}% del volume" in t
+    err += not ok_
+o.update(o8)
 print({k: len(v) for k, v in o.items()}, "differenze con sympy =", err)
 print("ESITO:", "tutto corretto" if err == 0 else "ERRORI")
 sys.exit(1 if err else 0)
