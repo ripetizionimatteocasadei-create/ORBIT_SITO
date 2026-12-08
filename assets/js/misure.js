@@ -96,7 +96,20 @@
     return "1 m" + APICE[r.p] + " = " + r.valore + " " + r.unita + ". Ogni gradino vale un fattore " + Math.pow(10, r.p) + ".";
   }
 
-  var API = { incertezza: incertezza, inFigura: inFigura, inLettura: inLettura, equivalenza: equivalenza, umFigura: umFigura, umLettura: umLettura,
+  // ---------------------------------------------------------------- densità: d10 = densità in decimi di g/cm³, V in cm³
+  var MATERIALI = { "7": "legno (circa)", "9": "ghiaccio", "27": "alluminio", "79": "ferro" };
+  function densita(d10, V) {
+    return { d10: d10, V: V, nome: MATERIALI[d10], d: decimale(d10, -1), massa: decimale(d10 * V, -1), galleggia: d10 < 10 };
+  }
+  function deFigura(r) {
+    return "<div><p class=\"fz-grande\">m = " + r.d + " · " + r.V + "</p><p class=\"fz-grande\">= " + r.massa + " g</p><p class=\"fz-grande\">in acqua: " + (r.galleggia ? "galleggia" : "affonda") + "</p></div>";
+  }
+  function deLettura(r) {
+    return r.V + " cm³ di " + r.nome + " (densità " + r.d + " g/cm³) hanno massa " + r.massa + " g. L’acqua ha densità 1 g/cm³.";
+  }
+
+  var API = { densita: densita, deFigura: deFigura, deLettura: deLettura,
+     incertezza: incertezza, inFigura: inFigura, inLettura: inLettura, equivalenza: equivalenza, umFigura: umFigura, umLettura: umLettura,
      decimale: decimale, prefisso: prefisso, siFigura: siFigura, siLettura: siLettura, notazione: notazione, nsFigura: nsFigura, nsLettura: nsLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
@@ -139,6 +152,8 @@
       function (v, m) { var r = incertezza(v[0], v[1], v[2]); return [inFigura(r, m), inLettura(r, m)]; });
     widget("um-widget", "um", [["u", function (i) { return SCALINI[i]; }]], "1",
       function (v, m) { var r = equivalenza(v[0], +m); return [umFigura(r), umLettura(r)]; });
+    widget("de-widget", "de", [["v", function (x) { return x + " cm³"; }]], "27",
+      function (v, m) { var r = densita(+m, v[0]); return [deFigura(r), deLettura(r)]; });
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();

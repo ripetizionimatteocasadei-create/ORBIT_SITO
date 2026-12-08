@@ -23,6 +23,7 @@ PAGINE = {
     "notazione-scientifica-ordine-grandezza": ("ns-widget", "[data-modo='ordine']", "#ns-n", "[data-ns='figura']"),
     "incertezza-misura-cifre-significative": ("in-widget", "[data-modo='risultato']", "#in-a", "[data-in='figura']"),
     "equivalenze-unita-misura": ("um-widget", "[data-modo='2']", "#um-u", "[data-um='figura']"),
+    "densita": ("de-widget", "[data-modo='7']", "#de-v", "[data-de='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -89,6 +89,13 @@ elif motivo == "scalini":
     # scala delle equivalenze
     corpo = "".join(f'<rect x="{-5 + i * 2}" y="{-6 + i * 1.5}" width="2" height="1.5" fill="rgba(242,129,29,.25)" stroke="#F2811D" stroke-width=".08"/><text x="{-4 + i * 2}" y="{-4.9 + i * 1.5}" font-size=".8" text-anchor="middle" fill="#fff">{t}</text>'
                     for i, t in enumerate(("m", "dm", "cm", "mm")))
+    vb = "-6 -10 12 20"
+elif motivo == "densita":
+    # due cubi uguali, particelle rade e fitte
+    corpo = ""
+    for x0, n, col in ((-5.2, 3, "#22D3EE"), (.4, 5, "#F2811D")):
+        corpo += f'<rect x="{x0}" y="-6" width="4.8" height="4.8" rx=".3" fill="rgba(255,255,255,.06)" stroke="{col}" stroke-width=".1"/>'
+        corpo += "".join(f'<circle cx="{x0 + 4.8 * (i + .5) / n:.2f}" cy="{-6 + 4.8 * (j + .5) / n:.2f}" r=".3" fill="{col}"/>' for i in range(n) for j in range(n))
     vb = "-6 -10 12 20"
 elif motivo == "frazioni":
     # tre barre divise in 2, 3 e 6 parti

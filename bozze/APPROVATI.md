@@ -27,6 +27,7 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Notazione scientifica e ordine di grandezza | `notazione-scientifica-ordine-grandezza` | Bozza pronta, controlli superati (fisica, misure pezzo 1) |
 | Incertezza di una misura e cifre significative | `incertezza-misura-cifre-significative` | Bozza pronta, controlli superati (fisica, misure pezzo 2) |
 | Equivalenze tra unità di misura | `equivalenze-unita-misura` | Bozza pronta, controlli superati (fisica, misure pezzo 2) |
+| Densità | `densita` | Bozza pronta, controlli superati (fisica, misure pezzo 3) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

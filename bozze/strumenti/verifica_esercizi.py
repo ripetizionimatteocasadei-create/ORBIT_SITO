@@ -198,6 +198,9 @@ def verifica(id, g):
         if "da" in a:
             L_ = {"km": 3, "m": 0, "dm": -1, "cm": -2, "mm": -3}
             assert v == sp.Rational(a["c"], 10) * sp.Integer(10) ** ((L_[a["da"]] - L_[a["in_"]]) * a.get("p", 1))
+        if "de" in a:
+            m_, V_, d_, che = a["de"]
+            assert sp.Rational(d_ * V_, 10) == m_ and v == {"d": sp.Rational(m_, V_), "m": m_, "V": V_}[che]
         if "vel" in a:
             assert sp.Rational(a["vel"][0] * 1000, 3600) == a["vel"][1]
     elif t == "cifre":

@@ -764,7 +764,27 @@
           i2: "Si moltiplica per $3{,}6$.", sol: "<p>$" + ms + "\\cdot 3{,}6=" + kmh + "$, quindi $" + kmh + "$ km/h.</p>", ans: { tipo: "mis", v: [kmh, 1], vel: [kmh, ms] } };
   }
 
+  function genDe(r, che) {
+    var d = pick(r, [5, 8, 12, 25, 27, 45, 79, 89]), V = 10 * ri(r, 2, 40), m = d * V / 10, ds = dec(d, -1);
+    if (che === "d") {
+      return { testo: "Un oggetto ha massa $" + m + "$ g e volume $" + V + "$ cm³. Qual è la sua densità?",
+        i1: "La densità dice quanta massa c'è in ogni centimetro cubo.", i2: "Dividi la massa per il volume.",
+        sol: "<p>$" + m + ":" + V + "=" + ds + "$, quindi $" + ds + "$ g/cm³.</p>", ans: { tipo: "mis", v: q10(d, -1), de: [m, V, d, che] } };
+    }
+    if (che === "m") {
+      return { testo: "Un materiale ha densità $" + ds + "$ g/cm³. Che massa ne hanno $" + V + "$ cm³?",
+        i1: "Ogni centimetro cubo ha la stessa massa.", i2: "Moltiplica la densità per il volume.",
+        sol: "<p>$" + ds + "\\cdot " + V + "=" + m + "$, quindi $" + m + "$ g.</p>", ans: { tipo: "mis", v: [m, 1], de: [m, V, d, che] } };
+    }
+    return { testo: "Un pezzo di materiale con densità $" + ds + "$ g/cm³ ha massa $" + m + "$ g. Quale volume occupa?",
+      i1: "Quanti centimetri cubi servono per arrivare a quella massa?", i2: "Dividi la massa per la densità.",
+      sol: "<p>$" + m + ":" + ds + "=" + V + "$, quindi $" + V + "$ cm³.</p>", ans: { tipo: "mis", v: [V, 1], de: [m, V, d, che] } };
+  }
+
   var GEN = {
+    "de-densita": function (r) { return genDe(r, "d"); },
+    "de-massa": function (r) { return genDe(r, "m"); },
+    "de-volume": function (r) { return genDe(r, "V"); },
     "ic-semi": genIcSemi,
     "ic-relativa": genIcRelativa,
     "ic-cifre": genIcCifre,

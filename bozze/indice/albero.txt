@@ -335,7 +335,7 @@
 - ~ Notazione scientifica e ordine di grandezza
 - ~ Incertezza di una misura e cifre significative
 - ~ Equivalenze tra unità di misura
-- Densità
+- ~ Densità
 
 ### I vettori | S
 - Grandezze scalari e vettoriali

@@ -1,0 +1,16 @@
+{
+  "slug": "densita",
+  "title": "Densità: formula, unità di misura ed esercizi | ORBIT",
+  "h1_plain": "Densità: perché un chiodo affonda e un tronco galleggia",
+  "h1_html": "<span class=\"gradient-text\">Densità</span>: perché un chiodo affonda e un tronco galleggia",
+  "description": "Densità: che cos'è, la formula con massa e volume, le unità g/cm³ e kg/m³, il galleggiamento ed esercizi svolti.",
+  "data": "2026-12-08",
+  "keyword": "densità",
+  "keyword_secondarie": ["formula della densità", "massa e volume", "g/cm3 e kg/m3", "perché un corpo galleggia", "esercizi sulla densità"],
+  "tag": ["fisica", "misure", "1ª superiore"],
+  "cluster": "misure-e-grandezze",
+  "og_image": "/assets/img/blog/densita-og.png",
+  "og_alt": "Due cubi uguali, uno con poche particelle e uno con molte",
+  "cta_testo": "Scrivimi su WhatsApp: portami il problema sulla densità che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["misure.js", "esercizi.js"]
+}
