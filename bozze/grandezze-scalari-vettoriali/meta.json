@@ -1,0 +1,16 @@
+{
+  "slug": "grandezze-scalari-vettoriali",
+  "title": "Grandezze scalari e vettoriali: esempi ed esercizi | ORBIT",
+  "h1_plain": "Grandezze scalari e vettoriali: quando un numero non basta",
+  "h1_html": "<span class=\"gradient-text\">Grandezze scalari e vettoriali</span>: quando un numero non basta",
+  "description": "Grandezze scalari e vettoriali: differenza, modulo, direzione e verso, spostamento e distanza, con esempi ed esercizi svolti.",
+  "data": "2026-12-08",
+  "keyword": "grandezze scalari e vettoriali",
+  "keyword_secondarie": ["differenza tra scalare e vettore", "modulo direzione e verso", "spostamento e distanza", "vettore opposto", "esercizi sui vettori"],
+  "tag": ["fisica", "vettori", "1ª superiore"],
+  "cluster": "vettori",
+  "og_image": "/assets/img/blog/grandezze-scalari-vettoriali-og.png",
+  "og_alt": "Un numero da solo accanto a una freccia con lunghezza e orientamento",
+  "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sui vettori che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["vettori.js", "esercizi.js"]
+}

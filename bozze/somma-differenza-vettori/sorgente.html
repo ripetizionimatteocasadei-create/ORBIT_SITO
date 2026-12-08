@@ -1,0 +1,229 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Somma e differenza di vettori si fanno con le frecce, non solo con i numeri.</p>
+  <ol>
+    <li><strong>Punta-coda:</strong> per $\overrightarrow{a}+\overrightarrow{b}$ metti la coda di $\overrightarrow{b}$ sulla punta di $\overrightarrow{a}$; il risultato va dalla prima coda all'ultima punta.</li>
+    <li><strong>Differenza:</strong> $\overrightarrow{a}-\overrightarrow{b}=\overrightarrow{a}+(-\overrightarrow{b})$, cioè si somma il vettore opposto.</li>
+    <li><strong>Perpendicolari:</strong> il modulo della somma è $r=\sqrt{a^2+b^2}$.</li>
+  </ol>
+</div>
+
+<p class="skip">Il metodo lo conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Tre metri più quattro metri</h2>
+
+<p>Un robot fa due tratti dritti: il primo di $3\ \text{m}$, il secondo di $4\ \text{m}$. A che distanza si trova dal punto di partenza? Prima di rispondere $7\ \text{m}$, disegna almeno tre percorsi diversi che rispettano le istruzioni. Arrivi sempre alla stessa distanza?</p>
+
+<h2 id="bridging">Dipende da come sono orientati</h2>
+
+<p>Se il secondo tratto prosegue nello stesso verso, la distanza è $3+4=7\ \text{m}$. Se il robot torna indietro, è $4-3=1\ \text{m}$. Se gira ad angolo retto, i due tratti sono i cateti di un triangolo rettangolo e la distanza è:</p>
+
+<p>$$r=\sqrt{3^2+4^2}=5\ \text{m}$$</p>
+
+<p>Tre risposte diverse con gli stessi due numeri. Per sommare due <a href="../grandezze-scalari-vettoriali/">grandezze vettoriali</a> servono quindi anche direzione e verso.</p>
+
+<h2 id="punta-coda">Il metodo punta-coda</h2>
+
+<p>La somma di due spostamenti è lo spostamento che li riassume: fai il primo, poi il secondo, e guardi dove sei finito. Disegnando:</p>
+
+<ol class="passi">
+  <li>Traccia $\overrightarrow{a}$ nella scala scelta.</li>
+  <li>Dalla punta di $\overrightarrow{a}$ traccia $\overrightarrow{b}$, senza cambiarne lunghezza e orientamento.</li>
+  <li>Unisci la coda di $\overrightarrow{a}$ con la punta di $\overrightarrow{b}$: quella freccia è il <strong>risultante</strong> $\overrightarrow{r}=\overrightarrow{a}+\overrightarrow{b}$.</li>
+</ol>
+
+<p>Spostare una freccia sul foglio è permesso, purché resti parallela a prima, lunga uguale e rivolta dalla stessa parte: rappresenta ancora lo stesso vettore.</p>
+
+<h2 id="parallelogramma">La regola del parallelogramma</h2>
+
+<p>Quando due forze tirano lo stesso oggetto, è più naturale disegnarle con la coda in comune. Si completa il parallelogramma che ha $\overrightarrow{a}$ e $\overrightarrow{b}$ come lati, tracciando le due parallele. La diagonale che parte dalla coda comune è $\overrightarrow{a}+\overrightarrow{b}$.</p>
+
+<p>I due metodi danno lo stesso risultato: il lato opposto a $\overrightarrow{b}$ è una copia di $\overrightarrow{b}$ spostata sulla punta di $\overrightarrow{a}$. Si vede anche che $\overrightarrow{a}+\overrightarrow{b}=\overrightarrow{b}+\overrightarrow{a}$: si va lungo due lati diversi e si arriva allo stesso vertice.</p>
+
+<h2 id="stessa-direzione">Vettori sulla stessa direzione</h2>
+
+<p>È il caso in cui bastano i numeri, con attenzione al verso. Due persone spingono un armadio con forze di $12\ \text{N}$ e $8\ \text{N}$.</p>
+
+<ul>
+  <li>Nello stesso verso il risultante ha modulo $r=12+8=20\ \text{N}$.</li>
+  <li>In versi opposti ha modulo $r=12-8=4\ \text{N}$, nel verso della forza di $12\ \text{N}$.</li>
+</ul>
+
+<p>Se le due forze opposte hanno lo stesso modulo, la somma è il vettore nullo: $\overrightarrow{a}+(-\overrightarrow{a})=\overrightarrow{0}$.</p>
+
+<h2 id="perpendicolari">Vettori perpendicolari</h2>
+
+<p>Con due forze di $6\ \text{N}$ e $8\ \text{N}$ ad angolo retto, il parallelogramma è un rettangolo e la diagonale si calcola con Pitagora:</p>
+
+<p>$$r=\sqrt{6^2+8^2}=10\ \text{N}$$</p>
+
+<p>Il risultato sta tra la differenza dei moduli e la loro somma. È una regola che vale sempre, con qualunque angolo:</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Il controllo sempre disponibile</span>
+  <p>$|a-b|\le r\le a+b$</p>
+</div>
+
+<p>Con $a=6$ e $b=8$ il modulo del risultante non può uscire dall'intervallo che va da $2$ a $14$. Se il tuo conto dà $16$, c'è un errore.</p>
+
+<h2 id="angolo">Un angolo qualsiasi</h2>
+
+<p>Se l'angolo non è né nullo, né piatto, né retto, il disegno in scala resta la strada più diretta: si traccia, si misura la freccia con il righello e si converte. La figura qui sotto fa il disegno al posto tuo, così puoi osservare che cosa succede al risultante mentre l'angolo cambia.</p>
+
+<figure class="math-fig eq-widget" id="sd-widget">
+  <div class="glass">
+    <p class="eq-titolo">Punta-coda in diretta</p>
+    <div class="q-ops" data-sd="controlli" hidden>
+      <button type="button" data-modo="somma" aria-pressed="true">a + b</button>
+      <button type="button" data-modo="differenza" aria-pressed="false">a − b</button>
+    </div>
+    <div class="pw-fig" data-sd="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-sd="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-sd="controlli" hidden>
+      <div><label for="sd-a">a <b data-val="a">4</b></label><input type="range" id="sd-a" min="1" max="6" step="1" value="4"></div>
+      <div><label for="sd-b">b <b data-val="b">3</b></label><input type="range" id="sd-b" min="1" max="6" step="1" value="3"></div>
+      <div><label for="sd-g">angolo <b data-val="g">90°</b></label><input type="range" id="sd-g" min="0" max="180" step="30" value="90"></div>
+    </div>
+  </div>
+  <figcaption>La somma di due vettori perpendicolari di moduli $4$ e $3$. Con JavaScript attivo puoi cambiare moduli, angolo e operazione.</figcaption>
+</figure>
+
+<p>Lascia $a=4$ e $b=3$. Prevedi prima: per quale angolo il risultante della somma è più lungo? Per quale è più corto? Poi muovi lo slider e controlla.</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>A $0^\circ$ le frecce sono allineate e $r=7$. A $180^\circ$ si oppongono e $r=1$. Aumentando l'angolo il risultante della somma si accorcia.</p></div>
+</details>
+
+<p>Un caso curioso: con $a=5$, $b=5$ e un angolo di $120^\circ$ anche il risultante è lungo $5$. I tre vettori formano un triangolo equilatero.</p>
+
+<h2 id="tre">Più di due vettori</h2>
+
+<p>Il metodo punta-coda continua senza modifiche: ogni freccia parte dalla punta della precedente. Prendi tre spostamenti: $5\ \text{m}$ verso est, $4\ \text{m}$ verso nord, $2\ \text{m}$ verso ovest. Puoi riordinarli e sommare prima quelli sulla stessa retta: $5-2=3\ \text{m}$ verso est. Resta un angolo retto:</p>
+
+<p>$$r=\sqrt{3^2+4^2}=5\ \text{m}$$</p>
+
+<p>Riordinare è lecito perché la somma di vettori è commutativa e associativa, come quella tra numeri: $(\overrightarrow{a}+\overrightarrow{b})+\overrightarrow{c}=\overrightarrow{a}+(\overrightarrow{b}+\overrightarrow{c})$.</p>
+
+<h2 id="differenza">La differenza</h2>
+
+<p>Per calcolare $\overrightarrow{d}=\overrightarrow{a}-\overrightarrow{b}$ si ribalta il verso di $\overrightarrow{b}$ e si somma. In alternativa, con le code di $\overrightarrow{a}$ e $\overrightarrow{b}$ nello stesso punto, la differenza è la freccia che va dalla punta di $\overrightarrow{b}$ alla punta di $\overrightarrow{a}$. Infatti sommandola a $\overrightarrow{b}$ si ritrova $\overrightarrow{a}$:</p>
+
+<p>$$\overrightarrow{b}+(\overrightarrow{a}-\overrightarrow{b})=\overrightarrow{a}$$</p>
+
+<p>La differenza serve quando si chiede <em>quanto è cambiato</em> un vettore. Una pallina arriva a una parete a $20\ \text{m/s}$ verso destra e rimbalza a $15\ \text{m/s}$ verso sinistra. I moduli differiscono di $20-15=5\ \text{m/s}$, ma la variazione di velocità $\overrightarrow{v_2}-\overrightarrow{v_1}$ ha modulo $15+20=35\ \text{m/s}$, verso sinistra.</p>
+
+<p>Se invece la velocità passa da $20\ \text{m/s}$ verso est a $15\ \text{m/s}$ verso nord, i due vettori sono perpendicolari e $|\overrightarrow{v_2}-\overrightarrow{v_1}|=\sqrt{20^2+15^2}=25\ \text{m/s}$.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Un nuotatore attraversa un canale largo $40\ \text{m}$. Nuota a $0{,}8\ \text{m/s}$ puntando dritto verso l'altra riva, mentre la corrente lo trascina a $0{,}6\ \text{m/s}$ lungo il canale. A che velocità si muove rispetto alla riva, e dove arriva?</p>
+
+<ol class="passi">
+  <li><strong>I vettori.</strong> Velocità propria $0{,}8\ \text{m/s}$ di traverso, corrente $0{,}6\ \text{m/s}$ lungo il canale: sono perpendicolari.</li>
+  <li><strong>Somma.</strong> $$v=\sqrt{0{,}8^2+0{,}6^2}=1\ \text{m/s}$$</li>
+  <li><strong>Tempo di attraversamento.</strong> Conta la sola velocità di traverso: $40:0{,}8=50\ \text{s}$.</li>
+  <li><strong>Deriva.</strong> In quel tempo la corrente lo sposta di $0{,}6\cdot 50=30\ \text{m}$.</li>
+  <li><strong>Spostamento.</strong> $\sqrt{40^2+30^2}=50\ \text{m}$.</li>
+  <li><strong>Controllo.</strong> A $1\ \text{m/s}$ per $50\ \text{s}$ si percorrono proprio $50\ \text{m}$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio fai prima uno schizzo con le frecce.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="sd-linea">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Due forze agiscono su un carrello: una di $20$ N verso est e una di $12$ N verso ovest. Trova la forza risultante.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Le due forze stanno sulla stessa direzione: hanno lo stesso verso?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Stesso verso: somma. Versi opposti: sottrai e tieni il verso della maggiore.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$20-12=8$, quindi $8$ N verso est.</p></div></details>
+</div>
+
+<div class="prova" data-es="sd-perpendicolari">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Cammini per $30$ m verso est e poi per $40$ m verso nord. Quanto vale il modulo dello spostamento totale?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Disegna i due tratti uno dopo l'altro: che figura si forma?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>È un triangolo rettangolo: usa il teorema di Pitagora.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\sqrt{30^2+40^2}=\sqrt{2500}=50$, quindi $50$ m.</p></div></details>
+</div>
+
+<div class="prova" data-es="sd-differenza">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Il vettore $\overrightarrow{a}$ ha modulo $15$ ed è diretto verso est; $\overrightarrow{b}$ ha modulo $9$ ed è diretto verso ovest. Trova $\overrightarrow{a}-\overrightarrow{b}$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Sottrarre un vettore vuol dire sommare il suo opposto.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Gira il verso di $\overrightarrow{b}$, poi somma.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>L'opposto di $\overrightarrow{b}$ va verso est. Il risultato ha modulo $15+9=24$ e verso est.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque punti in cui il conto scivola.</p>
+
+<div class="errore">
+  <h3>1. Sommare i moduli di vettori non allineati</h3>
+  <p>Con $5$ e $12$ perpendicolari si scrive $r=5+12=17$. Il valore corretto è $r=\sqrt{5^2+12^2}=13$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> $r=a+b$ vale soltanto se le frecce puntano dalla stessa parte.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Unire punta con punta</h3>
+  <p>Nel metodo punta-coda la seconda freccia parte dove finisce la prima. Se le due punte si toccano, stai facendo un'altra operazione.</p>
+  <p class="come"><strong>Come accorgertene:</strong> segui le frecce col dito: devi poterle percorrere di seguito.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Disegnare il risultante al contrario</h3>
+  <p>Il risultante parte dalla prima coda e finisce sull'ultima punta, non il viceversa.</p>
+  <p class="come"><strong>Come accorgertene:</strong> deve portarti dalla partenza all'arrivo.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Invertire la differenza</h3>
+  <p>$\overrightarrow{a}-\overrightarrow{b}$ va dalla punta di $\overrightarrow{b}$ a quella di $\overrightarrow{a}$. Al contrario si ottiene $\overrightarrow{b}-\overrightarrow{a}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> aggiungi il risultato a $\overrightarrow{b}$ e guarda se torni su $\overrightarrow{a}$.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Mescolare le scale</h3>
+  <p>Se $\overrightarrow{a}$ è disegnato con $1\ \text{cm}$ per $10\ \text{N}$ e $\overrightarrow{b}$ con $1\ \text{cm}$ per $5\ \text{N}$, la misura della diagonale non significa nulla.</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla la scala prima di tracciare la seconda freccia.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Hai due forze di $5\ \text{N}$ ciascuna. Puoi orientarle come vuoi. Riesci a ottenere un risultante di $10\ \text{N}$? Di $0\ \text{N}$? Di $5\ \text{N}$? Di $12\ \text{N}$?</strong></p>
+
+<p>Rispondi prima senza calcoli, immaginando le frecce.</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Tra quali valori può stare il modulo della somma?</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>$10\ \text{N}$ con le forze allineate, $0\ \text{N}$ con le forze opposte, $5\ \text{N}$ con un angolo di $120^\circ$. $12\ \text{N}$ è impossibile, perché supera $5+5=10\ \text{N}$. Ad angolo retto avresti $\sqrt{50}\approx 7{,}1\ \text{N}$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Punta-coda o parallelogramma danno la stessa $\overrightarrow{a}+\overrightarrow{b}$.</li>
+  <li>Stesso verso: $r=a+b$. Versi opposti: $r=|a-b|$.</li>
+  <li>Perpendicolari: $r=\sqrt{a^2+b^2}$.</li>
+  <li>Sempre: $|a-b|\le r\le a+b$.</li>
+  <li>$\overrightarrow{a}-\overrightarrow{b}=\overrightarrow{a}+(-\overrightarrow{b})$.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Trasforma le frecce in una passeggiata: fai la prima, poi la seconda, e chiediti dove sei rispetto alla partenza. Per capire se hai capito, spiega a un compagno perché due forze possono annullarsi pur non essendo nulle.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>, e per sapere come lavoro c'è la pagina <a href="../../index.html#chi-sono">chi sono</a>.</p>
+</div>

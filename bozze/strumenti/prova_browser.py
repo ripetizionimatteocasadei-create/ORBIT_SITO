@@ -24,6 +24,8 @@ PAGINE = {
     "incertezza-misura-cifre-significative": ("in-widget", "[data-modo='risultato']", "#in-a", "[data-in='figura']"),
     "equivalenze-unita-misura": ("um-widget", "[data-modo='2']", "#um-u", "[data-um='figura']"),
     "densita": ("de-widget", "[data-modo='7']", "#de-v", "[data-de='figura']"),
+    "grandezze-scalari-vettoriali": ("sv-widget", "[data-modo='opposto']", "#sv-m", "[data-sv='figura']"),
+    "somma-differenza-vettori": ("sd-widget", "[data-modo='differenza']", "#sd-g", "[data-sd='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

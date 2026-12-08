@@ -781,7 +781,61 @@
       sol: "<p>$" + m + ":" + ds + "=" + V + "$, quindi $" + V + "$ cm³.</p>", ans: { tipo: "mis", v: [V, 1], de: [m, V, d, che] } };
   }
 
+  // ---------------------------------------------------------------- vettori
+  var SCALARI = ["la massa", "il tempo", "la temperatura", "il volume", "la densità", "l'energia", "la lunghezza di un percorso", "l'area"];
+  var VETTORI = ["lo spostamento", "la velocità", "la forza", "l'accelerazione", "il peso"];
+  var CARD = ["est", "nord", "ovest", "sud"];
+  function genSvTipo(r) {
+    var v = pick(r, VETTORI), s = [], x;
+    while (s.length < 3) { x = pick(r, SCALARI); if (s.indexOf(x) < 0) { s.push(x); } }
+    var lista = s.slice(); lista.splice(ri(r, 0, 3), 0, v);
+    return { testo: "Quale di queste è una grandezza vettoriale: " + lista.join(", ") + "?",
+      i1: "Per quale non basta dire quanto vale?", i2: "Cerca quella per cui ha senso chiedere «verso dove?».",
+      sol: "<p>La risposta è " + v + ": oltre al valore servono direzione e verso. Le altre sono scalari.</p>", ans: { tipo: "vet", quale: v, lista: lista } };
+  }
+  function genSvOpposto(r) {
+    var m = ri(r, 2, 40), d = ri(r, 0, 3), o = (d + 2) % 4;
+    return { testo: "Il vettore spostamento $\\overrightarrow{s}$ ha modulo $" + m + "$ m ed è diretto verso " + CARD[d] + ". Descrivi il vettore opposto.",
+      i1: "Quale delle tre caratteristiche cambia?", i2: "Modulo e direzione restano uguali, il verso si inverte.",
+      sol: "<p>Il vettore opposto ha modulo $" + m + "$ m, stessa direzione e verso " + CARD[o] + ".</p>", ans: { tipo: "vet", m: m, da: CARD[d], a: CARD[o] } };
+  }
+  function genSvSpostamento(r) {
+    var a = ri(r, 20, 90), b = ri(r, 5, a - 5);
+    return { testo: "Cammini per $" + a + "$ m verso est, poi torni indietro per $" + b + "$ m verso ovest. Quanta strada hai fatto e quanto vale lo spostamento?",
+      i1: "La strada conta tutti i metri; lo spostamento guarda solo partenza e arrivo.", i2: "Per la strada somma, per lo spostamento sottrai.",
+      sol: "<p>Strada: $" + a + "+" + b + "=" + (a + b) + "$ m. Spostamento: $" + a + "-" + b + "=" + (a - b) + "$ m verso est.</p>", ans: { tipo: "vet", a: a, b: b } };
+  }
+  function genSdLinea(r) {
+    var a = ri(r, 5, 40), b = ri(r, 5, 40), opp = r() < 0.5;
+    if (a === b) { a += 1; }
+    var ris = opp ? Math.abs(a - b) : a + b, verso = opp && b > a ? "ovest" : "est";
+    return { testo: "Due forze agiscono su un carrello: una di $" + a + "$ N verso est e una di $" + b + "$ N verso " + (opp ? "ovest" : "est") + ". Trova la forza risultante.",
+      i1: "Le due forze stanno sulla stessa direzione: hanno lo stesso verso?", i2: "Stesso verso: somma. Versi opposti: sottrai e tieni il verso della maggiore.",
+      sol: "<p>$" + (opp ? Math.max(a, b) + "-" + Math.min(a, b) : a + "+" + b) + "=" + ris + "$, quindi $" + ris + "$ N verso " + verso + ".</p>", ans: { tipo: "vet", a: a, b: opp ? -b : b, r: ris, verso: verso } };
+  }
+  function genSdPerpendicolari(r) {
+    var t = pick(r, [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25], [12, 16, 20], [20, 21, 29]]), k = ri(r, 1, 3), s = r() < 0.5;
+    var a = k * t[s ? 1 : 0], b = k * t[s ? 0 : 1], c = k * t[2];
+    return { testo: "Cammini per $" + a + "$ m verso est e poi per $" + b + "$ m verso nord. Quanto vale il modulo dello spostamento totale?",
+      i1: "Disegna i due tratti uno dopo l'altro: che figura si forma con la freccia dal punto di partenza all'arrivo?", i2: "È un triangolo rettangolo: usa il teorema di Pitagora.",
+      sol: "<p>$\\sqrt{" + a + "^2+" + b + "^2}=\\sqrt{" + (c * c) + "}=" + c + "$, quindi $" + c + "$ m.</p>", ans: { tipo: "vet", a: a, b: b, r: c } };
+  }
+  function genSdDifferenza(r) {
+    var a = ri(r, 5, 30), b = ri(r, 5, 30), opp = r() < 0.5;
+    if (a === b) { a += 1; }
+    var d = opp ? a + b : a - b, verso = d > 0 ? "est" : "ovest", m = Math.abs(d);
+    return { testo: "Il vettore $\\overrightarrow{a}$ ha modulo $" + a + "$ ed è diretto verso est; $\\overrightarrow{b}$ ha modulo $" + b + "$ ed è diretto verso " + (opp ? "ovest" : "est") + ". Trova $\\overrightarrow{a}-\\overrightarrow{b}$.",
+      i1: "Sottrarre un vettore vuol dire sommare il suo opposto.", i2: "Gira il verso di $\\overrightarrow{b}$, poi somma.",
+      sol: "<p>L'opposto di $\\overrightarrow{b}$ va verso " + (opp ? "est" : "ovest") + ". Il risultato ha modulo $" + (opp ? a + "+" + b : Math.max(a, b) + "-" + Math.min(a, b)) + "=" + m + "$ e verso " + verso + ".</p>", ans: { tipo: "vet", a: a, b: opp ? -b : b, r: m, verso: verso } };
+  }
+
   var GEN = {
+    "sv-tipo": genSvTipo,
+    "sv-opposto": genSvOpposto,
+    "sv-spostamento": genSvSpostamento,
+    "sd-linea": genSdLinea,
+    "sd-perpendicolari": genSdPerpendicolari,
+    "sd-differenza": genSdDifferenza,
     "de-densita": function (r) { return genDe(r, "d"); },
     "de-massa": function (r) { return genDe(r, "m"); },
     "de-volume": function (r) { return genDe(r, "V"); },

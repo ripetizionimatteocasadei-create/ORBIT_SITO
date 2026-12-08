@@ -1,0 +1,16 @@
+{
+  "slug": "somma-differenza-vettori",
+  "title": "Somma e differenza di vettori: metodi ed esercizi | ORBIT",
+  "h1_plain": "Somma e differenza di vettori: quando 3 più 4 fa 5",
+  "h1_html": "<span class=\"gradient-text\">Somma e differenza di vettori</span>: quando 3 più 4 fa 5",
+  "description": "Somma e differenza di vettori: metodo punta-coda e del parallelogramma, casi con Pitagora, vettore opposto ed esercizi svolti.",
+  "data": "2026-12-08",
+  "keyword": "somma e differenza di vettori",
+  "keyword_secondarie": ["metodo punta-coda", "regola del parallelogramma", "vettore risultante", "differenza di due vettori", "esercizi somma di vettori"],
+  "tag": ["fisica", "vettori", "1ª superiore"],
+  "cluster": "vettori",
+  "og_image": "/assets/img/blog/somma-differenza-vettori-og.png",
+  "og_alt": "Due frecce messe punta-coda e la freccia risultante",
+  "cta_testo": "Scrivimi su WhatsApp: portami la somma di vettori che ti blocca e la guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["vettori.js", "esercizi.js"]
+}

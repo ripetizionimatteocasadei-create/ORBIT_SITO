@@ -207,6 +207,21 @@ def verifica(id, g):
         assert a["n"] == len(a["s"].replace("{,}", "").lstrip("0")) and f"${a['n']}$" in g["sol"] and f"${a['s']}$" in g["testo"]
     elif t == "ordine":
         assert a["o"] == a["n"] + (1 if a["c"] >= 50 else 0) and f"$10^{{{a['o']}}}$" in g["sol"]
+    elif t == "vet":
+        S, te = g["sol"], g["testo"]
+        if id == "sv-tipo":
+            vett = {"lo spostamento", "la velocità", "la forza", "l'accelerazione", "il peso"}
+            assert [z for z in a["lista"] if z in vett] == [a["quale"]] and len(set(a["lista"])) == 4 and a["quale"] in S
+        elif id == "sv-opposto":
+            assert {a["da"], a["a"]} in ({"est", "ovest"}, {"nord", "sud"}) and f"verso {a['a']}" in S and f"verso {a['da']}" in te and f"${a['m']}$" in S
+        elif id == "sv-spostamento":
+            assert f"={a['a'] + a['b']}$" in S and f"={a['a'] - a['b']}$ m verso est" in S and a["a"] > a["b"]
+        elif id == "sd-perpendicolari":
+            assert sp.sqrt(a["a"] ** 2 + a["b"] ** 2) == a["r"] and f"={a['r']}$" in S and f"${a['a']}$ m verso est" in te and f"${a['b']}$ m verso nord" in te
+        else:
+            v = a["a"] + a["b"] if id == "sd-linea" else a["a"] - a["b"]
+            assert abs(v) == a["r"] and a["verso"] == ("est" if v > 0 else "ovest") and f"={a['r']}$" in S and f"verso {a['verso']}." in S
+            assert f"verso {'est' if a['b'] > 0 else 'ovest'}" in te
     else:
         raise AssertionError("tipo sconosciuto " + t)
 

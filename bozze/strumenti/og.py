@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -96,6 +96,17 @@ elif motivo == "densita":
     for x0, n, col in ((-5.2, 3, "#22D3EE"), (.4, 5, "#F2811D")):
         corpo += f'<rect x="{x0}" y="-6" width="4.8" height="4.8" rx=".3" fill="rgba(255,255,255,.06)" stroke="{col}" stroke-width=".1"/>'
         corpo += "".join(f'<circle cx="{x0 + 4.8 * (i + .5) / n:.2f}" cy="{-6 + 4.8 * (j + .5) / n:.2f}" r=".3" fill="{col}"/>' for i in range(n) for j in range(n))
+    vb = "-6 -10 12 20"
+elif motivo in ("vettore", "somma-vettori"):
+    # frecce: un vettore con la sua retta, oppure la somma punta-coda
+    def fr(x1, y1, x2, y2, c):
+        import math
+        l = math.hypot(x2 - x1, y2 - y1); ux, uy = (x2 - x1) / l, (y2 - y1) / l; bx, by = x2 - .9 * ux, y2 - .9 * uy
+        return f'<path d="M{x1} {y1}L{bx:.2f} {by:.2f}" stroke="{c}" stroke-width=".28"/><path d="M{x2} {y2}L{bx - .45 * uy:.2f} {by + .45 * ux:.2f}L{bx + .45 * uy:.2f} {by - .45 * ux:.2f}Z" fill="{c}"/>'
+    if motivo == "vettore":
+        corpo = '<path d="M-6 1.5L6 -7.5" stroke="rgba(255,255,255,.4)" stroke-width=".08" stroke-dasharray=".3 .2"/>' + fr(-3.6, -.3, 3.6, -5.7, "#F2811D")
+    else:
+        corpo = fr(-5, 0, 1, 0, "#22D3EE") + fr(1, 0, 4, -6, "#7C6CF9") + fr(-5, 0, 4, -6, "#F2811D")
     vb = "-6 -10 12 20"
 elif motivo == "frazioni":
     # tre barre divise in 2, 3 e 6 parti

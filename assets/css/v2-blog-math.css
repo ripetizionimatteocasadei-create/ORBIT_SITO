@@ -134,7 +134,7 @@ details.aiuto.soluzione > summary::before{color:var(--cyan);}
 .math-fig .q-pieno{fill:var(--cyan); stroke:var(--ink); stroke-width:2}
 .math-fig .q-vuoto{fill:var(--ink); stroke:var(--cyan); stroke-width:3}
 .q-ops{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:4px 0 12px}
-.q-ops button{min-width:56px; min-height:44px; border-radius:12px; border:1px solid var(--line); background:var(--glass); color:var(--white); font-family:var(--mono); font-size:1.1rem; cursor:pointer}
+.q-ops button{padding:0 12px; min-width:56px; min-height:44px; border-radius:12px; border:1px solid var(--line); background:var(--glass); color:var(--white); font-family:var(--mono); font-size:1.1rem; cursor:pointer}
 .q-ops button[aria-pressed="true"]{background:linear-gradient(135deg, var(--orange), var(--orange-soft)); color:var(--ink); border-color:transparent}
 .q-ops button:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
 .fig-key .k-sol::before{background:var(--cyan); border-radius:2px; width:16px; height:5px; vertical-align:2px}

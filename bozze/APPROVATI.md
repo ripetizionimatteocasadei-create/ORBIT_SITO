@@ -28,6 +28,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Incertezza di una misura e cifre significative | `incertezza-misura-cifre-significative` | Bozza pronta, controlli superati (fisica, misure pezzo 2) |
 | Equivalenze tra unità di misura | `equivalenze-unita-misura` | Bozza pronta, controlli superati (fisica, misure pezzo 2) |
 | Densità | `densita` | Bozza pronta, controlli superati (fisica, misure pezzo 3) |
+| Grandezze scalari e vettoriali | `grandezze-scalari-vettoriali` | Bozza pronta, controlli superati (fisica, vettori pezzo 1) |
+| Somma e differenza di vettori | `somma-differenza-vettori` | Bozza pronta, controlli superati (fisica, vettori pezzo 1) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")
