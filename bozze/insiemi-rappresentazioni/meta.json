@@ -1,0 +1,16 @@
+{
+  "slug": "insiemi-modi-rappresentarli",
+  "title": "Insiemi: cosa sono e come si rappresentano | ORBIT",
+  "h1_plain": "Insiemi e modi per rappresentarli: elenco, regola e diagramma",
+  "h1_html": "<span class=\"gradient-text\">Insiemi e modi per rappresentarli</span>: elenco, regola e diagramma",
+  "description": "Insiemi: che cosa sono, elencazione, caratteristica e diagrammi di Venn, appartenenza, sottoinsiemi, insieme vuoto ed esercizi.",
+  "data": "2026-12-08",
+  "keyword": "insiemi",
+  "keyword_secondarie": ["rappresentazione per elencazione", "proprietà caratteristica", "diagramma di Venn", "sottoinsiemi", "insieme vuoto"],
+  "tag": ["matematica", "insiemi", "1ª superiore"],
+  "cluster": "insiemi-e-logica",
+  "og_image": "/assets/img/blog/insiemi-modi-rappresentarli-og.png",
+  "og_alt": "Un diagramma di Venn con dentro i multipli di tre",
+  "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sugli insiemi che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["insiemi.js", "esercizi.js"]
+}

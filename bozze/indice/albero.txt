@@ -26,8 +26,8 @@
 - ~ Rapporti e grandezze proporzionali
 
 ### Insiemi e logica | G
-- Insiemi e modi per rappresentarli
-- Unione, intersezione e differenza tra insiemi
+- ~ Insiemi e modi per rappresentarli
+- ~ Unione, intersezione e differenza tra insiemi
 - Proposizioni logiche e connettivi
 - Quantificatori e negazione di una frase
 

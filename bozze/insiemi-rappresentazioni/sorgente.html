@@ -1,0 +1,228 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Gli insiemi sono raggruppamenti di oggetti, detti elementi, per i quali si può sempre stabilire chi sta dentro e chi sta fuori.</p>
+  <ol>
+    <li><strong>Elencazione:</strong> $A=\{3;\,6;\,9\}$.</li>
+    <li><strong>Proprietà caratteristica:</strong> $A=\{x\in\mathbb{N}\mid x \text{ è multiplo di } 3,\ 0<x\le 9\}$.</li>
+    <li><strong>Diagramma di Venn:</strong> una linea chiusa con gli elementi all'interno.</li>
+  </ol>
+</div>
+
+<p class="skip">Le tre rappresentazioni le conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">La lista degli invitati</h2>
+
+<p>Devi dire a un amico chi viene alla festa. Puoi leggergli i nomi uno per uno. Oppure puoi dire: «tutti quelli della mia squadra». In quale caso la frase è più comoda? E se ti chiedesse di includere «le persone divertenti», saprebbe esattamente chi chiamare?</p>
+
+<h2 id="bridging">Un criterio che non lascia dubbi</h2>
+
+<p>I nomi e la regola descrivono lo stesso gruppo in due modi. «Le persone divertenti», invece, non funziona: tu e il tuo amico potreste scegliere persone diverse. In matematica un raggruppamento si chiama <strong>insieme</strong> solo quando, per qualunque oggetto, la risposta alla domanda «ne fa parte?» è sì oppure no, senza opinioni.</p>
+
+<p>Sono insiemi i giorni della settimana, i numeri pari, le lettere di una parola. Non lo sono i film belli o i numeri grandi, a meno di fissare una soglia.</p>
+
+<h2 id="appartenenza">Appartenere o non appartenere</h2>
+
+<p>Gli insiemi si indicano con lettere maiuscole, $A$, $B$, $C$; gli elementi con lettere minuscole. Se $x$ è un elemento di $A$ si scrive $x\in A$; se non lo è, $x\notin A$.</p>
+
+<p>Con $A=\{3;\,6;\,9;\,12;\,15\}$ valgono $6\in A$, $12\in A$, mentre $5\notin A$ e $18\notin A$.</p>
+
+<h2 id="elencazione">Rappresentazione per elencazione</h2>
+
+<p>Si scrivono tutti gli elementi tra parentesi graffe, separati da punto e virgola. Due regole: ogni elemento compare una volta sola, e l'ordine non ha importanza.</p>
+
+<ul>
+  <li>$\{1;\,2;\,3\}=\{3;\,1;\,2\}$: stesso insieme.</li>
+  <li>Le lettere di «mamma» formano $\{m;\,a\}$, con due elementi.</li>
+  <li>Le lettere di «matematica» formano $\{m;\,a;\,t;\,e;\,i;\,c\}$, con sei elementi.</li>
+</ul>
+
+<p>Quando gli elementi sono tanti ma seguono uno schema evidente, si usano i puntini: $\{1;\,2;\,3;\,\dots;\,100\}$. Per gli insiemi infiniti lo schema continua: $\{0;\,2;\,4;\,6;\,\dots\}$. I puntini però si fidano di chi legge: se lo schema può essere frainteso, meglio un'altra strada.</p>
+
+<h2 id="caratteristica">Rappresentazione per caratteristica</h2>
+
+<p>Si dichiara da dove si pescano gli oggetti e quale condizione devono rispettare. La barra verticale si legge «tale che».</p>
+
+<div class="formula-box">
+  <span class="callout-tag">La forma generale</span>
+  <p>$A=\{x\in U\mid x \text{ ha la proprietà richiesta}\}$</p>
+</div>
+
+<p>Per esempio $\{x\in\mathbb{N}\mid x^2<20\}$ contiene i numeri naturali il cui quadrato è minore di $20$, cioè $\{0;\,1;\,2;\,3;\,4\}$.</p>
+
+<p>L'insieme di partenza conta. $\mathbb{N}$ è l'insieme dei <a href="../operazioni-numeri-naturali-interi-loro-proprieta/">numeri naturali</a>, $\mathbb{Z}$ quello degli interi. La condizione $-3\le x<3$ descrive $\{0;\,1;\,2\}$ se $x\in\mathbb{N}$, e $\{-3;\,-2;\,-1;\,0;\,1;\,2\}$ se $x\in\mathbb{Z}$.</p>
+
+<h2 id="venn">Il diagramma di Venn</h2>
+
+<p>Si disegna una linea chiusa, si scrive accanto il nome dell'insieme e si mettono dentro gli elementi. Tutto quello che sta fuori dalla linea non appartiene. È la rappresentazione più utile quando si confrontano due o tre insiemi, perché le zone comuni si vedono a occhio.</p>
+
+<figure class="math-fig eq-widget" id="is-widget">
+  <div class="glass">
+    <p class="eq-titolo">Un insieme, tre vestiti</p>
+    <div class="q-ops" data-is="controlli" hidden>
+      <button type="button" data-modo="elenco" aria-pressed="true">elenco</button>
+      <button type="button" data-modo="caratteristica" aria-pressed="false">regola</button>
+      <button type="button" data-modo="venn" aria-pressed="false">Venn</button>
+    </div>
+    <div class="pw-fig" data-is="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-is="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-is="controlli" hidden>
+      <div><label for="is-k">multipli di <b data-val="k">3</b></label><input type="range" id="is-k" min="2" max="6" step="1" value="3"></div>
+      <div><label for="is-n">fino a <b data-val="n">15</b></label><input type="range" id="is-n" min="6" max="30" step="1" value="15"></div>
+    </div>
+  </div>
+  <figcaption>I multipli di $3$ fino a $15$. Con JavaScript attivo puoi cambiare la regola e il modo di rappresentare.</figcaption>
+</figure>
+
+<p>Porta il limite a $30$ con i multipli di $2$. Quale delle tre rappresentazioni resta la più breve? E quale ti fa contare più in fretta gli elementi?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua scelta</summary>
+  <div class="aiuto-corpo"><p>La regola resta lunga uguale qualunque sia il limite; per contare, invece, serve vedere gli elementi. Ogni rappresentazione è comoda per uno scopo diverso.</p></div>
+</details>
+
+<h2 id="vuoto">L'insieme vuoto e la cardinalità</h2>
+
+<p>Un insieme senza elementi si chiama <strong>vuoto</strong> e si indica con $\emptyset$ oppure $\{\}$. Per esempio non esiste alcun numero naturale che sia insieme pari e dispari. Attenzione: $\{0\}$ non è vuoto, ha un elemento, che è lo zero.</p>
+
+<p>Il numero di elementi di un insieme finito si chiama <strong>cardinalità</strong>. I divisori di $12$ sono $D=\{1;\,2;\,3;\,4;\,6;\,12\}$, quindi la cardinalità di $D$ è $6$. Quella di $\emptyset$ è $0$.</p>
+
+<h2 id="sottoinsiemi">I sottoinsiemi</h2>
+
+<p>$B$ è un sottoinsieme di $A$, scritto $B\subseteq A$, quando ogni elemento di $B$ appartiene anche ad $A$. Nel diagramma di Venn la linea di $B$ sta tutta dentro quella di $A$.</p>
+
+<p>Con $A=\{1;\,2;\,3\}$ i sottoinsiemi sono:</p>
+
+<ul>
+  <li>$\emptyset$;</li>
+  <li>$\{1\}$, $\{2\}$, $\{3\}$;</li>
+  <li>$\{1;\,2\}$, $\{1;\,3\}$, $\{2;\,3\}$;</li>
+  <li>$\{1;\,2;\,3\}$.</li>
+</ul>
+
+<p>Sono otto, cioè $2^3=8$. Il motivo: per ogni elemento puoi scegliere se prenderlo o lasciarlo, due possibilità ripetute tre volte. Con due elementi sarebbero $2^2=4$, con quattro $2^4=16$.</p>
+
+<p>L'insieme vuoto e $A$ stesso si chiamano sottoinsiemi impropri. Gli altri sono propri, e per loro si può scrivere $B\subset A$.</p>
+
+<h2 id="uguali">Quando due insiemi sono uguali</h2>
+
+<p>Due insiemi sono uguali se hanno esattamente gli stessi elementi, comunque siano descritti. $\{2;\,4;\,6;\,8\}$ e $\{x\in\mathbb{N}\mid x \text{ è pari},\ 0<x<10\}$ sono lo stesso insieme. Per dimostrarlo si controllano due cose: $A\subseteq B$ e $B\subseteq A$.</p>
+
+<h2 id="quale">Quale rappresentazione scegliere</h2>
+
+<p>Non esiste un modo migliore in assoluto. L'elenco è immediato quando gli elementi sono pochi e non c'è una regola semplice che li accomuni, come per i colori preferiti di una persona. La proprietà caratteristica conviene quando gli elementi sono tantissimi o infiniti, perché in una riga li descrive tutti senza lasciare nulla all'intuizione. Il diagramma serve a vedere le relazioni: chi contiene chi, che cosa è in comune, che cosa resta fuori.</p>
+
+<p>Durante un esercizio è normale passare da una forma all'altra. Spesso il testo ti dà la regola, tu scrivi l'elenco per capire con chi hai a che fare e poi disegni il diagramma per rispondere alla domanda. Ogni passaggio è anche un controllo: se un elemento compare nell'elenco ma non soddisfa la condizione, c'è un errore da cercare prima di andare avanti.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Rappresenta nei tre modi l'insieme dei multipli di $4$ maggiori di $0$ e minori di $20$, poi stabilisci se $\{8;\,16\}$ ne è un sottoinsieme.</p>
+
+<ol class="passi">
+  <li><strong>Chi sono.</strong> Si conta a salti: $4$, $8$, $12$, $16$. Il numero $20$ è escluso.</li>
+  <li><strong>Elencazione.</strong> $M=\{4;\,8;\,12;\,16\}$.</li>
+  <li><strong>Caratteristica.</strong> $M=\{x\in\mathbb{N}\mid x \text{ è multiplo di } 4,\ 0<x<20\}$.</li>
+  <li><strong>Venn.</strong> Una linea chiusa con i quattro numeri dentro.</li>
+  <li><strong>Sottoinsieme.</strong> $8\in M$ e $16\in M$, quindi $\{8;\,16\}\subseteq M$.</li>
+</ol>
+
+<p>Per riconoscere multipli e divisori senza fare tutte le divisioni, ritorna sui <a href="../criteri-divisibilita/">criteri di divisibilità</a>.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Tre esercizi su come si descrive e si conta.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="is-elenco">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Scrivi per elencazione l'insieme dei multipli di $5$ maggiori di $0$ e minori di $22$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Conta a salti, partendo dal primo multiplo.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Fermati prima di superare il limite.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\{5;\,10;\,15;\,20\}$</p></div></details>
+</div>
+
+<div class="prova" data-es="is-lettere">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Quanti elementi ha l'insieme delle lettere della parola «banana»?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>In un insieme ogni elemento compare una volta sola.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Scorri la parola e segna solo le lettere nuove.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>L'insieme è $\{b;\,a;\,n\}$: ha $3$ elementi.</p></div></details>
+</div>
+
+<div class="prova" data-es="is-sottoinsiemi">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Quanti sono i sottoinsiemi di $A=\{10;\,13;\,16\}$?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Per ogni elemento hai due scelte: prenderlo oppure no.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Conta anche l'insieme vuoto e $A$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$2^{3}=8$ sottoinsiemi.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque scritture che sembrano giuste e non lo sono.</p>
+
+<div class="errore">
+  <h3>1. Ripetere un elemento</h3>
+  <p>$\{m;\,a;\,m;\,m;\,a\}$ si scrive semplicemente $\{m;\,a\}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> conta gli elementi diversi, non i simboli scritti.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Confondere appartiene e contenuto</h3>
+  <p>Si scrive $3\subseteq A$. Il numero è un elemento: $3\in A$. L'insieme che lo contiene da solo è un sottoinsieme: $\{3\}\subseteq A$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> guarda se a sinistra ci sono le graffe.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Scrivere il vuoto con dentro il simbolo</h3>
+  <p>$\{\emptyset\}$ non è vuoto: contiene un oggetto, l'insieme vuoto.</p>
+  <p class="come"><strong>Come accorgertene:</strong> conta quante cose stanno tra le graffe.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Dimenticare l'insieme di partenza</h3>
+  <p>La condizione $x<3$ dà risultati diversi tra naturali e interi.</p>
+  <p class="come"><strong>Come accorgertene:</strong> chiediti se i numeri negativi sono ammessi.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Includere gli estremi esclusi</h3>
+  <p>Con $0<x<20$ il numero $20$ non va elencato; con $x\le 20$ sì.</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla se sotto il simbolo c'è il trattino dell'uguale.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>In pizzeria puoi aggiungere alla margherita quanti ingredienti vuoi tra funghi, olive, prosciutto e rucola, anche nessuno. Quante pizze diverse si possono ordinare?</strong></p>
+
+<p>Prima di fare un elenco, pensa a quale insieme stai scegliendo ogni volta.</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Ogni pizza corrisponde a un sottoinsieme degli ingredienti.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Gli ingredienti sono quattro, e i sottoinsiemi di un insieme di quattro elementi sono $2^4=16$. La margherita semplice corrisponde all'insieme vuoto.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Un insieme richiede un criterio senza ambiguità.</li>
+  <li>$x\in A$ per gli elementi, $B\subseteq A$ per i sottoinsiemi.</li>
+  <li>Elencazione, caratteristica, Venn: tre descrizioni dello stesso oggetto.</li>
+  <li>$\emptyset$ non ha elementi.</li>
+  <li>Un insieme di $n$ elementi ha $2^n$ sottoinsiemi.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Prendi un oggetto qualunque e chiedi: sta dentro o fuori? Ripeti con qualche esempio e la regola diventa chiara. Per capire se hai capito, spiega a un compagno la differenza tra il numero tre e l'insieme che contiene solo il tre.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

@@ -35,6 +35,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Percentuali: come si calcolano | `percentuali-calcolano` | Bozza pronta, controlli superati (matematica, frazioni) |
 | Proporzioni e proprietà delle proporzioni | `proporzioni-proprieta-proporzioni` | Bozza pronta, controlli superati (matematica, frazioni) |
 | Rapporti e grandezze proporzionali | `rapporti-grandezze-proporzionali` | Bozza pronta, controlli superati (matematica, frazioni) |
+| Insiemi e modi per rappresentarli | `insiemi-modi-rappresentarli` | Bozza pronta, controlli superati (matematica, insiemi pezzo 1) |
+| Unione, intersezione e differenza tra insiemi | `unione-intersezione-differenza-insiemi` | Bozza pronta, controlli superati (matematica, insiemi pezzo 1) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

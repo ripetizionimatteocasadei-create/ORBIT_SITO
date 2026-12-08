@@ -922,7 +922,55 @@
       sol: "<p>$" + o1 + "\\cdot " + g1 + "=" + (o1 * g1) + "$ giornate di lavoro; $" + (o1 * g1) + ":" + o2 + "=" + g2 + "$ giorni.</p>", ans: { tipo: "gp", o1: o1, o2: o2, g1: g1, x: g2 } };
   }
 
+  // ---------------------------------------------------------------- insiemi
+  function graf(v) { return v.length ? "\\{" + v.join(";\\,") + "\\}" : "\\emptyset"; }
+  function genIsElenco(r) {
+    var k = ri(r, 2, 7), n = k * ri(r, 3, 7) + ri(r, 1, k - 1), v = [], x;
+    for (x = k; x < n; x += k) { v.push(x); }
+    return { testo: "Scrivi per elencazione l'insieme dei multipli di $" + k + "$ maggiori di $0$ e minori di $" + n + "$.", i1: "Conta a salti, partendo dal primo multiplo.", i2: "Fermati prima di superare il limite.",
+      sol: "<p>$" + graf(v) + "$</p>", ans: { tipo: "ins", k: k, n: n, v: v } };
+  }
+  var PAROLE = ["matematica", "insieme", "elemento", "geometria", "algebra", "teorema", "equazione", "frazione", "banana", "cassetta", "settembre", "mississippi"];
+  function genIsLettere(r) {
+    var w = pick(r, PAROLE), v = [];
+    w.split("").forEach(function (c) { if (v.indexOf(c) < 0) { v.push(c); } });
+    return { testo: "Quanti elementi ha l'insieme delle lettere della parola «" + w + "»?", i1: "In un insieme ogni elemento compare una volta sola.", i2: "Scorri la parola e segna solo le lettere nuove.",
+      sol: "<p>L'insieme è $" + graf(v.map(function (c) { return "\\text{" + c + "}"; })) + "$: ha $" + v.length + "$ elementi.</p>", ans: { tipo: "ins", w: w, q: v.length } };
+  }
+  function genIsSotto(r) {
+    var n = ri(r, 1, 7), base = pick(r, [1, 10, 20, 30, 50]), v = [], i;
+    for (i = 0; i < n; i++) { v.push(base + 3 * i); }
+    return { testo: "Quanti sono i sottoinsiemi di $A=" + graf(v) + "$?", i1: "Per ogni elemento hai due scelte: prenderlo oppure no.", i2: "Moltiplica $2$ per se stesso tante volte quanti sono gli elementi. Conta anche l'insieme vuoto e $A$.",
+      sol: "<p>$2^{" + n + "}=" + Math.pow(2, n) + "$ sottoinsiemi.</p>", ans: { tipo: "ins", n: n, v: v, q: Math.pow(2, n) } };
+  }
+  function coppiaInsiemi(r) {
+    var A, B, x;
+    do {
+      A = []; B = [];
+      for (x = 1; x <= 12; x++) { if (r() < 0.38) { A.push(x); } if (r() < 0.38) { B.push(x); } }
+    } while (A.length < 3 || B.length < 3 || A.length > 6 || B.length > 6);
+    return [A, B];
+  }
+  function genUi(r, che) {
+    var c = coppiaInsiemi(r), A = c[0], B = c[1], v = [], x;
+    for (x = 1; x <= 12; x++) {
+      var a = A.indexOf(x) >= 0, b = B.indexOf(x) >= 0;
+      if (che === "u" ? a || b : che === "i" ? a && b : a && !b) { v.push(x); }
+    }
+    var nome = che === "u" ? "A\\cup B" : che === "i" ? "A\\cap B" : "A\\setminus B";
+    return { testo: "Dati $A=" + graf(A) + "$ e $B=" + graf(B) + "$, trova $" + nome + "$.",
+      i1: che === "u" ? "Servono gli elementi che stanno in almeno uno dei due." : che === "i" ? "Servono gli elementi che stanno in tutti e due." : "Parti da $A$ e togli quello che sta anche in $B$.",
+      i2: che === "u" ? "Scrivi tutto $A$, poi aggiungi di $B$ solo ciò che manca." : "Scorri gli elementi di $A$ uno alla volta e controlla se compaiono in $B$.",
+      sol: "<p>$" + nome + "=" + graf(v) + "$</p>", ans: { tipo: "ins", A: A, B: B, v: v } };
+  }
+
   var GEN = {
+    "is-elenco": genIsElenco,
+    "is-lettere": genIsLettere,
+    "is-sottoinsiemi": genIsSotto,
+    "ui-unione": function (r) { return genUi(r, "u"); },
+    "ui-intersezione": function (r) { return genUi(r, "i"); },
+    "ui-differenza": function (r) { return genUi(r, "d"); },
     "gp-rapporto": genGpRapporto,
     "gp-diretta": genGpDiretta,
     "gp-inversa": genGpInversa,

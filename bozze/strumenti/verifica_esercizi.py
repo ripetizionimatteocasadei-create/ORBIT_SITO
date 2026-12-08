@@ -258,6 +258,19 @@ def verifica(id, g):
             assert sp.Rational(a["n"] * a["u"], a["n"]) * a["k"] == a["x"] and f"={a['x']}$" in S_ and f"${a['n'] * a['u']}$" in te and f"${a['k']}$" in te
         else:
             assert a["o1"] * a["g1"] == a["o2"] * a["x"] and f"={a['x']}$" in S_ and f"${a['o2']}$ operai" in te and f"${a['g1']}$ giorni" in te
+    elif t == "ins":
+        S_, te = g["sol"], g["testo"]
+        graf = lambda v: "\\{" + ";\\,".join(map(str, v)) + "\\}" if v else "\\emptyset"
+        if id == "is-elenco":
+            assert a["v"] == [x for x in range(1, a["n"]) if x % a["k"] == 0] and graf(a["v"]) in S_
+        elif id == "is-lettere":
+            assert a["q"] == len(set(a["w"])) and f"${a['q']}$" in S_ and a["w"] in te
+        elif id == "is-sottoinsiemi":
+            assert a["q"] == 2 ** len(set(a["v"])) and len(a["v"]) == a["n"] and f"={a['q']}$" in S_ and graf(a["v"]) in te
+        else:
+            A, B = set(a["A"]), set(a["B"])
+            atteso = sorted({"ui-unione": A | B, "ui-intersezione": A & B, "ui-differenza": A - B}[id])
+            assert a["v"] == atteso and graf(atteso) in S_ and graf(a["A"]) in te and graf(a["B"]) in te
     else:
         raise AssertionError("tipo sconosciuto " + t)
 

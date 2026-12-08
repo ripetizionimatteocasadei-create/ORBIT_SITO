@@ -1,0 +1,16 @@
+{
+  "slug": "unione-intersezione-differenza-insiemi",
+  "title": "Unione, intersezione e differenza tra insiemi | ORBIT",
+  "h1_plain": "Unione, intersezione e differenza tra insiemi: o, e, ma non",
+  "h1_html": "<span class=\"gradient-text\">Unione, intersezione e differenza tra insiemi</span>: o, e, ma non",
+  "description": "Unione, intersezione e differenza tra insiemi: definizioni, diagrammi di Venn, complementare, cardinalità ed esercizi svolti.",
+  "data": "2026-12-08",
+  "keyword": "differenza tra insiemi",
+  "keyword_secondarie": ["unione di insiemi", "intersezione di insiemi", "insieme complementare", "diagrammi di Venn", "esercizi sugli insiemi"],
+  "tag": ["matematica", "insiemi", "1ª superiore"],
+  "cluster": "insiemi-e-logica",
+  "og_image": "/assets/img/blog/unione-intersezione-differenza-insiemi-og.png",
+  "og_alt": "Due cerchi che si sovrappongono in un diagramma di Venn",
+  "cta_testo": "Scrivimi su WhatsApp: portami il problema con gli insiemi che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["insiemi.js", "esercizi.js"]
+}

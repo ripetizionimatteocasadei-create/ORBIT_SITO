@@ -1,0 +1,234 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Unione, intersezione e differenza tra insiemi costruiscono un insieme nuovo a partire da due.</p>
+  <ol>
+    <li><strong>Unione</strong> $A\cup B$: gli elementi che stanno in $A$ <em>o</em> in $B$.</li>
+    <li><strong>Intersezione</strong> $A\cap B$: quelli che stanno in $A$ <em>e</em> in $B$.</li>
+    <li><strong>Differenza</strong> $A\setminus B$ (o $A-B$): quelli che stanno in $A$ <em>ma non</em> in $B$.</li>
+  </ol>
+</div>
+
+<p class="skip">Le tre operazioni le sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Calcio, nuoto e conti che non tornano</h2>
+
+<p>In una classe di $25$ alunni, $14$ giocano a calcio e $11$ fanno nuoto. Quanti fanno almeno uno dei due sport? Se rispondi $25$, prova a chiederti: che cosa succede a chi li fa tutti e due?</p>
+
+<h2 id="bridging">Chi è stato contato due volte</h2>
+
+<p>Sommando $14$ e $11$ conti due volte gli alunni che stanno in entrambi i gruppi. Senza sapere quanti sono, la domanda non ha risposta. Se sono $5$, quelli che fanno almeno uno sport sono $14+11-5=20$. Per ragionare così servono tre idee: mettere insieme, trovare la parte comune, togliere.</p>
+
+<h2 id="partenza">I due insiemi di partenza</h2>
+
+<p>Per tutta la lezione usiamo i numeri da $1$ a $12$. Sia $A$ l'insieme dei pari e $B$ quello dei multipli di tre:</p>
+
+<p>$$A=\{2;\,4;\,6;\,8;\,10;\,12\}\qquad B=\{3;\,6;\,9;\,12\}$$</p>
+
+<p>Se la scrittura con le graffe non ti è familiare, parti da <a href="../insiemi-modi-rappresentarli/">insiemi e modi per rappresentarli</a>.</p>
+
+<h2 id="intersezione">L'intersezione</h2>
+
+<p>$A\cap B$ raccoglie gli elementi comuni. Si scorre $A$ e si tiene solo ciò che compare anche in $B$:</p>
+
+<p>$$A\cap B=\{6;\,12\}$$</p>
+
+<p>Sono i numeri pari <em>e</em> multipli di tre, cioè i multipli di sei. Se due insiemi non hanno nulla in comune si dicono <strong>disgiunti</strong> e $A\cap B=\emptyset$.</p>
+
+<p>L'hai già usata senza chiamarla così: i divisori comuni di $12$ e $18$ sono $\{1;\,2;\,3;\,6\}$, e il più grande, $6$, è il <a href="../multipli-divisori-mcd-mcm/">massimo comune divisore</a>.</p>
+
+<h2 id="unione">L'unione</h2>
+
+<p>$A\cup B$ contiene tutto ciò che sta in almeno uno dei due. Si scrive $A$, poi si aggiunge di $B$ solo quello che manca:</p>
+
+<p>$$A\cup B=\{2;\,3;\,4;\,6;\,8;\,9;\,10;\,12\}$$</p>
+
+<p>I numeri $6$ e $12$ compaiono una volta sola. La «o» dell'unione è inclusiva: comprende anche chi ha entrambe le caratteristiche.</p>
+
+<h2 id="differenza">La differenza</h2>
+
+<p>$A\setminus B$ è quello che rimane di $A$ dopo aver tolto gli elementi che stanno anche in $B$:</p>
+
+<p>$$A\setminus B=\{2;\,4;\,8;\,10\}\qquad B\setminus A=\{3;\,9\}$$</p>
+
+<p>L'ordine conta: i due risultati sono diversi. Gli elementi di $B$ che non stanno in $A$ non c'entrano con $A\setminus B$: non c'è niente da togliere.</p>
+
+<figure class="math-fig eq-widget" id="ui-widget">
+  <div class="glass">
+    <p class="eq-titolo">Illumina la zona giusta</p>
+    <div class="q-ops" data-ui="controlli" hidden>
+      <button type="button" data-modo="unione" aria-pressed="true">A ∪ B</button>
+      <button type="button" data-modo="intersezione" aria-pressed="false">A ∩ B</button>
+      <button type="button" data-modo="differenza" aria-pressed="false">A − B</button>
+    </div>
+    <div class="pw-fig" data-ui="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-ui="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-ui="controlli" hidden>
+      <div><label for="ui-a">A: multipli di <b data-val="a">2</b></label><input type="range" id="ui-a" min="2" max="6" step="1" value="2"></div>
+      <div><label for="ui-b">B: multipli di <b data-val="b">3</b></label><input type="range" id="ui-b" min="2" max="6" step="1" value="3"></div>
+    </div>
+  </div>
+  <figcaption>L'unione di pari e multipli di $3$ tra $1$ e $12$. Con JavaScript attivo puoi cambiare insiemi e operazione.</figcaption>
+</figure>
+
+<p>Metti $A$ uguale ai multipli di $2$ e $B$ ai multipli di $4$. Prima di toccare i pulsanti, prevedi: che cosa saranno $A\cup B$, $A\cap B$ e $B\setminus A$?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Ogni multiplo di quattro è pari, quindi $B\subseteq A$. Allora $A\cup B=A$, $A\cap B=B$ e $B\setminus A=\emptyset$.</p></div>
+</details>
+
+<h2 id="complementare">Il complementare</h2>
+
+<p>Quando tutti gli insiemi di un problema stanno dentro un <strong>insieme universo</strong> $U$, il complementare di $A$ è $U\setminus A$: tutto ciò che nell'universo non è in $A$. Si indica con $\overline{A}$.</p>
+
+<p>Con $U=\{1;\,2;\,\dots;\,12\}$ si ha $\overline{A}=\{1;\,3;\,5;\,7;\,9;\,11\}$, i dispari. Valgono sempre $A\cup\overline{A}=U$ e $A\cap\overline{A}=\emptyset$.</p>
+
+<p>Una proprietà utile: stare fuori dall'unione significa stare fuori da $A$ e anche fuori da $B$. Qui $\overline{A\cup B}=\{1;\,5;\,7;\,11\}$, che coincide con $\overline{A}\cap\overline{B}$. Allo stesso modo $\overline{A\cap B}=\overline{A}\cup\overline{B}$.</p>
+
+<h2 id="proprieta">Alcune proprietà</h2>
+
+<ul>
+  <li>$A\cup B=B\cup A$ e $A\cap B=B\cap A$.</li>
+  <li>$A\cup\emptyset=A$ e $A\cap\emptyset=\emptyset$.</li>
+  <li>$A\cup A=A$ e $A\cap A=A$.</li>
+  <li>$A\setminus\emptyset=A$ e $A\setminus A=\emptyset$.</li>
+  <li>Se $B\subseteq A$, allora $A\cup B=A$ e $A\cap B=B$.</li>
+</ul>
+
+<p>Non serve impararle a memoria: ognuna si controlla disegnando i due cerchi e colorando.</p>
+
+<h2 id="contare">Contare gli elementi</h2>
+
+<p>Indicando con $|A|$ il numero di elementi di $A$:</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Quanti sono nell'unione</span>
+  <p>$|A\cup B|=|A|+|B|-|A\cap B|$</p>
+</div>
+
+<p>Con i nostri insiemi: $6+4-2=8$. La sottrazione rimedia al doppio conteggio della parte comune.</p>
+
+<h2 id="parole">Dalle parole ai simboli</h2>
+
+<p>Nei problemi le operazioni non sono quasi mai chiamate per nome: bisogna riconoscerle nel testo. Quando leggi «almeno uno», «oppure», «in uno dei due», stai cercando l'unione. Quando leggi «entrambi», «sia l'uno sia l'altro», «contemporaneamente», è un'intersezione. Le espressioni «soltanto», «ma non», «esclusi quelli che» indicano una differenza. Infine «nessuno dei due» rimanda al complementare dell'unione, calcolato rispetto a tutte le persone di cui parla il problema.</p>
+
+<p>Conviene sottolineare queste parole prima di fare qualunque conto, e scrivere accanto a ciascuna il simbolo corrispondente. Un'attenzione particolare va alla parola «o». Nella lingua parlata a volte esclude: «o vieni o resti» non ammette tutte e due le cose. In matematica, invece, se non è detto diversamente comprende anche il caso in cui valgono entrambe.</p>
+
+<h2 id="disegno">Un metodo per il disegno</h2>
+
+<p>Disegna un rettangolo per l'universo e due cerchi che si sovrappongono. Le zone che si formano sono quattro: solo nel primo, in tutti e due, solo nel secondo, fuori da entrambi. Ogni elemento va in una e una sola di queste zone. Se un esercizio dà delle quantità e non gli elementi, scrivi in ogni zona quanti sono, cominciando da quella comune: tutte le altre si ottengono poi per sottrazione, senza bisogno di formule.</p>
+
+<p>Alla fine rileggi la domanda e colora soltanto le zone che la riguardano. Se ti chiede chi fa esattamente una delle due attività, le zone colorate sono due, quelle laterali, e quella centrale resta bianca. È un caso che non coincide con nessuna delle tre operazioni prese da sole, ma si costruisce unendo due differenze: un buon esempio di come le operazioni si possano combinare tra loro per descrivere richieste più articolate.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Torniamo alla classe: $25$ alunni, $14$ giocano a calcio, $11$ fanno nuoto, $5$ praticano entrambi. Quanti fanno solo calcio, solo nuoto, nessuno dei due?</p>
+
+<ol class="passi">
+  <li><strong>Parti dal centro.</strong> Nella zona comune del diagramma scrivi $5$.</li>
+  <li><strong>Solo calcio.</strong> $14-5=9$.</li>
+  <li><strong>Solo nuoto.</strong> $11-5=6$.</li>
+  <li><strong>Almeno uno.</strong> $9+5+6=20$.</li>
+  <li><strong>Nessuno.</strong> $25-20=5$.</li>
+  <li><strong>Controllo.</strong> Le quattro zone sommate: $9+5+6+5=25$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ciascun esercizio, ripeti a voce la parola chiave: o, e, ma non.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="ui-unione">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Dati $A=\{1;\,3;\,5;\,7\}$ e $B=\{5;\,7;\,9\}$, trova $A\cup B$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Servono gli elementi che stanno in almeno uno dei due.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Scrivi tutto $A$, poi aggiungi di $B$ solo ciò che manca.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$A\cup B=\{1;\,3;\,5;\,7;\,9\}$</p></div></details>
+</div>
+
+<div class="prova" data-es="ui-intersezione">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Dati $A=\{1;\,3;\,5;\,7\}$ e $B=\{5;\,7;\,9\}$, trova $A\cap B$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Servono gli elementi che stanno in tutti e due.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Scorri $A$ e controlla ogni elemento in $B$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$A\cap B=\{5;\,7\}$</p></div></details>
+</div>
+
+<div class="prova" data-es="ui-differenza">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Dati $A=\{1;\,3;\,5;\,7\}$ e $B=\{5;\,7;\,9\}$, trova $A\setminus B$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Parti da $A$ e togli quello che sta anche in $B$.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Gli elementi che stanno solo in $B$ non entrano nel risultato.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$A\setminus B=\{1;\,3\}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque confusioni tipiche.</p>
+
+<div class="errore">
+  <h3>1. Scambiare i due simboli</h3>
+  <p>$\cup$ e $\cap$ si somigliano. Il primo è aperto verso l'alto, come un recipiente che raccoglie tutto.</p>
+  <p class="come"><strong>Come accorgertene:</strong> l'unione non può avere meno elementi di uno dei due insiemi.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Ripetere gli elementi comuni</h3>
+  <p>Nell'unione si scrivono $6$ e $12$ due volte.</p>
+  <p class="come"><strong>Come accorgertene:</strong> un insieme non ha doppioni.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Invertire la differenza</h3>
+  <p>Per $A\setminus B$ si elencano gli elementi di $B$ che non stanno in $A$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> ogni elemento del risultato deve stare nel primo insieme scritto.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Sommare le cardinalità senza togliere</h3>
+  <p>Si conclude che gli sportivi sono $14+11=25$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> chiediti se qualcuno può stare in entrambi.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Leggere il dato «giocano a calcio» come «solo calcio»</h3>
+  <p>I $14$ comprendono anche chi fa pure nuoto.</p>
+  <p class="come"><strong>Come accorgertene:</strong> compila prima la zona comune del diagramma.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Su $40$ ragazzi, $18$ leggono fumetti, $15$ romanzi, $12$ riviste. Sette leggono fumetti e romanzi, cinque fumetti e riviste, quattro romanzi e riviste, due tutti e tre. Quanti non leggono nulla di questo?</strong></p>
+
+<p>Con tre insiemi, da quale zona del diagramma conviene cominciare?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Dalla zona comune a tutti e tre, poi verso l'esterno. Oppure: somma i tre, togli le coppie, rimetti la tripletta.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Leggono almeno una cosa $18+15+12-7-5-4+2=31$ ragazzi. Non leggono nulla di questo $40-31=9$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$A\cup B$: in $A$ o in $B$.</li>
+  <li>$A\cap B$: in $A$ e in $B$.</li>
+  <li>$A\setminus B$: in $A$ ma non in $B$.</li>
+  <li>$\overline{A}=U\setminus A$.</li>
+  <li>$|A\cup B|=|A|+|B|-|A\cap B|$.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Disegna i due cerchi e per ogni elemento decidi in quale zona va. Il risultato si legge poi colorando. Per capire se hai capito, spiega a un compagno perché nella classe degli sportivi non basta sommare.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

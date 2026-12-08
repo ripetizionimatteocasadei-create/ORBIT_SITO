@@ -31,6 +31,8 @@ PAGINE = {
     "percentuali-calcolano": ("pc-widget", "[data-modo='sconto']", "#pc-p", "[data-pc='figura']"),
     "proporzioni-proprieta-proporzioni": ("pp-widget", "[data-modo='invertire']", "#pp-k", "[data-pp='figura']"),
     "rapporti-grandezze-proporzionali": ("gp-widget", "[data-modo='inversa']", "#gp-x", "[data-gp='figura']"),
+    "insiemi-modi-rappresentarli": ("is-widget", "[data-modo='venn']", "#is-n", "[data-is='figura']"),
+    "unione-intersezione-differenza-insiemi": ("ui-widget", "[data-modo='differenza']", "#ui-b", "[data-ui='figura']"),
 }
 ok = True
 with sync_playwright() as pw:
