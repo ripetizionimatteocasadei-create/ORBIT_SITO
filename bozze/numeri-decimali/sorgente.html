@@ -1,0 +1,206 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>La frazione generatrice è la frazione che, facendo la divisione, produce il numero decimale dato:</p>
+  <ol>
+    <li><strong>Decimale limitato:</strong> al numeratore il numero senza virgola, al denominatore $1$ seguito da tanti zeri quante sono le cifre dopo la virgola.</li>
+    <li><strong>Decimale periodico:</strong> al numeratore il numero senza virgola meno tutto ciò che sta prima del periodo; al denominatore un $9$ per ogni cifra del periodo e uno $0$ per ogni cifra dell'antiperiodo.</li>
+  </ol>
+  <p>Poi si semplifica. Qui vedi da dove vengono quei $9$ e quegli $0$.</p>
+</div>
+
+<p class="skip">La regola la sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Una divisione che non finisce</h2>
+
+<p>Dividi $5$ per $6$ con carta e penna e continua dopo la virgola. A un certo punto ti accorgi di che cosa succederà, anche senza proseguire. Che cosa te lo fa capire?</p>
+
+<h2 id="bridging">Cosa hai notato?</h2>
+
+<p>La prima cifra è $8$ e avanza $2$. Poi $20:6$ dà $3$ con resto $2$. Il resto è tornato uguale: da qui in avanti ogni passo è identico al precedente.</p>
+
+<p>$$\dfrac{5}{6}=0{,}8333\ldots=0{,}8\overline{3}$$</p>
+
+<p>La barra sopra il $3$ indica le cifre che si ripetono all'infinito. Sono i <strong>resti</strong> a comandare: quando uno ritorna, ritornano anche le cifre.</p>
+
+<h2 id="definizione">I tipi di numeri decimali</h2>
+
+<p>Facendo la divisione, una <a href="../frazioni-operazioni-frazioni/">frazione</a> può dare:</p>
+
+<ul>
+  <li>un <strong>decimale limitato</strong>, che finisce: $\dfrac{3}{8}=0{,}375$;</li>
+  <li>un <strong>periodico semplice</strong>, in cui il periodo comincia subito dopo la virgola: $\dfrac{1}{3}=0{,}\overline{3}$;</li>
+  <li>un <strong>periodico misto</strong>, con una parte che non si ripete, l'<strong>antiperiodo</strong>, prima del periodo: $\dfrac{5}{6}=0{,}8\overline{3}$.</li>
+</ul>
+
+<p>Si può prevedere il tipo senza dividere. Prima si riduce la frazione ai minimi termini, poi si <a href="../scomposizione-fattori-primi/">scompone il denominatore</a>. Se ci sono solo $2$ e $5$ il decimale è limitato; se non c'è né $2$ né $5$ è periodico semplice; se c'è un misto dei due casi è periodico misto. Il motivo è che $10=2\cdot 5$: solo i denominatori fatti di $2$ e $5$ dividono una potenza di $10$.</p>
+
+<h2 id="proprieta">La frazione generatrice</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Le tre regole</span>
+  <p><strong>Limitato:</strong> $0{,}375=\dfrac{375}{1000}=\dfrac{3}{8}$</p>
+  <p><strong>Periodico semplice:</strong> $2{,}\overline{3}=\dfrac{23-2}{9}=\dfrac{7}{3}$</p>
+  <p><strong>Periodico misto:</strong> $1{,}2\overline{36}=\dfrac{1236-12}{990}=\dfrac{68}{55}$</p>
+</div>
+
+<h3>Da dove vengono i 9</h3>
+
+<p>Chiama $x=0{,}\overline{27}$. Moltiplicando per $100$ la virgola si sposta di due posti, cioè di un periodo intero: $100x=27{,}\overline{27}$. Le due scritture hanno la stessa coda dopo la virgola, e sottraendo la coda sparisce:</p>
+
+<p>$$100x-x=27\qquad 99x=27\qquad x=\dfrac{27}{99}=\dfrac{3}{11}$$</p>
+
+<p>Il $99$ è $100-1$. Con un periodo di una cifra verrebbe $10-1=9$, con tre cifre $999$.</p>
+
+<h3>Da dove vengono gli 0</h3>
+
+<p>Con $y=1{,}2\overline{36}$ servono due moltiplicazioni: $10y=12{,}\overline{36}$ porta la virgola subito prima del periodo, $1000y=1236{,}\overline{36}$ la porta un periodo più avanti. Sottraendo, $990y=1224$. Il $990$ è $1000-10$: il $10$ viene dalla cifra di antiperiodo.</p>
+
+<figure class="math-fig eq-widget" id="dc-widget">
+  <div class="glass">
+    <p class="eq-titolo">Dalla frazione al decimale e ritorno</p>
+    <div class="q-ops" data-dc="controlli" hidden>
+      <button type="button" data-modo="divisione" aria-pressed="true">divisione</button>
+      <button type="button" data-modo="generatrice" aria-pressed="false">generatrice</button>
+    </div>
+    <div class="pw-fig" data-dc="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-dc="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-dc="controlli" hidden>
+      <div><label for="dc-n">numeratore <b data-val="n">5</b></label><input type="range" id="dc-n" min="1" max="40" step="1" value="5"></div>
+      <div><label for="dc-d">denominatore <b data-val="d">6</b></label><input type="range" id="dc-d" min="2" max="16" step="1" value="6"></div>
+    </div>
+  </div>
+  <figcaption>La divisione $5:6$, con i resti passo per passo. Con JavaScript attivo puoi cambiare la frazione e rivedere la generatrice.</figcaption>
+</figure>
+
+<p>Metti il denominatore a $7$ e cambia il numeratore. Che cosa resta uguale nelle cifre del periodo?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua osservazione</summary>
+  <div class="aiuto-corpo"><p>Con numeratori non multipli di $7$ compaiono sempre le stesse sei cifre, $142857$, nello stesso giro: cambia solo il punto di partenza.</p></div>
+</details>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Calcoliamo $0{,}\overline{3}+0{,}1\overline{6}$ e scriviamo il ragionamento che bisogna fare.</p>
+
+<ol class="passi">
+  <li><strong>Stima.</strong> Circa $0{,}33+0{,}17$, quindi intorno a $0{,}5$.</li>
+  <li><strong>Prima generatrice.</strong> $0{,}\overline{3}=\dfrac{3}{9}=\dfrac{1}{3}$.</li>
+  <li><strong>Seconda generatrice.</strong> $0{,}1\overline{6}=\dfrac{16-1}{90}=\dfrac{15}{90}=\dfrac{1}{6}$.</li>
+  <li><strong>Somma.</strong> $\dfrac{1}{3}+\dfrac{1}{6}=\dfrac{1}{2}$.</li>
+  <li><strong>Controllo.</strong> $\dfrac{1}{2}=0{,}5$, come previsto, senza aver arrotondato nulla.</li>
+</ol>
+
+<h2 id="resti">Quanto può essere lungo un periodo</h2>
+
+<p>Dividendo per $7$ i resti possibili, escluso lo zero, sono $1$, $2$, $3$, $4$, $5$ e $6$. Dopo al massimo sei passi uno di loro deve ripresentarsi, quindi il periodo di $\dfrac{1}{7}$ non può superare sei cifre. In effetti ne ha proprio sei. Con il denominatore $11$ potrebbe arrivare a dieci, ma si ferma a due: $\dfrac{1}{11}=0{,}\overline{09}$. Il limite dice fin dove si può arrivare, non dove si arriva.</p>
+
+<p>Questo spiega anche perché ogni frazione dà un decimale limitato oppure periodico, e non esiste un terzo caso: o prima o poi il resto è zero, e la divisione finisce, o un resto torna. Vale pure il viaggio al contrario, quello della frazione generatrice: ogni decimale limitato o periodico viene da una frazione, quindi è un numero razionale.</p>
+
+<p>La barra va messa con cura. Le scritture $0{,}\overline{12}$, $0{,}1\overline{2}$ e $0{,}12$ indicano tre numeri diversi: nel primo si ripete la coppia, nel secondo solo l'ultima cifra, nel terzo non si ripete niente.</p>
+
+<h2 id="quando">Quando serve davvero</h2>
+
+<p>La frazione generatrice serve ogni volta che un numero periodico entra in un calcolo. Con le cifre che non finiscono non si può fare una moltiplicazione in colonna: da dove partiresti? La frazione invece si moltiplica, si divide ed eleva a potenza senza perdere niente.</p>
+
+<p>Per esempio $0{,}\overline{6}\cdot 9$ diventa $\dfrac{2}{3}\cdot 9=6$. Troncando a $0{,}66$ si otterrebbe $5{,}94$, un risultato vicino ma sbagliato. Nelle espressioni con decimali di tipi diversi la strada più ordinata è questa: prima si trasforma ogni numero in frazione e si semplifica, poi si calcola.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Ora tocca a te. Per ogni numero prova prima a dire quanto vale, più o meno, e apri un suggerimento soltanto se resti fermo.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="dc-tipo">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Senza fare la divisione: che tipo di numero decimale è $\dfrac{7}{12}$?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>La frazione è già ridotta. Scomponi il denominatore.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$12=2^2\cdot 3$. Quali fattori primi compaiono?</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Ci sono sia il $2$ sia il $3$: è periodico misto.</p></div></details>
+</div>
+
+<div class="prova" data-es="dc-semplice">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Scrivi come frazione ridotta il numero $2{,}\overline{3}$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Al numeratore: il numero senza virgola meno la parte prima del periodo.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Il periodo ha una cifra: al denominatore ci va $9$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\dfrac{23-2}{9}=\dfrac{21}{9}=\dfrac{7}{3}$.</p></div></details>
+</div>
+
+<div class="prova" data-es="dc-misto">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Scrivi come frazione ridotta il numero $0{,}1\overline{6}$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>C'è un antiperiodo: si sottrae tutto ciò che sta prima del periodo.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Un $9$ per il periodo, uno $0$ per l'antiperiodo.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\dfrac{16-1}{90}=\dfrac{15}{90}=\dfrac{1}{6}$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque scivoloni tipici con i decimali, ognuno con il suo campanello d'allarme.</p>
+
+<div class="errore">
+  <h3>1. Trattare un periodico come limitato</h3>
+  <p>$0{,}\overline{3}$ viene scritto $\dfrac{3}{10}$. Ma $\dfrac{3}{10}=0{,}3$ finisce subito.</p>
+  <p class="come"><strong>Come accorgertene:</strong> rifai la divisione con la frazione trovata.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Dimenticare la sottrazione</h3>
+  <p>$2{,}\overline{3}$ diventa $\dfrac{23}{9}$. Va tolta la parte che precede il periodo: $\dfrac{23-2}{9}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla l'ordine di grandezza dividendo.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Confondere periodo e antiperiodo</h3>
+  <p>In $0{,}1\overline{6}$ si mettono due $9$. C'è una sola cifra periodica e una di antiperiodo: il denominatore è $90$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> i $9$ contano le cifre sotto la barra, gli $0$ quelle tra virgola e barra.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Prevedere il tipo senza ridurre</h3>
+  <p>$\dfrac{3}{6}$ sembra dare un periodico perché in $6$ c'è il $3$. Ridotta è $\dfrac{1}{2}=0{,}5$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> prima si semplifica, poi si scompone.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Arrotondare a metà calcolo</h3>
+  <p>Si sostituisce $\dfrac{1}{3}$ con $0{,}33$ e il triplo fa $0{,}99$ invece di $1$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> tieni le frazioni fino alla fine.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p>Il numero $\dfrac{1}{7}$ è $0{,}\overline{142857}$. <strong>Qual è la centesima cifra dopo la virgola?</strong></p>
+
+<p>Prima di scrivere cento cifre: ogni quante posizioni si ricomincia?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Il periodo ha sei cifre. Che resto dà $100$ diviso $6$?</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>$100$ diviso $6$ dà resto $4$: la centesima cifra è la quarta del periodo, cioè $8$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Una frazione dà un decimale limitato oppure periodico.</li>
+  <li>Solo $2$ e $5$ al denominatore ridotto: limitato.</li>
+  <li>Limitato: potenza di $10$ al denominatore.</li>
+  <li>Periodico: sottrazione al numeratore, $9$ e $0$ al denominatore.</li>
+  <li>Alla fine si semplifica e si controlla dividendo.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Rifai il ragionamento con $x$: moltiplica per $10$ finché due scritture hanno la stessa coda, poi sottrai. Per capire se hai capito, spiega a un compagno in tre frasi perché al denominatore di $0{,}\overline{27}$ c'è $99$.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>. Se vuoi sapere <a href="../../index.html#chi-sono">chi sono e come lavoro</a>, o vedere le <a href="../../index.html#materie">materie</a>, trovi tutto sul sito.</p>
+</div>

@@ -19,6 +19,10 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Criteri di divisibilità | `criteri-divisibilita` | Bozza pronta, controlli superati (blocco 2 capitolo numeri) |
 | Scomposizione in fattori primi | `scomposizione-fattori-primi` | Bozza pronta, controlli superati (blocco 3 capitolo numeri) |
 | Espressioni con i numeri interi: come si risolvono | `espressioni-numeri-interi-risolvono` | Bozza pronta, controlli superati (blocco 3 capitolo numeri) |
+| Frazioni e operazioni con le frazioni | `frazioni-operazioni-frazioni` | Bozza pronta, controlli superati (capitolo frazioni) |
+| Confrontare le frazioni | `confrontare-frazioni` | Bozza pronta, controlli superati (capitolo frazioni) |
+| Numeri decimali e frazione generatrice | `numeri-decimali-frazione-generatrice` | Bozza pronta, controlli superati (capitolo frazioni) |
+| Potenze con esponente negativo | `potenze-esponente-negativo` | Bozza pronta, controlli superati (capitolo frazioni) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

@@ -1,0 +1,210 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Le operazioni con le frazioni seguono quattro regole:</p>
+  <ol>
+    <li><strong>Somma e differenza:</strong> si portano le frazioni allo stesso denominatore, poi si sommano o sottraggono i numeratori.</li>
+    <li><strong>Prodotto:</strong> numeratore per numeratore, denominatore per denominatore.</li>
+    <li><strong>Quoziente:</strong> si moltiplica la prima frazione per la reciproca della seconda.</li>
+    <li><strong>Alla fine:</strong> si semplifica dividendo sopra e sotto per il MCD.</li>
+  </ol>
+  <p>Qui vedi perché funzionano, così non le devi ricordare a memoria.</p>
+</div>
+
+<p class="skip">Le regole le sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Mezza pizza più un terzo</h2>
+
+<p>Hai $\dfrac{1}{2}$ di una pizza e ne aggiungi $\dfrac{1}{3}$ di un'altra uguale. Quanta pizza hai? Prima di calcolare, disegna le due parti: perché non puoi semplicemente contare “un pezzo più un pezzo”?</p>
+
+<h2 id="bridging">Cosa hai notato?</h2>
+
+<p>I due pezzi non sono grandi uguali: contarli insieme non dice nulla. Serve un taglio che vada bene per entrambi. Dividendo la pizza in $6$ spicchi, la metà ne occupa $3$ e il terzo ne occupa $2$:</p>
+
+<p>$$\dfrac{1}{2}+\dfrac{1}{3}=\dfrac{3}{6}+\dfrac{2}{6}=\dfrac{5}{6}$$</p>
+
+<p>Ora i pezzi sono tutti sesti, e si possono contare. Sommando invece sopra e sotto verrebbe $\dfrac{2}{5}$, che è addirittura meno della metà di partenza.</p>
+
+<h2 id="definizione">Che cos'è una frazione</h2>
+
+<p>La frazione $\dfrac{a}{b}$, con $b\neq 0$, indica che l'intero è diviso in $b$ parti uguali e se ne prendono $a$. Il numero $b$ è il <strong>denominatore</strong>, il numero $a$ è il <strong>numeratore</strong>. La stessa scrittura indica anche il quoziente $a:b$.</p>
+
+<p>Due frazioni sono <strong>equivalenti</strong> se rappresentano la stessa quantità, come $\dfrac{1}{2}$, $\dfrac{2}{4}$ e $\dfrac{3}{6}$. Se ne ottiene una moltiplicando o dividendo numeratore e denominatore per lo stesso numero diverso da $0$. <strong>Semplificare</strong> vuol dire dividere per un divisore comune; dividendo per il <a href="../multipli-divisori-mcd-mcm/">massimo comune divisore</a> si arriva ai minimi termini in un colpo:</p>
+
+<p>$$\dfrac{36}{48}=\dfrac{36:12}{48:12}=\dfrac{3}{4}$$</p>
+
+<h2 id="proprieta">Le quattro operazioni con le frazioni</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Le regole, con denominatori diversi da zero</span>
+  <p><strong>Somma:</strong> $\dfrac{a}{n}+\dfrac{b}{n}=\dfrac{a+b}{n}$</p>
+  <p><strong>Differenza:</strong> $\dfrac{a}{n}-\dfrac{b}{n}=\dfrac{a-b}{n}$</p>
+  <p><strong>Prodotto:</strong> $\dfrac{a}{b}\cdot\dfrac{c}{d}=\dfrac{a\cdot c}{b\cdot d}$</p>
+  <p><strong>Quoziente:</strong> $\dfrac{a}{b}:\dfrac{c}{d}=\dfrac{a}{b}\cdot\dfrac{d}{c}$, con $c\neq 0$</p>
+</div>
+
+<h3>Somma e differenza</h3>
+
+<p>Si cerca un denominatore comune, di solito il minimo comune multiplo. Per $\dfrac{3}{4}$ e $\dfrac{1}{6}$ è $12$: si ha $\dfrac{3}{4}=\dfrac{9}{12}$ e $\dfrac{1}{6}=\dfrac{2}{12}$, quindi $\dfrac{3}{4}+\dfrac{1}{6}=\dfrac{11}{12}$ e $\dfrac{3}{4}-\dfrac{1}{6}=\dfrac{7}{12}$.</p>
+
+<h3>Prodotto</h3>
+
+<p>$\dfrac{2}{3}\cdot\dfrac{4}{5}$ vuol dire prendere i due terzi di quattro quinti. Dividi un rettangolo in $5$ colonne e colorane $4$; poi dividilo in $3$ righe e tieni $2$ righe della parte colorata. I quadretti sono $3\cdot 5=15$, quelli tenuti $2\cdot 4=8$: il risultato è $\dfrac{8}{15}$.</p>
+
+<p>Prima di moltiplicare conviene semplificare in croce: in $\dfrac{4}{9}\cdot\dfrac{3}{8}$ si dividono $4$ e $8$ per $4$, e $3$ e $9$ per $3$. Resta $\dfrac{1}{3}\cdot\dfrac{1}{2}=\dfrac{1}{6}$.</p>
+
+<h3>Quoziente</h3>
+
+<p>Dividere vuol dire chiedersi quante volte una quantità sta in un'altra. Quanti ottavi stanno in $\dfrac{3}{4}$? Tre quarti sono sei ottavi, quindi $\dfrac{3}{4}:\dfrac{1}{8}=6$. La regola dà lo stesso: $\dfrac{3}{4}\cdot 8=6$. La <strong>reciproca</strong> di $\dfrac{c}{d}$ è $\dfrac{d}{c}$: moltiplicate tra loro danno $1$.</p>
+
+<figure class="math-fig eq-widget" id="fr-widget">
+  <div class="glass">
+    <p class="eq-titolo">Guarda le parti</p>
+    <div class="q-ops" data-fr="controlli" hidden>
+      <button type="button" data-modo="+" aria-pressed="true">+</button>
+      <button type="button" data-modo="-" aria-pressed="false">−</button>
+      <button type="button" data-modo="*" aria-pressed="false">·</button>
+      <button type="button" data-modo="/" aria-pressed="false">:</button>
+    </div>
+    <div class="pw-fig" data-fr="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-fr="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-fr="controlli" hidden>
+      <div><label for="fr-a">primo numeratore <b data-val="a">1</b></label><input type="range" id="fr-a" min="1" max="9" step="1" value="1"></div>
+      <div><label for="fr-b">primo denominatore <b data-val="b">2</b></label><input type="range" id="fr-b" min="2" max="9" step="1" value="2"></div>
+      <div><label for="fr-c">secondo numeratore <b data-val="c">1</b></label><input type="range" id="fr-c" min="1" max="9" step="1" value="1"></div>
+      <div><label for="fr-d">secondo denominatore <b data-val="d">3</b></label><input type="range" id="fr-d" min="2" max="9" step="1" value="3"></div>
+    </div>
+  </div>
+  <figcaption>Le barre di $\dfrac{1}{2}$, di $\dfrac{1}{3}$ e della loro somma. Con JavaScript attivo puoi cambiare i numeri e l'operazione.</figcaption>
+</figure>
+
+<p>Scegli il prodotto e prova due frazioni minori di $1$. Il risultato è più grande o più piccolo dei fattori? Poi passa al quoziente e osserva che cosa cambia.</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua osservazione</summary>
+  <div class="aiuto-corpo"><p>Prendere una parte di una parte dà qualcosa di più piccolo di entrambe. Dividendo per una frazione minore di $1$, invece, il risultato è più grande del dividendo: il pezzo con cui misuri è piccolo, e ci sta più volte.</p></div>
+</details>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Calcoliamo $\left(\dfrac{5}{6}-\dfrac{1}{4}\right):\dfrac{7}{3}+\dfrac{1}{2}$ e scriviamo il ragionamento che bisogna fare.</p>
+
+<ol class="passi">
+  <li><strong>Ordine.</strong> Prima la parentesi, poi la divisione, per ultima la somma.</li>
+  <li><strong>Stima.</strong> La parentesi vale poco più di $\dfrac{1}{2}$; divisa per un numero maggiore di $2$ diventa piccola. Il risultato sarà un po' meno di $1$.</li>
+  <li><strong>Parentesi.</strong> $$\dfrac{5}{6}-\dfrac{1}{4}=\dfrac{10}{12}-\dfrac{3}{12}=\dfrac{7}{12}$$</li>
+  <li><strong>Divisione.</strong> $$\dfrac{7}{12}:\dfrac{7}{3}=\dfrac{7}{12}\cdot\dfrac{3}{7}=\dfrac{1}{4}$$</li>
+  <li><strong>Somma.</strong> $\dfrac{1}{4}+\dfrac{1}{2}=\dfrac{3}{4}$.</li>
+  <li><strong>Controllo.</strong> $\dfrac{3}{4}$ è poco meno di $1$, come previsto.</li>
+</ol>
+
+<h2 id="misti">Interi e frazioni nello stesso calcolo</h2>
+
+<p>Un intero si può sempre scrivere come frazione con denominatore $1$: $3=\dfrac{3}{1}$. Così le regole restano quattro e non ne serve una quinta. Per calcolare $2-\dfrac{3}{5}$ si pensa a due interi tagliati in quinti: sono $\dfrac{10}{5}$, e togliendone $\dfrac{3}{5}$ ne restano $\dfrac{7}{5}$.</p>
+
+<p>Una frazione con il numeratore più grande del denominatore, come $\dfrac{7}{5}$, supera l'intero e si chiama <strong>impropria</strong>. Si può leggere come $1+\dfrac{2}{5}$: un intero completo e due quinti di un altro. Nei calcoli conviene tenere la forma $\dfrac{7}{5}$, perché si moltiplica e si divide senza passaggi in più.</p>
+
+<p>Anche i segni si comportano come con gli interi. Il meno può stare davanti alla frazione, al numeratore o al denominatore: $-\dfrac{2}{3}=\dfrac{-2}{3}=\dfrac{2}{-3}$. Due segni meno, uno sopra e uno sotto, si annullano. Per il prodotto e il quoziente vale la solita regola: segni uguali danno un risultato positivo, segni diversi uno negativo.</p>
+
+<h2 id="catena">Più prodotti e quozienti di seguito</h2>
+
+<p>Quando ci sono solo moltiplicazioni e divisioni si procede da sinistra a destra, ma conviene prima capovolgere ogni divisore: resta un unico prodotto, in cui si semplifica liberamente. In $\dfrac{3}{5}:\dfrac{9}{10}\cdot\dfrac{3}{4}$ si ottiene $\dfrac{3}{5}\cdot\dfrac{10}{9}\cdot\dfrac{3}{4}$, e dopo le semplificazioni resta $\dfrac{1}{2}$. Attenzione: si capovolge solo la frazione che segue il segno di divisione, non tutte quelle che vengono dopo.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Adesso prova da solo. Fai una stima a occhio prima di ogni conto e usa i suggerimenti solo quando serve.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="fr-somma">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Calcola: $\dfrac{2}{3}+\dfrac{1}{4}$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Qual è il minimo comune multiplo dei denominatori?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Il denominatore comune è $12$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\dfrac{2}{3}+\dfrac{1}{4}=\dfrac{8}{12}+\dfrac{3}{12}=\dfrac{11}{12}$.</p></div></details>
+</div>
+
+<div class="prova" data-es="fr-prodotto">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Calcola e semplifica: $\dfrac{5}{6}:\dfrac{10}{9}$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Dividere per una frazione equivale a moltiplicare per un'altra. Quale?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$\dfrac{5}{6}\cdot\dfrac{9}{10}$: semplifica in croce.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\dfrac{5}{6}\cdot\dfrac{9}{10}=\dfrac{3}{4}$.</p></div></details>
+</div>
+
+<div class="prova" data-es="fr-resto">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Un libro ha $120$ pagine. Leggi $\dfrac{1}{3}$ del libro, poi $\dfrac{1}{4}$ delle pagine rimaste. Quante pagine mancano?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>La seconda frazione si riferisce a tutto il libro o a ciò che resta?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dopo la prima lettura restano $80$ pagine.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Dalle $80$ rimaste ne leggi $20$: ne mancano $60$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Per ognuno vedi cosa succede e come accorgertene da solo.</p>
+
+<div class="errore">
+  <h3>1. Sommare sopra e sotto</h3>
+  <p>$\dfrac{1}{4}+\dfrac{2}{4}$ diventa $\dfrac{3}{8}$ invece di $\dfrac{3}{4}$. Il denominatore dice la grandezza dei pezzi, che non cambia sommandoli.</p>
+  <p class="come"><strong>Come accorgertene:</strong> una somma di frazioni positive deve superare ciascun addendo.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Moltiplicare anche il denominatore per un intero</h3>
+  <p>$3\cdot\dfrac{2}{5}$ diventa $\dfrac{6}{15}$. L'intero è $\dfrac{3}{1}$, quindi il risultato è $\dfrac{6}{5}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> $\dfrac{6}{15}$ è uguale a $\dfrac{2}{5}$, cioè al punto di partenza.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Capovolgere la frazione sbagliata</h3>
+  <p>In $\dfrac{2}{3}:\dfrac{4}{5}$ si capovolge la prima. Si capovolge il divisore: il risultato è $\dfrac{5}{6}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> moltiplica il risultato per il divisore: devi ritrovare il dividendo.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Semplificare tra addendi</h3>
+  <p>In $\dfrac{2+3}{2}$ si cancellano i due $2$. Si semplificano solo fattori, non addendi: il valore è $\dfrac{5}{2}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> se sopra o sotto c'è un $+$, calcola prima la somma.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Calcolare la parte di un resto sull'intero</h3>
+  <p>“Un quarto di quello che resta” viene preso sul totale iniziale. La frazione si riferisce sempre alla quantità nominata subito dopo.</p>
+  <p class="come"><strong>Come accorgertene:</strong> sottolinea nel testo “di che cosa” è la frazione.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p>Mangi metà di una tavoletta di cioccolato, poi metà di quello che resta, e fai così per quattro volte in tutto. <strong>Quanta tavoletta hai mangiato?</strong></p>
+
+<p>Prima di sommare: quanto rimane ogni volta?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Dopo ogni morso rimane la metà di prima. Segui il resto invece di quello che mangi.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Il resto è $\dfrac{1}{16}$, quindi hai mangiato $\dfrac{15}{16}$. La somma diretta conferma: $\dfrac{1}{2}+\dfrac{1}{4}+\dfrac{1}{8}+\dfrac{1}{16}=\dfrac{15}{16}$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Frazioni equivalenti: stesso numero per sopra e per sotto, diverso da $0$.</li>
+  <li>Somma e differenza: prima il denominatore comune.</li>
+  <li>Prodotto: $\dfrac{a\cdot c}{b\cdot d}$, semplificando prima se si può.</li>
+  <li>Quoziente: per la reciproca del divisore.</li>
+  <li>Il risultato si lascia ai minimi termini.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Disegna una barra e dividila: quasi ogni regola si rilegge su un disegno. Per capire se hai capito, spiega a un compagno in tre frasi perché $\dfrac{1}{2}+\dfrac{1}{3}$ non fa $\dfrac{2}{5}$. Il passo successivo è imparare a <a href="../confrontare-frazioni/">confrontare le frazioni</a>.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>. Se vuoi sapere <a href="../../index.html#chi-sono">chi sono e come lavoro</a>, o vedere le <a href="../../index.html#materie">materie</a>, trovi tutto sul sito.</p>
+</div>

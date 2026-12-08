@@ -15,6 +15,10 @@ PAGINE = {
     "criteri-divisibilita": ("dv-widget", "[data-d='11']", "#dv-n", "[data-dv='figura']"),
     "scomposizione-fattori-primi": ("ff-widget", "[data-modo='albero']", "#ff-n", "[data-ff='figura']"),
     "espressioni-numeri-interi-risolvono": ("ex-widget", "[data-es-w='annidate']", "#ex-k", "[data-ex='figura']"),
+    "frazioni-operazioni-frazioni": ("fr-widget", "[data-modo='*']", "#fr-a", "[data-fr='figura']"),
+    "confrontare-frazioni": ("cf-widget", "[data-modo='comune']", "#cf-a", "[data-cf='figura']"),
+    "numeri-decimali-frazione-generatrice": ("dc-widget", "[data-modo='generatrice']", "#dc-d", "[data-dc='figura']"),
+    "potenze-esponente-negativo": ("pn-widget", "[data-modo='3']", "#pn-k", "[data-pn='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

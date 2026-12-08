@@ -519,7 +519,146 @@
     }
   }
 
+  // ---------------------------------------------------------------- frazioni e numeri razionali
+  function fx(f) { return f.d === 1 ? String(f.n) : (f.n < 0 ? "-" : "") + "\\dfrac{" + Math.abs(f.n) + "}{" + f.d + "}"; }
+  function fq(n, d) { return "\\dfrac{" + n + "}{" + d + "}"; }
+  function propria(r, max) { for (;;) { var d = ri(r, 3, max), n = ri(r, 1, d - 1); if (gcd(n, d) === 1) { return { n: n, d: d }; } } }
+  function qa(f) { return { tipo: "q", valore: [f.n, f.d] }; }
+  function genFrSomma(r) {
+    for (;;) {
+      var a = propria(r, 12), b = propria(r, 12), meno = r() < 0.5, k = a.d / gcd(a.d, b.d) * b.d;
+      var x = a.n * (k / a.d), y = b.n * (k / b.d), tot = meno ? x - y : x + y;
+      if (a.d === b.d || k > 60 || tot === 0) { continue; }
+      var s = meno ? "-" : "+", f = F(tot, k), t = fx(a) + s + fx(b);
+      return { testo: "Calcola: $" + t + "$", i1: "I denominatori sono diversi. Qual è il loro minimo comune multiplo?",
+        i2: "Il denominatore comune è $" + k + "$: trasforma le due frazioni prima di operare.",
+        sol: "<p>$" + t + "=" + fq(x, k) + s + fq(y, k) + "=" + fq(tot, k) + (tot !== f.n ? "=" + fx(f) : "") + "$.</p>", ans: qa(f) };
+    }
+  }
+  function genFrProdotto(r) {
+    for (;;) {
+      var a = propria(r, 12), b = propria(r, 12), div = r() < 0.5;
+      var n = a.n * (div ? b.d : b.n), d = a.d * (div ? b.n : b.d), f = F(n, d);
+      if (f.d === 1 || f.n === n) { continue; }
+      var t = fx(a) + (div ? ":" : "\\cdot ") + fx(b);
+      return { testo: "Calcola e semplifica: $" + t + "$", i1: div ? "Dividere per una frazione equivale a moltiplicare per un'altra frazione. Quale?" : "Prima di moltiplicare, guarda se puoi semplificare in croce.",
+        i2: "Il prodotto, prima di semplificare, è $" + fq(n, d) + "$.",
+        sol: "<p>$" + t + "=" + fq(n, d) + "=" + fx(f) + "$.</p>", ans: qa(f) };
+    }
+  }
+  function genFrResto(r) {
+    for (;;) {
+      var a = propria(r, 6), b = propria(r, 6), tot = pick(r, [60, 90, 120, 150, 180, 240, 300]);
+      var primo = tot * a.n / a.d, resto = tot - primo, secondo = resto * b.n / b.d, v = resto - secondo;
+      if (primo % 1 || secondo % 1) { continue; }
+      return { testo: "Un libro ha $" + tot + "$ pagine. Leggi $" + fx(a) + "$ del libro, poi $" + fx(b) + "$ delle pagine rimaste. Quante pagine mancano?",
+        i1: "La seconda frazione si riferisce a tutto il libro o a ciò che resta?",
+        i2: "Dopo la prima lettura restano $" + resto + "$ pagine.",
+        sol: "<p>Prima lettura: $" + tot + "\\cdot " + fx(a) + "=" + primo + "$ pagine. Restano $" + tot + "-" + primo + "=" + resto + "$. Poi $" + resto + "\\cdot " + fx(b) + "=" + secondo + "$. Mancano $" + resto + "-" + secondo + "=" + v + "$ pagine.</p>",
+        ans: { tipo: "resto", tot: tot, a: [a.n, a.d], b: [b.n, b.d], valore: v } };
+    }
+  }
+  function genCfCoppia(r) {
+    for (;;) {
+      var a = propria(r, 12), b = propria(r, 12);
+      if (a.d === b.d || a.n === b.n || a.n * b.d === b.n * a.d) { continue; }
+      var x = a.n * b.d, y = b.n * a.d, s = x > y ? ">" : "<";
+      return { testo: "Quale segno va tra $" + fx(a) + "$ e $" + fx(b) + "$?",
+        i1: "Puoi portarle allo stesso denominatore, oppure fare i prodotti in croce.",
+        i2: "I prodotti in croce sono $" + a.n + "\\cdot " + b.d + "$ e $" + b.n + "\\cdot " + a.d + "$.",
+        sol: "<p>$" + a.n + "\\cdot " + b.d + "=" + x + "$ e $" + b.n + "\\cdot " + a.d + "=" + y + "$, quindi $" + fx(a) + s + fx(b) + "$.</p>",
+        ans: { tipo: "cf", a: [a.n, a.d], b: [b.n, b.d], segno: s } };
+    }
+  }
+  function genCfOrdina(r) {
+    for (;;) {
+      var v = [propria(r, 10), propria(r, 10), propria(r, 10)], k = v.reduce(function (m, f) { return m / gcd(m, f.d) * f.d; }, 1);
+      var num = v.map(function (f) { return f.n * (k / f.d); });
+      if (k > 90 || num[0] === num[1] || num[1] === num[2] || num[0] === num[2]) { continue; }
+      var ord = v.slice().sort(cmp);
+      return { testo: "Metti in ordine crescente: $" + v.map(fx).join(",\\quad ") + "$",
+        i1: "Con tre frazioni conviene un denominatore comune a tutte.",
+        i2: "Il denominatore comune è $" + k + "$.",
+        sol: "<p>Con denominatore $" + k + "$ i numeratori sono, nell'ordine del testo, $" + num.join(",\\ ") + "$. Quindi $" + ord.map(fx).join("<") + "$.</p>",
+        ans: { tipo: "ordina", v: v.map(function (f) { return [f.n, f.d]; }), ord: ord.map(function (f) { return [f.n, f.d]; }) } };
+    }
+  }
+  function genCfMezzo(r) {
+    for (;;) {
+      var a = propria(r, 9), b = propria(r, 9);
+      if (cmp(a, b) >= 0) { continue; }
+      var m = F(a.n * b.d + b.n * a.d, 2 * a.d * b.d);
+      return { testo: "Trova la frazione che sta esattamente a metà tra $" + fx(a) + "$ e $" + fx(b) + "$.",
+        i1: "Il punto a metà tra due numeri è la loro media.", i2: "Somma le due frazioni e dividi per $2$.",
+        sol: "<p>$\\left(" + fx(a) + "+" + fx(b) + "\\right):2=" + fx(m) + "$.</p>",
+        ans: { tipo: "mezzo", a: [a.n, a.d], b: [b.n, b.d], valore: [m.n, m.d] } };
+    }
+  }
+  function genDcTipo(r) {
+    var d = pick(r, [4, 8, 20, 25, 40, 3, 9, 11, 6, 12, 15, 22, 30]), n; do { n = ri(r, 1, 40); } while (gcd(n, d) !== 1);
+    var q = d; while (q % 2 === 0) { q /= 2; } while (q % 5 === 0) { q /= 5; }
+    var tipo = q === 1 ? "limitato" : (q === d ? "periodico semplice" : "periodico misto");
+    return { testo: "Senza fare la divisione: che tipo di numero decimale è $" + fq(n, d) + "$?",
+      i1: "La frazione è già ridotta ai minimi termini. Scomponi il denominatore.",
+      i2: "$" + d + "=" + ftex(fatt(d)) + "$. Quali fattori primi compaiono?",
+      sol: "<p>$" + d + "=" + ftex(fatt(d)) + "$: il decimale è <strong>" + tipo + "</strong>.</p>",
+      ans: { tipo: "dctipo", n: n, d: d, risposta: tipo } };
+  }
+  function genDcSemplice(r) {
+    var i = ri(r, 0, 4), p; do { p = String(ri(r, 1, 98)); } while (p === "9" || p === "99" || (p.length === 2 && p[0] === p[1]));
+    var num = parseInt(i + p, 10) - i, den = Math.pow(10, p.length) - 1, f = F(num, den);
+    return { testo: "Scrivi come frazione ridotta il numero $" + i + "{,}\\overline{" + p + "}$.",
+      i1: "Al numeratore: il numero senza virgola meno la parte che sta prima del periodo.",
+      i2: "Il periodo ha " + p.length + (p.length > 1 ? " cifre" : " cifra") + ": al denominatore ci va $" + den + "$.",
+      sol: "<p>$" + fq(parseInt(i + p, 10) + "-" + i, den) + "=" + fq(num, den) + (f.n !== num ? "=" + fx(f) : "") + "$.</p>",
+      ans: { tipo: "gen", intero: i, anti: "", periodo: p, valore: [f.n, f.d] } };
+  }
+  function genDcMisto(r) {
+    var i = ri(r, 0, 3), a = String(ri(r, 1, 8)), p; do { p = String(ri(r, 1, 8)); } while (p === a);
+    var tutto = parseInt(i + a + p, 10), prima = parseInt(i + a, 10), num = tutto - prima, f = F(num, 90);
+    return { testo: "Scrivi come frazione ridotta il numero $" + i + "{,}" + a + "\\overline{" + p + "}$.",
+      i1: "C'è un antiperiodo: al numeratore si sottrae tutto ciò che sta prima del periodo.",
+      i2: "Un $9$ per ogni cifra del periodo, uno $0$ per ogni cifra dell'antiperiodo.",
+      sol: "<p>$" + fq(tutto + "-" + prima, 90) + "=" + fq(num, 90) + (f.n !== num ? "=" + fx(f) : "") + "$.</p>",
+      ans: { tipo: "gen", intero: i, anti: a, periodo: p, valore: [f.n, f.d] } };
+  }
+  function genPnIntero(r) {
+    var a = pick(r, [2, 3, 4, 5, 10, -2, -3, -5]), k = ri(r, 1, Math.abs(a) === 2 ? 5 : 3), v = F(1, Math.pow(a, k)), t = pb(a) + "^{-" + k + "}";
+    return { testo: "Calcola: $" + t + "$", i1: "L'esponente negativo non rende negativo il risultato. Che cosa fa?",
+      i2: "Scrivi il reciproco della base e cambia segno all'esponente.",
+      sol: "<p>$" + t + "=\\left(" + fq(1, pb(a)) + "\\right)^{" + k + "}=" + fx(v) + "$.</p>", ans: qa(v) };
+  }
+  function genPnFrazione(r) {
+    var a = propria(r, 6), k = ri(r, 1, 3), v = F(Math.pow(a.d, k), Math.pow(a.n, k)), t = "\\left(" + fx(a) + "\\right)^{-" + k + "}";
+    return { testo: "Calcola: $" + t + "$", i1: "Qual è il reciproco della base?",
+      i2: "Il reciproco è $" + fq(a.d, a.n) + "$; ora l'esponente è $" + k + "$.",
+      sol: "<p>$" + t + "=\\left(" + fq(a.d, a.n) + "\\right)^{" + k + "}=" + fx(v) + "$.</p>", ans: qa(v) };
+  }
+  function genPnProprieta(r) {
+    for (;;) {
+      var a = pick(r, [2, 3, 5]), m = ri(r, -5, 5), n = ri(r, -5, 5), div = r() < 0.5, k = div ? m - n : m + n;
+      if (!m || !n || (m > 0 && n > 0) || k === 0 || Math.abs(k) > 4) { continue; }
+      var v = k > 0 ? F(Math.pow(a, k)) : F(1, Math.pow(a, -k)), s = div ? ":" : "\\cdot ", t = a + "^{" + m + "}" + s + a + "^{" + n + "}";
+      return { testo: "Scrivi come una sola potenza e calcola: $" + t + "$",
+        i1: "Le proprietà delle potenze valgono anche con esponenti negativi.",
+        i2: "Gli esponenti si " + (div ? "sottraggono" : "sommano") + ": attenzione ai segni.",
+        sol: "<p>$" + t + "=" + a + "^{" + k + "}=" + fx(v) + "$.</p>", ans: qa(v) };
+    }
+  }
+
   var GEN = {
+    "fr-somma": genFrSomma,
+    "fr-prodotto": genFrProdotto,
+    "fr-resto": genFrResto,
+    "cf-coppia": genCfCoppia,
+    "cf-ordina": genCfOrdina,
+    "cf-mezzo": genCfMezzo,
+    "dc-tipo": genDcTipo,
+    "dc-semplice": genDcSemplice,
+    "dc-misto": genDcMisto,
+    "pn-intero": genPnIntero,
+    "pn-frazione": genPnFrazione,
+    "pn-proprieta": genPnProprieta,
     "ff-scomponi": genFfScomponi,
     "ff-mcd": genFfMcd,
     "ff-quadrato": genFfQuadrato,

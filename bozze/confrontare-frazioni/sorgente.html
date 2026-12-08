@@ -1,0 +1,207 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Per confrontare le frazioni positive ci sono quattro strade:</p>
+  <ol>
+    <li><strong>Stesso denominatore:</strong> è maggiore quella con il numeratore maggiore.</li>
+    <li><strong>Stesso numeratore:</strong> è maggiore quella con il denominatore minore.</li>
+    <li><strong>Caso generale:</strong> denominatore comune, oppure prodotti in croce.</li>
+    <li><strong>A occhio:</strong> confronto con $\dfrac{1}{2}$ o con $1$.</li>
+  </ol>
+  <p>Qui vedi quando conviene ciascuna.</p>
+</div>
+
+<p class="skip">I metodi li sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Quale fetta è più grande?</h2>
+
+<p>Due torte uguali. Dalla prima prendi $\dfrac{3}{4}$, dalla seconda $\dfrac{5}{7}$. In quale caso ne hai di più? Prova a rispondere senza fare divisioni: quale informazione ti manca guardando solo i numeratori?</p>
+
+<h2 id="bridging">Cosa hai notato?</h2>
+
+<p>$5$ pezzi sono più di $3$, ma i settimi sono più piccoli dei quarti. Numero di pezzi e grandezza dei pezzi vanno guardati insieme. Se tagli entrambe le torte in $28$ parti, la grandezza diventa la stessa:</p>
+
+<p>$$\dfrac{3}{4}=\dfrac{21}{28}\qquad\dfrac{5}{7}=\dfrac{20}{28}$$</p>
+
+<p>Adesso basta contare: $21$ è più di $20$, quindi $\dfrac{3}{4}>\dfrac{5}{7}$. La differenza è di un solo ventottesimo.</p>
+
+<h2 id="definizione">Che cosa vuol dire “maggiore”</h2>
+
+<p>Sulla retta dei numeri, $x>y$ significa che $x$ sta a destra di $y$. Vale anche per le frazioni: ognuna ha il suo posto sulla retta, e le frazioni <a href="../frazioni-operazioni-frazioni/">equivalenti</a> occupano lo stesso punto. I simboli sono $>$ “maggiore di”, $<$ “minore di” e $=$ “uguale a”.</p>
+
+<h2 id="proprieta">I metodi per confrontare</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Con numeratori e denominatori positivi</span>
+  <p><strong>Stesso denominatore:</strong> se $a>c$ allora $\dfrac{a}{n}>\dfrac{c}{n}$</p>
+  <p><strong>Stesso numeratore:</strong> se $b<d$ allora $\dfrac{n}{b}>\dfrac{n}{d}$</p>
+  <p><strong>Prodotti in croce:</strong> $\dfrac{a}{b}>\dfrac{c}{d}$ quando $a\cdot d>c\cdot b$</p>
+</div>
+
+<p>Il primo caso è un conteggio: $\dfrac{5}{9}>\dfrac{4}{9}$ perché cinque noni sono più di quattro noni. Nel secondo si confronta la grandezza dei pezzi: $\dfrac{3}{5}>\dfrac{3}{8}$ perché tre pezzi grandi valgono più di tre pezzi piccoli.</p>
+
+<p>I prodotti in croce non sono una magia: sono il denominatore comune $b\cdot d$ senza scriverlo. Le due frazioni diventano $\dfrac{a\cdot d}{b\cdot d}$ e $\dfrac{c\cdot b}{b\cdot d}$, e restano da confrontare i numeratori.</p>
+
+<h3>Scorciatoie utili</h3>
+
+<ul>
+  <li><strong>Con un mezzo:</strong> $\dfrac{7}{12}>\dfrac{1}{2}$ perché $7$ è più della metà di $12$, mentre $\dfrac{4}{9}<\dfrac{1}{2}$. Quindi $\dfrac{7}{12}>\dfrac{4}{9}$, senza altri conti.</li>
+  <li><strong>Quanto manca a uno:</strong> a $\dfrac{8}{9}$ manca $\dfrac{1}{9}$, a $\dfrac{6}{7}$ manca $\dfrac{1}{7}$. Alla prima manca meno, quindi $\dfrac{8}{9}>\dfrac{6}{7}$.</li>
+</ul>
+
+<h3>Con le frazioni negative</h3>
+
+<p>Tra due numeri negativi è maggiore quello più vicino allo zero. Per $-\dfrac{3}{4}$ e $-\dfrac{2}{3}$: i valori assoluti sono $\dfrac{3}{4}>\dfrac{2}{3}$, quindi con il segno meno il verso si rovescia, $-\dfrac{3}{4}<-\dfrac{2}{3}$.</p>
+
+<figure class="math-fig eq-widget" id="cf-widget">
+  <div class="glass">
+    <p class="eq-titolo">Due barre a confronto</p>
+    <div class="q-ops" data-cf="controlli" hidden>
+      <button type="button" data-modo="barre" aria-pressed="true">come sono</button>
+      <button type="button" data-modo="comune" aria-pressed="false">stesso taglio</button>
+    </div>
+    <div class="pw-fig" data-cf="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-cf="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-cf="controlli" hidden>
+      <div><label for="cf-a">primo numeratore <b data-val="a">3</b></label><input type="range" id="cf-a" min="1" max="9" step="1" value="3"></div>
+      <div><label for="cf-b">primo denominatore <b data-val="b">4</b></label><input type="range" id="cf-b" min="2" max="9" step="1" value="4"></div>
+      <div><label for="cf-c">secondo numeratore <b data-val="c">5</b></label><input type="range" id="cf-c" min="1" max="9" step="1" value="5"></div>
+      <div><label for="cf-d">secondo denominatore <b data-val="d">7</b></label><input type="range" id="cf-d" min="2" max="9" step="1" value="7"></div>
+    </div>
+  </div>
+  <figcaption>Le barre di $\dfrac{3}{4}$ e $\dfrac{5}{7}$. Con JavaScript attivo puoi cambiare i numeri e tagliare le due barre allo stesso modo.</figcaption>
+</figure>
+
+<p>Cerca due frazioni diverse nei numeri ma con barre lunghe uguali. Che relazione c'è tra i loro numeratori e denominatori?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua osservazione</summary>
+  <div class="aiuto-corpo"><p>Sono equivalenti: si passa da una all'altra moltiplicando sopra e sotto per lo stesso numero, come $\dfrac{2}{3}$ e $\dfrac{6}{9}$. Anche i prodotti in croce sono uguali.</p></div>
+</details>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Mettiamo in ordine crescente $\dfrac{5}{8}$, $\dfrac{7}{12}$ e $\dfrac{2}{3}$, scrivendo il ragionamento che bisogna fare.</p>
+
+<ol class="passi">
+  <li><strong>Occhiata.</strong> Tutte e tre superano $\dfrac{1}{2}$: la scorciatoia non basta.</li>
+  <li><strong>Denominatore comune.</strong> Il <a href="../multipli-divisori-mcd-mcm/">minimo comune multiplo</a> di $8$, $12$ e $3$ è $24$.</li>
+  <li><strong>Trasformo.</strong> $$\dfrac{5}{8}=\dfrac{15}{24}\qquad\dfrac{7}{12}=\dfrac{14}{24}\qquad\dfrac{2}{3}=\dfrac{16}{24}$$</li>
+  <li><strong>Ordino i numeratori.</strong> $14<15<16$, quindi $\dfrac{7}{12}<\dfrac{5}{8}<\dfrac{2}{3}$.</li>
+  <li><strong>Controllo.</strong> La risposta va scritta con le frazioni di partenza, non con quelle trasformate.</li>
+</ol>
+
+<h2 id="quale-metodo">Quale metodo scegliere</h2>
+
+<p>I quattro metodi danno sempre la stessa risposta, ma non costano la stessa fatica. Conviene guardare i numeri per qualche secondo prima di scrivere.</p>
+
+<p>Se i denominatori sono già uguali, o uno è multiplo dell'altro, il denominatore comune è quasi gratis: per $\dfrac{2}{5}$ e $\dfrac{7}{15}$ basta riscrivere la prima come $\dfrac{6}{15}$, e si vede che è la minore. Se i numeratori sono uguali non serve nessun conto. Se le due frazioni stanno una sopra e una sotto la metà, il riferimento $\dfrac{1}{2}$ chiude la questione.</p>
+
+<p>I prodotti in croce sono comodi con due frazioni e denominatori senza divisori comuni, come $\dfrac{5}{11}$ e $\dfrac{4}{9}$: si confrontano $5\cdot 9=45$ e $4\cdot 11=44$, quindi la prima è di poco maggiore. Con tre o più frazioni, invece, andrebbero ripetuti a coppie, e il denominatore comune a tutte diventa la via più ordinata.</p>
+
+<p>C'è anche un controllo che vale per ogni metodo: scambiando l'ordine delle due frazioni, il simbolo deve rovesciarsi. Se con $\dfrac{5}{11}$ al primo posto scrivi $>$, mettendola al secondo devi scrivere $<$.</p>
+
+<h2 id="retta">Vederle sulla retta</h2>
+
+<p>Le barre confrontano parti di uno stesso intero; la retta dei numeri fa la stessa cosa per qualunque frazione, anche negativa o maggiore di uno. Si sceglie un'unità, la si divide in tante parti quante ne dice il denominatore e si contano i passi indicati dal numeratore, verso destra se il numero è positivo, verso sinistra se è negativo.</p>
+
+<p>Per sistemare $\dfrac{5}{4}$ si dividono in quarti le unità e si fanno cinque passi: si arriva un quarto oltre l'uno. Per $-\dfrac{1}{2}$ si fa mezza unità a sinistra dello zero. A questo punto l'ordine si legge direttamente dal disegno, e la regola dei negativi non va più ricordata a parte: più a sinistra vuol dire minore.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Tre esercizi. Prima di calcolare, prova a indovinare. Gli aiuti restano chiusi finché non li apri tu: usali solo se ti blocchi.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="cf-coppia">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Quale segno va tra $\dfrac{4}{7}$ e $\dfrac{3}{5}$?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Denominatore comune oppure prodotti in croce.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>I prodotti sono $4\cdot 5$ e $3\cdot 7$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$4\cdot 5=20$ e $3\cdot 7=21$, quindi $\dfrac{4}{7}<\dfrac{3}{5}$.</p></div></details>
+</div>
+
+<div class="prova" data-es="cf-ordina">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Metti in ordine crescente: $\dfrac{3}{4}$, $\dfrac{5}{6}$, $\dfrac{7}{9}$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Con tre frazioni conviene un denominatore comune a tutte.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Il denominatore comune è $36$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>Diventano $\dfrac{27}{36}$, $\dfrac{30}{36}$, $\dfrac{28}{36}$: quindi $\dfrac{3}{4}<\dfrac{7}{9}<\dfrac{5}{6}$.</p></div></details>
+</div>
+
+<div class="prova" data-es="cf-mezzo">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Trova la frazione che sta esattamente a metà tra $\dfrac{1}{3}$ e $\dfrac{1}{2}$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il punto a metà tra due numeri è la loro media.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Somma le due frazioni e dividi per $2$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\left(\dfrac{1}{3}+\dfrac{1}{2}\right):2=\dfrac{5}{12}$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Per ognuno vedi cosa succede e come accorgertene da solo.</p>
+
+<div class="errore">
+  <h3>1. Credere che un denominatore grande dia una frazione grande</h3>
+  <p>Si scrive $\dfrac{1}{8}>\dfrac{1}{3}$ perché $8>3$. Un ottavo è un pezzo più piccolo di un terzo.</p>
+  <p class="come"><strong>Come accorgertene:</strong> pensa a una torta divisa tra otto persone o tra tre.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Confrontare solo i numeratori</h3>
+  <p>Si scrive $\dfrac{3}{8}>\dfrac{2}{3}$ perché $3>2$. I numeratori contano pezzi di grandezza diversa. Con lo stesso denominatore si ha $\dfrac{9}{24}<\dfrac{16}{24}$, quindi $\dfrac{3}{8}<\dfrac{2}{3}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> prima di guardare i numeratori, controlla i denominatori.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Guardare le differenze</h3>
+  <p>Si dice che $\dfrac{8}{9}$ e $\dfrac{6}{7}$ sono uguali perché a entrambe “manca uno”. Mancano pezzi di grandezza diversa.</p>
+  <p class="come"><strong>Come accorgertene:</strong> scrivi quanto manca come frazione.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Dimenticare il segno</h3>
+  <p>Si scrive $-\dfrac{1}{2}>-\dfrac{1}{3}$. Sulla retta $-\dfrac{1}{2}$ sta più a sinistra, quindi è minore.</p>
+  <p class="come"><strong>Come accorgertene:</strong> disegna la retta con lo zero.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Incrociare nel verso sbagliato</h3>
+  <p>Il prodotto $a\cdot d$ appartiene alla prima frazione: se lo si assegna alla seconda, il simbolo si rovescia.</p>
+  <p class="come"><strong>Come accorgertene:</strong> prova con $\dfrac{1}{2}$ e $\dfrac{1}{3}$, di cui conosci già la risposta.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Esiste una frazione con denominatore $10$ compresa tra $\dfrac{2}{3}$ e $\dfrac{3}{4}$?</strong></p>
+
+<p>Prima di provare i numeratori uno per uno: quale denominatore permette di vedere tutte e tre le quantità insieme?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Il minimo comune multiplo di $3$, $4$ e $10$ è $60$.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Si ha $\dfrac{2}{3}=\dfrac{40}{60}$ e $\dfrac{3}{4}=\dfrac{45}{60}$. I decimi sono multipli di $\dfrac{6}{60}$: l'unico in mezzo è $\dfrac{42}{60}=\dfrac{7}{10}$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Stesso denominatore: decide il numeratore.</li>
+  <li>Stesso numeratore: vince il denominatore più piccolo.</li>
+  <li>Altrimenti denominatore comune o prodotti in croce.</li>
+  <li>$\dfrac{1}{2}$ e $1$ sono ottimi punti di riferimento.</li>
+  <li>Con i negativi il verso si rovescia.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Porta tutto allo stesso denominatore: è la strada che funziona sempre. Per capire se hai capito, spiega a un compagno in tre frasi perché $\dfrac{3}{4}$ supera $\dfrac{5}{7}$.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>. Se vuoi sapere <a href="../../index.html#chi-sono">chi sono e come lavoro</a>, o vedere le <a href="../../index.html#materie">materie</a>, trovi tutto sul sito.</p>
+</div>

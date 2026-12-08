@@ -1,0 +1,16 @@
+{
+  "slug": "confrontare-frazioni",
+  "title": "Confrontare le frazioni: i metodi con esempi | ORBIT",
+  "h1_plain": "Confrontare le frazioni: come capire qual è la più grande",
+  "h1_html": "<span class=\"gradient-text\">Confrontare le frazioni</span>: come capire qual è la più grande",
+  "description": "Confrontare le frazioni: stesso denominatore, stesso numeratore, prodotti in croce, confronto con un mezzo, errori ed esercizi.",
+  "data": "2026-12-08",
+  "keyword": "confrontare le frazioni",
+  "keyword_secondarie": ["quale frazione è maggiore", "prodotto in croce", "ordinare le frazioni", "denominatore comune", "esercizi sul confronto di frazioni"],
+  "tag": ["matematica", "aritmetica", "1ª superiore"],
+  "cluster": "frazioni-numeri-razionali",
+  "og_image": "/assets/img/blog/confrontare-frazioni-og.png",
+  "og_alt": "Barre divise in parti uguali a confronto, con il titolo Confrontare le frazioni",
+  "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sulle frazioni che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["frazioni.js", "esercizi.js"]
+}

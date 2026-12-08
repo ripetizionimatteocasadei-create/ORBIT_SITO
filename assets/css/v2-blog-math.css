@@ -216,3 +216,20 @@ details.aiuto.soluzione > summary::before{color:var(--cyan);}
 .eq-widget .ex-passi li{margin:8px 0; font:500 1rem/1.9 var(--mono)}
 @media (max-width:640px){ .eq-widget .ex-passi li{font-size:.82rem} }
 .ex-passi mark{background:rgba(242,129,29,.28); color:var(--white); border-radius:6px; padding:2px 4px}
+
+/* ---------- Widget frazioni ---------- */
+[data-fr='figura'], [data-cf='figura'], [data-dc='figura']{flex-direction:column; gap:10px}
+.fz-riga{display:flex; gap:10px; align-items:center; width:100%}
+.fz-riga>span{flex:0 0 4.2em; text-align:right; font:500 .9rem var(--mono); color:var(--white)}
+.fz-riga>div{flex:1; display:flex; flex-direction:column; gap:3px; min-width:0}
+.fz-barra{display:flex; height:22px; gap:1px; border:1px solid var(--line)}
+.fz-barra i{flex:1; min-width:0; background:rgba(255,255,255,.07)}
+.fz-barra i.p1{background:var(--orange)}
+.fz-barra i.p2{background:var(--violet)}
+.fz-barra i.p3{background:var(--cyan)}
+.eq-widget .fz-grande{margin:0; font:500 1.15rem var(--mono); color:var(--white); text-align:center; overflow-wrap:anywhere}
+.fz-per{border-top:2px solid var(--cyan); color:var(--cyan)}
+.eq-widget .fz-scala{list-style:none; margin:0; padding:0; width:100%; max-width:280px; font-family:var(--mono)}
+.eq-widget .fz-scala li{display:flex; justify-content:space-between; padding:3px 12px; margin:0; border-radius:8px; color:var(--slate)}
+.eq-widget .fz-scala li.qui{background:rgba(34,211,238,.18); color:var(--white)}
+.eq-widget .fz-scala b{color:var(--white)}

@@ -1,0 +1,16 @@
+{
+  "slug": "frazioni-operazioni-frazioni",
+  "title": "Operazioni con le frazioni: regole ed esempi | ORBIT",
+  "h1_plain": "Frazioni e operazioni con le frazioni: le regole e perché funzionano",
+  "h1_html": "Frazioni e <span class=\"gradient-text\">operazioni con le frazioni</span>: le regole e perché funzionano",
+  "description": "Operazioni con le frazioni spiegate con le barre: somma, differenza, prodotto e quoziente, semplificazione, errori comuni ed esercizi.",
+  "data": "2026-12-08",
+  "keyword": "operazioni con le frazioni",
+  "keyword_secondarie": ["somma di frazioni", "moltiplicare le frazioni", "dividere le frazioni", "semplificare le frazioni", "esercizi sulle frazioni"],
+  "tag": ["matematica", "aritmetica", "1ª superiore"],
+  "cluster": "frazioni-numeri-razionali",
+  "og_image": "/assets/img/blog/frazioni-operazioni-frazioni-og.png",
+  "og_alt": "Barre divise in parti uguali, con il titolo Operazioni con le frazioni",
+  "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sulle frazioni che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["frazioni.js", "esercizi.js"]
+}

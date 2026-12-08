@@ -1,0 +1,16 @@
+{
+  "slug": "numeri-decimali-frazione-generatrice",
+  "title": "Frazione generatrice: come si trova, con esempi | ORBIT",
+  "h1_plain": "Numeri decimali e frazione generatrice: come passare dall'uno all'altra",
+  "h1_html": "Numeri decimali e <span class=\"gradient-text\">frazione generatrice</span>: come passare dall'uno all'altra",
+  "description": "Frazione generatrice di un decimale limitato o periodico: la regola del 9 e dello 0 spiegata, tipi di decimali, errori ed esercizi.",
+  "data": "2026-12-08",
+  "keyword": "frazione generatrice",
+  "keyword_secondarie": ["numeri decimali", "numeri periodici", "decimale periodico misto", "antiperiodo", "esercizi frazione generatrice"],
+  "tag": ["matematica", "aritmetica", "1ª superiore"],
+  "cluster": "frazioni-numeri-razionali",
+  "og_image": "/assets/img/blog/numeri-decimali-frazione-generatrice-og.png",
+  "og_alt": "Barre divise in parti uguali, con il titolo Numeri decimali e frazione generatrice",
+  "cta_testo": "Scrivimi su WhatsApp: portami il numero periodico che non ti torna e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["frazioni.js", "esercizi.js"]
+}

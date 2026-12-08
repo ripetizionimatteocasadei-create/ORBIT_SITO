@@ -1,0 +1,215 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Le potenze con esponente negativo indicano il reciproco della potenza con l'esponente opposto:</p>
+  <p>$$a^{-n}=\dfrac{1}{a^n}\qquad (a\neq 0)$$</p>
+  <ol>
+    <li>Si scrive il reciproco della base: $a$ diventa $\dfrac{1}{a}$.</li>
+    <li>L'esponente diventa positivo.</li>
+    <li>Il segno meno dell'esponente <strong>non</strong> rende negativo il risultato.</li>
+  </ol>
+</div>
+
+<p class="skip">La regola la sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Continua la scala</h2>
+
+<p>Guarda la successione $2^3=8$, $2^2=4$, $2^1=2$. Scendendo di un gradino l'esponente cala di $1$. Che cosa succede al valore? E se continui a scendere sotto $2^1$, che numeri scriveresti?</p>
+
+<h2 id="bridging">Cosa hai notato?</h2>
+
+<p>A ogni gradino il valore si divide per $2$. Continuando con la stessa regola:</p>
+
+<p>$$2^0=1\qquad 2^{-1}=\dfrac{1}{2}\qquad 2^{-2}=\dfrac{1}{4}\qquad 2^{-3}=\dfrac{1}{8}$$</p>
+
+<p>I valori diventano sempre più piccoli, ma restano positivi. L'esponente negativo dice quante volte si è <em>diviso</em> per la base, partendo da $1$.</p>
+
+<h2 id="definizione">La definizione</h2>
+
+<p>Si arriva allo stesso punto usando le <a href="../potenze-proprieta-potenze/">proprietà delle potenze</a>. Con la regola del quoziente $2^2:2^5=2^{2-5}=2^{-3}$. Semplificando i fattori si ottiene invece $\dfrac{1}{2^3}$. Perché le due strade diano lo stesso risultato, si pone:</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Per ogni base diversa da zero</span>
+  <p>$a^{-n}=\dfrac{1}{a^n}$ e quindi $a^{-1}=\dfrac{1}{a}$</p>
+  <p>$\left(\dfrac{a}{b}\right)^{-n}=\left(\dfrac{b}{a}\right)^{n}$</p>
+</div>
+
+<h2 id="proprieta">Base intera, base frazionaria, base negativa</h2>
+
+<ul>
+  <li><strong>Base intera:</strong> $5^{-2}=\dfrac{1}{5^2}=\dfrac{1}{25}$.</li>
+  <li><strong>Base frazionaria:</strong> si capovolge la <a href="../frazioni-operazioni-frazioni/">frazione</a>, $\left(\dfrac{2}{3}\right)^{-2}=\left(\dfrac{3}{2}\right)^{2}=\dfrac{9}{4}$.</li>
+  <li><strong>Base unitaria:</strong> $\left(\dfrac{1}{4}\right)^{-1}=4$.</li>
+  <li><strong>Base negativa:</strong> $(-2)^{-3}=-\dfrac{1}{8}$ perché l'esponente è dispari, mentre $(-3)^{-2}=\dfrac{1}{9}$ perché è pari.</li>
+</ul>
+
+<p>Le potenze di $10$ sono l'uso più comune: $10^{-1}=0{,}1$, $10^{-2}=0{,}01$, $10^{-3}=0{,}001$. Così $4\cdot 10^{-3}=0{,}004$.</p>
+
+<figure class="math-fig eq-widget" id="pn-widget">
+  <div class="glass">
+    <p class="eq-titolo">La scala delle potenze</p>
+    <div class="q-ops" data-pn="controlli" hidden>
+      <button type="button" data-modo="2" aria-pressed="true">base 2</button>
+      <button type="button" data-modo="3" aria-pressed="false">base 3</button>
+      <button type="button" data-modo="5" aria-pressed="false">base 5</button>
+      <button type="button" data-modo="10" aria-pressed="false">base 10</button>
+    </div>
+    <div class="pw-fig" data-pn="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-pn="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-pn="controlli" hidden>
+      <div><label for="pn-k">esponente <b data-val="k">−2</b></label><input type="range" id="pn-k" min="-4" max="4" step="1" value="-2"></div>
+    </div>
+  </div>
+  <figcaption>La scala delle potenze di $2$, con evidenziato $2^{-2}$. Con JavaScript attivo puoi cambiare base ed esponente.</figcaption>
+</figure>
+
+<p>Confronta i gradini $a^{k}$ e $a^{-k}$ per diversi valori di $k$. Che risultato dà il loro prodotto?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua osservazione</summary>
+  <div class="aiuto-corpo"><p>Sono reciproci: il prodotto è sempre $1$. Infatti $a^k\cdot a^{-k}=a^{k-k}=a^0=1$.</p></div>
+</details>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Calcoliamo $2^{-3}\cdot 2^{5}:2^{-1}\cdot\left(\dfrac{3}{2}\right)^{-2}$ e scriviamo il ragionamento che bisogna fare.</p>
+
+<ol class="passi">
+  <li><strong>Raggruppo.</strong> Le prime tre potenze hanno base $2$; l'ultima ha un'altra base e va calcolata a parte.</li>
+  <li><strong>Esponenti.</strong> $$2^{-3}\cdot 2^{5}:2^{-1}=2^{-3+5-(-1)}=2^{3}=8$$</li>
+  <li><strong>Frazione.</strong> $\left(\dfrac{3}{2}\right)^{-2}=\left(\dfrac{2}{3}\right)^{2}=\dfrac{4}{9}$.</li>
+  <li><strong>Prodotto.</strong> $8\cdot\dfrac{4}{9}=\dfrac{32}{9}$.</li>
+  <li><strong>Controllo.</strong> Un po' meno della metà di $8$: il valore è tra $3$ e $4$, coerente.</li>
+</ol>
+
+<p>Il passaggio delicato è $-(-1)$: si sottrae un esponente negativo, quindi si aggiunge.</p>
+
+<h2 id="regole">Le proprietà con gli esponenti negativi</h2>
+
+<p>La definizione è stata scelta in modo che le regole già note continuino a funzionare. Non c'è quindi niente di nuovo da imparare, solo da fare attenzione ai segni degli esponenti, che ora sono numeri interi.</p>
+
+<ul>
+  <li><strong>Prodotto con la stessa base:</strong> $3^{4}\cdot 3^{-6}=3^{-2}=\dfrac{1}{9}$. Scritto per esteso, quattro fattori sopra e sei sotto: se ne semplificano quattro e ne restano due al denominatore.</li>
+  <li><strong>Quoziente con la stessa base:</strong> $5^{-1}:5^{-3}=5^{-1-(-3)}=5^{2}=25$.</li>
+  <li><strong>Potenza di potenza:</strong> $(2^{-2})^{3}=2^{-6}=\dfrac{1}{64}$, e anche $(2^{-2})^{-3}=2^{6}=64$. Due esponenti negativi moltiplicati danno un esponente positivo.</li>
+  <li><strong>Stesso esponente:</strong> $2^{-3}\cdot 5^{-3}=(2\cdot 5)^{-3}=10^{-3}=\dfrac{1}{1000}$.</li>
+</ul>
+
+<p>Quando in una frazione compare una potenza negativa, la si può spostare dall'altra parte della linea cambiando segno all'esponente. Per esempio $\dfrac{1}{2^{-3}}=2^{3}=8$, perché dividere per $\dfrac{1}{8}$ vuol dire moltiplicare per $8$. Lo spostamento vale solo per i <em>fattori</em>: se al denominatore c'è una somma, prima va calcolata.</p>
+
+<h2 id="piccoli">Numeri piccoli con le potenze di dieci</h2>
+
+<p>Scrivere $0{,}00007$ costringe a contare gli zeri. La scrittura $7\cdot 10^{-5}$ dice la stessa cosa a colpo d'occhio: il $7$ occupa il quinto posto dopo la virgola. Anche i confronti diventano rapidi. Tra $3\cdot 10^{-4}$ e $8\cdot 10^{-6}$ è maggiore il primo, nonostante $3$ sia più piccolo di $8$: conta prima l'esponente, e $-4$ è maggiore di $-6$.</p>
+
+<p>Per moltiplicare due numeri scritti così si lavora a coppie, prima le cifre e poi le potenze: $(2\cdot 10^{-3})\cdot(4\cdot 10^{-2})=8\cdot 10^{-5}$. È la commutativa insieme alla regola del prodotto con la stessa base. Nelle materie scientifiche questo modo di scrivere si chiama notazione scientifica, e lo ritrovi nelle misure di lunghezze, masse e tempi molto piccoli.</p>
+
+<h2 id="secondo">Un'espressione con più basi</h2>
+
+<p>Nell'espressione $4^{-1}+\left(\dfrac{1}{3}\right)^{-2}-2^{-2}$ compaiono tre potenze con basi diverse, unite da somme e differenze. Qui nessuna proprietà permette di accorparle, perché le proprietà riguardano prodotti e quozienti. La strada è calcolare ciascuna potenza per conto suo e solo dopo sommare.</p>
+
+<p>La prima vale $\dfrac{1}{4}$. La seconda ha una base frazionaria: capovolgendola diventa $3^{2}=9$. La terza vale di nuovo $\dfrac{1}{4}$, e davanti ha il segno meno. Il conto finale è quindi $\dfrac{1}{4}+9-\dfrac{1}{4}$, che fa $9$: i due quarti si annullano.</p>
+
+<p>Vale la pena notare l'ordine di grandezza. Una potenza con esponente negativo di una base maggiore di uno è piccola, minore di uno; la stessa potenza con una base compresa tra zero e uno è invece grande. Prima di fare i conti puoi già dire quale addendo comanda il risultato, e accorgerti subito di un valore assurdo. Se qui fosse uscito un numero minore di uno, il sospetto sarebbe caduto sulla base frazionaria, capovolta male o non capovolta affatto.</p>
+
+<p>La stessa attenzione serve con le lettere, che incontrerai nel calcolo letterale: la scrittura $x^{-1}$ indica il reciproco di $x$, e ha senso soltanto quando $x$ è diverso da zero. Conviene scrivere questa condizione subito, accanto all'espressione, prima di cominciare a trasformarla.</p>
+
+<p>Un’ultima abitudine utile: alla fine di un esercizio rileggi il risultato e chiediti se la sua grandezza è sensata. Dividere tante volte per un numero maggiore di uno deve dare un valore piccolo; dividere tante volte per una frazione minore di uno deve dare un valore grande.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Mettiti alla prova. Per ogni potenza chiediti subito se vale più o meno di $1$, poi calcola; i suggerimenti sono lì se ti servono.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="pn-intero">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Calcola: $5^{-2}$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>L'esponente negativo non rende negativo il risultato. Che cosa fa?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Scrivi il reciproco della base e cambia segno all'esponente.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$5^{-2}=\dfrac{1}{25}$.</p></div></details>
+</div>
+
+<div class="prova" data-es="pn-frazione">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Calcola: $\left(\dfrac{2}{3}\right)^{-3}$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Qual è il reciproco della base?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Il reciproco è $\dfrac{3}{2}$; ora l'esponente è $3$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\left(\dfrac{3}{2}\right)^{3}=\dfrac{27}{8}$.</p></div></details>
+</div>
+
+<div class="prova" data-es="pn-proprieta">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Scrivi come una sola potenza e calcola: $3^{-2}\cdot 3^{5}$</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Le proprietà valgono anche con esponenti negativi.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Gli esponenti si sommano: attenzione ai segni.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$3^{-2}\cdot 3^{5}=3^{3}=27$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque sviste legate al segno dell'esponente, con il modo per scoprirle.</p>
+
+<div class="errore">
+  <h3>1. Rendere negativo il risultato</h3>
+  <p>Si scrive $2^{-3}=-8$. Il valore giusto è $\dfrac{1}{8}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> scendi la scala dei gradini: dividendo un positivo per $2$ non si passa mai sotto lo zero.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Capovolgere senza cambiare il segno dell'esponente</h3>
+  <p>$\left(\dfrac{2}{3}\right)^{-2}$ diventa $\left(\dfrac{3}{2}\right)^{-2}$. Le due mosse vanno fatte insieme.</p>
+  <p class="come"><strong>Come accorgertene:</strong> dopo il passaggio l'esponente deve essere positivo.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Capovolgere il segno della base</h3>
+  <p>Il reciproco di $-2$ viene scritto $\dfrac{1}{2}$. Il reciproco conserva il segno: è $-\dfrac{1}{2}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> un numero per il suo reciproco deve dare $1$, non $-1$.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Distribuire su una somma</h3>
+  <p>$(2+3)^{-1}$ diventa $2^{-1}+3^{-1}=\dfrac{5}{6}$. Invece è $\dfrac{1}{5}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> calcola prima quello che c'è nella parentesi.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Sbagliare il segno nel quoziente</h3>
+  <p>In $2^{5}:2^{-1}$ si calcola $5-1$. L'esponente da sottrarre è $-1$, quindi $5-(-1)=6$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> scrivi sempre la parentesi attorno all'esponente negativo che sottrai.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Quale esponente $x$ rende vera l'uguaglianza $2^{x}\cdot 4^{3}=8$?</strong></p>
+
+<p>Prima di provare dei valori: in che base conviene scrivere tutti i numeri?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>$4=2^2$ e $8=2^3$.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Il primo membro è $2^{x}\cdot 2^{6}=2^{x+6}$. Serve $x+6=3$, quindi $x=-3$. Controllo: $\dfrac{1}{8}\cdot 64=8$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$a^{-n}=\dfrac{1}{a^n}$, con $a\neq 0$.</li>
+  <li>Base frazionaria: si capovolge e l'esponente diventa positivo.</li>
+  <li>Il segno del risultato dipende dalla base, non dal meno dell'esponente.</li>
+  <li>Le proprietà delle potenze valgono come prima.</li>
+  <li>$10^{-n}$ ha la cifra $1$ al posto $n$ dopo la virgola.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Ricostruisci la scala partendo da $a^0=1$ e dividendo per $a$ a ogni gradino. Per capire se hai capito, spiega a un compagno in tre frasi perché $2^{-1}$ vale $\dfrac{1}{2}$.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>. Se vuoi sapere <a href="../../index.html#chi-sono">chi sono e come lavoro</a>, o vedere le <a href="../../index.html#materie">materie</a>, trovi tutto sul sito.</p>
+</div>

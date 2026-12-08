@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -68,6 +68,13 @@ elif motivo == "fattori":
 elif motivo == "espressioni":
     # parentesi annidate
     corpo = "".join(f'<text x="0" y="{y}" font-size="2" text-anchor="middle" fill="{c}">{t}</text>' for y, c, t in ((-5, "#7C6CF9", "{{ [ ( ) ] }}"), (-1.6, "#F2811D", "[ ( ) ]"), (1.8, "#22D3EE", "( )")))
+    vb = "-6 -10 12 20"
+elif motivo == "frazioni":
+    # tre barre divise in 2, 3 e 6 parti
+    corpo = ""
+    for riga, (parti, pieni, col) in enumerate(((2, 1, "#F2811D"), (3, 1, "#7C6CF9"), (6, 5, "#22D3EE"))):
+        for i in range(parti):
+            corpo += f'<rect x="{-5.4 + i * 10.8 / parti:.2f}" y="{-5.4 + riga * 2.6:.2f}" width="{10.8 / parti - .15:.2f}" height="1.8" rx=".25" fill="{col if i < pieni else "rgba(255,255,255,.07)"}" stroke="rgba(255,255,255,.35)" stroke-width=".05"/>'
     vb = "-6 -10 12 20"
 else:
     f = lambda t: 2 * t * t

@@ -1,0 +1,16 @@
+{
+  "slug": "potenze-esponente-negativo",
+  "title": "Potenze con esponente negativo: regola ed esempi | ORBIT",
+  "h1_plain": "Potenze con esponente negativo: che cosa vogliono dire e come si calcolano",
+  "h1_html": "<span class=\"gradient-text\">Potenze con esponente negativo</span>: che cosa vogliono dire e come si calcolano",
+  "description": "Potenze con esponente negativo spiegate con la scala dei quozienti: reciproco, base frazionaria, proprietà, errori ed esercizi.",
+  "data": "2026-12-08",
+  "keyword": "potenze con esponente negativo",
+  "keyword_secondarie": ["esponente negativo", "reciproco di una potenza", "frazione elevata a esponente negativo", "proprietà delle potenze", "esercizi potenze negative"],
+  "tag": ["matematica", "aritmetica", "1ª superiore"],
+  "cluster": "frazioni-numeri-razionali",
+  "og_image": "/assets/img/blog/potenze-esponente-negativo-og.png",
+  "og_alt": "Barre divise in parti sempre più piccole, con il titolo Potenze con esponente negativo",
+  "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["frazioni.js", "esercizi.js"]
+}

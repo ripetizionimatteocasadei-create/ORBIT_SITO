@@ -27,6 +27,18 @@ def tex_sp(t):
     return sp.sympify(e, rational=True)
 
 
+def tex_q(t):
+    r"""Espressione TeX con frazioni (anche annidate), potenze, \cdot, : e parentesi -> numero razionale sympy."""
+    e = t.replace(r"\left", "").replace(r"\right", "")
+    e = re.sub(r"\^\{(-?\d+)\}", r"**(\1)", e)
+    prima = None
+    while prima != e:
+        prima, e = e, re.sub(r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))", e)
+    e = e.replace(r"\cdot", "*").replace(":", "/")
+    assert re.fullmatch(r"[0-9+\-*/() ]+", e), f"espressione non riconosciuta: {t}"
+    return sp.sympify(e, rational=True)
+
+
 def contiene_tex(sol, f):
     return tfs(f) in sol
 
@@ -122,6 +134,41 @@ def verifica(id, g):
         else:
             quadrato = lambda m: sp.integer_nthroot(m, 2)[1]
             assert next(k for k in range(1, a["n"] + 1) if quadrato(a["n"] * k)) == a["k"] and f"per ${a['k']}$" in g["sol"]
+    elif t in ("q", "resto", "cf", "ordina", "mezzo", "dctipo", "gen"):
+        for seg in re.findall(r"\$([^$]+)\$", g["sol"]):
+            if "overline" in seg or ",\\ " in seg:
+                continue
+            if "<" in seg or ">" in seg:
+                v_ = [tex_q(x) for x in re.split("[<>]", seg)]
+                assert all((v_[i] < v_[i + 1]) if "<" in seg else (v_[i] > v_[i + 1]) for i in range(len(v_) - 1)), f"disuguaglianza: {seg}"
+            else:
+                v_ = [tex_q(x) for x in seg.split("=")]
+                assert all(x == v_[0] for x in v_), f"catena non coerente: {seg}"
+        Q_ = lambda v: sp.Rational(v[0], v[1])
+        mat = re.findall(r"\$([^$]+)\$", g["testo"])
+        if t == "q":
+            assert tex_q(mat[0]) == Q_(a["valore"]), "testo diverso dalla risposta"
+            assert tex_q(re.findall(r"\$([^$]+)\$", g["sol"])[-1].split("=")[-1]) == Q_(a["valore"])
+        elif t == "resto":
+            assert a["tot"] * (1 - Q_(a["a"])) * (1 - Q_(a["b"])) == a["valore"] and f"=" + str(a["valore"]) + "$" in g["sol"]
+            assert [tex_q(x) for x in mat[1:]] == [Q_(a["a"]), Q_(a["b"])]
+        elif t == "cf":
+            assert [tex_q(x) for x in mat] == [Q_(a["a"]), Q_(a["b"])] and a["segno"] == (">" if Q_(a["a"]) > Q_(a["b"]) else "<")
+        elif t == "ordina":
+            assert [tex_q(x) for x in mat[0].split(r",\quad ")] == [Q_(x) for x in a["v"]] and [Q_(x) for x in a["ord"]] == sorted(Q_(x) for x in a["v"])
+        elif t == "mezzo":
+            assert [tex_q(x) for x in mat] == [Q_(a["a"]), Q_(a["b"])] and Q_(a["valore"]) == (Q_(a["a"]) + Q_(a["b"])) / 2
+        elif t == "dctipo":
+            q = a["d"]
+            for p_ in (2, 5):
+                while q % p_ == 0:
+                    q //= p_
+            assert a["risposta"] == ("limitato" if q == 1 else "periodico semplice" if q == a["d"] else "periodico misto") and sp.igcd(a["n"], a["d"]) == 1
+            assert f"<strong>{a['risposta']}</strong>" in g["sol"]
+        else:
+            v_ = sp.Rational(int(str(a["intero"]) + a["anti"]), 10 ** len(a["anti"])) + sp.Rational(int(a["periodo"]), (10 ** len(a["periodo"]) - 1) * 10 ** len(a["anti"]))
+            assert v_ == Q_(a["valore"]) and f"\\overline{{{a['periodo']}}}" in g["testo"]
+            assert tex_q(re.findall(r"\$([^$]+)\$", g["sol"])[-1].split("=")[-1]) == v_
     else:
         raise AssertionError("tipo sconosciuto " + t)
 

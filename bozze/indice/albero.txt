@@ -17,10 +17,10 @@
 - ~ Espressioni con i numeri interi: come si risolvono
 
 ### Frazioni e numeri razionali | G, S
-- Frazioni e operazioni con le frazioni
-- Confrontare le frazioni
-- Numeri decimali e frazione generatrice
-- Potenze con esponente negativo
+- ~ Frazioni e operazioni con le frazioni
+- ~ Confrontare le frazioni
+- ~ Numeri decimali e frazione generatrice
+- ~ Potenze con esponente negativo
 - Percentuali: come si calcolano
 - Proporzioni e proprietà delle proporzioni
 - Rapporti e grandezze proporzionali
