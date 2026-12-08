@@ -1102,7 +1102,57 @@
       sol: "<p>$F=" + m + "\\cdot 9{,}8\\cdot\\dfrac{" + lato + "}{" + l + "}=" + num(F, 3) + "\\ \\text{N}$</p>", ans: { tipo: "forza3", m: m, lato: lato, l: l, v: F } };
   }
 
+  // ---------------------------------------------------------------- calcolo letterale: monomi e polinomi
+  function ltTerm(c, lett) {                      // lett: [["x", 2], ["y", 1]]
+    var l = lett.map(function (p) { return p[1] === 0 ? "" : p[1] === 1 ? p[0] : p[0] + "^{" + p[1] + "}"; }).join("");
+    if (c === 0) { return "0"; }
+    return (c < 0 ? "-" : "") + (Math.abs(c) === 1 && l ? "" : Math.abs(c)) + l;
+  }
+  function ltSomma(termini) {
+    var out = "";
+    termini.forEach(function (t) { if (t === "0") { return; } out += !out ? t : t.charAt(0) === "-" ? "-" + t.slice(1) : "+" + t; });
+    return out || "0";
+  }
+  function ltPoli(c) { var t = [], g; for (g = c.length - 1; g >= 0; g--) { t.push(ltTerm(c[g], [["x", g]])); } return ltSomma(t); }
+  function ltNz(r, n) { return ri(r, 1, n) * (r() < 0.5 ? -1 : 1); }
+  function ltEs(testo, expr, ris, i1, i2) {
+    return { testo: testo + " $" + expr + "$.", i1: i1, i2: i2, sol: "<p>$" + expr + "=" + ris + "$</p>", ans: { tipo: "lett", expr: expr, ris: ris } };
+  }
+  function genMnSomma(r) {
+    var l = [["x", ri(r, 1, 3)], ["y", ri(r, 1, 2)]], a = ltNz(r, 9), b = ltNz(r, 9), c = ltNz(r, 9);
+    return ltEs("Riduci i monomi simili:", ltSomma([ltTerm(a, l), ltTerm(b, l), ltTerm(c, l)]), ltTerm(a + b + c, l), "La parte letterale è la stessa in tutti.", "Somma i coefficienti con i loro segni.");
+  }
+  function genMnProdotto(r) {
+    var a = ltNz(r, 9), b = ltNz(r, 9), p = ri(r, 1, 4), q = ri(r, 1, 3), s = ri(r, 1, 4), t = ri(r, 1, 3);
+    var A = ltTerm(a, [["a", p], ["b", q]]), B = ltTerm(b, [["a", s], ["b", t]]);
+    return ltEs("Calcola il prodotto:", "\\left(" + A + "\\right)\\cdot\\left(" + B + "\\right)", ltTerm(a * b, [["a", p + s], ["b", q + t]]), "Moltiplica prima i coefficienti, con la regola dei segni.", "Per ogni lettera somma gli esponenti.");
+  }
+  function genMnPotenza(r) {
+    var a = ltNz(r, 4), p = ri(r, 1, 4), q = ri(r, 1, 3), n = ri(r, 2, 3);
+    return ltEs("Calcola la potenza:", "\\left(" + ltTerm(a, [["x", p], ["y", q]]) + "\\right)^{" + n + "}", ltTerm(Math.pow(a, n), [["x", p * n], ["y", q * n]]), "La potenza va applicata al coefficiente e a ogni lettera.", "Gli esponenti delle lettere si moltiplicano per l'esponente esterno.");
+  }
+  function genPlSomma(r) {
+    var A = [ltNz(r, 9), ltNz(r, 9), ltNz(r, 5)], B = [ltNz(r, 9), ltNz(r, 9), ltNz(r, 5)], meno = r() < 0.6;
+    var ris = A.map(function (v, i) { return meno ? v - B[i] : v + B[i]; });
+    return ltEs("Semplifica:", "\\left(" + ltPoli(A) + "\\right)" + (meno ? "-" : "+") + "\\left(" + ltPoli(B) + "\\right)", ltPoli(ris), meno ? "Il meno cambia tutti i segni della seconda parentesi." : "Togli le parentesi senza cambiare i segni.", "Riduci i termini con lo stesso grado.");
+  }
+  function genPlMono(r) {
+    var k = ltNz(r, 6), g = ri(r, 1, 2), A = [ltNz(r, 9), ltNz(r, 9), ltNz(r, 5)], ris = [0, 0, 0, 0, 0], i;
+    for (i = 0; i < 3; i++) { ris[i + g] = k * A[i]; }
+    return ltEs("Moltiplica il monomio per il polinomio:", ltTerm(k, [["x", g]]) + "\\left(" + ltPoli(A) + "\\right)", ltPoli(ris), "Il monomio moltiplica tutti i termini, uno alla volta.", "Segno, coefficiente, esponente: in quest'ordine.");
+  }
+  function genPlProdotto(r) {
+    var a = ri(r, 1, 4), b = ltNz(r, 9), c = ri(r, 1, 4), d = ltNz(r, 9);
+    return ltEs("Calcola il prodotto:", "\\left(" + ltPoli([b, a]) + "\\right)\\left(" + ltPoli([d, c]) + "\\right)", ltPoli([b * d, a * d + b * c, a * c]), "Sono quattro prodotti: ogni termine per ogni termine.", "Alla fine riduci i due termini di primo grado.");
+  }
+
   var GEN = {
+    "mn-somma": genMnSomma,
+    "mn-prodotto": genMnProdotto,
+    "mn-potenza": genMnPotenza,
+    "pl-somma": genPlSomma,
+    "pl-mono": genPlMono,
+    "pl-prodotto": genPlProdotto,
     "pm-perp": genPmPerp,
     "pm-linea": genPmLinea,
     "pm-cateto": genPmCateto,

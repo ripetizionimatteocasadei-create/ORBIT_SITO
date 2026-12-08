@@ -1,0 +1,16 @@
+{
+ "slug": "polinomi-operazioni-polinomi",
+ "title": "Polinomi e operazioni con i polinomi: guida chiara",
+ "h1_plain": "Polinomi e operazioni con i polinomi: somma e prodotto",
+ "h1_html": "<span class=\"gradient-text\">Polinomi e operazioni con i polinomi</span>: somma e prodotto",
+ "description": "Polinomi e operazioni con i polinomi spiegati con esempi: grado, forma ridotta, somma, differenza, prodotto, divisione per un monomio.",
+ "data": "2026-12-08",
+ "keyword": "polinomi e operazioni con i polinomi",
+ "keyword_secondarie": ["grado di un polinomio", "somma di polinomi", "prodotto di polinomi", "monomio per polinomio", "polinomio ordinato e completo"],
+ "tag": ["matematica", "calcolo letterale", "1ª superiore"],
+ "cluster": "calcolo-letterale",
+ "og_image": "/assets/img/blog/polinomi-operazioni-polinomi-og.png",
+ "og_alt": "Polinomi e operazioni con i polinomi",
+ "cta_testo": "Scrivimi su WhatsApp: portami il prodotto di polinomi che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["letterale.js", "esercizi.js"]
+}

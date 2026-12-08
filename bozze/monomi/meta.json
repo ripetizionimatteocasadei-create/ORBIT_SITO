@@ -1,0 +1,16 @@
+{
+ "slug": "monomi-operazioni-monomi",
+ "title": "Monomi e operazioni con i monomi: regole ed esempi",
+ "h1_plain": "Monomi e operazioni con i monomi: regole ed esempi",
+ "h1_html": "<span class=\"gradient-text\">Monomi e operazioni con i monomi</span>: regole ed esempi",
+ "description": "Monomi e operazioni con i monomi spiegati con esempi: grado, monomi simili, somma, prodotto, potenza, divisione ed esercizi guidati.",
+ "data": "2026-12-08",
+ "keyword": "monomi e operazioni con i monomi",
+ "keyword_secondarie": ["monomi simili", "grado di un monomio", "prodotto di monomi", "potenza di un monomio", "divisione tra monomi"],
+ "tag": ["matematica", "calcolo letterale", "1ª superiore"],
+ "cluster": "calcolo-letterale",
+ "og_image": "/assets/img/blog/monomi-operazioni-monomi-og.png",
+ "og_alt": "Monomi e operazioni con i monomi",
+ "cta_testo": "Scrivimi su WhatsApp: portami l'espressione con i monomi che ti blocca e la guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["letterale.js", "esercizi.js"]
+}

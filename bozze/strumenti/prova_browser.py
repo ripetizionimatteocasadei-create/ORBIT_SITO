@@ -41,6 +41,8 @@ PAGINE = {
     "reazioni-vincolari": ("rv-widget", "[data-modo='spinge']", "#rv-m", "[data-rv='figura']"),
     "equilibrio-punto-materiale": ("pm-widget", "[data-modo='stesso']", "#pm-a", "[data-pm='figura']"),
     "piano-inclinato-equilibrio": ("pi-widget", "[data-modo='ruvido']", "#pi-h", "[data-pi='figura']"),
+    "monomi-operazioni-monomi": ("mn-widget", "[data-modo='quoziente']", "#mn-a", "[data-mn='figura']"),
+    "polinomi-operazioni-polinomi": ("pl-widget", "[data-modo='differenza']", "#pl-a", "[data-pl='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

@@ -45,6 +45,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Reazioni vincolari | `reazioni-vincolari` | Bozza pronta, controlli superati (fisica, forze pezzo 2) |
 | Equilibrio del punto materiale | `equilibrio-punto-materiale` | Bozza pronta, controlli superati (fisica, forze pezzo 3) |
 | Il piano inclinato: equilibrio | `piano-inclinato-equilibrio` | Bozza pronta, controlli superati (fisica, forze pezzo 3) |
+| Monomi e operazioni con i monomi | `monomi-operazioni-monomi` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 1) |
+| Polinomi e operazioni con i polinomi | `polinomi-operazioni-polinomi` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 1) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

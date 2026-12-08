@@ -271,6 +271,16 @@ def verifica(id, g):
             A, B = set(a["A"]), set(a["B"])
             atteso = sorted({"ui-unione": A | B, "ui-intersezione": A & B, "ui-differenza": A - B}[id])
             assert a["v"] == atteso and graf(atteso) in S_ and graf(a["A"]) in te and graf(a["B"]) in te
+    elif t == "lett":
+        from sympy import expand, symbols
+        from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application
+
+        def leggi(s):
+            s = s.replace("\\left", "").replace("\\right", "").replace("\\cdot", "*")
+            s = re.sub(r"\^\{(\d+)\}", r"**\1", s)
+            return expand(parse_expr(s, transformations=standard_transformations + (implicit_multiplication_application,), local_dict={n: symbols(n) for n in "abxy"}))
+        assert leggi(a["expr"]) == leggi(a["ris"]), (id, a)
+        assert a["expr"] in g["testo"] and g["sol"] == "<p>$" + a["expr"] + "=" + a["ris"] + "$</p>"
     elif t == "forza3":
         from sympy import Rational as R, sqrt
         S_ = g["sol"].replace("{,}", ".")

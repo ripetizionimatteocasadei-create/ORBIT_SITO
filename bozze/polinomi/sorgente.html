@@ -1,0 +1,253 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Polinomi e operazioni con i polinomi seguono le regole dei numeri: un polinomio è una somma di monomi.</p>
+  <ol>
+    <li><strong>Somma</strong>: si tolgono le parentesi e si riducono i simili.</li>
+    <li><strong>Differenza</strong>: si cambiano i segni del secondo, poi si somma.</li>
+    <li><strong>Prodotto</strong>: ogni termine del primo per ogni termine del secondo.</li>
+    <li><strong>Divisione per un monomio</strong>: si divide ciascun termine.</li>
+  </ol>
+</div>
+
+<p class="skip">Le regole le conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Il giardino allargato</h2>
+
+<p>Un giardino quadrato ha il lato di $x$ metri. Lo allarghi di $3$ metri in una direzione e di $2$ nell'altra. La nuova area è $x^2+6$? Disegna il giardino e controlla: quali pezzi mancano in quella formula?</p>
+
+<h2 id="bridging">Un rettangolo fatto a pezzi</h2>
+
+<p>I lati nuovi sono $x+3$ e $x+2$. Tagliando il rettangolo si vedono quattro parti: il quadrato vecchio $x^2$, una striscia $3x$, una striscia $2x$ e un rettangolino di area $6$. In tutto $x^2+5x+6$. Il prodotto di due somme genera tutti gli incroci, non soltanto quelli «in colonna».</p>
+
+<h2 id="definizione">Che cos'è un polinomio</h2>
+
+<p>Un <strong>polinomio</strong> è la somma algebrica di più <a href="../monomi-operazioni-monomi/">monomi</a>, che si chiamano i suoi <strong>termini</strong>. $3x^2-2x+5$ ha tre termini: $3x^2$, $-2x$ e $5$. Il segno fa parte del termine.</p>
+
+<p>Un polinomio è in <strong>forma ridotta</strong> se non contiene monomi simili. Si dice <strong>binomio</strong> se ha due termini, <strong>trinomio</strong> se ne ha tre.</p>
+
+<h2 id="grado">Grado, ordine, completezza</h2>
+
+<p>Il <strong>grado</strong> è il più alto tra i gradi dei termini. $4a^2b-3a+7$ ha grado $3$, perché $a^2b$ ha grado $2+1$.</p>
+
+<p>Un polinomio è <strong>ordinato</strong> rispetto a $x$ quando gli esponenti di $x$ decrescono (o crescono) da sinistra a destra; è <strong>completo</strong> se compaiono tutte le potenze dal grado fino allo zero. $x^3-1$ è ordinato ma non completo: mancano $x^2$ e $x$. Scriverlo come $x^3+0x^2+0x-1$ tornerà utile nella divisione tra polinomi.</p>
+
+<h2 id="somma">Addizione e sottrazione</h2>
+
+<p>Prendiamo $A=3x^2-2x+5$ e $B=x^2+4x-1$. Per la somma si tolgono le parentesi lasciando i segni:</p>
+
+<p>$$A+B=3x^2-2x+5+x^2+4x-1=4x^2+2x+4$$</p>
+
+<p>Per la differenza il segno meno davanti alla parentesi cambia il segno di <em>tutti</em> i termini di $B$:</p>
+
+<p>$$A-B=3x^2-2x+5-x^2-4x+1=2x^2-6x+6$$</p>
+
+<p>Poi si riducono i simili: quelli in $x^2$ tra loro, quelli in $x$ tra loro, i numeri tra loro.</p>
+
+<h2 id="monomio">Monomio per polinomio</h2>
+
+<p>È la proprietà distributiva, una delle <a href="../operazioni-numeri-naturali-interi-loro-proprieta/">proprietà delle operazioni</a> che usi dalle medie:</p>
+
+<p>$$2x\,(3x^2-5x+1)=6x^3-10x^2+2x$$</p>
+
+<p>Tre termini dentro la parentesi, tre termini nel risultato.</p>
+
+<h2 id="prodotto">Polinomio per polinomio</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Prodotto di due binomi</span>
+  <p>$(a+b)(c+d)=ac+ad+bc+bd$</p>
+</div>
+
+<p>Con numeri e lettere:</p>
+
+<p>$$(x+3)(2x-5)=2x^2-5x+6x-15=2x^2+x-15$$</p>
+
+<p>Con un binomio e un trinomio i prodotti sono $2\cdot 3=6$. A volte molti si cancellano:</p>
+
+<p>$$(x-1)(x^2+x+1)=x^3+x^2+x-x^2-x-1=x^3-1$$</p>
+
+<p>Il grado del prodotto è la somma dei gradi: qui $1+2=3$.</p>
+
+<figure class="math-fig eq-widget" id="pl-widget">
+  <div class="glass">
+    <p class="eq-titolo">Due binomi, tre operazioni</p>
+    <div class="q-ops" data-pl="controlli" hidden>
+      <button type="button" data-modo="somma" aria-pressed="false">somma</button>
+      <button type="button" data-modo="differenza" aria-pressed="false">differenza</button>
+      <button type="button" data-modo="prodotto" aria-pressed="true">prodotto</button>
+    </div>
+    <div class="pw-fig" data-pl="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-pl="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-pl="controlli" hidden>
+      <div><label for="pl-a">a, nel primo ax + b <b data-val="a">1</b></label><input type="range" id="pl-a" min="-5" max="5" step="1" value="1"></div>
+      <div><label for="pl-b">b <b data-val="b">3</b></label><input type="range" id="pl-b" min="-5" max="5" step="1" value="3"></div>
+      <div><label for="pl-c">c, nel secondo cx + d <b data-val="c">2</b></label><input type="range" id="pl-c" min="-5" max="5" step="1" value="2"></div>
+      <div><label for="pl-d">d <b data-val="d">−5</b></label><input type="range" id="pl-d" min="-5" max="5" step="1" value="-5"></div>
+    </div>
+  </div>
+  <figcaption>Il prodotto di $x+3$ per $2x-5$. Con JavaScript attivo puoi cambiare i coefficienti e l'operazione.</figcaption>
+</figure>
+
+<p>Prima di muovere gli slider, prevedi: che cosa succede al termine in $x$ nel prodotto $(x+3)(x-3)$?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Sparisce: $-3x+3x=0$, e resta $x^2-9$. È il primo dei prodotti notevoli.</p></div>
+</details>
+
+<h2 id="divisione">Divisione per un monomio</h2>
+
+<p>Si divide ogni termine, supponendo il divisore diverso da zero:</p>
+
+<p>$$(6x^3-9x^2+3x):3x=2x^2-3x+1$$</p>
+
+<p>L'ultimo termine dà $3x:3x=1$, non $0$. Il risultato è un polinomio se ogni termine è divisibile per il monomio. Controlla sempre moltiplicando: $3x\,(2x^2-3x+1)$ deve ridare il polinomio di partenza.</p>
+
+<h2 id="valore">Il valore di un polinomio</h2>
+
+<p>Sostituendo un numero alla lettera si ottiene il <strong>valore</strong> del polinomio. Con $x=2$ si ha $A=13$, $B=11$ e infatti $A+B=24$, come $4\cdot 4+2\cdot 2+4$. Anche il prodotto si controlla così: $(2+3)(4-5)=-5$ e $2\cdot 4+2-15=-5$. Se i due numeri non coincidono, c'è un errore.</p>
+
+<h2 id="notevoli">Un'anticipazione</h2>
+
+<p>Alcuni prodotti ricorrono così spesso che conviene riconoscerli: $(x+2)^2=x^2+4x+4$ e $(x-2)(x+2)=x^2-4$. Per ora ricavali con la regola generale: moltiplica e riduci. Guardando il risultato capirai da dove vengono le formule che studierai tra poco.</p>
+
+<h2 id="tabella">La tabella dei prodotti</h2>
+
+<p>Quando i termini sono tanti, il modo più sicuro per non saltarne è una tabella: sulle righe i termini del primo polinomio, sulle colonne quelli del secondo, in ogni casella il loro prodotto. Per $(x^2-2x+3)(x+4)$ le righe sono tre e le colonne due, quindi sei caselle:</p>
+
+<ul>
+  <li>riga $x^2$: $x^3$ e $4x^2$;</li>
+  <li>riga $-2x$: $-2x^2$ e $-8x$;</li>
+  <li>riga $3$: $3x$ e $12$.</li>
+</ul>
+
+<p>Sommando le sei caselle e riducendo si ottiene</p>
+
+<p>$$x^3+2x^2-5x+12$$</p>
+
+<p>Le caselle con lo stesso grado stanno in diagonale, e questo aiuta a non dimenticare una riduzione. Il termine di grado più alto, $x^3$, viene sempre dal prodotto dei due termini di grado più alto, e quello senza lettera, $12$, dal prodotto dei due numeri $3\cdot 4$: due controlli che si fanno a colpo d'occhio.</p>
+
+<h2 id="proprieta">Che cosa si può scambiare</h2>
+
+<p>Le proprietà delle operazioni restano vere. Si ha $A+B=B+A$ e $A\cdot B=B\cdot A$: puoi scegliere l'ordine più comodo. La differenza invece non è commutativa: $A-B$ e $B-A$ sono polinomi opposti. Con gli esempi di prima, $A-B=2x^2-6x+6$ e $B-A=-2x^2+6x-6$.</p>
+
+<p>In un prodotto di tre fattori conviene moltiplicarne due, ridurre, e solo dopo usare il terzo. Per $x\,(x+1)(x-1)$ è più rapido calcolare prima $(x+1)(x-1)=x^2-1$ e poi moltiplicare per $x$, ottenendo $x^3-x$.</p>
+
+<h2 id="ordine">Un'abitudine che fa risparmiare errori</h2>
+
+<p>Prima di ogni operazione riscrivi i polinomi ordinati per grado decrescente, e dopo ogni operazione riordina il risultato. Sembra una perdita di tempo, invece rende evidenti i termini simili, che finiscono vicini, e permette di confrontare il tuo risultato con quello del libro senza dubbi. Davanti a $5-3x+x^2$ scrivi quindi $x^2-3x+5$: ogni termine si porta dietro il proprio segno, che non va lasciato nella posizione di partenza.</p>
+
+<p>Un secondo accorgimento riguarda le parentesi. Quando un prodotto è preceduto dal segno meno, calcola prima il prodotto lasciandolo tra parentesi, e solo nel passaggio successivo cambia i segni. Fare le due cose insieme è la causa più comune di risultati sbagliati nelle espressioni lunghe. Una riga in più sul quaderno costa pochi secondi; cercare un segno perso dopo dieci passaggi costa molto di più.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Semplifica $(2x-1)(x+4)-x\,(2x-3)-(5x-6)$.</p>
+
+<ol class="passi">
+  <li><strong>Primo prodotto.</strong> $2x^2+8x-x-4=2x^2+7x-4$.</li>
+  <li><strong>Secondo prodotto, col segno.</strong> $-x(2x-3)=-2x^2+3x$.</li>
+  <li><strong>Parentesi con il meno.</strong> $-(5x-6)=-5x+6$.</li>
+  <li><strong>Metti in fila.</strong> $2x^2+7x-4-2x^2+3x-5x+6$.</li>
+  <li><strong>Riduci.</strong> I termini in $x^2$ si cancellano; resta $5x+2$.</li>
+  <li><strong>Controllo.</strong> Con $x=1$: $1\cdot 5-1\cdot(-1)-(-1)=7$ e $5+2=7$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, conta quanti prodotti ti aspetti prima di farli.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="pl-somma">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Semplifica: $\left(2x^{2}+3x-4\right)-\left(x^{2}-5x+1\right)$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il meno cambia tutti i segni della seconda parentesi.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Riduci i termini con lo stesso grado.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\left(2x^{2}+3x-4\right)-\left(x^{2}-5x+1\right)=x^{2}+8x-5$</p></div></details>
+</div>
+
+<div class="prova" data-es="pl-mono">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Moltiplica il monomio per il polinomio: $-3x\left(x^{2}-2x+5\right)$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il monomio moltiplica tutti i termini.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Segno, coefficiente, esponente.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$-3x\left(x^{2}-2x+5\right)=-3x^{3}+6x^{2}-15x$</p></div></details>
+</div>
+
+<div class="prova" data-es="pl-prodotto">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Calcola il prodotto: $\left(2x+1\right)\left(x-4\right)$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Sono quattro prodotti.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Riduci i due termini di primo grado.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\left(2x+1\right)\left(x-4\right)=2x^{2}-7x-4$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque inciampi tipici.</p>
+
+<div class="errore">
+  <h3>1. Cambiare segno solo al primo termine</h3>
+  <p>$-(x^2+4x-1)$ diventa $-x^2+4x-1$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> conta i segni: devono cambiare tutti.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Distribuire solo sul primo termine</h3>
+  <p>$2x(3x^2-5x+1)$ diventa $6x^3-5x+1$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> traccia un archetto dal monomio a ogni termine.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Moltiplicare i binomi «in colonna»</h3>
+  <p>$(x+3)(2x-5)$ diventa $2x^2-15$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> con $x=1$ viene $-13$ invece di $-12$.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Quadrato di binomio senza il termine di mezzo</h3>
+  <p>$(x+2)^2$ diventa $x^2+4$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> riscrivilo come $(x+2)(x+2)$.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Perdere l'uno nella divisione</h3>
+  <p>$(6x^2+3x):3x$ diventa $2x$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> rimoltiplica: manca il termine $3x$.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Attorno a un'aiuola quadrata di lato $x$ metri vuoi fare un vialetto largo $1$ metro su tutti i lati. Qual è l'area del vialetto? Di quanto aumenta se il lato dell'aiuola cresce di $1$ metro?</strong></p>
+
+<p>Quale differenza tra due aree devi calcolare?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Il quadrato esterno ha lato $x+2$.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>$(x+2)(x+2)-x^2=4x+4$. Aumentando $x$ di $1$ l'area del vialetto cresce di $4$ metri quadrati, qualunque sia il lato di partenza.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Polinomio: somma di monomi.</li>
+  <li>Grado: il più alto tra i termini ridotti.</li>
+  <li>Meno davanti alla parentesi: cambiano tutti i segni.</li>
+  <li>Prodotto: tutti per tutti, poi riduci.</li>
+  <li>Controlla con un numero.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Disegna il prodotto come area di un rettangolo diviso in caselle: ogni casella è un prodotto, e non ne puoi saltare nessuna. Per capire se hai capito, spiega a un compagno perché il giardino allargato non ha area $x^2+6$.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

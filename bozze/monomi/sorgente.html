@@ -1,0 +1,233 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Monomi e operazioni con i monomi sono il primo mattone del calcolo letterale: un monomio è un prodotto di numeri e lettere.</p>
+  <ol>
+    <li><strong>Somma</strong>: solo tra monomi simili, si sommano i coefficienti.</li>
+    <li><strong>Prodotto</strong>: coefficienti moltiplicati, esponenti sommati.</li>
+    <li><strong>Potenza</strong>: coefficiente elevato, esponenti moltiplicati.</li>
+    <li><strong>Divisione</strong>: coefficienti divisi, esponenti sottratti.</li>
+  </ol>
+</div>
+
+<p class="skip">Le quattro regole le sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Mele, pere e lettere</h2>
+
+<p>Quanto fa $3a+2a$? E $3a+2b$? E $3a\cdot 2b$? Tre scritture che si somigliano e che si comportano in tre modi diversi. Prova a rispondere prima di continuare: quale delle tre non si può ridurre a un solo termine?</p>
+
+<h2 id="bridging">Le lettere sono numeri non ancora scelti</h2>
+
+<p>Una lettera sta al posto di un numero. Per questo le regole non vanno inventate: sono le stesse proprietà delle operazioni che usi con i numeri. $3a+2a$ è «tre volte $a$ più due volte $a$», cioè $5a$, per la proprietà distributiva. $3a+2b$ somma multipli di numeri diversi e resta com'è. $3a\cdot 2b$ è un prodotto, e nei prodotti i fattori si possono riordinare: $6ab$.</p>
+
+<h2 id="definizione">Che cos'è un monomio</h2>
+
+<p>Un <strong>monomio</strong> è un'espressione in cui compaiono solo moltiplicazioni (e potenze con esponente naturale) tra numeri e lettere. Sono monomi $5x^2y$, $-ab$, $\dfrac23 a^4$, e anche il numero $7$. Non lo sono $a+b$, per via dell'addizione, né $\dfrac{2}{x}$, perché la lettera sta al denominatore.</p>
+
+<p>In un monomio scritto in <strong>forma normale</strong> c'è un solo numero, il <strong>coefficiente</strong>, davanti alla <strong>parte letterale</strong>, in cui ogni lettera compare una volta. In $-7a^3b^2$ il coefficiente è $-7$ e la parte letterale è $a^3b^2$. In $-ab$ il coefficiente è $-1$, anche se non si scrive.</p>
+
+<h2 id="grado">Il grado</h2>
+
+<p>Il <strong>grado</strong> rispetto a una lettera è il suo esponente; il grado complessivo è la somma degli esponenti. Per $-7a^3b^2$ il grado rispetto ad $a$ è $3$, rispetto a $b$ è $2$, quello complessivo è $5$. Un numero diverso da zero ha grado $0$.</p>
+
+<h2 id="simili">Monomi simili: addizione e sottrazione</h2>
+
+<p>Due monomi sono <strong>simili</strong> se hanno la stessa parte letterale. $4x^2y$ e $-x^2y$ sono simili; $4x^2y$ e $4xy^2$ no, perché gli esponenti sono scambiati. Si sommano solo i simili:</p>
+
+<p>$$5x^2y-8x^2y+x^2y=(5-8+1)\,x^2y=-2x^2y$$</p>
+
+<p>La parte letterale non cambia: stai contando quante volte compare lo stesso oggetto. Due monomi simili con coefficienti opposti, come $6ab$ e $-6ab$, hanno somma $0$.</p>
+
+<h2 id="prodotto">Moltiplicazione</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Prodotto di potenze con la stessa base</span>
+  <p>$a^m\cdot a^n=a^{m+n}$</p>
+</div>
+
+<p>Si moltiplicano i coefficienti, con la regola dei segni, e per ogni lettera si sommano gli esponenti:</p>
+
+<p>$$(-3a^2b)\cdot(4ab^3)=-12\,a^{3}b^{4}$$</p>
+
+<p>Qui $-3\cdot 4=-12$, per la $a$ si ha $2+1=3$ e per la $b$ $1+3=4$. Non serve che i monomi siano simili. Le regole sugli esponenti sono quelle delle <a href="../potenze-proprieta-potenze/">proprietà delle potenze</a>.</p>
+
+<h2 id="potenza">Potenza di un monomio</h2>
+
+<p>L'esponente esterno agisce su tutto: sul coefficiente, segno compreso, e su ogni lettera, dove gli esponenti si moltiplicano.</p>
+
+<p>$$(-2x^3y)^3=(-2)^3\,x^{9}y^{3}=-8x^9y^3$$</p>
+
+<p>Con esponente pari il risultato ha coefficiente positivo: $(-2x^3y)^2=4x^6y^2$.</p>
+
+<h2 id="divisione">Divisione</h2>
+
+<p>Si dividono i coefficienti e si sottraggono gli esponenti, supponendo le lettere del divisore diverse da zero:</p>
+
+<p>$$12x^5y^3:(-4x^2y)=-3x^3y^2$$</p>
+
+<p>Il quoziente è ancora un monomio solo se ogni lettera del divisore ha esponente non superiore a quello che ha nel dividendo. $x^2:x^5$ dà $\dfrac{1}{x^3}$, che non è un monomio. Quando i coefficienti non si dividono esattamente, resta una frazione: $6x^2:9x^2=\dfrac23$.</p>
+
+<figure class="math-fig eq-widget" id="mn-widget">
+  <div class="glass">
+    <p class="eq-titolo">Due monomi, tre operazioni</p>
+    <div class="q-ops" data-mn="controlli" hidden>
+      <button type="button" data-modo="somma" aria-pressed="false">somma</button>
+      <button type="button" data-modo="prodotto" aria-pressed="true">prodotto</button>
+      <button type="button" data-modo="quoziente" aria-pressed="false">quoziente</button>
+    </div>
+    <div class="pw-fig" data-mn="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-mn="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-mn="controlli" hidden>
+      <div><label for="mn-a">primo coefficiente <b data-val="a">−3</b></label><input type="range" id="mn-a" min="-6" max="6" step="1" value="-3"></div>
+      <div><label for="mn-m">primo esponente <b data-val="m">2</b></label><input type="range" id="mn-m" min="0" max="4" step="1" value="2"></div>
+      <div><label for="mn-b">secondo coefficiente <b data-val="b">4</b></label><input type="range" id="mn-b" min="-6" max="6" step="1" value="4"></div>
+      <div><label for="mn-n">secondo esponente <b data-val="n">1</b></label><input type="range" id="mn-n" min="0" max="4" step="1" value="1"></div>
+    </div>
+  </div>
+  <figcaption>Il prodotto di $-3x^2$ per $4x$. Con JavaScript attivo puoi cambiare monomi e operazione.</figcaption>
+</figure>
+
+<p>Prima di toccare i comandi, prevedi: con $-3x^2$ e $4x$, che cosa danno la somma e il quoziente?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>La somma non si riduce, perché $x^2$ e $x$ non sono simili. Il quoziente è $-\dfrac34 x$.</p></div>
+</details>
+
+<h2 id="mcd">MCD e mcm tra monomi</h2>
+
+<p>Per monomi con coefficienti interi si usa la stessa idea del <a href="../multipli-divisori-mcd-mcm/">massimo comune divisore e minimo comune multiplo</a> tra numeri. Con $12a^3b^2$ e $18a^2b^4$:</p>
+
+<ul>
+  <li>MCD: il MCD dei coefficienti, $6$, e le lettere comuni con l'esponente minore, $a^2b^2$. Risultato $6a^2b^2$.</li>
+  <li>mcm: il mcm dei coefficienti, $36$, e tutte le lettere con l'esponente maggiore, $a^3b^4$. Risultato $36a^3b^4$.</li>
+</ul>
+
+<p>Serviranno presto, per raccogliere fattori e per le frazioni con le lettere.</p>
+
+<h2 id="controllo">Un controllo con i numeri</h2>
+
+<p>Un'uguaglianza tra espressioni letterali deve valere per qualunque valore delle lettere. Se dubiti di un passaggio, sostituisci un numero. Hai scritto $(3a)^2=3a^2$? Con $a=2$ il primo membro vale $36$, il secondo $12$: c'è un errore. Il controllo non dimostra che il risultato è giusto, ma smaschera quasi sempre quello sbagliato. Evita di provare con $0$ e con $1$, che nascondono molte differenze.</p>
+
+<h2 id="problemi">Scrivere un monomio da un problema</h2>
+
+<p>I monomi compaiono ogni volta che una grandezza si ottiene moltiplicando altre grandezze. L'area di un quadrato di lato $l$ è $l^2$; se il lato raddoppia diventa $(2l)^2=4l^2$, quattro volte tanto. Il volume di un cubo di spigolo $s$ è $s^3$; con spigolo $3s$ si ha $(3s)^3=27s^3$. Un triangolo con base $4a$ e altezza $5a$ ha area $\dfrac12\cdot 4a\cdot 5a=10a^2$.</p>
+
+<p>Leggere il grado aiuta a controllare il risultato: se le lettere indicano lunghezze, un perimetro deve avere grado $1$, un'area grado $2$, un volume grado $3$. Trovare un'area di grado $3$ segnala che da qualche parte hai moltiplicato una volta di troppo. Allo stesso modo, sommare un'area e un perimetro non ha senso, anche quando la lettera è la stessa: $x^2$ e $x$ non sono simili proprio perché misurano cose diverse.</p>
+
+<p>Anche il coefficiente racconta qualcosa. In $10a^2$ il numero dice quante «mattonelle» quadrate di lato $a$ servono per coprire la figura: dieci. Cambiando $a$ cambia la grandezza delle mattonelle, non il loro numero.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Semplifica $(2xy^2)^3:(4xy^4)-5xy\cdot\left(-\dfrac15 xy\right)-4x^2y^2$.</p>
+
+<ol class="passi">
+  <li><strong>Potenza.</strong> $(2xy^2)^3=8x^3y^6$.</li>
+  <li><strong>Divisione.</strong> $8x^3y^6:4xy^4=2x^2y^2$.</li>
+  <li><strong>Prodotto.</strong> $5xy\cdot\left(-\dfrac15 xy\right)=-x^2y^2$, che preceduto dal meno diventa $+x^2y^2$.</li>
+  <li><strong>Riscrivi.</strong> $2x^2y^2+x^2y^2-4x^2y^2$.</li>
+  <li><strong>Riduci.</strong> $(2+1-4)\,x^2y^2=-x^2y^2$.</li>
+</ol>
+
+<p>L'ordine è quello delle <a href="../espressioni-numeri-interi-risolvono/">espressioni con i numeri relativi</a>: prima le potenze, poi prodotti e quozienti, infine somme.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, di' a voce che cosa succede agli esponenti.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="mn-somma">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Riduci i monomi simili: $7x^{2}y-3x^{2}y-6x^{2}y$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>La parte letterale è la stessa in tutti.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Somma i coefficienti con i loro segni.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$7x^{2}y-3x^{2}y-6x^{2}y=-2x^{2}y$</p></div></details>
+</div>
+
+<div class="prova" data-es="mn-prodotto">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Calcola il prodotto: $\left(5a^{2}b\right)\cdot\left(-2a^{3}b^{2}\right)$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Parti dai coefficienti.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Per ogni lettera somma gli esponenti.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\left(5a^{2}b\right)\cdot\left(-2a^{3}b^{2}\right)=-10a^{5}b^{3}$</p></div></details>
+</div>
+
+<div class="prova" data-es="mn-potenza">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Calcola la potenza: $\left(-3x^{2}y\right)^{2}$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>La potenza vale per il coefficiente e per ogni lettera.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Gli esponenti si moltiplicano.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\left(-3x^{2}y\right)^{2}=9x^{4}y^{2}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque scivoloni tipici.</p>
+
+<div class="errore">
+  <h3>1. Sommare monomi non simili</h3>
+  <p>$3a+2b$ viene scritto $5ab$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> con $a=2$ e $b=3$ viene $12$ da una parte e $30$ dall'altra.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Sommare gli esponenti in un'addizione</h3>
+  <p>$x^2+x^2$ diventa $x^4$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> sono due oggetti uguali, quindi $2x^2$.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Moltiplicare gli esponenti in un prodotto</h3>
+  <p>$a^2\cdot a^3$ diventa $a^6$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> scrivi per esteso: $aa\cdot aaa$ sono cinque fattori.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Dimenticare il coefficiente nella potenza</h3>
+  <p>$(3a)^2$ diventa $3a^2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> $(3a)^2=3a\cdot 3a=9a^2$.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Leggere male il coefficiente nascosto</h3>
+  <p>In $-x^2+4x^2$ il primo coefficiente viene preso come $0$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> $-x^2$ vuol dire $-1\cdot x^2$: la somma è $3x^2$.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Un rettangolo ha i lati lunghi $2a$ e $3a$. Se triplichi tutti e due i lati, di quante volte cresce l'area? E il perimetro?</strong></p>
+
+<p>Puoi rispondere senza conoscere $a$?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Scrivi area e perimetro prima e dopo come monomi, poi fai il quoziente.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Area: $6a^2$ prima, $6a\cdot 9a=54a^2$ dopo, cioè $9$ volte. Perimetro: $10a$ prima, $30a$ dopo, $3$ volte. La lettera si semplifica.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Monomio: coefficiente per parte letterale.</li>
+  <li>Somma: solo tra simili.</li>
+  <li>Prodotto: $a^m\cdot a^n=a^{m+n}$.</li>
+  <li>Potenza: $(a^m)^n=a^{mn}$.</li>
+  <li>Divisione: $a^m:a^n=a^{m-n}$, con $a\ne 0$ e $m\ge n$.</li>
+</ul>
+
+<p>Quando le somme non si riducono nascono i <a href="../polinomi-operazioni-polinomi/">polinomi</a>.</p>
+
+<h3>Se ti blocchi</h3>
+
+<p>Scrivi le potenze per esteso, come prodotti di lettere, e conta. Poi prova il risultato con un numero. Per capire se hai capito, spiega a un compagno perché $x^2+x^2$ e $x^2\cdot x^2$ danno risultati diversi.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>
