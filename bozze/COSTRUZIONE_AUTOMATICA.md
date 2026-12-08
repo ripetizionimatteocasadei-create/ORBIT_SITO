@@ -32,6 +32,7 @@ Ogni giorno, in automatico, vengono preparate **2 lezioni** (le prossime della c
 **5. Aggiorna e salva**
 - `bozze/indice/albero.txt`: segna la lezione con `~` (bozza in revisione); `bozze/APPROVATI.md`: aggiungila a "In revisione".
 - `python3 bozze/strumenti/indice.py --scrivi-blog --tutte` (aggiorna l'indice del blog con tutte le bozze pronte).
+- `indice.py --scrivi-blog` scrive anche i pulsanti Precedente/Successiva nelle lezioni: va rilanciato dopo ogni ricostruzione di una pagina.
 - Anteprima nel cloud: `python3 bozze/strumenti/anteprima_artifact.py <slug> <file>`, pubblicala con lo strumento Artifact (privata), aggiungi lo slug → URL in `bozze/anteprime.json`, rigenera l'indice anteprima e ripubblicalo (https://claude.ai/artifact/Em128WR2K4WTAG5xemq4cn).
 - Aggiungi eventuali regole nuove a `bozze/REGOLE_APPRESE.md`.
 - `git add -A && git commit` (messaggio chiaro) e `git push -u origin claude/youthful-gates-kalan7`.

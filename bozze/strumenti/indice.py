@@ -420,3 +420,33 @@ print(f"index-pubblico.html: {n_pub} lezioni pubblicabili, {n_nasc} livelli in '
 if "--scrivi-blog" in sys.argv:      # solo al momento dell'integrazione approvata
     scrivi_pagina_pubblica(R / "blog" / "index.html", "./", "../", base)
     print("scritto blog/index.html (versione pubblica)")
+
+
+# ------------------------------------------------------------ Precedente / Successiva in fondo a ogni lezione
+# Ordine dell'albero, una catena per materia (si passa da un anno all'altro). Contano solo le lezioni pubblicate.
+NAV_RE = re.compile(r"<!-- lez-nav -->.*?<!-- /lez-nav -->\n*", re.S)
+
+
+def voce_nav(z, classe, etichetta):
+    return (f'<a class="{classe}" href="../{z["slug"]}/" rel="{"prev" if classe == "prec" else "next"}">'
+            f'<small>{etichetta}</small><span>{html.escape(z["t"])}</span></a>')
+
+
+def scrivi_precedente_successiva():
+    for m in mat:
+        catena = [z for l in m["livelli"] for a in l["argomenti"] for z in a["lezioni"] if pubblicata(z)]
+        for i, z in enumerate(catena):
+            voci = (voce_nav(catena[i - 1], "prec", "← Precedente") if i else "") + \
+                   (voce_nav(catena[i + 1], "succ", "Successiva →") if i + 1 < len(catena) else "")
+            p = R / "blog" / z["slug"] / "index.html"
+            h = NAV_RE.sub("", p.read_text(encoding="utf-8"))
+            if voci:
+                blocco = f'<!-- lez-nav -->\n<div class="lez-nav" role="navigation" aria-label="Lezione precedente e successiva">{voci}</div>\n<!-- /lez-nav -->\n\n'
+                assert '<div class="post-cta' in h, p
+                h = h.replace('<div class="post-cta', blocco + '<div class="post-cta', 1)
+            p.write_text(h, encoding="utf-8")
+        print(f"precedente/successiva: {m['nome']}, {len(catena)} lezioni")
+
+
+if "--scrivi-blog" in sys.argv:
+    scrivi_precedente_successiva()
