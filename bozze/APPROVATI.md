@@ -32,6 +32,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Somma e differenza di vettori | `somma-differenza-vettori` | Bozza pronta, controlli superati (fisica, vettori pezzo 1) |
 | Scomposizione di un vettore in componenti | `scomposizione-vettore-componenti` | Bozza pronta, controlli superati (fisica, vettori pezzo 2) |
 | Prodotto scalare e prodotto vettoriale | `prodotto-scalare-prodotto-vettoriale` | Bozza pronta, controlli superati (fisica, vettori pezzo 2) |
+| Percentuali: come si calcolano | `percentuali-calcolano` | Bozza pronta, controlli superati (matematica, frazioni) |
+| Proporzioni e proprietà delle proporzioni | `proporzioni-proprieta-proporzioni` | Bozza pronta, controlli superati (matematica, frazioni) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

@@ -1,0 +1,16 @@
+{
+  "slug": "proporzioni-proprieta-proporzioni",
+  "title": "Proporzioni e proprietà delle proporzioni | ORBIT",
+  "h1_plain": "Proporzioni e proprietà delle proporzioni: trovare il termine che manca",
+  "h1_html": "<span class=\"gradient-text\">Proporzioni e proprietà delle proporzioni</span>: trovare il termine che manca",
+  "description": "Proporzioni e proprietà delle proporzioni: medi ed estremi, termine incognito, comporre, scomporre, permutare con esercizi.",
+  "data": "2026-12-08",
+  "keyword": "proporzioni e proprietà delle proporzioni",
+  "keyword_secondarie": ["medi ed estremi", "termine incognito", "proprietà del comporre", "medio proporzionale", "esercizi sulle proporzioni"],
+  "tag": ["matematica", "frazioni", "1ª superiore"],
+  "cluster": "frazioni-e-razionali",
+  "og_image": "/assets/img/blog/proporzioni-proprieta-proporzioni-og.png",
+  "og_alt": "La proporzione 2 sta a 3 come 8 sta a 12 con medi ed estremi collegati",
+  "cta_testo": "Scrivimi su WhatsApp: portami la proporzione che ti blocca e la guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["proporzioni.js", "esercizi.js"]
+}

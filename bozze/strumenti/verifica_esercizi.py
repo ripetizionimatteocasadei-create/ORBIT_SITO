@@ -237,6 +237,19 @@ def verifica(id, g):
     elif t == "prod":
         f = sp.sin if id == "pr-vettoriale" else sp.cos
         assert a["a"] * a["b"] * f(sp.pi * a["g"] / 180) == a["r"] and f"={a['r']}$" in g["sol"] and f"{a['g']}^" in g["testo"]
+    elif t == "pp":
+        S_, te, x_ = g["sol"], g["testo"], a["x"]
+        if id.startswith("pc-"):
+            assert sp.Rational(a["p"], 100) * a["n"] == x_ and f"{a['p']}\\%" in te
+            atteso = {"pc-parte": x_, "pc-intero": a["n"], "pc-sconto": a["n"] - x_}[id]
+            assert f"={atteso}$" in S_ and f"${x_ if id == 'pc-intero' else a['n']}$" in te
+        elif id == "pp-quarto":
+            assert sp.Rational(a["a"], a["b"]) == sp.Rational(a["c"], x_) and f"={x_}$" in S_ and f"{a['a']}:{a['b']}={a['c']}:x" in te
+        elif id == "pp-medio":
+            assert x_ ** 2 == a["a"] * a["b"] and f"={x_}$" in S_ and f"{a['a']}:x=x:{a['b']}" in te
+        else:
+            y = a["S"] - x_
+            assert sp.Rational(x_, y) == sp.Rational(a["a"], a["b"]) and f"={x_}$" in S_ and f"={y}$" in S_ and f"${a['S']}$" in te
     else:
         raise AssertionError("tipo sconosciuto " + t)
 

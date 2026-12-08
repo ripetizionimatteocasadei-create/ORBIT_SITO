@@ -1,0 +1,16 @@
+{
+  "slug": "percentuali-calcolano",
+  "title": "Percentuali: come si calcolano, con esercizi | ORBIT",
+  "h1_plain": "Percentuali: come si calcolano senza imparare tre formule",
+  "h1_html": "<span class=\"gradient-text\">Percentuali: come si calcolano</span> senza imparare tre formule",
+  "description": "Percentuali: come si calcolano la parte, l'intero e il tasso, sconti, aumenti successivi e scorporo dell'IVA con esercizi.",
+  "data": "2026-12-08",
+  "keyword": "percentuali",
+  "keyword_secondarie": ["calcolare lo sconto", "percentuale di un numero", "aumento percentuale", "scorporo IVA", "esercizi sulle percentuali"],
+  "tag": ["matematica", "frazioni", "1ª superiore"],
+  "cluster": "frazioni-e-razionali",
+  "og_image": "/assets/img/blog/percentuali-calcolano-og.png",
+  "og_alt": "Una barra riempita per un quarto con la scritta 25 per cento",
+  "cta_testo": "Scrivimi su WhatsApp: portami il problema sulle percentuali che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["proporzioni.js", "esercizi.js"]
+}

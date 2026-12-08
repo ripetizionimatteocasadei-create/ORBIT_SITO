@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -115,6 +115,14 @@ elif motivo in ("componenti", "prodotti"):
     else:
         corpo = ('<path d="M-5 0H2L5 -5H-2Z" fill="rgba(242,129,29,.3)"/><path d="M-5 0H2" stroke="#22D3EE" stroke-width=".3"/><path d="M-5 0L-2 -5" stroke="#7C6CF9" stroke-width=".3"/>'
                  '<circle cx="2" cy="0" r=".35" fill="#22D3EE"/><circle cx="-2" cy="-5" r=".35" fill="#7C6CF9"/><text x="0" y="3" font-size="1.8" text-anchor="middle" fill="#fff">a · b   a × b</text>')
+    vb = "-6 -10 12 20"
+elif motivo in ("percento", "proporzione"):
+    if motivo == "percento":
+        corpo = ('<rect x="-5" y="-4" width="10" height="2" rx=".4" fill="rgba(255,255,255,.1)"/><rect x="-5" y="-4" width="2.5" height="2" rx=".4" fill="#F2811D"/>'
+                 '<text x="0" y="1.5" font-size="3" text-anchor="middle" fill="#fff">25%</text>')
+    else:
+        corpo = ('<text x="0" y="-3" font-size="2.2" text-anchor="middle" fill="#fff">2 : 3 = 8 : 12</text>'
+                 '<path d="M-4.6 -1.8Q0 1.4 4.6 -1.8" fill="none" stroke="#22D3EE" stroke-width=".14"/><path d="M-1.8 -1.8Q0 -.4 1.8 -1.8" fill="none" stroke="#F2811D" stroke-width=".14"/>')
     vb = "-6 -10 12 20"
 elif motivo == "frazioni":
     # tre barre divise in 2, 3 e 6 parti

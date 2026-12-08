@@ -869,7 +869,46 @@
       sol: "<p>$" + F + "\\cdot " + s + "\\cdot\\cos " + g + "^\\circ=" + L + "$, quindi $" + L + "$ J.</p>", ans: { tipo: "prod", a: F, b: s, g: g, r: L } };
   }
 
+  // ---------------------------------------------------------------- percentuali e proporzioni
+  var PERC = [5, 10, 15, 20, 25, 30, 40, 60, 75];
+  function genPcParte(r) {
+    var p = pick(r, PERC), n = 20 * ri(r, 2, 40), x = p * n / 100;
+    return { testo: "Quanto vale il $" + p + "\\%$ di $" + n + "$?", i1: "Per cento significa «ogni cento».", i2: "Moltiplica per la percentuale e dividi per $100$.",
+      sol: "<p>$" + n + "\\cdot " + p + ":100=" + x + "$.</p>", ans: { tipo: "pp", p: p, n: n, x: x } };
+  }
+  function genPcIntero(r) {
+    var p = pick(r, PERC), n = 20 * ri(r, 2, 40), x = p * n / 100;
+    return { testo: "$" + x + "$ è il $" + p + "\\%$ di quale numero?", i1: "Questa volta conosci la parte e cerchi l'intero.", i2: "Moltiplica la parte per $100$ e dividi per la percentuale.",
+      sol: "<p>$" + x + "\\cdot 100:" + p + "=" + n + "$.</p>", ans: { tipo: "pp", p: p, n: n, x: x } };
+  }
+  function genPcSconto(r) {
+    var p = pick(r, PERC), n = 20 * ri(r, 2, 30), s = p * n / 100;
+    return { testo: "Un articolo costa $" + n + "$ euro ed è scontato del $" + p + "\\%$. Quanto lo paghi?", i1: "Lo sconto è una parte del prezzo che non paghi.", i2: "Calcola lo sconto e toglilo dal prezzo.",
+      sol: "<p>Sconto: $" + n + "\\cdot " + p + ":100=" + s + "$ euro. Paghi $" + n + "-" + s + "=" + (n - s) + "$ euro.</p>", ans: { tipo: "pp", p: p, n: n, x: s } };
+  }
+  function genPpQuarto(r) {
+    var a = ri(r, 2, 12), b = ri(r, 2, 12), k = ri(r, 2, 9), c = a * k, d = b * k;
+    return { testo: "Trova $x$ nella proporzione $" + a + ":" + b + "=" + c + ":x$.", i1: "Il prodotto dei medi è uguale a quello degli estremi.", i2: "Moltiplica i medi e dividi per l'estremo che conosci.",
+      sol: "<p>$x=" + b + "\\cdot " + c + ":" + a + "=" + d + "$.</p>", ans: { tipo: "pp", a: a, b: b, c: c, x: d } };
+  }
+  function genPpMedio(r) {
+    var m = ri(r, 1, 6), n = m + ri(r, 1, 6), k = ri(r, 1, 3), a = k * m * m, b = k * n * n, x = k * m * n;
+    return { testo: "Trova il valore positivo di $x$ nella proporzione $" + a + ":x=x:" + b + "$.", i1: "I due medi sono uguali: che cosa diventa il loro prodotto?", i2: "$x^2$ è il prodotto degli estremi: estrai la radice.",
+      sol: "<p>$x=\\sqrt{" + a + "\\cdot " + b + "}=" + x + "$.</p>", ans: { tipo: "pp", a: a, b: b, x: x } };
+  }
+  function genPpComporre(r) {
+    var a = ri(r, 1, 7), b = ri(r, a + 1, 9), k = ri(r, 2, 12), S = (a + b) * k, x = a * k;
+    return { testo: "Due numeri hanno somma $" + S + "$ e stanno tra loro come $" + a + "$ a $" + b + "$. Quali sono?", i1: "Scrivi $x:y=" + a + ":" + b + "$ e usa la proprietà del comporre.", i2: "$(x+y):x=(" + a + "+" + b + "):" + a + "$.",
+      sol: "<p>$x=" + S + "\\cdot " + a + ":" + (a + b) + "=" + x + "$ e $y=" + S + "-" + x + "=" + (S - x) + "$.</p>", ans: { tipo: "pp", a: a, b: b, S: S, x: x } };
+  }
+
   var GEN = {
+    "pc-parte": genPcParte,
+    "pc-intero": genPcIntero,
+    "pc-sconto": genPcSconto,
+    "pp-quarto": genPpQuarto,
+    "pp-medio": genPpMedio,
+    "pp-comporre": genPpComporre,
     "sc-angolo": genScAngolo,
     "sc-modulo": genScModulo,
     "sc-somma": genScSomma,

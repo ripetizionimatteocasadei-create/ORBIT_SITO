@@ -1,0 +1,234 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Proporzioni e proprietà delle proporzioni partono da un'uguaglianza tra due rapporti:</p>
+  <p>$$a:b=c:d$$</p>
+  <ol>
+    <li>$a$ e $d$ sono gli <strong>estremi</strong>, $b$ e $c$ i <strong>medi</strong>; i divisori $b$ e $d$ non sono nulli.</li>
+    <li><strong>Proprietà fondamentale:</strong> $a\cdot d=b\cdot c$.</li>
+    <li>L'estremo incognito $d$ vale $\dfrac{b\cdot c}{a}$; il medio incognito $b$ vale $\dfrac{a\cdot d}{c}$.</li>
+  </ol>
+</div>
+
+<p class="skip">Le proporzioni le sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">La ricetta per dieci</h2>
+
+<p>Una ricetta per $4$ persone richiede $300$ grammi di riso. Siete in $10$. Quanto riso metti? Prima di cercare una formula, ragiona: quanto serve per una persona? E per due?</p>
+
+<h2 id="bridging">Lo stesso rapporto</h2>
+
+<p>Qualunque strada tu abbia seguito, hai tenuto fisso il riso per persona. Il rapporto tra riso e commensali deve essere uguale nella ricetta e nella tua cena:</p>
+
+<p>$$300:4=x:10$$</p>
+
+<p>Questa scrittura si legge «$300$ sta a $4$ come $x$ sta a $10$», ed è una proporzione.</p>
+
+<h2 id="rapporto">Rapporto e proporzione</h2>
+
+<p>Il <strong>rapporto</strong> tra due numeri è il loro quoziente, e si può scrivere come <a href="../frazioni-operazioni-frazioni/">frazione</a>: $a:b=\dfrac{a}{b}$. Il primo numero si chiama antecedente, il secondo conseguente.</p>
+
+<p>Una <strong>proporzione</strong> afferma che due rapporti sono uguali. $2:3=8:12$ è vera, perché $\dfrac{8}{12}$ semplificata dà $\dfrac{2}{3}$. Per controllare due rapporti puoi usare i metodi per <a href="../confrontare-frazioni/">confrontare le frazioni</a>.</p>
+
+<h2 id="fondamentale">La proprietà fondamentale</h2>
+
+<p>Nella proporzione $2:3=8:12$ il prodotto degli estremi è $2\cdot 12=24$, quello dei medi è $3\cdot 8=24$. Non è un caso. Partendo da $\dfrac{a}{b}=\dfrac{c}{d}$ e moltiplicando i due membri per $b\cdot d$ si ottiene:</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Proprietà fondamentale</span>
+  <p>$a\cdot d=b\cdot c$</p>
+</div>
+
+<p>Vale anche al contrario: se i due prodotti coincidono, con $b$ e $d$ diversi da zero, la proporzione è vera. È il test più rapido.</p>
+
+<h2 id="incognita">Trovare il termine che manca</h2>
+
+<p>Tre termini bastano per ricavare il quarto.</p>
+
+<ul>
+  <li>Estremo incognito: in $6:8=15:x$ si ha $6x=8\cdot 15$, quindi $x=20$.</li>
+  <li>Medio incognito: in $7:x=21:12$ si ha $21x=7\cdot 12$, quindi $x=4$.</li>
+</ul>
+
+<p>Per la ricetta: $4x=300\cdot 10$, quindi $x=750$ grammi.</p>
+
+<p>Quando i termini sono frazioni la regola non cambia. In $\dfrac{1}{2}:\dfrac{3}{4}=6:x$ il primo rapporto vale $\dfrac{2}{3}$, quindi $2:3=6:x$ e $x=9$.</p>
+
+<h2 id="altre">Le altre proprietà</h2>
+
+<p>Da una proporzione vera se ne ricavano altre, tutte vere. Servono per portare l'incognita dove fa comodo.</p>
+
+<ul>
+  <li><strong>Permutare:</strong> si scambiano i medi o gli estremi. Da $2:3=8:12$ si ottiene $2:8=3:12$ oppure $12:3=8:2$.</li>
+  <li><strong>Invertire:</strong> si scambia ogni antecedente con il suo conseguente: $3:2=12:8$.</li>
+  <li><strong>Comporre:</strong> $(a+b):a=(c+d):c$. Dall'esempio: $5:2=20:8$.</li>
+  <li><strong>Scomporre:</strong> $(b-a):a=(d-c):c$, quando $b>a$. Dall'esempio: $1:2=4:8$.</li>
+</ul>
+
+<p>Ognuna si verifica con la proprietà fondamentale: calcola i due prodotti e confrontali.</p>
+
+<figure class="math-fig eq-widget" id="pp-widget">
+  <div class="glass">
+    <p class="eq-titolo">Trasforma la proporzione</p>
+    <div class="q-ops" data-pp="controlli" hidden>
+      <button type="button" data-modo="base" aria-pressed="true">partenza</button>
+      <button type="button" data-modo="permutare" aria-pressed="false">permutare</button>
+      <button type="button" data-modo="invertire" aria-pressed="false">invertire</button>
+      <button type="button" data-modo="comporre" aria-pressed="false">comporre</button>
+    </div>
+    <div class="pw-fig" data-pp="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-pp="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-pp="controlli" hidden>
+      <div><label for="pp-a">primo <b data-val="a">2</b></label><input type="range" id="pp-a" min="1" max="12" step="1" value="2"></div>
+      <div><label for="pp-b">secondo <b data-val="b">3</b></label><input type="range" id="pp-b" min="1" max="12" step="1" value="3"></div>
+      <div><label for="pp-k">moltiplicatore <b data-val="k">4</b></label><input type="range" id="pp-k" min="2" max="6" step="1" value="4"></div>
+    </div>
+  </div>
+  <figcaption>La proporzione $2:3=8:12$. Con JavaScript attivo puoi cambiare i numeri e applicare le proprietà.</figcaption>
+</figure>
+
+<p>Premi «invertire» e guarda i due prodotti. Poi premi «comporre». Quali numeri cambiano, e quale fatto resta sempre vero?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua risposta</summary>
+  <div class="aiuto-corpo"><p>I termini e i prodotti possono cambiare, ma il prodotto dei medi resta uguale a quello degli estremi: la proporzione ottenuta è ancora vera.</p></div>
+</details>
+
+<h2 id="comporre">Quando conosci la somma o la differenza</h2>
+
+<p>È qui che comporre e scomporre diventano utili. Cerchi due numeri con somma $40$ e rapporto $3:5$. Scrivi $x:y=3:5$ e componi:</p>
+
+<p>$$(x+y):x=(3+5):3\quad\Rightarrow\quad 40:x=8:3$$</p>
+
+<p>Quindi $x=15$ e $y=40-15=25$.</p>
+
+<p>Con la differenza si scompone. Se $y-x=12$ e $x:y=4:7$, scomponendo si può scrivere $(y-x):y=(7-4):7$, cioè $12:y=3:7$. Quindi $y=28$ e $x=28-12=16$, e infatti $16:28=4:7$.</p>
+
+<h2 id="medio">Il medio proporzionale</h2>
+
+<p>Una proporzione si dice <strong>continua</strong> quando i due medi sono uguali: $a:x=x:b$. La proprietà fondamentale diventa $x^2=a\cdot b$. Tra $4$ e $25$:</p>
+
+<p>$$x=\sqrt{4\cdot 25}=10$$</p>
+
+<p>Infatti $4:10=10:25$.</p>
+
+<h2 id="impostare">Come impostare un problema</h2>
+
+<p>La difficoltà di solito non sta nel calcolo, ma nello scrivere la proporzione giusta. Un metodo che funziona è preparare due righe. Nella prima metti la situazione che conosci per intero, nella seconda quella in cui manca un dato, avendo cura che nella stessa colonna ci siano sempre grandezze dello stesso tipo: riso sotto riso, persone sotto persone.</p>
+
+<p>Poi chiediti che cosa succede raddoppiando. Se raddoppiando le persone raddoppia il riso, le grandezze sono direttamente proporzionali e i due rapporti si scrivono nello stesso ordine. Se invece raddoppiando una quantità l'altra si dimezza, come con gli operai e i giorni di lavoro, uno dei due rapporti va capovolto.</p>
+
+<p>Prima di fare i conti, prevedi se il risultato dovrà essere più grande o più piccolo del dato corrispondente. È un controllo che costa pochi secondi e intercetta quasi tutti gli scambi di posto tra i termini. A calcolo finito, sostituisci il valore trovato e verifica che i due prodotti, dei medi e degli estremi, coincidano davvero.</p>
+
+<p>Un'ultima abitudine utile è scrivere l'unità di misura accanto al risultato. Il termine incognito ha la stessa natura di quello che gli sta nella medesima posizione: se cercavi del riso otterrai grammi, se cercavi dei commensali otterrai persone. Quando il risultato è un numero con la virgola di persone, o un tempo negativo, la proporzione era impostata male oppure il problema non ammette quella soluzione, e conviene rileggere il testo con calma.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Su una carta in scala $1:25000$ due paesi distano $6\ \text{cm}$. Quanto distano nella realtà?</p>
+
+<ol class="passi">
+  <li><strong>Che cosa dice la scala.</strong> Un centimetro sulla carta vale $25000\ \text{cm}$ veri.</li>
+  <li><strong>Proporzione.</strong> $1:25000=6:x$.</li>
+  <li><strong>Estremo incognito.</strong> $x=25000\cdot 6=150000\ \text{cm}$.</li>
+  <li><strong>Unità comode.</strong> $150000\ \text{cm}=1{,}5\ \text{km}$.</li>
+  <li><strong>Controllo.</strong> Sei volte la distanza che corrisponde a un centimetro.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Prima di calcolare, indica quali sono i medi e quali gli estremi.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="pp-quarto">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Trova $x$ nella proporzione $3:5=12:x$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il prodotto dei medi è uguale a quello degli estremi.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Moltiplica i medi e dividi per l'estremo che conosci.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$x=5\cdot 12:3=20$.</p></div></details>
+</div>
+
+<div class="prova" data-es="pp-medio">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Trova il valore positivo di $x$ nella proporzione $4:x=x:9$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>I due medi sono uguali: che cosa diventa il loro prodotto?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$x^2$ è il prodotto degli estremi: estrai la radice.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$x=\sqrt{4\cdot 9}=6$.</p></div></details>
+</div>
+
+<div class="prova" data-es="pp-comporre">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Due numeri hanno somma $40$ e stanno tra loro come $3$ a $5$. Quali sono?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Scrivi $x:y=3:5$ e usa la proprietà del comporre.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$(x+y):x=(3+5):3$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$x=40\cdot 3:8=15$ e $y=40-15=25$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque sviste da cui guardarsi.</p>
+
+<div class="errore">
+  <h3>1. Moltiplicare i termini sbagliati</h3>
+  <p>Nella scrittura con i due punti si moltiplicano gli estremi tra loro e i medi tra loro.</p>
+  <p class="come"><strong>Come accorgertene:</strong> riscrivi i due rapporti come frazioni.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Mettere le grandezze in ordine diverso</h3>
+  <p>Si scrive $300:4=10:x$, con il riso al primo posto a sinistra e le persone al primo posto a destra.</p>
+  <p class="come"><strong>Come accorgertene:</strong> accanto a ogni numero scrivi che cosa conta.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Sommare la stessa quantità ai termini</h3>
+  <p>Da $2:5=8:20$ non segue $(2+3):(5+3)=8:20$. Il rapporto cambia quando aggiungi, resta quando moltiplichi.</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla i prodotti dei medi e degli estremi.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Dividere dalla parte sbagliata</h3>
+  <p>In $2:5=8:x$ si calcola $2\cdot 8:5=3{,}2$. Il valore corretto è $5\cdot 8:2=20$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> se il secondo termine è maggiore del primo, anche il quarto deve superare il terzo.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Usare una proporzione diretta dove è inversa</h3>
+  <p>Se $2$ operai impiegano $6$ giorni, con $4$ operai non ne servono $12$: il lavoro si divide.</p>
+  <p class="come"><strong>Come accorgertene:</strong> chiediti che cosa succede alla seconda grandezza se raddoppi la prima.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Tre amici dividono una vincita di $180$ euro in parti proporzionali a $2$, $3$ e $4$. Quanto spetta a ciascuno?</strong></p>
+
+<p>Prima di scrivere proporzioni, immagina di distribuire delle quote tutte uguali.</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Quante quote ci sono in tutto? Ogni amico ne riceve un certo numero.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Le quote sono $2+3+4=9$, ciascuna di $180:9=20$ euro. Spettano quindi $40$, $60$ e $80$ euro. È la proprietà del comporre estesa a tre rapporti uguali.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$a:b=c:d$ significa $\dfrac{a}{b}=\dfrac{c}{d}$.</li>
+  <li>Proprietà fondamentale: $a\cdot d=b\cdot c$.</li>
+  <li>Permutare, invertire, comporre e scomporre danno proporzioni vere.</li>
+  <li>Proporzione continua: $x^2=a\cdot b$.</li>
+  <li>Controlla sempre l'ordine delle grandezze.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Torna al valore unitario: quanto corrisponde a uno? Da lì ogni altra quantità si ottiene moltiplicando. Per capire se hai capito, spiega a un compagno perché moltiplicare i due termini di un rapporto per lo stesso numero conserva la proporzione e sommare no.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

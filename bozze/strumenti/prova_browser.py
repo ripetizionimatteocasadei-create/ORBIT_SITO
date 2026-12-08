@@ -28,6 +28,8 @@ PAGINE = {
     "somma-differenza-vettori": ("sd-widget", "[data-modo='differenza']", "#sd-g", "[data-sd='figura']"),
     "scomposizione-vettore-componenti": ("sc-widget", "[data-modo='triangolo']", "#sc-g", "[data-sc='figura']"),
     "prodotto-scalare-prodotto-vettoriale": ("pr-widget", "[data-modo='vettoriale']", "#pr-g", "[data-pr='figura']"),
+    "percentuali-calcolano": ("pc-widget", "[data-modo='sconto']", "#pc-p", "[data-pc='figura']"),
+    "proporzioni-proprieta-proporzioni": ("pp-widget", "[data-modo='invertire']", "#pp-k", "[data-pp='figura']"),
 }
 ok = True
 with sync_playwright() as pw:
