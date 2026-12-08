@@ -43,6 +43,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Quantificatori e negazione di una frase | `quantificatori-negazione-frase` | Bozza pronta, controlli superati (matematica, insiemi pezzo 2) |
 | Attrito statico e dinamico | `attrito-statico-dinamico` | Bozza pronta, controlli superati (fisica, forze pezzo 2) |
 | Reazioni vincolari | `reazioni-vincolari` | Bozza pronta, controlli superati (fisica, forze pezzo 2) |
+| Equilibrio del punto materiale | `equilibrio-punto-materiale` | Bozza pronta, controlli superati (fisica, forze pezzo 3) |
+| Il piano inclinato: equilibrio | `piano-inclinato-equilibrio` | Bozza pronta, controlli superati (fisica, forze pezzo 3) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

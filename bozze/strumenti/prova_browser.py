@@ -39,6 +39,8 @@ PAGINE = {
     "quantificatori-negazione-frase": ("qn-widget", "[data-modo='esiste']", "#qn-a", "[data-qn='figura']"),
     "attrito-statico-dinamico": ("at-widget", "[data-modo='gomma']", "#at-f", "[data-at='figura']"),
     "reazioni-vincolari": ("rv-widget", "[data-modo='spinge']", "#rv-m", "[data-rv='figura']"),
+    "equilibrio-punto-materiale": ("pm-widget", "[data-modo='stesso']", "#pm-a", "[data-pm='figura']"),
+    "piano-inclinato-equilibrio": ("pi-widget", "[data-modo='ruvido']", "#pi-h", "[data-pi='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

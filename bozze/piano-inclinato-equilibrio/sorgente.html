@@ -1,0 +1,222 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Su un piano inclinato il peso si divide in due componenti, e l'equilibrio si studia separatamente lungo il piano e perpendicolarmente.</p>
+  <ol>
+    <li>Componente parallela: $P_{\parallel}=P\cdot\dfrac{h}{l}$, tira verso valle.</li>
+    <li>Componente perpendicolare: $P_{\perp}=P\cdot\dfrac{b}{l}$, preme sul piano.</li>
+    <li>Reazione: $N=P_{\perp}$. Senza attrito, per fermare il corpo serve $F=P_{\parallel}$ verso monte.</li>
+  </ol>
+</div>
+
+<p class="skip">Le due componenti le conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">La rampa del trasloco</h2>
+
+<p>Devi portare una cassa di $10\ \text{kg}$ a $3\ \text{m}$ di altezza. Puoi sollevarla in verticale, oppure spingerla su una rampa lunga $5\ \text{m}$ appoggiata al ripiano. Nel secondo caso, secondo te, serve la stessa forza, più forza o meno? Di quanto?</p>
+
+<h2 id="bridging">Il piano regge una parte del lavoro</h2>
+
+<p>In verticale reggi tutto il <a href="../forza-peso-massa/">peso</a>, $P=10\cdot 9{,}8=98\ \text{N}$. Sulla rampa il piano ne sostiene una parte, e a te resta soltanto quella che tende a far scivolare la cassa giù. Il problema è calcolare quanto va all'una e quanto all'altra.</p>
+
+<h2 id="geometria">Altezza, base, lunghezza</h2>
+
+<p>Un piano inclinato si descrive con un triangolo rettangolo: l'altezza $h$, la base $b$ e la lunghezza $l$, che è l'ipotenusa. Vale il teorema di Pitagora, $l^2=h^2+b^2$. Per la rampa del trasloco $h=3\ \text{m}$, $l=5\ \text{m}$ e $b=4\ \text{m}$.</p>
+
+<h2 id="componenti">Scomporre il peso</h2>
+
+<p>Il peso è verticale, ma sul piano le direzioni comode sono due: quella lungo la rampa e quella perpendicolare. Con la <a href="../scomposizione-vettore-componenti/">scomposizione in componenti</a> si ottengono due triangoli: quello delle forze è simile a quello della rampa, perché hanno gli stessi angoli. Quindi i lati sono in proporzione.</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Le due componenti del peso</span>
+  <p>$P_{\parallel}=P\cdot\dfrac{h}{l}\qquad P_{\perp}=P\cdot\dfrac{b}{l}$</p>
+</div>
+
+<p>Per la cassa:</p>
+
+<p>$$P_{\parallel}=98\cdot\frac{3}{5}=58{,}8\ \text{N}\qquad P_{\perp}=98\cdot\frac{4}{5}=78{,}4\ \text{N}$$</p>
+
+<p>Attento: $58{,}8+78{,}4$ non fa $98$. Le due componenti sono perpendicolari, e infatti $\sqrt{58{,}8^2+78{,}4^2}=98$.</p>
+
+<h2 id="equilibrio">Le condizioni di equilibrio</h2>
+
+<p>È un caso di <a href="../equilibrio-punto-materiale/">equilibrio del punto materiale</a> con gli assi ruotati. Su un piano liscio, con una forza $F$ parallela al piano e rivolta verso monte:</p>
+
+<ul>
+  <li>lungo il piano: $F-P_{\parallel}=0$, quindi $F=P_{\parallel}$;</li>
+  <li>perpendicolarmente: $N-P_{\perp}=0$, quindi $N=P_{\perp}$.</li>
+</ul>
+
+<p>Sulla rampa del trasloco bastano $58{,}8\ \text{N}$ invece di $98\ \text{N}$. In cambio la strada è di $5\ \text{m}$ anziché $3\ \text{m}$.</p>
+
+<figure class="math-fig eq-widget" id="pi-widget">
+  <div class="glass">
+    <p class="eq-titolo">Cambia la pendenza</p>
+    <div class="q-ops" data-pi="controlli" hidden>
+      <button type="button" data-modo="liscio" aria-pressed="true">liscio</button>
+      <button type="button" data-modo="ruvido" aria-pressed="false">con attrito</button>
+    </div>
+    <div class="pw-fig" data-pi="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-pi="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-pi="controlli" hidden>
+      <div><label for="pi-m">massa <b data-val="m">10 kg</b></label><input type="range" id="pi-m" min="1" max="20" step="1" value="10"></div>
+      <div><label for="pi-h">altezza <b data-val="h">60 cm</b></label><input type="range" id="pi-h" min="0" max="90" step="5" value="60"></div>
+    </div>
+  </div>
+  <figcaption>Un blocco di $10\ \text{kg}$ su un piano lungo $100\ \text{cm}$ e alto $60\ \text{cm}$. Con attrito il coefficiente è $0{,}5$. Con JavaScript attivo puoi cambiare massa e altezza.</figcaption>
+</figure>
+
+<p>Prima di muovere lo slider, prevedi: che cosa succede alle due componenti quando l'altezza scende a $0$ e quando si avvicina alla lunghezza del piano?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Con $h=0$ la parallela è nulla e la perpendicolare è tutto il peso. Salendo, la parallela cresce e la perpendicolare cala: in verticale il piano non reggerebbe più niente.</p></div>
+</details>
+
+<h2 id="pendenze">La stessa cassa, pendenze diverse</h2>
+
+<p>Con la rampa sempre lunga $l=5\ \text{m}$ e $P=98\ \text{N}$, ecco la forza parallela al variare dell'altezza:</p>
+
+<ul>
+  <li>$h=0\ \text{m}$: $F=0\ \text{N}$.</li>
+  <li>$h=1\ \text{m}$: $F=19{,}6\ \text{N}$.</li>
+  <li>$h=2\ \text{m}$: $F=39{,}2\ \text{N}$.</li>
+  <li>$h=3\ \text{m}$: $F=58{,}8\ \text{N}$.</li>
+  <li>$h=4\ \text{m}$: $F=78{,}4\ \text{N}$.</li>
+  <li>$h=5\ \text{m}$: $F=98\ \text{N}$, la parete verticale.</li>
+</ul>
+
+<p>La forza è direttamente proporzionale all'altezza, a lunghezza fissata.</p>
+
+<h2 id="angoli">Quando è dato l'angolo</h2>
+
+<p>Spesso il testo dà l'angolo $\alpha$ tra piano e orizzontale. Per $30^\circ$ il triangolo è metà di un triangolo equilatero, quindi $h=\dfrac{l}{2}$ e $P_{\parallel}=\dfrac{P}{2}$; la perpendicolare vale $P\cdot\dfrac{\sqrt3}{2}$, per la nostra cassa circa $84{,}9\ \text{N}$. Per $45^\circ$ le due componenti sono uguali, circa $69{,}3\ \text{N}$ ciascuna. Più avanti scriverai in generale $P_{\parallel}=P\sin\alpha$ e $P_{\perp}=P\cos\alpha$.</p>
+
+<h2 id="attrito">Se c'è attrito</h2>
+
+<p>Su una superficie ruvida l'<a href="../attrito-statico-dinamico/">attrito statico</a> può aiutare, fino al valore $\mu_s N$. Il corpo resta fermo da solo se $P_{\parallel}\le\mu_s P_{\perp}$, cioè se</p>
+
+<p>$$\frac{h}{b}\le\mu_s$$</p>
+
+<p>La massa si è semplificata: una cassa leggera e una pesante, dello stesso materiale, cominciano a scivolare alla stessa pendenza. Per la rampa $3$, $4$, $5$ serve $\mu_s\ge 0{,}75$. Con $\mu_s=0{,}5$ l'attrito dà al massimo $0{,}5\cdot 78{,}4=39{,}2\ \text{N}$ e tu devi aggiungere almeno $58{,}8-39{,}2=19{,}6\ \text{N}$.</p>
+
+<h2 id="lavoro">Meno forza, più strada</h2>
+
+<p>La rampa non regala niente: riduce la forza e allunga il percorso. Per la cassa del trasloco, sollevando in verticale applichi $98\ \text{N}$ lungo $3\ \text{m}$; sulla rampa liscia applichi $58{,}8\ \text{N}$ lungo $5\ \text{m}$. I due prodotti tra forza e strada coincidono, perché $98\cdot 3=294$ e anche $58{,}8\cdot 5=294$. In terza o quarta superiore chiamerai questo prodotto «lavoro»; per ora basta notare che l'uguaglianza non è un caso, discende dalla formula $F=P\cdot h/l$.</p>
+
+<p>Lo stesso principio spiega le strade di montagna a tornanti: per salire di quota si percorrono molti chilometri, ma la pendenza resta moderata e al motore, o alle gambe di chi pedala, serve meno forza in ogni istante. Anche una vite è un piano inclinato avvolto attorno a un cilindro: tanti giri per avanzare di poco.</p>
+
+<h2 id="pendenza">La pendenza in percentuale</h2>
+
+<p>I cartelli stradali indicano la pendenza come rapporto tra dislivello e distanza orizzontale, cioè $h/b$, scritto in percentuale. Un cartello con il $10\%$ significa che si sale di $10\ \text{m}$ ogni $100\ \text{m}$ in orizzontale. Non è il rapporto $h/l$ usato nella formula della forza: per pendenze piccole i due numeri sono quasi uguali, per pendenze forti no. Nella rampa $3$, $4$, $5$ la pendenza è $75\%$, mentre $h/l$ vale $0{,}6$.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Un carrello di $25\ \text{kg}$ è fermo su una rampa lunga $2{,}5\ \text{m}$ e alta $0{,}7\ \text{m}$, senza attrito. Trova la forza che lo trattiene e la reazione del piano.</p>
+
+<ol class="passi">
+  <li><strong>Peso.</strong> $P=25\cdot 9{,}8=245\ \text{N}$.</li>
+  <li><strong>Base.</strong> $b=\sqrt{2{,}5^2-0{,}7^2}=2{,}4\ \text{m}$.</li>
+  <li><strong>Disegno.</strong> Peso in giù, $N$ perpendicolare al piano, $F$ verso monte.</li>
+  <li><strong>Lungo il piano.</strong> $F=245\cdot\dfrac{0{,}7}{2{,}5}=68{,}6\ \text{N}$.</li>
+  <li><strong>Perpendicolare.</strong> $N=245\cdot\dfrac{2{,}4}{2{,}5}=235{,}2\ \text{N}$.</li>
+  <li><strong>Controllo.</strong> Rampa poco ripida: $F$ piccola e $N$ vicina a $P$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, disegna il triangolo e segna $h$, $b$ e $l$.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="pi-parallela">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Un blocco di $20\ \text{kg}$ è su un piano inclinato senza attrito alto $3\ \text{m}$, con base $4\ \text{m}$ e lungo $5\ \text{m}$. Quale forza parallela al piano lo tiene fermo?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Calcola il peso.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>La componente parallela è $P\cdot h/l$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$F=20\cdot 9{,}8\cdot\dfrac{3}{5}=117{,}6\ \text{N}$</p></div></details>
+</div>
+
+<div class="prova" data-es="pi-perp">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Un blocco di $20\ \text{kg}$ è su un piano inclinato senza attrito alto $3\ \text{m}$, con base $4\ \text{m}$ e lungo $5\ \text{m}$. Con quale forza preme perpendicolarmente sul piano?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Quale lato corrisponde alla componente che preme?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>La componente perpendicolare è $P\cdot b/l$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$F=20\cdot 9{,}8\cdot\dfrac{4}{5}=156{,}8\ \text{N}$</p></div></details>
+</div>
+
+<div class="prova" data-es="pi-massa">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Su un piano inclinato senza attrito alto $3\ \text{m}$, con base $4\ \text{m}$ e lungo $5\ \text{m}$, per tenere fermo un carrello serve una forza parallela al piano di $147\ \text{N}$. Qual è la massa del carrello?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>La forza che trattiene è $P\cdot h/l$.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Ricava il peso, poi dividi per $g$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$m=\dfrac{147\cdot 5}{3\cdot 9{,}8}=25\ \text{kg}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque confusioni tipiche.</p>
+
+<div class="errore">
+  <h3>1. Scambiare altezza e base</h3>
+  <p>Per la forza parallela si usa $P\cdot b/l$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> porta mentalmente l'altezza a zero: la forza deve sparire.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Usare la base al denominatore</h3>
+  <p>Si scrive $F=P\cdot h/b$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> con una rampa ripida verrebbe una forza maggiore del peso.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Porre $N=P$</h3>
+  <p>La reazione viene presa uguale al peso, come sul pavimento.</p>
+  <p class="come"><strong>Come accorgertene:</strong> su un piano quasi verticale il contatto preme pochissimo.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Sommare le componenti come numeri</h3>
+  <p>Si controlla se $58{,}8+78{,}4$ fa $98$ e si crede di aver sbagliato.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il controllo giusto è con i quadrati.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Disegnare tre forze dove ce ne sono due più il peso scomposto</h3>
+  <p>Nel disegno compaiono insieme $P$, $P_{\parallel}$ e $P_{\perp}$ come forze distinte, e il peso viene contato due volte.</p>
+  <p class="come"><strong>Come accorgertene:</strong> le componenti sostituiscono il peso: barra la freccia originale.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Una persona in carrozzina, in tutto $400\ \text{N}$ di peso, deve superare un gradino. La rampa disponibile è alta quanto il gradino e chi spinge riesce a esercitare $50\ \text{N}$ lungo il piano. Se il gradino è alto $15\ \text{cm}$, quanto deve essere lunga almeno la rampa? Trascura l'attrito.</strong></p>
+
+<p>Quale rapporto è fissato dalle due forze?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>$\dfrac{h}{l}$ deve valere al massimo $\dfrac{50}{400}$.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>$\dfrac{50}{400}=\dfrac18$, quindi $l\ge 8\cdot 15=120\ \text{cm}$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$P_{\parallel}=P\cdot h/l$ e $P_{\perp}=P\cdot b/l$.</li>
+  <li>$N=P_{\perp}$ se non ci sono altre forze perpendicolari.</li>
+  <li>Senza attrito: $F=P_{\parallel}$.</li>
+  <li>Resta fermo da solo se $h/b\le\mu_s$.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Disegna la rampa, inclina gli assi come il piano, sostituisci il peso con le due componenti e scrivi le due uguaglianze. Per capire se hai capito, spiega a un compagno perché una rampa più lunga fa faticare di meno.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

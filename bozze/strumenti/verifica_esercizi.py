@@ -271,6 +271,24 @@ def verifica(id, g):
             A, B = set(a["A"]), set(a["B"])
             atteso = sorted({"ui-unione": A | B, "ui-intersezione": A & B, "ui-differenza": A - B}[id])
             assert a["v"] == atteso and graf(atteso) in S_ and graf(a["A"]) in te and graf(a["B"]) in te
+    elif t == "forza3":
+        from sympy import Rational as R, sqrt
+        S_ = g["sol"].replace("{,}", ".")
+        fine = R(S_.split("=")[-1].split("\\ ")[0])
+        if id == "pm-perp":
+            atteso = sqrt(a["a"] ** 2 + a["b"] ** 2)
+        elif id == "pm-linea":
+            atteso = a["a"] + a["b"] - a["c"]
+            assert atteso > 0
+        elif id == "pm-cateto":
+            atteso = sqrt(a["c"] ** 2 - a["a"] ** 2)
+        elif id == "pi-massa":
+            atteso = a["m"]
+            F_ = R(98, 10) * a["m"] * a["h"] / a["l"]
+            assert R(g["testo"].replace("{,}", ".").split("al piano di $")[1].split("\\ ")[0]) == F_
+        else:
+            atteso = R(98, 10) * a["m"] * a["lato"] / a["l"]
+        assert fine == atteso, (id, S_, atteso)
     elif t == "forza2":
         from sympy import Rational as R
         P_ = R(98, 10) * a["m"]

@@ -1,0 +1,16 @@
+{
+ "slug": "piano-inclinato-equilibrio",
+ "title": "Il piano inclinato: equilibrio, forze ed esempi",
+ "h1_plain": "Il piano inclinato: equilibrio e componenti del peso",
+ "h1_html": "<span class=\"gradient-text\">Il piano inclinato</span>: equilibrio e componenti del peso",
+ "description": "Il piano inclinato in equilibrio: componenti del peso, formula P·h/l, reazione del piano, attrito che basta a fermare ed esercizi.",
+ "data": "2026-12-08",
+ "keyword": "piano inclinato",
+ "keyword_secondarie": ["equilibrio sul piano inclinato", "componente parallela del peso", "forza equilibrante piano inclinato", "reazione del piano inclinato", "esercizi piano inclinato"],
+ "tag": ["fisica", "le forze", "1ª superiore"],
+ "cluster": "le-forze",
+ "og_image": "/assets/img/blog/piano-inclinato-equilibrio-og.png",
+ "og_alt": "Il piano inclinato: un blocco su una rampa",
+ "cta_testo": "Scrivimi su WhatsApp: portami il piano inclinato che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["forze.js", "esercizi.js"]
+}

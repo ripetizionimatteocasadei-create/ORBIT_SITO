@@ -44,6 +44,33 @@ for r, t in o2["rv"]:
     N = max(0, P + {"appoggio": 0, "spinge": r["F"], "solleva": -r["F"]}[r["modo"]])
     err += f"reazione N = {it(N)} N" not in t
 o.update(o2)
+js3 = f"""
+const M = require({json.dumps(str(JS))}); const o = {{ pm: [], pi: [] }};
+for (let a = 1; a <= 20; a++) for (let b = 1; b <= 20; b++) for (const s of ['perp', 'stesso', 'opposte']) {{ const r = M.punto(a, b, s); o.pm.push([r, M.pmFigura(r)]); }}
+for (let m = 1; m <= 20; m++) for (let h = 0; h <= 90; h += 5) for (const s of ['liscio', 'ruvido']) {{ const r = M.piano(m, h, s); o.pi.push([r, M.piFigura(r)]); }}
+process.stdout.write(JSON.stringify(o));
+"""
+o3 = json.loads(subprocess.run(["node", "-e", js3], capture_output=True, text=True, check=True, encoding="utf-8").stdout)
+from sympy import sqrt, floor
+
+
+def circa(q):
+    d = int(floor(q * 10 + R(1, 2)))
+    s = f"{d // 10},{d % 10}"
+    return ("= " if (q * 10).is_integer else "≈ ") + (s[:-2] if s.endswith(",0") else s)
+
+
+for r, t in o3["pm"]:
+    a, b = r["a"], r["b"]
+    Ris = {"stesso": a + b, "opposte": abs(a - b), "perp": sqrt(a * a + b * b)}[r["modo"]]
+    err += f"equilibrante {circa(R(Ris) if not hasattr(Ris, 'is_integer') else Ris)} N" not in t
+for r, t in o3["pi"]:
+    Pp = R(98, 10) * r["m"]
+    par, perp = Pp * r["h"] / 100, Pp * sqrt(10000 - r["h"] ** 2) / 100
+    err += not (f"lungo il piano {circa(par)} N" in t and f"contro il piano {circa(perp)} N" in t)
+    atteso = max(0.0, float(par) - (0.5 * float(perp) if r["modo"] == "ruvido" else 0))
+    err += abs(r["serve"] - atteso) > 1e-9
+o.update(o3)
 print({k: len(v) for k, v in o.items()}, "differenze con sympy =", err)
 print("ESITO:", "tutto corretto" if err == 0 else "ERRORI")
 sys.exit(1 if err else 0)

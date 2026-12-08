@@ -1,0 +1,16 @@
+{
+ "slug": "equilibrio-punto-materiale",
+ "title": "Equilibrio del punto materiale: condizione ed esempi",
+ "h1_plain": "Equilibrio del punto materiale: quando le forze si annullano",
+ "h1_html": "<span class=\"gradient-text\">Equilibrio del punto materiale</span>: quando le forze si annullano",
+ "description": "Equilibrio del punto materiale spiegato con esempi: risultante nulla, forza equilibrante, componenti, fili obliqui ed esercizi guidati.",
+ "data": "2026-12-08",
+ "keyword": "equilibrio del punto materiale",
+ "keyword_secondarie": ["forza risultante nulla", "forza equilibrante", "condizione di equilibrio", "equilibrio di tre forze", "esercizi equilibrio forze"],
+ "tag": ["fisica", "le forze", "1ª superiore"],
+ "cluster": "le-forze",
+ "og_image": "/assets/img/blog/equilibrio-punto-materiale-og.png",
+ "og_alt": "Equilibrio del punto materiale: tre forze su un punto",
+ "cta_testo": "Scrivimi su WhatsApp: portami il problema di equilibrio che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["forze.js", "esercizi.js"]
+}

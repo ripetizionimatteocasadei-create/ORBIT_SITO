@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo", "punto", "piano")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -136,6 +136,13 @@ elif motivo in ("insieme", "venn"):
     else:
         corpo = ('<circle cx="-1.8" cy="-3" r="3.6" fill="rgba(34,211,238,.2)" stroke="#22D3EE" stroke-width=".14"/><circle cx="1.8" cy="-3" r="3.6" fill="rgba(242,129,29,.2)" stroke="#F2811D" stroke-width=".14"/>'
                  '<text x="0" y="3" font-size="1.7" text-anchor="middle" fill="#fff">A ∪ B   A ∩ B</text>')
+    vb = "-6 -10 12 20"
+elif motivo in ("punto", "piano"):
+    freccia = lambda x2, y2, c: f'<path d="M0 -2L{x2} {y2}" stroke="{c}" stroke-width=".3"/><circle cx="{x2}" cy="{y2}" r=".38" fill="{c}"/>'
+    if motivo == "punto":
+        corpo = freccia(5, -2, "#F2811D") + freccia(-3, -6.5, "#22D3EE") + freccia(-3, 2.5, "#7C6CF9") + '<circle cx="0" cy="-2" r=".6" fill="#fff"/>'
+    else:
+        corpo = '<path d="M-5 2H5V-5Z" fill="rgba(124,108,249,.3)" stroke="#7C6CF9" stroke-width=".16"/><circle cx="-.6" cy="-2.4" r=".9" fill="#F2811D"/>'
     vb = "-6 -10 12 20"
 elif motivo in ("attrito", "vincolo"):
     freccia = lambda x1, y1, x2, y2, c: f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{c}" stroke-width=".3"/><circle cx="{x2}" cy="{y2}" r=".38" fill="{c}"/>'

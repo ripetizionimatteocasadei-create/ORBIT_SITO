@@ -1067,7 +1067,48 @@
       sol: "<p>$m=\\dfrac{" + num(N, 1) + "}{9{,}8}=" + m + "\\ \\text{kg}$</p>", ans: { tipo: "forza2", m: m, N: N } };
   }
 
+  // ---------------------------------------------------------------- forze: equilibrio del punto e piano inclinato
+  var TERNE = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]];
+  function genPmPerp(r) {
+    var t = pick(r, TERNE), k = ri(r, 1, 6), a = t[0] * k, b = t[1] * k, c = t[2] * k;
+    return { testo: "Su un anello agiscono due forze perpendicolari di $" + a + "\\ \\text{N}$ e $" + b + "\\ \\text{N}$. Quale intensità deve avere la terza forza che lo tiene in equilibrio?",
+      i1: "Trova prima la risultante delle due.", i2: "Con forze perpendicolari si usa il teorema di Pitagora.",
+      sol: "<p>$F=\\sqrt{" + a + "^2+" + b + "^2}=" + c + "\\ \\text{N}$</p>", ans: { tipo: "forza3", a: a, b: b, v: c } };
+  }
+  function genPmLinea(r) {
+    var a = ri(r, 10, 80), b = ri(r, 5, 60), c = ri(r, 1, a + b - 1);
+    return { testo: "Su un punto agiscono, lungo la stessa retta, $" + a + "\\ \\text{N}$ e $" + b + "\\ \\text{N}$ verso destra e $" + c + "\\ \\text{N}$ verso sinistra. Quanto deve valere la forza verso sinistra da aggiungere per avere equilibrio?",
+      i1: "Somma separatamente le forze nei due versi.", i2: "In equilibrio le due somme sono uguali.",
+      sol: "<p>$F=" + a + "+" + b + "-" + c + "=" + (a + b - c) + "\\ \\text{N}$</p>", ans: { tipo: "forza3", a: a, b: b, c: c, v: a + b - c } };
+  }
+  function genPmCateto(r) {
+    var t = pick(r, TERNE), k = ri(r, 1, 6), a = t[0] * k, b = t[1] * k, c = t[2] * k;
+    return { testo: "Un punto è in equilibrio sotto tre forze. Due sono perpendicolari tra loro, una vale $" + a + "\\ \\text{N}$, e la terza vale $" + c + "\\ \\text{N}$. Quanto vale la forza mancante?",
+      i1: "La terza forza ha la stessa intensità della risultante delle due perpendicolari.", i2: "La risultante è l'ipotenusa: cerchi un cateto.",
+      sol: "<p>$F=\\sqrt{" + c + "^2-" + a + "^2}=" + b + "\\ \\text{N}$</p>", ans: { tipo: "forza3", a: a, c: c, v: b } };
+  }
+  var RAMPE = [[3, 4, 5], [4, 3, 5], [7, 24, 25], [24, 7, 25]];
+  function genPi(r, che) {
+    var t = pick(r, RAMPE), k = ri(r, 1, 4), h = t[0] * k, b = t[1] * k, l = t[2] * k, m = ri(r, 2, 50);
+    var lato = che === "perp" ? b : h, F = m * 98 * lato / l / 10;
+    var dati = "alto $" + h + "\\ \\text{m}$, con base $" + b + "\\ \\text{m}$ e lungo $" + l + "\\ \\text{m}$";
+    if (che === "massa") {
+      return { testo: "Su un piano inclinato senza attrito " + dati + ", per tenere fermo un carrello serve una forza parallela al piano di $" + num(F, 3) + "\\ \\text{N}$. Qual è la massa del carrello?",
+        i1: "La forza che trattiene è $P\\cdot h/l$.", i2: "Ricava il peso, poi dividi per $g$.",
+        sol: "<p>$m=\\dfrac{" + num(F, 3) + "\\cdot " + l + "}{" + h + "\\cdot 9{,}8}=" + m + "\\ \\text{kg}$</p>", ans: { tipo: "forza3", m: m, h: h, l: l, F: F, v: m } };
+    }
+    return { testo: "Un blocco di $" + m + "\\ \\text{kg}$ è su un piano inclinato senza attrito " + dati + ". " + (che === "perp" ? "Con quale forza preme perpendicolarmente sul piano?" : "Quale forza parallela al piano lo tiene fermo?"),
+      i1: "Calcola il peso, poi scegli il rapporto tra i lati.", i2: che === "perp" ? "La componente perpendicolare è $P\\cdot b/l$." : "La componente parallela è $P\\cdot h/l$.",
+      sol: "<p>$F=" + m + "\\cdot 9{,}8\\cdot\\dfrac{" + lato + "}{" + l + "}=" + num(F, 3) + "\\ \\text{N}$</p>", ans: { tipo: "forza3", m: m, lato: lato, l: l, v: F } };
+  }
+
   var GEN = {
+    "pm-perp": genPmPerp,
+    "pm-linea": genPmLinea,
+    "pm-cateto": genPmCateto,
+    "pi-parallela": function (r) { return genPi(r, "par"); },
+    "pi-perp": function (r) { return genPi(r, "perp"); },
+    "pi-massa": function (r) { return genPi(r, "massa"); },
     "at-max": function (r) { return genAt(r, "max"); },
     "at-dinamico": function (r) { return genAt(r, "din"); },
     "at-coeff": function (r) { return genAt(r, "coeff"); },

@@ -55,7 +55,35 @@
     return "Blocco appoggiato e basta: la reazione ha la stessa intensità del peso.";
   }
 
-  var API = { attrito: attrito, atFigura: atFigura, atLettura: atLettura, vincolo: vincolo, rvFigura: rvFigura, rvLettura: rvLettura, peso: peso, fpFigura: fpFigura, fpLettura: fpLettura, molla: molla, hkFigura: hkFigura, hkLettura: hkLettura };
+  // ---------------------------------------------------------------- equilibrio del punto: due forze a, b in N
+  function punto(a, b, modo) { return { a: a, b: b, modo: modo, R: modo === "stesso" ? a + b : modo === "opposte" ? Math.abs(a - b) : Math.sqrt(a * a + b * b) }; }
+  function circa(x) { return (Math.abs(x * 10 - Math.round(x * 10)) < 1e-9 ? "= " : "≈ ") + n1(x); }
+  function pmFigura(r) { return "<div><p class=\"fz-grande\">forze: " + r.a + " N e " + r.b + " N</p><p class=\"fz-grande\">risultante " + circa(r.R) + " N</p><p class=\"fz-grande\">equilibrante " + circa(r.R) + " N</p></div>"; }
+  function pmLettura(r) {
+    if (r.R === 0) { return "Le due forze si annullano da sole: il punto è già in equilibrio."; }
+    var come = r.modo === "stesso" ? "Stesso verso: le intensità si sommano." : r.modo === "opposte" ? "Versi opposti: le intensità si sottraggono." : "Forze perpendicolari: vale il teorema di Pitagora.";
+    return come + " Serve una terza forza uguale e contraria alla risultante.";
+  }
+  // ---------------------------------------------------------------- piano inclinato lungo 100 cm: massa in kg, altezza h in cm
+  function piano(m, h, modo) {
+    var P = m * 98 / 10, base = Math.sqrt(10000 - h * h), par = m * 98 * h / 1000, perp = P * base / 100;
+    var att = modo === "ruvido" ? 0.5 * perp : 0;                     // coefficiente di attrito statico 0,5
+    return { m: m, h: h, modo: modo, P: P, base: base, par: par, perp: perp, att: att, serve: Math.max(0, par - att) };
+  }
+  function piFigura(r) {
+    var x = 20 + r.base * 2.4, y = 150 - r.h * 1.4, c = r.base / 100, s = r.h / 100, mx = (20 + x) / 2, my = (150 + y) / 2;
+    return "<div><svg viewBox=\"0 0 300 165\" role=\"img\" aria-label=\"Blocco su un piano inclinato alto " + r.h + " centimetri e lungo 100\" style=\"width:100%;max-width:420px;height:auto\">" +
+      "<path d=\"M20 150H" + x.toFixed(1) + "V" + y.toFixed(1) + "Z\" fill=\"rgba(124,108,249,.2)\" stroke=\"#7C6CF9\" stroke-width=\"2\"/>" +
+      "<circle cx=\"" + (mx - s * 12).toFixed(1) + "\" cy=\"" + (my - c * 12).toFixed(1) + "\" r=\"11\" fill=\"#F2811D\"/></svg>" +
+      "<p class=\"fz-grande\">lungo il piano " + circa(r.par) + " N</p><p class=\"fz-grande\">contro il piano " + circa(r.perp) + " N</p></div>";
+  }
+  function piLettura(r) {
+    if (r.h === 0) { return "Piano orizzontale: niente spinge il blocco lungo il piano."; }
+    if (r.serve === 0) { return "L’attrito basta: il blocco resta fermo senza che tu lo trattenga."; }
+    return "Per tenerlo fermo devi tirare verso monte con " + (r.modo === "ruvido" ? "almeno " : "") + n1(r.serve) + " N.";
+  }
+
+  var API = { punto: punto, pmFigura: pmFigura, pmLettura: pmLettura, piano: piano, piFigura: piFigura, piLettura: piLettura, attrito: attrito, atFigura: atFigura, atLettura: atLettura, vincolo: vincolo, rvFigura: rvFigura, rvLettura: rvLettura, peso: peso, fpFigura: fpFigura, fpLettura: fpLettura, molla: molla, hkFigura: hkFigura, hkLettura: hkLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -88,6 +116,8 @@
     render();
   }
   function init() {
+    widget("pm-widget", "pm", [["a", " N"], ["b", " N"]], "perp", function (v, m) { var r = punto(v[0], v[1], m); return [pmFigura(r), pmLettura(r)]; });
+    widget("pi-widget", "pi", [["m", " kg"], ["h", " cm"]], "liscio", function (v, m) { var r = piano(v[0], v[1], m); return [piFigura(r), piLettura(r)]; });
     widget("at-widget", "at", [["m", " kg"], ["f", " N"]], "legno", function (v, m) { var r = attrito(v[0], v[1], m); return [atFigura(r), atLettura(r)]; });
     widget("rv-widget", "rv", [["m", " kg"], ["f", " N"]], "appoggio", function (v, m) { var r = vincolo(v[0], v[1], m); return [rvFigura(r), rvLettura(r)]; });
     widget("fp-widget", "fp", [["m", " kg"]], "98", function (v, m) { var r = peso(v[0], +m); return [fpFigura(r), fpLettura(r)]; });

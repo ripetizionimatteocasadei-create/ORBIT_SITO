@@ -1,0 +1,214 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>L'equilibrio del punto materiale si ha quando la somma vettoriale di tutte le forze è nulla.</p>
+  <ol>
+    <li>Con due forze: stessa intensità, stessa retta, versi opposti.</li>
+    <li>Con più forze: $\overrightarrow{F_1}+\overrightarrow{F_2}+\dots=\overrightarrow{0}$.</li>
+    <li>In componenti: $\sum F_x=0$ e $\sum F_y=0$.</li>
+    <li>La forza che pareggia le altre si chiama <strong>equilibrante</strong>.</li>
+  </ol>
+</div>
+
+<p class="skip">La condizione la conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Il tiro alla fune a tre</h2>
+
+<p>Tre amici tirano tre corde legate allo stesso anello. Il primo tira verso est con $8\ \text{N}$, il secondo verso nord con $6\ \text{N}$. Il terzo vuole che l'anello resti fermo: con quanta forza deve tirare, e da che parte? La risposta $8+6=14\ \text{N}$ ti convince?</p>
+
+<h2 id="bridging">Le forze non si sommano come i numeri</h2>
+
+<p>Una forza ha un'intensità, una direzione e un verso. Due forze di $8\ \text{N}$ e $6\ \text{N}$ danno $14\ \text{N}$ solo se tirano dalla stessa parte; se tirano in versi opposti danno $2\ \text{N}$; se sono perpendicolari danno $10\ \text{N}$. Prima di parlare di equilibrio serve saper fare la <a href="../somma-differenza-vettori/">somma di vettori</a>.</p>
+
+<h2 id="punto">Il punto materiale</h2>
+
+<p>Nei problemi di questo tipo il corpo viene ridotto a un <strong>punto materiale</strong>: ha una massa, ma non ha dimensioni. Tutte le forze si applicano nello stesso punto e non ci sono rotazioni da considerare. È un modello adatto a un anello tirato da corde, a un lampadario appeso, a una cassa quando interessa solo se scorre o resta ferma.</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Condizione di equilibrio</span>
+  <p>$\overrightarrow{R}=\overrightarrow{F_1}+\overrightarrow{F_2}+\dots+\overrightarrow{F_n}=\overrightarrow{0}$</p>
+</div>
+
+<p>$\overrightarrow{R}$ è la <strong>risultante</strong>. Se $\overrightarrow{R}=\overrightarrow{0}$ e il punto era fermo, resta fermo.</p>
+
+<h2 id="due">Due forze</h2>
+
+<p>Due sole forze si annullano se hanno la stessa retta d'azione, la stessa intensità e verso opposto: $\overrightarrow{F_2}=-\overrightarrow{F_1}$. È il caso del libro sul tavolo, con il peso in giù e la <a href="../reazioni-vincolari/">reazione del piano</a> in su, e del corpo appeso a una molla, dove $k\cdot x=m\cdot g$.</p>
+
+<h2 id="tre">Tre forze e l'equilibrante</h2>
+
+<p>Con tre forze l'idea è: somma le prime due, poi la terza deve essere l'opposto di questa somma. Nel tiro alla fune le due forze sono perpendicolari, quindi la risultante si trova con il teorema di Pitagora:</p>
+
+<p>$$R=\sqrt{8^2+6^2}=\sqrt{64+36}=\sqrt{100}=10\ \text{N}$$</p>
+
+<p>Il terzo amico deve tirare con $10\ \text{N}$, nella stessa direzione di $\overrightarrow{R}$ e in verso opposto, cioè verso sud-ovest. La forza che tira lui è l'<strong>equilibrante</strong>: $\overrightarrow{E}=-\overrightarrow{R}$.</p>
+
+<p>Graficamente, disegnando le tre frecce una dopo l'altra, la punta dell'ultima torna sulla coda della prima: si forma un triangolo chiuso. Con quattro o più forze si forma un poligono chiuso.</p>
+
+<figure class="math-fig eq-widget" id="pm-widget">
+  <div class="glass">
+    <p class="eq-titolo">Trova l'equilibrante</p>
+    <div class="q-ops" data-pm="controlli" hidden>
+      <button type="button" data-modo="perp" aria-pressed="true">perpendicolari</button>
+      <button type="button" data-modo="stesso" aria-pressed="false">stesso verso</button>
+      <button type="button" data-modo="opposte" aria-pressed="false">opposte</button>
+    </div>
+    <div class="pw-fig" data-pm="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-pm="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-pm="controlli" hidden>
+      <div><label for="pm-a">prima forza <b data-val="a">8 N</b></label><input type="range" id="pm-a" min="1" max="20" step="1" value="8"></div>
+      <div><label for="pm-b">seconda forza <b data-val="b">6 N</b></label><input type="range" id="pm-b" min="1" max="20" step="1" value="6"></div>
+    </div>
+  </div>
+  <figcaption>Due forze perpendicolari di $8\ \text{N}$ e $6\ \text{N}$. Con JavaScript attivo puoi cambiare intensità e disposizione.</figcaption>
+</figure>
+
+<p>Prima di toccare i comandi, prevedi: con due forze di $12\ \text{N}$ e $5\ \text{N}$, quanto può valere l'equilibrante nelle tre disposizioni?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Perpendicolari $13\ \text{N}$, stesso verso $17\ \text{N}$, opposte $7\ \text{N}$.</p></div>
+</details>
+
+<h2 id="componenti">Il metodo delle componenti</h2>
+
+<p>Quando le forze sono tante o oblique conviene scegliere due assi perpendicolari e usare la <a href="../scomposizione-vettore-componenti/">scomposizione in componenti</a>. La condizione vettoriale diventa una coppia di equazioni:</p>
+
+<p>$$\sum F_x=0\qquad \sum F_y=0$$</p>
+
+<p>Ogni componente porta il segno: positivo verso destra o verso l'alto, negativo nel verso opposto. Esempio: su un punto agiscono $30\ \text{N}$ verso destra, $10\ \text{N}$ verso sinistra, $25\ \text{N}$ verso l'alto e $10\ \text{N}$ verso il basso. Le somme sono</p>
+
+<p>$$\sum F_x=30-10=20\ \text{N}\qquad \sum F_y=25-10=15\ \text{N}$$</p>
+
+<p>L'equilibrante deve avere componenti $E_x=-20\ \text{N}$ ed $E_y=-15\ \text{N}$, e intensità $\sqrt{20^2+15^2}=25\ \text{N}$.</p>
+
+<h2 id="fili">Un corpo appeso a due fili obliqui</h2>
+
+<p>Una lampada di $3\ \text{kg}$ pende da due fili uguali e simmetrici. Ogni filo sale di $3$ unità per ogni $4$ orizzontali, quindi la sua lunghezza corrispondente è $5$. La tensione $T$ di un filo ha componente verticale $\frac{3}{5}T$ e orizzontale $\frac{4}{5}T$.</p>
+
+<p>In orizzontale le due componenti $\frac45 T$ sono opposte e si annullano da sole. In verticale le due parti verso l'alto reggono il peso $P=3\cdot 9{,}8=29{,}4\ \text{N}$:</p>
+
+<p>$$2\cdot\frac{3}{5}\,T=29{,}4\quad\Rightarrow\quad T=\frac{29{,}4}{1{,}2}=24{,}5\ \text{N}$$</p>
+
+<p>Ogni filo tira con $24{,}5\ \text{N}$, più di metà del peso ($14{,}7\ \text{N}$): una parte della tensione è «sprecata» a tirare di lato. Con fili più piatti, che salgono di $7$ ogni $24$ orizzontali, si arriverebbe a $T=52{,}5\ \text{N}$, oltre il peso stesso.</p>
+
+<h2 id="metodo">Un ordine di lavoro che regge sempre</h2>
+
+<p>Quasi tutti gli esercizi di statica del punto si risolvono con gli stessi passaggi. Primo: scegli il punto da studiare, di solito quello in cui si incontrano fili e forze. Secondo: disegna soltanto le forze che agiscono <em>su quel punto</em>, non quelle che esso esercita sugli altri. Terzo: scegli gli assi in modo che il maggior numero possibile di forze stia lungo uno di essi. Quarto: scrivi le due somme e risolvi cominciando dall'equazione che ha una sola incognita. Quinto: controlla che il risultato abbia un verso e una grandezza sensati.</p>
+
+<p>Un controllo rapido riguarda le intensità. Tre forze possono stare in equilibrio solo se ciascuna è compresa tra la differenza e la somma delle altre due. Con $F_1=8\ \text{N}$ e $F_2=6\ \text{N}$, la terza deve stare tra $8-6=2\ \text{N}$ e $8+6=14\ \text{N}$: con $F_3=20\ \text{N}$ non c'è modo di chiudere il triangolo, e con $F_3=1\ \text{N}$ nemmeno. Se un conto ti dà un valore fuori da questo intervallo, c'è un errore di segno o di scomposizione.</p>
+
+<p>Prova con tre forze uguali di $10\ \text{N}$: si equilibrano quando formano tra loro angoli di $120^\circ$, e le tre frecce disegnate una dopo l'altra danno un triangolo equilatero. Se due di esse, invece, formassero un angolo di $0^\circ$, la loro somma sarebbe $20\ \text{N}$ e la terza, da $10\ \text{N}$, non basterebbe.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Un'insegna di $6\ \text{kg}$ è appesa a due cavi simmetrici con la stessa inclinazione di prima ($3$ in verticale, $4$ in orizzontale). Quanto vale la tensione?</p>
+
+<ol class="passi">
+  <li><strong>Isola il punto.</strong> L'anello a cui sono legati cavi e insegna.</li>
+  <li><strong>Elenca le forze.</strong> Il peso in giù, $T_1$ e $T_2$ lungo i cavi.</li>
+  <li><strong>Orizzontale.</strong> $\frac45 T_2-\frac45 T_1=0$, quindi $T_1=T_2=T$.</li>
+  <li><strong>Verticale.</strong> $\frac35 T+\frac35 T-58{,}8=0$.</li>
+  <li><strong>Risolvi.</strong> $1{,}2\,T=58{,}8$, cioè $T=49\ \text{N}$.</li>
+  <li><strong>Controllo.</strong> $\frac35\cdot 49=29{,}4\ \text{N}$ per cavo, e $29{,}4+29{,}4=58{,}8$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, disegna il punto e le frecce prima di fare i conti.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="pm-perp">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Su un anello agiscono due forze perpendicolari di $9\ \text{N}$ e $12\ \text{N}$. Quale intensità deve avere la terza forza che lo tiene in equilibrio?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Trova prima la risultante.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Usa il teorema di Pitagora.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$F=\sqrt{9^2+12^2}=15\ \text{N}$</p></div></details>
+</div>
+
+<div class="prova" data-es="pm-linea">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Su un punto agiscono, lungo la stessa retta, $40\ \text{N}$ e $20\ \text{N}$ verso destra e $15\ \text{N}$ verso sinistra. Quanto deve valere la forza verso sinistra da aggiungere per avere equilibrio?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Somma separatamente i due versi.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Le due somme devono coincidere.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$F=40+20-15=45\ \text{N}$</p></div></details>
+</div>
+
+<div class="prova" data-es="pm-cateto">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Un punto è in equilibrio sotto tre forze. Due sono perpendicolari tra loro, una vale $5\ \text{N}$, e la terza vale $13\ \text{N}$. Quanto vale la forza mancante?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>La terza eguaglia in intensità la risultante delle prime due.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Cerchi un cateto.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$F=\sqrt{13^2-5^2}=12\ \text{N}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque inciampi tipici.</p>
+
+<div class="errore">
+  <h3>1. Sommare le intensità di forze non allineate</h3>
+  <p>Con $8\ \text{N}$ e $6\ \text{N}$ perpendicolari si risponde $14\ \text{N}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> disegna le frecce: non stanno sulla stessa retta.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Confondere risultante ed equilibrante</h3>
+  <p>La terza forza viene disegnata verso nord-est, come la somma delle prime due.</p>
+  <p class="come"><strong>Come accorgertene:</strong> con quella forza l'anello accelererebbe ancora di più.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Dimenticare il peso</h3>
+  <p>Nel problema della lampada si disegnano solo le due tensioni.</p>
+  <p class="come"><strong>Come accorgertene:</strong> le componenti verticali non avrebbero niente da pareggiare.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Perdere i segni</h3>
+  <p>Si scrive $30+10=0$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> una somma di numeri positivi non può essere nulla.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Dividere il peso a metà anche con fili obliqui</h3>
+  <p>Si conclude che ciascun filo tira con $14{,}7\ \text{N}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> solo la componente verticale regge, e vale meno di $T$.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Una palla di $5\ \text{kg}$ appesa a un filo viene tirata di lato con una forza orizzontale, finché il filo forma un triangolo con $3$ unità in orizzontale, $4$ in verticale e $5$ lungo il filo. Quanto valgono la forza orizzontale $F$ e la tensione $T$?</strong></p>
+
+<p>Quali due equazioni puoi scrivere, e quale contiene una sola incognita?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Verticale: $\frac45 T=49$. Orizzontale: $F=\frac35 T$.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Il peso è $49\ \text{N}$. Dalla verticale $T=61{,}25\ \text{N}$; dall'orizzontale $F=36{,}75\ \text{N}$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Equilibrio: $\overrightarrow{R}=\overrightarrow{0}$.</li>
+  <li>Equilibrante: $\overrightarrow{E}=-\overrightarrow{R}$.</li>
+  <li>Componenti: $\sum F_x=0$, $\sum F_y=0$.</li>
+  <li>Tre forze in equilibrio formano un triangolo chiuso.</li>
+</ul>
+
+<p>Un caso molto usato è <a href="../piano-inclinato-equilibrio/">il piano inclinato in equilibrio</a>, dove la scelta degli assi fa la differenza.</p>
+
+<h3>Se ti blocchi</h3>
+
+<p>Disegna solo il punto, aggiungi una freccia per ogni forza, scegli gli assi e scrivi le due somme. Per capire se hai capito, spiega a un compagno perché una corda tesa quasi in orizzontale deve tirare tanto per reggere un peso piccolo.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>
