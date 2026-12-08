@@ -1,0 +1,16 @@
+{
+  "slug": "scomposizione-vettore-componenti",
+  "title": "Scomposizione di un vettore in componenti | ORBIT",
+  "h1_plain": "Scomposizione di un vettore in componenti: due frecce comode al posto di una",
+  "h1_html": "<span class=\"gradient-text\">Scomposizione di un vettore in componenti</span>: due frecce comode al posto di una",
+  "description": "Scomposizione di un vettore in componenti: seno e coseno, angoli notevoli, modulo e somma per componenti con esercizi svolti.",
+  "data": "2026-12-08",
+  "keyword": "scomposizione di un vettore in componenti",
+  "keyword_secondarie": ["componenti cartesiane", "seno e coseno", "modulo dalle componenti", "somma per componenti", "piano inclinato"],
+  "tag": ["fisica", "vettori", "1ª superiore"],
+  "cluster": "vettori",
+  "og_image": "/assets/img/blog/scomposizione-vettore-componenti-og.png",
+  "og_alt": "Una freccia obliqua con le sue due ombre sugli assi",
+  "cta_testo": "Scrivimi su WhatsApp: portami la scomposizione che ti blocca e la guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["vettori.js", "esercizi.js"]
+}

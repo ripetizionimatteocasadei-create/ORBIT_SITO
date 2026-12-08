@@ -829,7 +829,53 @@
       sol: "<p>L'opposto di $\\overrightarrow{b}$ va verso " + (opp ? "est" : "ovest") + ". Il risultato ha modulo $" + (opp ? a + "+" + b : Math.max(a, b) + "-" + Math.min(a, b)) + "=" + m + "$ e verso " + verso + ".</p>", ans: { tipo: "vet", a: a, b: opp ? -b : b, r: m, verso: verso } };
   }
 
+  function d1t(x) { var s = (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, ""); return s.replace(".", "{,}"); }
+  function genScAngolo(r) {
+    var m = 2 * ri(r, 3, 40), g = pick(r, [30, 60]), meta = m / 2, altro = meta * Math.sqrt(3);
+    var x = g === 60 ? String(meta) : d1t(altro), y = g === 30 ? String(meta) : d1t(altro);
+    return { testo: "Un vettore ha modulo $" + m + "$ e forma un angolo di $" + g + "^\\circ$ con l'asse $x$. Trova le due componenti.",
+      i1: "In un triangolo con angoli di $30^\\circ$ e $60^\\circ$ un cateto è metà dell'ipotenusa.", i2: "$a_x=a\\cos\\theta$ e $a_y=a\\sin\\theta$.",
+      sol: "<p>$a_x" + (g === 60 ? "=" : "\\approx ") + x + "$ e $a_y" + (g === 30 ? "=" : "\\approx ") + y + "$.</p>", ans: { tipo: "comp", m: m, g: g } };
+  }
+  var TERNE = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25], [12, 16, 20], [20, 21, 29]];
+  function genScModulo(r) {
+    var t = pick(r, TERNE), sx = pick(r, [1, -1]), sy = pick(r, [1, -1]), x = sx * t[0], y = sy * t[1];
+    return { testo: "Le componenti di un vettore sono $a_x=" + x + "$ e $a_y=" + y + "$. Quanto vale il suo modulo?",
+      i1: "Le due componenti sono i cateti di un triangolo rettangolo.", i2: "Eleva al quadrato, somma ed estrai la radice: i segni meno spariscono.",
+      sol: "<p>$a=\\sqrt{" + t[0] + "^2+" + t[1] + "^2}=" + t[2] + "$.</p>", ans: { tipo: "comp", x: x, y: y, r: t[2] } };
+  }
+  function genScSomma(r) {
+    var v = [ri(r, -9, 9), ri(r, -9, 9), ri(r, -9, 9), ri(r, -9, 9)], par = function (n) { return n < 0 ? "(" + n + ")" : String(n); };
+    return { testo: "$\\overrightarrow{a}$ ha componenti $(" + v[0] + ";" + v[1] + ")$ e $\\overrightarrow{b}$ ha componenti $(" + v[2] + ";" + v[3] + ")$. Trova le componenti della somma.",
+      i1: "Le componenti lungo lo stesso asse si possono sommare come numeri.", i2: "Somma le prime tra loro e le seconde tra loro, con i segni.",
+      sol: "<p>$s_x=" + v[0] + "+" + par(v[2]) + "=" + (v[0] + v[2]) + "$ e $s_y=" + v[1] + "+" + par(v[3]) + "=" + (v[1] + v[3]) + "$.</p>", ans: { tipo: "comp", v: v } };
+  }
+  function genPrScalare(r) {
+    var a = 2 * ri(r, 1, 10), b = ri(r, 2, 12), g = pick(r, [0, 60, 90, 120, 180]), c = { 0: 2, 60: 1, 90: 0, 120: -1, 180: -2 }[g], p = a * b * c / 2;
+    return { testo: "Due vettori hanno moduli $a=" + a + "$ e $b=" + b + "$ e formano un angolo di $" + g + "^\\circ$. Calcola il prodotto scalare.",
+      i1: "Il risultato è un numero, e dipende dal coseno dell'angolo.", i2: "$\\overrightarrow{a}\\cdot\\overrightarrow{b}=ab\\cos\\theta$.",
+      sol: "<p>$" + a + "\\cdot " + b + "\\cdot\\cos " + g + "^\\circ=" + p + "$.</p>", ans: { tipo: "prod", a: a, b: b, g: g, r: p } };
+  }
+  function genPrVettoriale(r) {
+    var a = 2 * ri(r, 1, 10), b = ri(r, 2, 12), g = pick(r, [30, 90, 150]), p = g === 90 ? a * b : a * b / 2;
+    return { testo: "Due vettori hanno moduli $a=" + a + "$ e $b=" + b + "$ e formano un angolo di $" + g + "^\\circ$. Qual è il modulo del prodotto vettoriale?",
+      i1: "Pensa all'area del parallelogramma che ha i due vettori come lati.", i2: "Il modulo è $ab\\sin\\theta$.",
+      sol: "<p>$" + a + "\\cdot " + b + "\\cdot\\sin " + g + "^\\circ=" + p + "$.</p>", ans: { tipo: "prod", a: a, b: b, g: g, r: p } };
+  }
+  function genPrLavoro(r) {
+    var F = 2 * ri(r, 5, 60), s = ri(r, 2, 20), g = pick(r, [0, 60, 90, 180]), c = { 0: 2, 60: 1, 90: 0, 180: -2 }[g], L = F * s * c / 2;
+    return { testo: "Una forza di $" + F + "$ N agisce su un oggetto che si sposta di $" + s + "$ m. L'angolo tra forza e spostamento è di $" + g + "^\\circ$. Quanto lavoro compie?",
+      i1: "Il lavoro è il prodotto scalare tra forza e spostamento.", i2: "$L=Fs\\cos\\theta$.",
+      sol: "<p>$" + F + "\\cdot " + s + "\\cdot\\cos " + g + "^\\circ=" + L + "$, quindi $" + L + "$ J.</p>", ans: { tipo: "prod", a: F, b: s, g: g, r: L } };
+  }
+
   var GEN = {
+    "sc-angolo": genScAngolo,
+    "sc-modulo": genScModulo,
+    "sc-somma": genScSomma,
+    "pr-scalare": genPrScalare,
+    "pr-vettoriale": genPrVettoriale,
+    "pr-lavoro": genPrLavoro,
     "sv-tipo": genSvTipo,
     "sv-opposto": genSvOpposto,
     "sv-spostamento": genSvSpostamento,

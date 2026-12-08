@@ -1,0 +1,221 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Prodotto scalare e prodotto vettoriale partono da due vettori e danno risultati di natura diversa.</p>
+  <ol>
+    <li><strong>Scalare:</strong> $\overrightarrow{a}\cdot\overrightarrow{b}=ab\cos\theta$, è un numero.</li>
+    <li><strong>Vettoriale:</strong> $\overrightarrow{a}\times\overrightarrow{b}$ è un vettore di modulo $ab\sin\theta$, perpendicolare ai due.</li>
+    <li>$\theta$ è l'angolo tra i due vettori, disegnati con la coda in comune, tra $0^\circ$ e $180^\circ$.</li>
+  </ol>
+</div>
+
+<p class="skip">Le formule le sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Fatica e bulloni</h2>
+
+<p>Due situazioni. Cammini in piano reggendo una cassa: la forza delle tue braccia aiuta la cassa ad avanzare? Poi sviti un bullone con una chiave: spingendo lungo il manico, verso il bullone, riesci a farlo girare? In tutti e due i casi c'è una forza e c'è una lunghezza. Che cosa manca?</p>
+
+<h2 id="bridging">Conta l'angolo</h2>
+
+<p>Nel primo caso la forza è verticale e lo spostamento orizzontale: la forza non contribuisce all'avanzamento. Serve la parte di forza <em>parallela</em> allo spostamento. Nel secondo la spinta lungo il manico non fa ruotare nulla: serve la parte <em>perpendicolare</em>. La <a href="../scomposizione-vettore-componenti/">scomposizione in componenti</a> separa proprio queste due parti, e i due prodotti tra vettori ne usano una ciascuno.</p>
+
+<h2 id="scalare">Il prodotto scalare</h2>
+
+<p>Si moltiplica il modulo di $\overrightarrow{a}$ per la componente di $\overrightarrow{b}$ lungo $\overrightarrow{a}$, che vale $b\cos\theta$:</p>
+
+<p>$$\overrightarrow{a}\cdot\overrightarrow{b}=ab\cos\theta$$</p>
+
+<p>Con $a=6$ e $b=4$, al variare dell'angolo:</p>
+
+<ul>
+  <li>$\theta=0^\circ$: il prodotto vale $24$;</li>
+  <li>$\theta=60^\circ$: vale $12$;</li>
+  <li>$\theta=90^\circ$: vale $0$;</li>
+  <li>$\theta=120^\circ$: vale $-12$;</li>
+  <li>$\theta=180^\circ$: vale $-24$.</li>
+</ul>
+
+<p>Il segno racconta l'orientamento: positivo se l'angolo è acuto, negativo se è ottuso, nullo se è retto. È commutativo, $\overrightarrow{a}\cdot\overrightarrow{b}=\overrightarrow{b}\cdot\overrightarrow{a}$, perché l'angolo è lo stesso in entrambi i casi.</p>
+
+<h2 id="lavoro">Il lavoro di una forza</h2>
+
+<p>L'esempio più importante in fisica. Il lavoro è il prodotto scalare tra la forza e lo spostamento:</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Lavoro</span>
+  <p>$L=\overrightarrow{F}\cdot\overrightarrow{s}=Fs\cos\theta$</p>
+</div>
+
+<p>Si misura in joule: $1\ \text{J}=1\ \text{N}\cdot\text{m}$. Se tiri con $50\ \text{N}$ per $8\ \text{m}$ nella direzione del moto compi $400\ \text{J}$; con un angolo di $60^\circ$ il lavoro è $200\ \text{J}$; a $90^\circ$ è nullo. L'attrito, che si oppone al moto, ha $\theta=180^\circ$ e compie lavoro negativo.</p>
+
+<h2 id="vettoriale">Il prodotto vettoriale</h2>
+
+<p>Il risultato $\overrightarrow{c}=\overrightarrow{a}\times\overrightarrow{b}$ è un vettore. Ha tre caratteristiche.</p>
+
+<ol class="passi">
+  <li><strong>Modulo:</strong> $c=ab\sin\theta$, cioè l'area del parallelogramma di lati $a$ e $b$.</li>
+  <li><strong>Direzione:</strong> perpendicolare al piano che contiene $\overrightarrow{a}$ e $\overrightarrow{b}$.</li>
+  <li><strong>Verso:</strong> dato dalla regola della mano destra.</li>
+</ol>
+
+<p><strong>Mano destra:</strong> punta le dita come $\overrightarrow{a}$, piegale verso $\overrightarrow{b}$ lungo l'angolo minore; il pollice indica $\overrightarrow{c}$. Su un foglio, se per andare da $\overrightarrow{a}$ a $\overrightarrow{b}$ ruoti in senso antiorario, il risultato esce dal foglio; in senso orario, entra.</p>
+
+<p>Con $a=6$ e $b=4$ il modulo vale $0$ a $0^\circ$, $12$ a $30^\circ$, $24$ a $90^\circ$, di nuovo $12$ a $150^\circ$ e $0$ a $180^\circ$. Scambiando i fattori cambia il verso: $\overrightarrow{a}\times\overrightarrow{b}=-(\overrightarrow{b}\times\overrightarrow{a})$.</p>
+
+<figure class="math-fig eq-widget" id="pr-widget">
+  <div class="glass">
+    <p class="eq-titolo">Lo stesso angolo, due prodotti</p>
+    <div class="q-ops" data-pr="controlli" hidden>
+      <button type="button" data-modo="scalare" aria-pressed="true">scalare</button>
+      <button type="button" data-modo="vettoriale" aria-pressed="false">vettoriale</button>
+    </div>
+    <div class="pw-fig" data-pr="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-pr="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-pr="controlli" hidden>
+      <div><label for="pr-a">a <b data-val="a">6</b></label><input type="range" id="pr-a" min="1" max="6" step="1" value="6"></div>
+      <div><label for="pr-b">b <b data-val="b">4</b></label><input type="range" id="pr-b" min="1" max="6" step="1" value="4"></div>
+      <div><label for="pr-g">angolo <b data-val="g">60°</b></label><input type="range" id="pr-g" min="0" max="180" step="30" value="60"></div>
+    </div>
+  </div>
+  <figcaption>La proiezione di $\overrightarrow{b}$ su $\overrightarrow{a}$ con $a=6$, $b=4$, $\theta=60^\circ$. Con JavaScript attivo puoi cambiare valori e prodotto.</figcaption>
+</figure>
+
+<p>Prevedi: per quale angolo il prodotto scalare è massimo? E il modulo di quello vettoriale? Poi muovi lo slider.</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Lo scalare è massimo a $0^\circ$, il vettoriale a $90^\circ$. Dove uno è al massimo, l'altro è nullo.</p></div>
+</details>
+
+<h2 id="momento">Il momento di una forza</h2>
+
+<p>La capacità di una forza di far ruotare si chiama momento: $\overrightarrow{M}=\overrightarrow{r}\times\overrightarrow{F}$, dove $\overrightarrow{r}$ va dall'asse di rotazione al punto in cui spingi. Con una chiave lunga $0{,}25\ \text{m}$ e una forza di $40\ \text{N}$ perpendicolare al manico, $M=10\ \text{N}\cdot\text{m}$. A $30^\circ$ si scende a $5\ \text{N}\cdot\text{m}$. Lungo il manico, $\theta=0^\circ$, il momento è nullo.</p>
+
+<p>Il momento ha le stesse unità del lavoro, ma non si scrive in joule: è un vettore, il lavoro no.</p>
+
+<h2 id="componenti">Con le componenti</h2>
+
+<p>Se i vettori sono nel piano, $\overrightarrow{a}=(a_x;a_y)$ e $\overrightarrow{b}=(b_x;b_y)$, il prodotto scalare si calcola senza angoli:</p>
+
+<p>$$\overrightarrow{a}\cdot\overrightarrow{b}=a_xb_x+a_yb_y$$</p>
+
+<p>Con $(3;4)$ e $(2;5)$ vale $3\cdot 2+4\cdot 5=26$. Con $(3;4)$ e $(4;-3)$ vale $0$: i due vettori sono perpendicolari. Il prodotto vettoriale ha solo la componente che esce dal piano, $a_xb_y-a_yb_x$; per $(3;4)$ e $(2;5)$ è $3\cdot 5-4\cdot 2=7$.</p>
+
+<h2 id="scegliere">Quale dei due mi serve?</h2>
+
+<p>La domanda da farsi riguarda il risultato che cerchi. Se la grandezza finale si descrive con un solo numero, come il lavoro o l'energia, serve il prodotto scalare. Se invece ha un asse attorno a cui qualcosa ruota e un senso di rotazione, come il momento di una forza, serve il prodotto vettoriale.</p>
+
+<p>C'è anche un controllo geometrico. Prova a immaginare le due frecce che diventano parallele. L'effetto che stai studiando diventa il più grande possibile, oppure scompare? Spingere un carrello nella direzione in cui si muove dà il massimo contributo all'avanzamento: coseno. Tirare una maniglia lungo la linea che porta ai cardini non fa ruotare la porta: seno.</p>
+
+<p>Infine, attenzione ai simboli. Nei prodotti tra vettori il puntino e la croce non sono intercambiabili, come invece capita tra numeri. Sul quaderno scrivili bene, e metti sempre la freccia sopra le lettere che indicano vettori: è il modo più rapido per ricordare di quale operazione si tratta e che tipo di risultato aspettarsi.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Una valigia viene trascinata per $8\ \text{m}$ con una forza di $50\ \text{N}$ inclinata di $60^\circ$ rispetto al pavimento. Quanto lavoro compie la forza? E il peso?</p>
+
+<ol class="passi">
+  <li><strong>Quale prodotto.</strong> Il lavoro è un numero: prodotto scalare.</li>
+  <li><strong>Dati.</strong> $F=50\ \text{N}$, $s=8\ \text{m}$, $\theta=60^\circ$.</li>
+  <li><strong>Lavoro.</strong> $$L=50\cdot 8\cdot\cos 60^\circ=200\ \text{J}$$</li>
+  <li><strong>Confronto.</strong> Con la forza orizzontale sarebbero stati $400\ \text{J}$: il doppio.</li>
+  <li><strong>Peso.</strong> È verticale, lo spostamento orizzontale: $\cos 90^\circ=0$ e $L=0\ \text{J}$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Prima di calcolare decidi se ti serve un numero o un vettore.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="pr-scalare">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Due vettori hanno moduli $a=8$ e $b=5$ e formano un angolo di $60^\circ$. Calcola il prodotto scalare.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il risultato è un numero, e dipende dal coseno dell'angolo.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$\overrightarrow{a}\cdot\overrightarrow{b}=ab\cos\theta$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$8\cdot 5\cdot\cos 60^\circ=20$.</p></div></details>
+</div>
+
+<div class="prova" data-es="pr-vettoriale">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Due vettori hanno moduli $a=10$ e $b=3$ e formano un angolo di $30^\circ$. Qual è il modulo del prodotto vettoriale?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Pensa all'area del parallelogramma che ha i due vettori come lati.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Il modulo è $ab\sin\theta$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$10\cdot 3\cdot\sin 30^\circ=15$.</p></div></details>
+</div>
+
+<div class="prova" data-es="pr-lavoro">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Una forza di $20$ N agisce su un oggetto che si sposta di $5$ m. L'angolo tra forza e spostamento è di $180^\circ$. Quanto lavoro compie?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il lavoro è il prodotto scalare tra forza e spostamento.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$L=Fs\cos\theta$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$20\cdot 5\cdot\cos 180^\circ=-100$, quindi $-100$ J.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque scambi tra le due operazioni.</p>
+
+<div class="errore">
+  <h3>1. Usare il seno nel prodotto scalare</h3>
+  <p>Lo scalare vuole il coseno, il vettoriale il seno.</p>
+  <p class="come"><strong>Come accorgertene:</strong> due vettori allineati devono dare lo scalare massimo, quindi serve $\cos 0^\circ=1$.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Dare una direzione al prodotto scalare</h3>
+  <p>Si scrive che il lavoro è «di $200\ \text{J}$ verso destra». Un numero non ha verso.</p>
+  <p class="come"><strong>Come accorgertene:</strong> guarda il nome: scalare.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Moltiplicare i moduli ignorando l'angolo</h3>
+  <p>Con $a=5$, $b=4$ perpendicolari si scrive $20$ come prodotto scalare. Vale $0$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> disegna i due vettori prima del conto.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Misurare l'angolo con le frecce punta-coda</h3>
+  <p>Nel disegno punta-coda l'angolo visibile è il supplementare di $\theta$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> riporta le due code nello stesso punto.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Scambiare i fattori nel prodotto vettoriale</h3>
+  <p>$\overrightarrow{b}\times\overrightarrow{a}$ punta dalla parte opposta di $\overrightarrow{a}\times\overrightarrow{b}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> rifai la mano destra seguendo l'ordine scritto.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Una porta larga $0{,}80\ \text{m}$ viene spinta con $15\ \text{N}$, perpendicolarmente, sul bordo lontano dai cardini. Se spingi a $0{,}30\ \text{m}$ dai cardini, quanta forza ti serve per ottenere lo stesso effetto?</strong></p>
+
+<p>Prima di calcolare: ne servirà di più o di meno?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Lo stesso effetto di rotazione significa lo stesso momento.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Il momento è $15\cdot 0{,}80=12\ \text{N}\cdot\text{m}$. A $0{,}30\ \text{m}$ serve $12:0{,}30=40\ \text{N}$. Ecco perché le maniglie stanno lontano dai cardini.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$\overrightarrow{a}\cdot\overrightarrow{b}=ab\cos\theta$: numero.</li>
+  <li>$|\overrightarrow{a}\times\overrightarrow{b}|=ab\sin\theta$: modulo di un vettore.</li>
+  <li>Scalare nullo se perpendicolari; vettoriale nullo se paralleli.</li>
+  <li>Lavoro $L=Fs\cos\theta$, momento $M=rF\sin\theta$.</li>
+  <li>Nel vettoriale l'ordine dei fattori conta.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Chiediti: mi interessa quanto le due frecce vanno <em>insieme</em>, o quanto sono <em>di traverso</em>? Nel primo caso coseno, nel secondo seno. Per capire se hai capito, spiega a un compagno perché reggendo la spesa in piano il lavoro delle braccia è nullo anche se ti stanchi.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>, e per sapere come lavoro c'è la pagina <a href="../../index.html#chi-sono">chi sono</a>.</p>
+</div>

@@ -222,6 +222,21 @@ def verifica(id, g):
             v = a["a"] + a["b"] if id == "sd-linea" else a["a"] - a["b"]
             assert abs(v) == a["r"] and a["verso"] == ("est" if v > 0 else "ovest") and f"={a['r']}$" in S and f"verso {a['verso']}." in S
             assert f"verso {'est' if a['b'] > 0 else 'ovest'}" in te
+    elif t == "comp":
+        S, te = g["sol"], g["testo"]
+        num = lambda x: str(x)
+        if id == "sc-angolo":
+            for v in (a["m"] * sp.cos(sp.pi * a["g"] / 180), a["m"] * sp.sin(sp.pi * a["g"] / 180)):
+                v = sp.nsimplify(v) if sp.simplify(v).is_integer else sp.simplify(v)
+                assert (f"={v}$" if v.is_integer else "\\approx " + f"{float(v):.1f}".replace(".0", "").replace(".", "{,}") + "$") in S
+        elif id == "sc-modulo":
+            assert sp.sqrt(a["x"] ** 2 + a["y"] ** 2) == a["r"] and f"={a['r']}$" in S and f"a_x={a['x']}$" in te and f"a_y={a['y']}$" in te
+        else:
+            v = a["v"]
+            assert f"={v[0] + v[2]}$" in S and f"={v[1] + v[3]}$" in S and f"({v[0]};{v[1]})" in te and f"({v[2]};{v[3]})" in te
+    elif t == "prod":
+        f = sp.sin if id == "pr-vettoriale" else sp.cos
+        assert a["a"] * a["b"] * f(sp.pi * a["g"] / 180) == a["r"] and f"={a['r']}$" in g["sol"] and f"{a['g']}^" in g["testo"]
     else:
         raise AssertionError("tipo sconosciuto " + t)
 

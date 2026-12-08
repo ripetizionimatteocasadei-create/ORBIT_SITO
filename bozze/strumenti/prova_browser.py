@@ -26,6 +26,8 @@ PAGINE = {
     "densita": ("de-widget", "[data-modo='7']", "#de-v", "[data-de='figura']"),
     "grandezze-scalari-vettoriali": ("sv-widget", "[data-modo='opposto']", "#sv-m", "[data-sv='figura']"),
     "somma-differenza-vettori": ("sd-widget", "[data-modo='differenza']", "#sd-g", "[data-sd='figura']"),
+    "scomposizione-vettore-componenti": ("sc-widget", "[data-modo='triangolo']", "#sc-g", "[data-sc='figura']"),
+    "prodotto-scalare-prodotto-vettoriale": ("pr-widget", "[data-modo='vettoriale']", "#pr-g", "[data-pr='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

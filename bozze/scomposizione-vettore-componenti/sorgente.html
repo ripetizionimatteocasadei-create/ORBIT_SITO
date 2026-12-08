@@ -1,0 +1,231 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>La scomposizione di un vettore in componenti sostituisce una freccia obliqua con due frecce lungo gli assi, che sommate la ricostruiscono.</p>
+  <ol>
+    <li>Se $\theta$ è l'angolo con l'asse $x$: $a_x=a\cos\theta$ e $a_y=a\sin\theta$.</li>
+    <li>Dalle componenti si torna al modulo con $a=\sqrt{a_x^2+a_y^2}$.</li>
+    <li>Per sommare due vettori si sommano le componenti: $s_x=a_x+b_x$ e $s_y=a_y+b_y$.</li>
+  </ol>
+</div>
+
+<p class="skip">La scomposizione la conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">La valigia con il manico lungo</h2>
+
+<p>Trascini un trolley tenendo il manico inclinato. Stai tirando in avanti, in alto, o tutte e due le cose? Se abbassi la mano fino quasi a terra, che cosa cambia? E se la alzi fino a tirare quasi in verticale?</p>
+
+<h2 id="bridging">Una forza, due effetti</h2>
+
+<p>La tua è una sola forza, ma puoi pensarla come due spinte insieme: una orizzontale, che fa avanzare la valigia, e una verticale, che la solleva un poco. Abbassando il manico cresce la parte in avanti; alzandolo cresce la parte verso l'alto. Le due parti sono le <strong>componenti</strong> della forza.</p>
+
+<p>È l'operazione inversa rispetto alla <a href="../somma-differenza-vettori/">somma di vettori</a>: là si partiva da due frecce e se ne trovava una, qui da una freccia se ne ricavano due.</p>
+
+<h2 id="assi">Scegliere gli assi</h2>
+
+<p>Si disegnano due assi perpendicolari, $x$ e $y$, e si porta la coda del vettore $\overrightarrow{a}$ nell'origine. Dalla punta si traccia la perpendicolare a ciascun asse. Le frecce che vanno dall'origine ai due piedi sono i vettori componenti $\overrightarrow{a_x}$ e $\overrightarrow{a_y}$, e vale:</p>
+
+<p>$$\overrightarrow{a}=\overrightarrow{a_x}+\overrightarrow{a_y}$$</p>
+
+<p>I numeri $a_x$ e $a_y$, con il loro segno, sono le componenti cartesiane. Il segno è positivo se la freccia segue il verso dell'asse, negativo se va al contrario. Un vettore si può allora scrivere come coppia: $(a_x;a_y)$.</p>
+
+<h2 id="triangolo">Il triangolo rettangolo nascosto</h2>
+
+<p>La componente orizzontale, la componente verticale spostata sulla punta e il vettore formano un triangolo rettangolo. Il vettore è l'ipotenusa, le componenti sono i cateti. Se $\theta$ è l'angolo tra il vettore e l'asse $x$, si chiamano <strong>coseno</strong> e <strong>seno</strong> i due rapporti:</p>
+
+<p>$$\cos\theta=\dfrac{a_x}{a}\qquad \sin\theta=\dfrac{a_y}{a}$$</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Dal vettore alle componenti</span>
+  <p>$a_x=a\cos\theta$ e $a_y=a\sin\theta$</p>
+</div>
+
+<p>Il coseno e il seno dipendono solo dall'angolo, non dalla lunghezza della freccia: sono triangoli simili. La calcolatrice li fornisce, controllando che sia impostata in gradi.</p>
+
+<h2 id="notevoli">Tre angoli da conoscere</h2>
+
+<p>Per tre angoli i valori si ricavano dalla geometria del triangolo equilatero e del quadrato.</p>
+
+<ul>
+  <li>$\theta=30^\circ$: $\cos 30^\circ=\dfrac{\sqrt{3}}{2}\approx 0{,}866$ e $\sin 30^\circ=\dfrac{1}{2}$.</li>
+  <li>$\theta=45^\circ$: $\cos 45^\circ=\sin 45^\circ=\dfrac{\sqrt{2}}{2}\approx 0{,}707$.</li>
+  <li>$\theta=60^\circ$: $\cos 60^\circ=\dfrac{1}{2}$ e $\sin 60^\circ=\dfrac{\sqrt{3}}{2}$.</li>
+</ul>
+
+<p>Con $a=10$ si ottiene: a $30^\circ$, $a_x\approx 8{,}7$ e $a_y=5$; a $60^\circ$, i due valori si scambiano, $a_x=5$ e $a_y\approx 8{,}7$; a $45^\circ$, $a_x=a_y\approx 7{,}1$.</p>
+
+<figure class="math-fig eq-widget" id="sc-widget">
+  <div class="glass">
+    <p class="eq-titolo">Ruota il vettore</p>
+    <div class="q-ops" data-sc="controlli" hidden>
+      <button type="button" data-modo="assi" aria-pressed="true">sugli assi</button>
+      <button type="button" data-modo="triangolo" aria-pressed="false">triangolo</button>
+    </div>
+    <div class="pw-fig" data-sc="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-sc="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-sc="controlli" hidden>
+      <div><label for="sc-m">modulo <b data-val="m">10</b></label><input type="range" id="sc-m" min="1" max="10" step="1" value="10"></div>
+      <div><label for="sc-g">angolo <b data-val="g">30°</b></label><input type="range" id="sc-g" min="0" max="345" step="15" value="30"></div>
+    </div>
+  </div>
+  <figcaption>Un vettore di modulo $10$ a $30^\circ$. Con JavaScript attivo puoi cambiare modulo e angolo.</figcaption>
+</figure>
+
+<p>Tieni il modulo fisso e porta l'angolo a $0^\circ$, poi a $90^\circ$, poi a $180^\circ$. Prevedi prima: quale componente si annulla ogni volta, e quale cambia segno?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>A $0^\circ$ è tutto lungo $x$: $a_y=0$. A $90^\circ$ è tutto lungo $y$: $a_x=0$. A $180^\circ$ la componente $x$ vale quanto il modulo ma con il segno meno.</p></div>
+</details>
+
+<h2 id="segni">I segni nei quattro quadranti</h2>
+
+<p>Se l'angolo si misura dall'asse $x$ positivo, in senso antiorario, le formule danno anche i segni giusti. Per esempio con $a=20$ e $\theta=120^\circ$ risulta $a_x=-10$ e $a_y\approx 17{,}3$: la freccia punta verso sinistra e verso l'alto.</p>
+
+<ul>
+  <li>Primo quadrante: $a_x>0$ e $a_y>0$.</li>
+  <li>Secondo: $a_x<0$ e $a_y>0$.</li>
+  <li>Terzo: $a_x<0$ e $a_y<0$.</li>
+  <li>Quarto: $a_x>0$ e $a_y<0$.</li>
+</ul>
+
+<h2 id="ritorno">Dalle componenti al vettore</h2>
+
+<p>Il percorso inverso usa Pitagora. Con $a_x=8$ e $a_y=6$:</p>
+
+<p>$$a=\sqrt{8^2+6^2}=10$$</p>
+
+<p>Per l'orientamento bastano i rapporti $\cos\theta=8:10=0{,}8$ e $\sin\theta=6:10=0{,}6$. La calcolatrice, con la funzione inversa del coseno, restituisce un angolo di circa $37^\circ$.</p>
+
+<h2 id="somma">La somma per componenti</h2>
+
+<p>Con il disegno la somma di vettori obliqui si misura col righello. Con le componenti si calcola. Prendi $a=10$ a $0^\circ$ e $b=10$ a $60^\circ$.</p>
+
+<ol class="passi">
+  <li>Componenti di $\overrightarrow{a}$: $(10;0)$.</li>
+  <li>Componenti di $\overrightarrow{b}$: $b_x=5$ e $b_y\approx 8{,}7$.</li>
+  <li>Somma: $s_x=10+5=15$ e $s_y\approx 8{,}7$.</li>
+  <li>Modulo: $s=\sqrt{300}\approx 17{,}3$.</li>
+</ol>
+
+<p>Nota che il risultato è minore di $a+b=20$, come deve essere per due frecce non allineate.</p>
+
+<h2 id="quando">Quando conviene scomporre</h2>
+
+<p>Non ogni problema richiede le componenti. Se le forze sono già tutte sulla stessa retta, bastano somme e differenze con il segno. Se sono due e perpendicolari, Pitagora risolve in un passaggio. La scomposizione diventa utile quando le frecce sono oblique, oppure quando sono tre o più, ciascuna orientata a modo suo.</p>
+
+<p>Il vantaggio è che un problema nel piano si spezza in due problemi su una retta, indipendenti tra loro. Quello che succede lungo $x$ non si mescola con quello che succede lungo $y$. Lo hai già visto con il nuotatore nella corrente: il tempo per attraversare dipendeva soltanto dalla velocità di traverso.</p>
+
+<p>Un consiglio pratico per il quaderno: prepara una tabellina con una riga per ogni vettore e due colonne, una per le componenti orizzontali e una per quelle verticali. Scrivi i segni mentre guardi il disegno, non dopo. Alla fine sommi ogni colonna e ottieni le due componenti del risultante, da cui ricavi il modulo.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Una slitta è tirata con una corda che forma $30^\circ$ con il terreno, con una forza di $40\ \text{N}$. Quanta forza agisce in avanti e quanta verso l'alto?</p>
+
+<ol class="passi">
+  <li><strong>Assi.</strong> $x$ orizzontale nel verso del moto, $y$ verso l'alto.</li>
+  <li><strong>Dati.</strong> $F=40\ \text{N}$, $\theta=30^\circ$.</li>
+  <li><strong>In avanti.</strong> $F_x=40\cdot\cos 30^\circ\approx 34{,}6\ \text{N}$.</li>
+  <li><strong>Verso l'alto.</strong> $F_y=40\cdot\sin 30^\circ=20\ \text{N}$.</li>
+  <li><strong>Controllo.</strong> $\sqrt{34{,}6^2+20^2}\approx 40\ \text{N}$.</li>
+  <li><strong>Lettura.</strong> Le due componenti sommate come numeri superano $40$: non vanno sommate così, perché sono perpendicolari.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Disegna sempre il triangolo prima di scegliere seno o coseno.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="sc-angolo">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Un vettore ha modulo $12$ e forma un angolo di $60^\circ$ con l'asse $x$. Trova le due componenti.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>In un triangolo con angoli di $30^\circ$ e $60^\circ$ un cateto è metà dell'ipotenusa.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>$a_x=a\cos\theta$ e $a_y=a\sin\theta$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$a_x=6$ e $a_y\approx 10{,}4$.</p></div></details>
+</div>
+
+<div class="prova" data-es="sc-modulo">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Le componenti di un vettore sono $a_x=-6$ e $a_y=8$. Quanto vale il suo modulo?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Le due componenti sono i cateti di un triangolo rettangolo.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Eleva al quadrato, somma ed estrai la radice.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$a=\sqrt{6^2+8^2}=10$.</p></div></details>
+</div>
+
+<div class="prova" data-es="sc-somma">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">$\overrightarrow{a}$ ha componenti $(3;4)$ e $\overrightarrow{b}$ ha componenti $(-5;1)$. Trova le componenti della somma.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Le componenti lungo lo stesso asse si sommano come numeri.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Somma le prime tra loro e le seconde tra loro, con i segni.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$s_x=3+(-5)=-2$ e $s_y=4+1=5$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque inciampi classici.</p>
+
+<div class="errore">
+  <h3>1. Scambiare seno e coseno</h3>
+  <p>Se l'angolo dato è misurato dalla verticale, la componente verticale è quella con il coseno.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il coseno va con il cateto che tocca l'angolo.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Dimenticare i segni</h3>
+  <p>Un vettore che punta a sinistra ha $a_x$ negativa.</p>
+  <p class="come"><strong>Come accorgertene:</strong> confronta ogni segno con lo schizzo.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Sommare le componenti per avere il modulo</h3>
+  <p>Con $(3;4)$ si risponde $a=3+4=7$. Il modulo è $\sqrt{3^2+4^2}=5$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> l'ipotenusa è sempre minore della somma dei cateti.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Calcolatrice in radianti</h3>
+  <p>Si cerca $\sin 30^\circ$ e compare un numero negativo invece di $0{,}5$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> prova un angolo notevole prima di iniziare.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Contare il vettore due volte</h3>
+  <p>Dopo la scomposizione si lasciano in gioco $\overrightarrow{F}$, $\overrightarrow{F_x}$ e $\overrightarrow{F_y}$ insieme.</p>
+  <p class="come"><strong>Come accorgertene:</strong> le componenti prendono il posto del vettore: barralo nel disegno.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Una cassa che pesa $100\ \text{N}$ è su una rampa inclinata di $30^\circ$. Quanta parte del peso la spinge a scivolare e quanta la preme contro la rampa?</strong></p>
+
+<p>Il peso è verticale: quali assi ti conviene scegliere?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Un asse parallelo alla rampa e uno perpendicolare. L'angolo di $30^\circ$ si ritrova tra il peso e l'asse perpendicolare.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Lungo la rampa: $100\cdot\sin 30^\circ=50\ \text{N}$. Contro la rampa: $100\cdot\cos 30^\circ\approx 86{,}6\ \text{N}$. Qui è il seno che dà la componente lungo la superficie.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$\overrightarrow{a}=\overrightarrow{a_x}+\overrightarrow{a_y}$.</li>
+  <li>$a_x=a\cos\theta$, $a_y=a\sin\theta$, con $\theta$ misurato dall'asse $x$.</li>
+  <li>$a=\sqrt{a_x^2+a_y^2}$.</li>
+  <li>Somma: componente per componente.</li>
+  <li>Gli assi si scelgono come conviene.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Immagina il sole a picco: l'ombra del vettore sull'asse orizzontale è $a_x$. Poi il sole di lato: l'ombra sulla parete è $a_y$. Per capire se hai capito, spiega a un compagno perché tirando la slitta più in basso si avanza meglio.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>, e per sapere come lavoro c'è la pagina <a href="../../index.html#chi-sono">chi sono</a>.</p>
+</div>

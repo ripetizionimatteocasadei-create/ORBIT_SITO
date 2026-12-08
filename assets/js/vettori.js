@@ -47,7 +47,49 @@
       (r.meno ? "Differenza a − b" : "Somma a + b") + " (arancione): modulo" + v + it(r.r) + ".";
   }
 
-  var API = { vettore: vettore, svFigura: svFigura, svLettura: svLettura, somma: somma, sdFigura: sdFigura, sdLettura: sdLettura };
+  // ---------------------------------------------------------------- componenti: modulo m, angolo g dall'asse x (gradi)
+  function d1(x) { var v = Math.round(x * 10) / 10; return (v === 0 ? "0" : it(v)).replace("-", "−"); }
+  function segno(x, y) { return (Math.abs(x - Math.round(x * 10) / 10) < 1e-9 && Math.abs(y - Math.round(y * 10) / 10) < 1e-9) ? " = " : " ≈ "; }
+  function componenti(m, g) {
+    var t = g * Math.PI / 180;
+    return { m: m, g: g, x: m * Math.cos(t), y: m * Math.sin(t) };
+  }
+  function scFigura(r, modo) {
+    var k = 10 / P * 1.2, x = r.x * k, y = r.y * k, assi = "<path d=\"M-130 0H130M0 -130V130\" stroke=\"rgba(255,255,255,.25)\" stroke-width=\"1\"/>";
+    var comp = modo === "triangolo" ? freccia(0, 0, x, 0, "#22D3EE") + freccia(x, 0, x, y, "#7C6CF9")
+      : freccia(0, 0, x, 0, "#22D3EE") + freccia(0, 0, 0, y, "#7C6CF9") +
+        "<path d=\"M" + n2(x * P) + " 0V" + n2(-y * P) + "H0\" fill=\"none\" stroke=\"rgba(255,255,255,.4)\" stroke-dasharray=\"5 5\"/>";
+    return svg("-135 -135 270 270", "Vettore di modulo " + r.m + " a " + r.g + " gradi con le sue componenti", assi + comp + freccia(0, 0, x, y, "#F2811D"));
+  }
+  function scLettura(r) {
+    return "Modulo " + r.m + ", angolo " + r.g + "° (arancione). Componente x" + segno(r.x, r.x) + d1(r.x) + " (azzurro), componente y" + segno(r.y, r.y) + d1(r.y) + " (viola).";
+  }
+  // ---------------------------------------------------------------- prodotti: a verso est, b ruotato di g gradi
+  function prodotti(a, b, g) {
+    var t = g * Math.PI / 180;
+    return { a: a, b: b, g: g, bx: b * Math.cos(t), by: b * Math.sin(t), scalare: a * b * Math.cos(t), vettoriale: a * b * Math.sin(t) };
+  }
+  function prFigura(r, modo) {
+    var base = "<path d=\"M-130 0H250\" stroke=\"rgba(255,255,255,.2)\" stroke-width=\"1\"/>", extra;
+    if (modo === "vettoriale") {
+      extra = "<path d=\"M0 0H" + r.a * P + "L" + n2((r.a + r.bx) * P) + " " + n2(-r.by * P) + "L" + n2(r.bx * P) + " " + n2(-r.by * P) + "Z\" fill=\"rgba(242,129,29,.3)\"/>";
+    } else {
+      extra = "<path d=\"M" + n2(r.bx * P) + " " + n2(-r.by * P) + "V0\" stroke=\"rgba(255,255,255,.4)\" stroke-dasharray=\"5 5\"/>" +
+        "<path d=\"M0 8H" + n2(r.bx * P) + "\" stroke=\"#F2811D\" stroke-width=\"6\"/>";
+    }
+    return svg("-135 -135 390 160", modo === "vettoriale" ? "Parallelogramma formato dai vettori a e b" : "Proiezione del vettore b sulla direzione di a",
+      base + extra + freccia(0, 0, r.a, 0, "#22D3EE") + freccia(0, 0, r.bx, r.by, "#7C6CF9"));
+  }
+  function prLettura(r, modo) {
+    var testa = "a = " + r.a + " (azzurro), b = " + r.b + " (viola), angolo " + r.g + "°. ";
+    if (modo === "vettoriale") {
+      return testa + "Prodotto vettoriale: modulo" + segno(r.vettoriale, 0) + d1(r.vettoriale) + ", l’area colorata" + (r.vettoriale > 1e-9 ? "; punta fuori dallo schermo, verso di te." : ": è il vettore nullo.");
+    }
+    return testa + "Prodotto scalare" + segno(r.scalare, 0) + d1(r.scalare) + " (a per la proiezione di b, in arancione).";
+  }
+
+  var API = { componenti: componenti, scFigura: scFigura, scLettura: scLettura, prodotti: prodotti, prFigura: prFigura, prLettura: prLettura,
+    vettore: vettore, svFigura: svFigura, svLettura: svLettura, somma: somma, sdFigura: sdFigura, sdLettura: sdLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -83,6 +125,11 @@
     var num = function (x) { return String(x); };
     widget("sv-widget", "sv", [["m", num], ["k", function (k) { return VERSI[k]; }]], "v",
       function (v, m) { var r = vettore(v[0], v[1], m === "opposto"); return [svFigura(r), svLettura(r)]; });
+    var gradi = function (g) { return g + "°"; };
+    widget("sc-widget", "sc", [["m", num], ["g", gradi]], "assi",
+      function (v, m) { var r = componenti(v[0], v[1]); return [scFigura(r, m), scLettura(r)]; });
+    widget("pr-widget", "pr", [["a", num], ["b", num], ["g", gradi]], "scalare",
+      function (v, m) { var r = prodotti(v[0], v[1], v[2]); return [prFigura(r, m), prLettura(r, m)]; });
     widget("sd-widget", "sd", [["a", num], ["b", num], ["g", function (g) { return g + "°"; }]], "somma",
       function (v, m) { var r = somma(v[0], v[1], v[2], m === "differenza"); return [sdFigura(r), sdLettura(r)]; });
   }

@@ -30,6 +30,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Densità | `densita` | Bozza pronta, controlli superati (fisica, misure pezzo 3) |
 | Grandezze scalari e vettoriali | `grandezze-scalari-vettoriali` | Bozza pronta, controlli superati (fisica, vettori pezzo 1) |
 | Somma e differenza di vettori | `somma-differenza-vettori` | Bozza pronta, controlli superati (fisica, vettori pezzo 1) |
+| Scomposizione di un vettore in componenti | `scomposizione-vettore-componenti` | Bozza pronta, controlli superati (fisica, vettori pezzo 2) |
+| Prodotto scalare e prodotto vettoriale | `prodotto-scalare-prodotto-vettoriale` | Bozza pronta, controlli superati (fisica, vettori pezzo 2) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

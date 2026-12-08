@@ -1,0 +1,16 @@
+{
+  "slug": "prodotto-scalare-prodotto-vettoriale",
+  "title": "Prodotto scalare e prodotto vettoriale: differenze | ORBIT",
+  "h1_plain": "Prodotto scalare e prodotto vettoriale: due modi di moltiplicare le frecce",
+  "h1_html": "<span class=\"gradient-text\">Prodotto scalare e prodotto vettoriale</span>: due modi di moltiplicare le frecce",
+  "description": "Prodotto scalare e prodotto vettoriale: formule con coseno e seno, regola della mano destra, lavoro, momento ed esercizi svolti.",
+  "data": "2026-12-08",
+  "keyword": "prodotto scalare e prodotto vettoriale",
+  "keyword_secondarie": ["prodotto tra vettori", "regola della mano destra", "lavoro di una forza", "momento di una forza", "esercizi prodotto scalare"],
+  "tag": ["fisica", "vettori", "1ª superiore"],
+  "cluster": "vettori",
+  "og_image": "/assets/img/blog/prodotto-scalare-prodotto-vettoriale-og.png",
+  "og_alt": "Due vettori e il parallelogramma che formano",
+  "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sui prodotti tra vettori che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+  "scripts": ["vettori.js", "esercizi.js"]
+}

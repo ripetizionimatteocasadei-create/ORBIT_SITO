@@ -340,8 +340,8 @@
 ### I vettori | S
 - ~ Grandezze scalari e vettoriali
 - ~ Somma e differenza di vettori
-- Scomposizione di un vettore in componenti
-- Prodotto scalare e prodotto vettoriale
+- ~ Scomposizione di un vettore in componenti
+- ~ Prodotto scalare e prodotto vettoriale
 
 ### Le forze | S
 - Forza peso e massa

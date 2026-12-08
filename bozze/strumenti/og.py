@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -107,6 +107,14 @@ elif motivo in ("vettore", "somma-vettori"):
         corpo = '<path d="M-6 1.5L6 -7.5" stroke="rgba(255,255,255,.4)" stroke-width=".08" stroke-dasharray=".3 .2"/>' + fr(-3.6, -.3, 3.6, -5.7, "#F2811D")
     else:
         corpo = fr(-5, 0, 1, 0, "#22D3EE") + fr(1, 0, 4, -6, "#7C6CF9") + fr(-5, 0, 4, -6, "#F2811D")
+    vb = "-6 -10 12 20"
+elif motivo in ("componenti", "prodotti"):
+    if motivo == "componenti":
+        corpo = ('<path d="M-5 0H5M-5 0V-8" stroke="rgba(255,255,255,.4)" stroke-width=".08"/><path d="M-5 0L4 -6.5" stroke="#F2811D" stroke-width=".3"/>'
+                 '<path d="M-5 0H4" stroke="#22D3EE" stroke-width=".3"/><path d="M-5 0V-6.5" stroke="#7C6CF9" stroke-width=".3"/><path d="M4 0V-6.5H-5" fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".08" stroke-dasharray=".3 .2"/><circle cx="4" cy="-6.5" r=".35" fill="#F2811D"/>')
+    else:
+        corpo = ('<path d="M-5 0H2L5 -5H-2Z" fill="rgba(242,129,29,.3)"/><path d="M-5 0H2" stroke="#22D3EE" stroke-width=".3"/><path d="M-5 0L-2 -5" stroke="#7C6CF9" stroke-width=".3"/>'
+                 '<circle cx="2" cy="0" r=".35" fill="#22D3EE"/><circle cx="-2" cy="-5" r=".35" fill="#7C6CF9"/><text x="0" y="3" font-size="1.8" text-anchor="middle" fill="#fff">a · b   a × b</text>')
     vb = "-6 -10 12 20"
 elif motivo == "frazioni":
     # tre barre divise in 2, 3 e 6 parti
