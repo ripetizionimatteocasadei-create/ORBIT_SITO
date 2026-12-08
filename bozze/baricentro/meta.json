@@ -1,0 +1,16 @@
+{
+ "slug": "baricentro",
+ "title": "Baricentro: dove si trova e come si calcola",
+ "h1_plain": "Baricentro: dove si trova e perché decide l'equilibrio",
+ "h1_html": "<span class=\"gradient-text\">Baricentro</span>: dove si trova e perché decide l'equilibrio",
+ "description": "Baricentro spiegato con esempi: figure regolari, filo a piombo, formula per due o più masse, equilibrio stabile e instabile, esercizi.",
+ "data": "2026-12-08",
+ "keyword": "baricentro",
+ "keyword_secondarie": ["centro di gravità", "come trovare il baricentro", "baricentro di due masse", "equilibrio stabile e instabile", "base di appoggio"],
+ "tag": ["fisica", "equilibrio del corpo rigido", "1ª superiore"],
+ "cluster": "equilibrio-corpo-rigido",
+ "og_image": "/assets/img/blog/baricentro-og.png",
+ "og_alt": "Baricentro di due masse su un'asta",
+ "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sul baricentro che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["forze.js", "esercizi.js"]
+}

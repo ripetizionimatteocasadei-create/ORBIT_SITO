@@ -1,0 +1,229 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Le leve sono corpi rigidi che ruotano attorno a un fulcro, su cui agiscono una forza motrice e una resistente.</p>
+  <ol>
+    <li>Equilibrio: $F_m\cdot b_m=F_r\cdot b_r$.</li>
+    <li><strong>Primo genere</strong>: il fulcro è in mezzo.</li>
+    <li><strong>Secondo genere</strong>: la resistenza è in mezzo.</li>
+    <li><strong>Terzo genere</strong>: la forza motrice è in mezzo.</li>
+  </ol>
+</div>
+
+<p class="skip">I tre generi li conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Spostare un masso con un bastone</h2>
+
+<p>Un masso offre una resistenza di $600\ \text{N}$: a mani nude non lo muovi. Con un palo robusto e un sasso su cui appoggiarlo, invece, ci riesci. Dove metteresti il sasso: vicino al masso o vicino alle tue mani? Perché?</p>
+
+<h2 id="bridging">Due momenti a confronto</h2>
+
+<p>Il palo ruota attorno al punto di appoggio. Il masso tende a farlo girare in un verso, tu nell'altro. Quello che conta non sono le forze da sole ma i <a href="../momento-forza/">momenti</a>, cioè forza per braccio. Con un braccio molto lungo dalla tua parte basta una forza piccola.</p>
+
+<h2 id="elementi">Gli elementi di una leva</h2>
+
+<ul>
+  <li>il <strong>fulcro</strong> $O$: il punto fisso attorno a cui ruota;</li>
+  <li>la <strong>forza motrice</strong> $F_m$: quella che applichi;</li>
+  <li>la <strong>forza resistente</strong> $F_r$: quella da vincere;</li>
+  <li>i <strong>bracci</strong> $b_m$ e $b_r$: le distanze del fulcro dalle rette d'azione delle due forze.</li>
+</ul>
+
+<div class="formula-box">
+  <span class="callout-tag">Condizione di equilibrio</span>
+  <p>$F_m\cdot b_m=F_r\cdot b_r$</p>
+</div>
+
+<p>Per il masso, con il sasso a $b_r=20\ \text{cm}$ dal carico e le mani a $b_m=100\ \text{cm}$:</p>
+
+<p>$$F_m=\frac{600\cdot 20}{100}=120\ \text{N}$$</p>
+
+<p>Spingi con un quinto della resistenza. La stessa uguaglianza si legge come proporzione inversa: $F_m:F_r=b_r:b_m$.</p>
+
+<h2 id="vantaggio">Vantaggiose e svantaggiose</h2>
+
+<p>Una leva è <strong>vantaggiosa</strong> se $b_m>b_r$, perché basta $F_m<F_r$; <strong>svantaggiosa</strong> se $b_m<b_r$; <strong>indifferente</strong> se i bracci sono uguali. Con il masso e $b_r=20\ \text{cm}$:</p>
+
+<ul>
+  <li>$b_m=20\ \text{cm}$: $F_m=600\ \text{N}$;</li>
+  <li>$b_m=40\ \text{cm}$: $F_m=300\ \text{N}$;</li>
+  <li>$b_m=60\ \text{cm}$: $F_m=200\ \text{N}$;</li>
+  <li>$b_m=120\ \text{cm}$: $F_m=100\ \text{N}$.</li>
+</ul>
+
+<p>Il guadagno in forza si paga in strada: con bracci nel rapporto di $5$ a $1$, per alzare il masso di $2\ \text{cm}$ le mani devono scendere di $10\ \text{cm}$.</p>
+
+<figure class="math-fig eq-widget" id="lv-widget">
+  <div class="glass">
+    <p class="eq-titolo">Allunga i bracci</p>
+    <div class="q-ops" data-lv="controlli" hidden>
+      <button type="button" data-modo="60" aria-pressed="true">R = 60 N</button>
+      <button type="button" data-modo="120" aria-pressed="false">R = 120 N</button>
+      <button type="button" data-modo="240" aria-pressed="false">R = 240 N</button>
+    </div>
+    <div class="pw-fig" data-lv="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-lv="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-lv="controlli" hidden>
+      <div><label for="lv-m">braccio motore <b data-val="m">100 cm</b></label><input type="range" id="lv-m" min="10" max="100" step="5" value="100"></div>
+      <div><label for="lv-r">braccio resistente <b data-val="r">20 cm</b></label><input type="range" id="lv-r" min="10" max="100" step="5" value="20"></div>
+    </div>
+  </div>
+  <figcaption>Resistenza di $60\ \text{N}$, braccio motore $100\ \text{cm}$, braccio resistente $20\ \text{cm}$. Con JavaScript attivo puoi cambiare i valori.</figcaption>
+</figure>
+
+<p>Prima di muovere gli slider, prevedi: che forza serve se scambi tra loro i due bracci?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Con $b_m=20\ \text{cm}$ e $b_r=100\ \text{cm}$ servono $300\ \text{N}$ per vincerne $60$: la leva è diventata svantaggiosa.</p></div>
+</details>
+
+<h2 id="generi">I tre generi</h2>
+
+<p><strong>Primo genere</strong>: il fulcro sta tra le due forze. Altalena, forbici, tenaglie, piede di porco, bilancia a due piatti. Può essere vantaggiosa, svantaggiosa o indifferente, secondo dove si trova il fulcro. In un paio di forbici che stringe un cartone vicino al perno, a $3\ \text{cm}$, con le dita a $9\ \text{cm}$, una forza di $2\ \text{N}$ ne produce $6$.</p>
+
+<p><strong>Secondo genere</strong>: la resistenza sta tra il fulcro e la forza motrice. Schiaccianoci, carriola, apribottiglie. È sempre vantaggiosa, perché il braccio motore comprende quello resistente. In uno schiaccianoci con la noce a $3\ \text{cm}$ e la mano a $15\ \text{cm}$, $40\ \text{N}$ diventano $200\ \text{N}$.</p>
+
+<p><strong>Terzo genere</strong>: la forza motrice sta tra il fulcro e la resistenza. Pinzette, canna da pesca, avambraccio. È sempre svantaggiosa. Reggendo un libro di $20\ \text{N}$ a $32\ \text{cm}$ dal gomito, con il muscolo che tira a $4\ \text{cm}$, la forza muscolare è</p>
+
+<p>$$F_m=\frac{20\cdot 32}{4}=160\ \text{N}$$</p>
+
+<p>otto volte il peso del libro. In cambio un accorciamento piccolo del muscolo produce un ampio movimento della mano.</p>
+
+<h2 id="fulcro">La forza sul fulcro</h2>
+
+<p>Oltre alle due forze c'è la <a href="../reazioni-vincolari/">reazione del fulcro</a>, che tiene fermo il punto di rotazione. Nel calcolo dei momenti rispetto a $O$ non compare, perché ha braccio nullo. Serve però se vuoi la somma delle forze: in una leva di primo genere con forze parallele il fulcro regge $F_m+F_r$, nelle altre due ne regge la differenza.</p>
+
+<h2 id="rapporto">Quanto conviene: il guadagno</h2>
+
+<p>Per confrontare due leve si può calcolare il rapporto $G=\dfrac{F_r}{F_m}=\dfrac{b_m}{b_r}$, che dice quante volte la resistenza è più grande della forza che applichi. Per il palo sotto il masso $G=\dfrac{100}{20}=5$. Per la carriola $G=\dfrac{140}{40}=3{,}5$. Per l'avambraccio $G=\dfrac{4}{32}=0{,}125$, un numero minore di $1$: è il segno di una leva svantaggiosa.</p>
+
+<p>Il guadagno dipende soltanto dai bracci, cioè dalla forma dell'attrezzo e da dove lo impugni. Con le forbici lo cambi senza accorgertene: per tagliare un cartone spesso lo porti vicino al perno, riducendo $b_r$ e aumentando $G$; per tagliare la carta con un solo colpo lungo usi le punte, dove la forza è minore ma il taglio avanza di più. Le tronchesi per il ferro hanno manici lunghissimi e lame cortissime proprio per avere un guadagno elevato.</p>
+
+<h2 id="riconoscere">Come riconoscere il genere in tre mosse</h2>
+
+<p>Primo, trova il punto che resta fermo mentre l'oggetto lavora: è il fulcro, e può essere un perno, una ruota, un bordo appoggiato o un'articolazione del corpo. Secondo, segna dove spingi tu e dove si trova ciò che resiste. Terzo, guarda quale dei tre punti sta fra gli altri due. Non serve ricordare elenchi di oggetti: con queste tre mosse classifichi anche un attrezzo che non hai mai visto.</p>
+
+<h2 id="formule">Le quattro formule inverse</h2>
+
+<p>Da $F_m\cdot b_m=F_r\cdot b_r$ si ricava qualunque grandezza quando le altre tre sono note:</p>
+
+<p>$$F_m=\frac{F_r\cdot b_r}{b_m}\qquad F_r=\frac{F_m\cdot b_m}{b_r}$$</p>
+
+<p>$$b_m=\frac{F_r\cdot b_r}{F_m}\qquad b_r=\frac{F_m\cdot b_m}{F_r}$$</p>
+
+<p>Non occorre impararle una per una: scrivi l'uguaglianza dei momenti, sostituisci i tre numeri e isola l'incognita. Le due distanze possono restare in $\text{cm}$, purché siano nella stessa unità, perché nel rapporto $b_r/b_m$ l'unità si semplifica. Le forze invece vanno in $\text{N}$. Se il testo dà una massa $m$, trasforma prima in peso con $P=m\cdot g$.</p>
+
+<p>Tre controlli veloci con la stessa uguaglianza. Altalena: $300\cdot 2=400\cdot 1{,}5$, entrambi $600$. Forbici: $2\cdot 9=6\cdot 3$, entrambi $18$. Schiaccianoci: $40\cdot 15=200\cdot 3$, entrambi $600$. Quando i due prodotti coincidono, la leva è in equilibrio; se $F_m\cdot b_m>F_r\cdot b_r$ si muove nel verso della forza motrice, se $F_m\cdot b_m<F_r\cdot b_r$ vince la resistenza.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Una carriola porta $60\ \text{kg}$ di sabbia, con il baricentro del carico a $40\ \text{cm}$ dall'asse della ruota. I manici sono a $140\ \text{cm}$ dall'asse. Che forza devi fare per sollevarla?</p>
+
+<ol class="passi">
+  <li><strong>Genere.</strong> La resistenza è tra ruota e mani: secondo genere.</li>
+  <li><strong>Resistenza.</strong> $F_r=60\cdot 9{,}8=588\ \text{N}$.</li>
+  <li><strong>Bracci.</strong> $b_r=40\ \text{cm}$, $b_m=140\ \text{cm}$.</li>
+  <li><strong>Equilibrio.</strong> $F_m\cdot 140=588\cdot 40$.</li>
+  <li><strong>Risultato.</strong> $F_m=168\ \text{N}$.</li>
+  <li><strong>La ruota.</strong> Regge il resto: $588-168=420\ \text{N}$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, segna fulcro, forza e resistenza prima di calcolare.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="lv-forza">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">In una leva la resistenza è di $200\ \text{N}$ con braccio $10\ \text{cm}$; il braccio motore è di $50\ \text{cm}$. Quale forza motrice serve per l'equilibrio?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Momento motore uguale a momento resistente.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dividi per il braccio motore.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$F=\dfrac{200\cdot 10}{50}=40\ \text{N}$</p></div></details>
+</div>
+
+<div class="prova" data-es="lv-braccio">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Con una forza di $100\ \text{N}$ vuoi equilibrare una resistenza di $150\ \text{N}$ che ha braccio $20\ \text{cm}$. Quanto deve essere lungo il braccio motore, in centimetri?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>I due momenti sono uguali.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dividi il momento resistente per la forza motrice.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$b=\dfrac{150\cdot 20}{100}=30\ \text{cm}$</p></div></details>
+</div>
+
+<div class="prova" data-es="lv-genere">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Di che genere è la leva in questo caso: la carriola?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Individua fulcro, forza motrice e resistenza.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Guarda quale dei tre sta in mezzo.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>È una leva di secondo genere: il carico sta tra la ruota e i manici.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque inciampi tipici.</p>
+
+<div class="errore">
+  <h3>1. Scambiare i due bracci</h3>
+  <p>Per il masso si calcola $600\cdot 100:20$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> verrebbe una forza maggiore della resistenza con un braccio motore lunghissimo.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Misurare i bracci da un estremo</h3>
+  <p>Si usa la lunghezza totale del palo.</p>
+  <p class="come"><strong>Come accorgertene:</strong> entrambi i bracci partono dal fulcro.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Decidere il genere dall'aspetto</h3>
+  <p>Le pinzette e le forbici vengono messe insieme perché si stringono.</p>
+  <p class="come"><strong>Come accorgertene:</strong> trova il fulcro: nelle pinzette è a un'estremità.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Pensare che la leva faccia risparmiare tutto</h3>
+  <p>Si crede di poter spostare il masso con poca forza e poco movimento.</p>
+  <p class="come"><strong>Come accorgertene:</strong> confronta gli spostamenti dei due estremi.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Usare la massa come resistenza</h3>
+  <p>Nella carriola si scrive $F_r=60$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> le forze si misurano in newton: moltiplica per $g$.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Hai un'asse lunga, un appoggio e un oggetto noto di $30\ \text{kg}$. Metti l'oggetto a $150\ \text{cm}$ dal fulcro e un sacco dall'altra parte: l'equilibrio si ha con il sacco a $100\ \text{cm}$. Quanto pesa il sacco? Ti serve conoscere $g$ per trovarne la massa?</strong></p>
+
+<p>Che cosa succede a $g$ nell'uguaglianza dei momenti?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Scrivi $m\cdot g\cdot 100=30\cdot g\cdot 150$ e semplifica.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>$g$ si semplifica: $m=45\ \text{kg}$, e il peso è $441\ \text{N}$. La bilancia a bracci confronta le masse e funzionerebbe anche sulla Luna.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$F_m b_m=F_r b_r$.</li>
+  <li>In mezzo: fulcro (primo), resistenza (secondo), motrice (terzo).</li>
+  <li>Secondo genere: sempre vantaggiosa.</li>
+  <li>Terzo genere: sempre svantaggiosa.</li>
+  <li>Quello che guadagni in forza lo paghi in spostamento.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Disegna l'asta come una linea, segna con un triangolo il fulcro e con due frecce le forze: il genere si vede, e i bracci pure. Il punto in cui un'asta pesante va pensata concentrata è il suo <a href="../baricentro/">baricentro</a>. Per capire se hai capito, spiega a un compagno dove mettere il sasso sotto il palo.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

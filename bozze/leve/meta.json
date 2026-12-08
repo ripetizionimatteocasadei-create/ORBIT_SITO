@@ -1,0 +1,16 @@
+{
+ "slug": "leve",
+ "title": "Le leve: primo, secondo e terzo genere",
+ "h1_plain": "Le leve: primo, secondo e terzo genere",
+ "h1_html": "<span class=\"gradient-text\">Le leve</span>: primo, secondo e terzo genere",
+ "description": "Le leve spiegate con esempi: fulcro, forza motrice e resistente, condizione di equilibrio, i tre generi, leve vantaggiose ed esercizi.",
+ "data": "2026-12-08",
+ "keyword": "le leve",
+ "keyword_secondarie": ["leve di primo genere", "fulcro", "equilibrio di una leva", "leva vantaggiosa e svantaggiosa", "esercizi sulle leve"],
+ "tag": ["fisica", "equilibrio del corpo rigido", "1ª superiore"],
+ "cluster": "equilibrio-corpo-rigido",
+ "og_image": "/assets/img/blog/leve-og.png",
+ "og_alt": "Le leve: un'asta con fulcro, forza e carico",
+ "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sulle leve che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["forze.js", "esercizi.js"]
+}

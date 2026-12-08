@@ -1,0 +1,215 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Il baricentro è il punto in cui si può pensare concentrato il peso di un corpo.</p>
+  <ol>
+    <li>In una figura omogenea e simmetrica sta nel centro di simmetria.</li>
+    <li>Per più masse allineate: $x_G=\dfrac{m_1x_1+m_2x_2+\dots}{m_1+m_2+\dots}$.</li>
+    <li>Un corpo appoggiato non si ribalta finché la verticale per il baricentro cade dentro la base.</li>
+  </ol>
+</div>
+
+<p class="skip">La formula la conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Il righello sul dito</h2>
+
+<p>Appoggia un righello su un dito: c'è un solo punto in cui resta in bilico. Ora fissa una gomma a un'estremità. Il punto di equilibrio si sposta: verso la gomma o dalla parte opposta? E di quanto? Fai una previsione prima di provare.</p>
+
+<h2 id="bridging">Tanti pesi, un solo punto</h2>
+
+<p>Ogni pezzetto di un corpo ha il proprio <a href="../forza-peso-massa/">peso</a>. Sono forze tutte verticali e tutte rivolte verso il basso. Si può sostituirle con una forza sola, uguale alla loro somma, applicata in un punto preciso: il <strong>baricentro</strong> $G$. Rispetto a quel punto i pesi dei vari pezzi, per così dire, si bilanciano: la somma dei loro <a href="../momento-forza/">momenti</a> è zero.</p>
+
+<h2 id="figure">Le figure regolari</h2>
+
+<p>Se il corpo è <strong>omogeneo</strong>, cioè fatto dello stesso materiale distribuito in modo uniforme, e ha una simmetria, il baricentro sta sull'asse o nel centro di simmetria:</p>
+
+<ul>
+  <li>un'asta: nel punto medio;</li>
+  <li>un rettangolo o un parallelogramma: all'incrocio delle diagonali;</li>
+  <li>un cerchio o una sfera: nel centro;</li>
+  <li>un triangolo: nel punto in cui si incontrano le mediane, a due terzi di ciascuna partendo dal vertice.</li>
+</ul>
+
+<p>Non è detto che $G$ stia nel materiale: per un anello è nel centro, dove non c'è niente.</p>
+
+<h2 id="piombo">Il metodo del filo a piombo</h2>
+
+<p>Per una sagoma irregolare di cartone fai un foro vicino al bordo e appendila, lasciandola libera di oscillare. Quando si ferma, il baricentro si trova esattamente sotto il punto di sospensione. Traccia la verticale con un filo a piombo. Ripeti da un altro foro: le due linee si incrociano in $G$. Con un terzo foro puoi controllare il risultato.</p>
+
+<h2 id="due">Due masse</h2>
+
+<p>Due palline di masse $m_1$ e $m_2$ unite da un'asta leggera, lunga $L$. Il baricentro sta sul segmento che le congiunge, a distanze $d_1$ e $d_2$ tali che</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Equilibrio attorno al baricentro</span>
+  <p>$m_1\cdot d_1=m_2\cdot d_2\qquad d_1+d_2=L$</p>
+</div>
+
+<p>Dalle due relazioni si ricava la distanza dalla prima massa:</p>
+
+<p>$$d_1=\frac{m_2\cdot L}{m_1+m_2}$$</p>
+
+<p>Per un manubrio con $m_1=6\ \text{kg}$, $m_2=2\ \text{kg}$ e $L=80\ \text{cm}$: $d_1=\dfrac{2\cdot 80}{8}=20\ \text{cm}$ e $d_2=60\ \text{cm}$. Infatti $6\cdot 20=2\cdot 60=120$. Il baricentro è tre volte più vicino alla massa tre volte più grande.</p>
+
+<figure class="math-fig eq-widget" id="br-widget">
+  <div class="glass">
+    <p class="eq-titolo">Sposta le masse</p>
+    <div class="q-ops" data-br="controlli" hidden>
+      <button type="button" data-modo="50" aria-pressed="false">asta 50 cm</button>
+      <button type="button" data-modo="100" aria-pressed="true">asta 100 cm</button>
+      <button type="button" data-modo="200" aria-pressed="false">asta 200 cm</button>
+    </div>
+    <div class="pw-fig" data-br="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-br="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-br="controlli" hidden>
+      <div><label for="br-a">prima massa <b data-val="a">6 kg</b></label><input type="range" id="br-a" min="1" max="10" step="1" value="6"></div>
+      <div><label for="br-b">seconda massa <b data-val="b">2 kg</b></label><input type="range" id="br-b" min="1" max="10" step="1" value="2"></div>
+    </div>
+  </div>
+  <figcaption>Masse di $6\ \text{kg}$ e $2\ \text{kg}$ agli estremi di un'asta di $100\ \text{cm}$. Con JavaScript attivo puoi cambiare masse e lunghezza.</figcaption>
+</figure>
+
+<p>Prima di muovere gli slider, prevedi: se raddoppi tutte e due le masse, il baricentro si sposta?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>No: conta il rapporto tra le masse, non il loro valore. Con $3$ e $1$ o con $6$ e $2$ la posizione è la stessa.</p></div>
+</details>
+
+<p>Tenendo una massa di $1\ \text{kg}$ a sinistra e aumentando quella di destra, su un'asta di $100\ \text{cm}$ il baricentro si trova a $50\ \text{cm}$ se sono uguali, a $75\ \text{cm}$ con $3\ \text{kg}$, a $80\ \text{cm}$ con $4\ \text{kg}$, a $90\ \text{cm}$ con $9\ \text{kg}$. Si avvicina alla massa grande senza mai raggiungerla.</p>
+
+<h2 id="tante">Più masse: la media pesata</h2>
+
+<p>Con più masse su una retta, di posizioni $x_1$, $x_2$, $x_3$, il baricentro è la <strong>media pesata</strong> delle posizioni:</p>
+
+<p>$$x_G=\frac{m_1x_1+m_2x_2+m_3x_3}{m_1+m_2+m_3}$$</p>
+
+<p>Con $1\ \text{kg}$ in $0$, $2\ \text{kg}$ a $30\ \text{cm}$ e $2\ \text{kg}$ a $80\ \text{cm}$:</p>
+
+<p>$$x_G=\frac{1\cdot 0+2\cdot 30+2\cdot 80}{5}=44\ \text{cm}$$</p>
+
+<p>Nel piano si fa lo stesso conto due volte, per le $x$ e per le $y$. Quattro masse uguali ai vertici di un rettangolo $40\times 20$ hanno $G=(20;\,10)$, il centro. Se raddoppi quella nel vertice $(40;\,20)$, il baricentro si sposta verso di essa, in $(24;\,12)$.</p>
+
+<h2 id="equilibrio">Baricentro ed equilibrio</h2>
+
+<p>Un corpo appeso resta fermo quando $G$ è sulla verticale del punto di sospensione. Se $G$ è sotto, l'equilibrio è <strong>stabile</strong>: spostato un poco, torna indietro. Se è sopra, è <strong>instabile</strong>: si allontana sempre di più. Se il perno passa per $G$, è <strong>indifferente</strong>: resta in qualunque posizione.</p>
+
+<p>Per un corpo appoggiato conta la <strong>base di appoggio</strong>: finché la verticale per $G$ cade al suo interno, il corpo resta in piedi. Per questo un'auto da corsa è bassa e larga, mentre un autobus a due piani porta i pesi più grandi in basso. Anche tu, stando su un piede, sposti il busto per riportare il baricentro sopra la pianta.</p>
+
+<h2 id="verifica">Controllare il risultato con i momenti</h2>
+
+<p>La posizione trovata si può sempre mettere alla prova. Prendi le tre masse di prima, con $x_G=44\ \text{cm}$, e calcola per ciascuna il prodotto tra massa e distanza dal baricentro. La prima dista $44\ \text{cm}$ a sinistra: $1\cdot 44=44$. La seconda dista $14\ \text{cm}$, sempre a sinistra: $2\cdot 14=28$. La terza dista $36\ \text{cm}$ a destra: $2\cdot 36=72$. A sinistra si ha $44+28=72$, a destra $72$: i due lati si equilibrano. Se le due somme fossero diverse, il punto scelto non sarebbe il baricentro.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Un righello di $100\ \text{cm}$ ha massa $0{,}2\ \text{kg}$. A $90\ \text{cm}$ dallo zero fissi un oggetto di $0{,}3\ \text{kg}$. Dove devi mettere il dito?</p>
+
+<ol class="passi">
+  <li><strong>Sostituisci il righello.</strong> Tutta la sua massa nel punto medio, $x_1=50\ \text{cm}$.</li>
+  <li><strong>L'oggetto.</strong> $x_2=90\ \text{cm}$.</li>
+  <li><strong>Prodotti.</strong> $0{,}2\cdot 50=10$ e $0{,}3\cdot 90=27$.</li>
+  <li><strong>Massa totale.</strong> $0{,}5\ \text{kg}$.</li>
+  <li><strong>Posizione.</strong> $x_G=\dfrac{10+27}{0{,}5}=74\ \text{cm}$.</li>
+  <li><strong>Controllo.</strong> È tra $50$ e $90$, più vicino alla massa maggiore.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, prevedi da quale parte starà il baricentro.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="br-due">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Due palline di $1\ \text{kg}$ e $3\ \text{kg}$ sono fissate agli estremi di un'asta leggera lunga $40\ \text{cm}$. A quanti centimetri dalla prima si trova il baricentro?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Sarà più vicino alla massa maggiore.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>La distanza dalla prima è proporzionale alla seconda massa.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$x=\dfrac{3\cdot 40}{1+3}=30\ \text{cm}$</p></div></details>
+</div>
+
+<div class="prova" data-es="br-tre">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Su un'asta leggera ci sono tre masse: $1\ \text{kg}$ nel punto $0$, $2\ \text{kg}$ a $30\ \text{cm}$ e $2\ \text{kg}$ a $80\ \text{cm}$. Dove si trova il baricentro?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Serve la media pesata delle posizioni.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dividi per la massa totale.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$x=\dfrac{2\cdot 30+2\cdot 80}{5}=44\ \text{cm}$</p></div></details>
+</div>
+
+<div class="prova" data-es="br-massa">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Il baricentro di due masse dista $30\ \text{cm}$ da quella di $4\ \text{kg}$ e $10\ \text{cm}$ dall'altra. Quanto vale l'altra massa?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Massa per distanza è uguale dalle due parti.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dividi per la distanza dell'incognita.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$m=\dfrac{4\cdot 30}{10}=12\ \text{kg}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque confusioni tipiche.</p>
+
+<div class="errore">
+  <h3>1. Mettere il baricentro sempre a metà</h3>
+  <p>Con masse diverse si indica il punto medio.</p>
+  <p class="come"><strong>Come accorgertene:</strong> a metà i due momenti non sono uguali.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Scambiare le due masse nella formula</h3>
+  <p>Per $d_1$ si usa $m_1$ al numeratore.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il risultato finisce vicino alla massa piccola.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Fare la media delle posizioni senza le masse</h3>
+  <p>Si calcola $\dfrac{0+30+80}{3}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> cambiando una massa il risultato non cambierebbe.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Credere che debba stare nel materiale</h3>
+  <p>Per un anello lo si segna sul bordo.</p>
+  <p class="come"><strong>Come accorgertene:</strong> per simmetria nessun punto del bordo è speciale.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Dimenticare la massa del supporto</h3>
+  <p>Il righello viene trattato come senza peso quando il testo ne dà la massa.</p>
+  <p class="come"><strong>Come accorgertene:</strong> rileggi i dati: se ha una massa, va nella media.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Un mattone lungo $30\ \text{cm}$ è appoggiato sul bordo di un tavolo e sporge. Di quanto può sporgere al massimo? E se sopra la sua estremità sporgente appoggi una massa uguale alla sua?</strong></p>
+
+<p>Quale punto non deve oltrepassare il bordo?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Il baricentro dell'insieme. Nel secondo caso fai la media tra il centro del mattone e la sua estremità.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Da solo il baricentro è a $15\ \text{cm}$ dall'estremità: sporge al massimo di $15\ \text{cm}$. Con la massa uguale sulla punta il baricentro dell'insieme è a metà tra $0$ e $15$, cioè a $7{,}5\ \text{cm}$ dall'estremità: la sporgenza massima si dimezza.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$G$ è il punto di applicazione del peso totale.</li>
+  <li>Figure omogenee simmetriche: nel centro.</li>
+  <li>Due masse: $m_1d_1=m_2d_2$.</li>
+  <li>Più masse: media pesata.</li>
+  <li>Verticale per $G$ dentro la base: il corpo non si ribalta.</li>
+</ul>
+
+<p>La stessa uguaglianza tra prodotti governa <a href="../leve/">le leve</a>.</p>
+
+<h3>Se ti blocchi</h3>
+
+<p>Immagina di appoggiare il sistema su un dito: dove dovrebbe stare perché non penda? Poi scrivi i due momenti. Per capire se hai capito, spiega a un compagno perché il righello con la gomma si regge in un punto diverso.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

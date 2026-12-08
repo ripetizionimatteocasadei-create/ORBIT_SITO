@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo", "punto", "piano", "monomi", "polinomi", "momento", "coppia", "quadrato", "cubo")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo", "punto", "piano", "monomi", "polinomi", "momento", "coppia", "quadrato", "cubo", "baricentro", "leve")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -136,6 +136,13 @@ elif motivo in ("insieme", "venn"):
     else:
         corpo = ('<circle cx="-1.8" cy="-3" r="3.6" fill="rgba(34,211,238,.2)" stroke="#22D3EE" stroke-width=".14"/><circle cx="1.8" cy="-3" r="3.6" fill="rgba(242,129,29,.2)" stroke="#F2811D" stroke-width=".14"/>'
                  '<text x="0" y="3" font-size="1.7" text-anchor="middle" fill="#fff">A ∪ B   A ∩ B</text>')
+    vb = "-6 -10 12 20"
+elif motivo in ("baricentro", "leve"):
+    corpo = '<rect x="-5" y="-2.4" width="10" height=".8" rx=".3" fill="rgba(124,108,249,.6)"/>'
+    if motivo == "baricentro":
+        corpo += '<circle cx="-4.4" cy="-2" r="1.5" fill="#22D3EE"/><circle cx="4.4" cy="-2" r=".9" fill="#7C6CF9"/><path d="M-1.2 -1.5l-1.1 2.6h2.2z" fill="#F2811D"/>'
+    else:
+        corpo += '<path d="M2 -1.5l-1.4 3h2.8z" fill="#fff"/><rect x="3.4" y="-4.6" width="1.6" height="2.2" fill="#22D3EE"/><path d="M-4.5 -6.5V-2.6" stroke="#F2811D" stroke-width=".3"/><circle cx="-4.5" cy="-2.8" r=".4" fill="#F2811D"/>'
     vb = "-6 -10 12 20"
 elif motivo in ("momento", "coppia"):
     freccia = lambda x, y1, y2, c: f'<path d="M{x} {y1}V{y2}" stroke="{c}" stroke-width=".3"/><circle cx="{x}" cy="{y2}" r=".38" fill="{c}"/>'

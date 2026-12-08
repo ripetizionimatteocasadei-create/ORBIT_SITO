@@ -47,6 +47,8 @@ PAGINE = {
     "coppie-forze": ("cp-widget", "[data-modo='orario']", "#cp-d", "[data-cp='figura']"),
     "prodotti-notevoli-quadrato-binomio-differenza-quadrati": ("pn-widget", "[data-modo='differenza']", "#pn-a", "[data-pn='figura']"),
     "cubo-binomio-altri-prodotti-notevoli": ("cb-widget", "[data-modo='somma']", "#cb-b", "[data-cb='figura']"),
+    "baricentro": ("br-widget", "[data-modo='200']", "#br-a", "[data-br='figura']"),
+    "leve": ("lv-widget", "[data-modo='120']", "#lv-m", "[data-lv='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

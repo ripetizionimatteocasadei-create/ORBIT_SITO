@@ -271,6 +271,25 @@ def verifica(id, g):
             A, B = set(a["A"]), set(a["B"])
             atteso = sorted({"ui-unione": A | B, "ui-intersezione": A & B, "ui-differenza": A - B}[id])
             assert a["v"] == atteso and graf(atteso) in S_ and graf(a["A"]) in te and graf(a["B"]) in te
+    elif t == "baric":
+        from sympy import Rational as R
+        S_ = g["sol"].replace("{,}", ".")
+        if id == "lv-genere":
+            generi = {"le forbici": 1, "l'altalena": 1, "il piede di porco": 1, "lo schiaccianoci": 2, "la carriola": 2, "l'apribottiglie": 2, "le pinzette": 3, "l'avambraccio che regge un libro": 3, "la canna da pesca": 3}
+            assert generi[a["ogg"]] == a["v"] and ("di " + ["primo", "secondo", "terzo"][a["v"] - 1] + " genere") in S_
+        else:
+            fine = R(S_.split("=")[-1].split("\\ ")[0])
+            if id == "br-due":
+                atteso = R(a["m2"] * a["L"], a["m1"] + a["m2"])
+            elif id == "br-tre":
+                atteso = R(sum(m_ * p_ for m_, p_ in zip(a["m"], a["p"])), sum(a["m"]))
+            elif id == "br-massa":
+                atteso = R(a["m1"] * a["d1"], a["d2"])
+            elif id == "lv-forza":
+                atteso = R(a["R"] * a["br"], a["bm"])
+            else:
+                atteso = R(a["R"] * a["br"], a["F"])
+            assert fine == atteso, (id, S_, atteso)
     elif t == "momento":
         from sympy import Rational as R
         S_ = g["sol"].replace("{,}", ".")

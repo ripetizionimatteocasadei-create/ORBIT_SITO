@@ -99,7 +99,28 @@
   function cpFigura(r) { return "<div><p class=\"fz-grande\">due forze di " + r.F + " N</p><p class=\"fz-grande\">distanti " + r.cm + " cm</p><p class=\"fz-grande\">M = " + n2(r.M).replace("-", "−") + " N·m</p></div>"; }
   function cpLettura(r) { return "Risultante nulla, ma rotazione in senso " + r.verso + ": il momento è " + (r.verso === "orario" ? "negativo." : "positivo."); }
 
-  var API = { momento: momento, moFigura: moFigura, moLettura: moLettura, coppia: coppia, cpFigura: cpFigura, cpLettura: cpLettura, punto: punto, pmFigura: pmFigura, pmLettura: pmLettura, piano: piano, piFigura: piFigura, piLettura: piLettura, attrito: attrito, atFigura: atFigura, atLettura: atLettura, vincolo: vincolo, rvFigura: rvFigura, rvLettura: rvLettura, peso: peso, fpFigura: fpFigura, fpLettura: fpLettura, molla: molla, hkFigura: hkFigura, hkLettura: hkLettura };
+  // ---------------------------------------------------------------- baricentro di due masse (kg) agli estremi di un'asta lunga L cm
+  function baricentro(m1, m2, L) { var x = L * m2 / (m1 + m2); return { m1: m1, m2: m2, L: L, x: x }; }
+  function brFigura(r) {
+    var X = 30 + 240 * r.x / r.L;
+    return "<div><svg viewBox=\"0 0 300 90\" role=\"img\" aria-label=\"Asta con due masse e il baricentro\" style=\"width:100%;max-width:420px;height:auto\">" +
+      "<path d=\"M30 40H270\" stroke=\"#fff\" stroke-width=\"4\"/><circle cx=\"30\" cy=\"40\" r=\"" + (6 + r.m1) + "\" fill=\"#22D3EE\"/><circle cx=\"270\" cy=\"40\" r=\"" + (6 + r.m2) + "\" fill=\"#7C6CF9\"/>" +
+      "<path d=\"M" + X.toFixed(1) + " 46l-10 26h20z\" fill=\"#F2811D\"/></svg><p class=\"fz-grande\">G a " + (Math.abs(r.x * 10 - Math.round(r.x * 10)) < 1e-9 ? "" : "circa ") + n1(r.x) + " cm dalla prima</p></div>";
+  }
+  function brLettura(r) {
+    if (r.m1 === r.m2) { return "Masse uguali: il baricentro è nel punto di mezzo."; }
+    return "Il baricentro è più vicino alla massa maggiore, quella di " + (r.m1 > r.m2 ? "sinistra." : "destra.");
+  }
+  // ---------------------------------------------------------------- leva: resistenza R in N, bracci in cm
+  function leva(bm, br, R) { return { bm: bm, br: br, R: R, F: R * br / bm, tipo: bm > br ? "vantaggiosa" : bm < br ? "svantaggiosa" : "indifferente" }; }
+  function lvFigura(r) { return "<div><p class=\"fz-grande\">resistenza " + r.R + " N</p><p class=\"fz-grande\">forza motrice " + (Math.abs(r.F * 10 - Math.round(r.F * 10)) < 1e-9 ? "= " : "≈ ") + n1(r.F) + " N</p><p class=\"fz-grande\">leva " + r.tipo + "</p></div>"; }
+  function lvLettura(r) {
+    if (r.tipo === "vantaggiosa") { return "Braccio motore più lungo: spingi con meno forza della resistenza."; }
+    if (r.tipo === "svantaggiosa") { return "Braccio motore più corto: serve più forza, ma la resistenza si muove di più."; }
+    return "Bracci uguali: la forza motrice pareggia la resistenza.";
+  }
+
+  var API = { baricentro: baricentro, brFigura: brFigura, brLettura: brLettura, leva: leva, lvFigura: lvFigura, lvLettura: lvLettura, momento: momento, moFigura: moFigura, moLettura: moLettura, coppia: coppia, cpFigura: cpFigura, cpLettura: cpLettura, punto: punto, pmFigura: pmFigura, pmLettura: pmLettura, piano: piano, piFigura: piFigura, piLettura: piLettura, attrito: attrito, atFigura: atFigura, atLettura: atLettura, vincolo: vincolo, rvFigura: rvFigura, rvLettura: rvLettura, peso: peso, fpFigura: fpFigura, fpLettura: fpLettura, molla: molla, hkFigura: hkFigura, hkLettura: hkLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -132,6 +153,8 @@
     render();
   }
   function init() {
+    widget("br-widget", "br", [["a", " kg"], ["b", " kg"]], "100", function (v, m) { var r = baricentro(v[0], v[1], +m); return [brFigura(r), brLettura(r)]; });
+    widget("lv-widget", "lv", [["m", " cm"], ["r", " cm"]], "60", function (v, m) { var r = leva(v[0], v[1], +m); return [lvFigura(r), lvLettura(r)]; });
     widget("mo-widget", "mo", [["f", " N"], ["d", " cm"]], "perp", function (v, m) { var r = momento(v[0], v[1], m); return [moFigura(r), moLettura(r)]; });
     widget("cp-widget", "cp", [["f", " N"], ["d", " cm"]], "antiorario", function (v, m) { var r = coppia(v[0], v[1], m); return [cpFigura(r), cpLettura(r)]; });
     widget("pm-widget", "pm", [["a", " N"], ["b", " N"]], "perp", function (v, m) { var r = punto(v[0], v[1], m); return [pmFigura(r), pmLettura(r)]; });

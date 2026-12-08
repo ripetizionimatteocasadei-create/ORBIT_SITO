@@ -92,6 +92,29 @@ for r, t in o4["mo"]:
 for r, t in o4["cp"]:
     err += f"M = {due(R(r['F'] * r['cm'], 100) * (-1 if r['verso'] == 'orario' else 1))} N·m" not in t
 o.update(o4)
+js5 = f"""
+const M = require({json.dumps(str(JS))}); const o = {{ br: [], lv: [] }};
+for (let a = 1; a <= 10; a++) for (let b = 1; b <= 10; b++) for (const L of [50, 100, 200]) {{ const r = M.baricentro(a, b, L); o.br.push([r, M.brFigura(r)]); }}
+for (let m = 10; m <= 100; m += 5) for (let b = 10; b <= 100; b += 5) for (const R of [60, 120, 240]) {{ const r = M.leva(m, b, R); o.lv.push([r, M.lvFigura(r)]); }}
+process.stdout.write(JSON.stringify(o));
+"""
+o5 = json.loads(subprocess.run(["node", "-e", js5], capture_output=True, text=True, check=True, encoding="utf-8").stdout)
+
+
+def uno(q):
+    d = int(floor(q * 10 + R(1, 2)))
+    s = f"{d // 10},{d % 10}"
+    return s[:-2] if s.endswith(",0") else s
+
+
+for r, t in o5["br"]:
+    q = R(r["L"] * r["m2"], r["m1"] + r["m2"])
+    err += f"G a {'' if (q * 10).is_integer else 'circa '}{uno(q)} cm" not in t
+for r, t in o5["lv"]:
+    q = R(r["R"] * r["br"], r["bm"])
+    tipo = "vantaggiosa" if r["bm"] > r["br"] else "svantaggiosa" if r["bm"] < r["br"] else "indifferente"
+    err += not (f"forza motrice {'=' if (q * 10).is_integer else '≈'} {uno(q)} N" in t and f"leva {tipo}" in t)
+o.update(o5)
 print({k: len(v) for k, v in o.items()}, "differenze con sympy =", err)
 print("ESITO:", "tutto corretto" if err == 0 else "ERRORI")
 sys.exit(1 if err else 0)

@@ -1202,7 +1202,55 @@
     return ltEs("Calcola:", "\\left(" + ltPoli([k, 1]) + "\\right)\\left(" + ltPoli([k * k, -k, 1]) + "\\right)", ltPoli([k * k * k, 0, 0, 1]), "Il secondo fattore è un falso quadrato del primo.", "Restano il cubo del primo termine e il cubo del secondo.");
   }
 
+  // ---------------------------------------------------------------- corpo rigido: baricentro e leve
+  function genBrDue(r) {
+    var m1 = ri(r, 1, 9), m2 = ri(r, 1, 9), k = 5 * ri(r, 1, 6), L = (m1 + m2) * k, x = m2 * k;
+    return { testo: "Due palline di $" + m1 + "\\ \\text{kg}$ e $" + m2 + "\\ \\text{kg}$ sono fissate agli estremi di un'asta leggera lunga $" + L + "\\ \\text{cm}$. A quanti centimetri dalla prima si trova il baricentro?",
+      i1: "Il baricentro divide l'asta in parti inversamente proporzionali alle masse.", i2: "La distanza dalla prima è proporzionale alla seconda massa.",
+      sol: "<p>$x=\\dfrac{" + m2 + "\\cdot " + L + "}{" + m1 + "+" + m2 + "}=" + x + "\\ \\text{cm}$</p>", ans: { tipo: "baric", m1: m1, m2: m2, L: L, v: x } };
+  }
+  function genBrTre(r) {
+    var m = pick(r, [[1, 2, 2], [2, 3, 5], [1, 1, 2], [3, 3, 4], [2, 2, 4]]), p = [0, 10 * ri(r, 1, 4), 10 * ri(r, 5, 9)];
+    var S = m[0] + m[1] + m[2], x = (m[1] * p[1] + m[2] * p[2]) / S;
+    return { testo: "Su un'asta leggera ci sono tre masse: $" + m[0] + "\\ \\text{kg}$ nel punto $0$, $" + m[1] + "\\ \\text{kg}$ a $" + p[1] + "\\ \\text{cm}$ e $" + m[2] + "\\ \\text{kg}$ a $" + p[2] + "\\ \\text{cm}$. Dove si trova il baricentro?",
+      i1: "Serve la media delle posizioni, pesata con le masse.", i2: "Somma i prodotti massa per posizione e dividi per la massa totale.",
+      sol: "<p>$x=\\dfrac{" + m[1] + "\\cdot " + p[1] + "+" + m[2] + "\\cdot " + p[2] + "}{" + S + "}=" + num(x, 3) + "\\ \\text{cm}$</p>", ans: { tipo: "baric", m: m, p: p, v: x } };
+  }
+  function genBrMassa(r) {
+    var m1 = ri(r, 2, 12), k = pick(r, [2, 3, 4, 5]), d2 = 5 * ri(r, 1, 8), d1 = d2 * k, m2 = m1 * k;
+    return { testo: "Il baricentro di due masse dista $" + d1 + "\\ \\text{cm}$ da quella di $" + m1 + "\\ \\text{kg}$ e $" + d2 + "\\ \\text{cm}$ dall'altra. Quanto vale l'altra massa?",
+      i1: "Rispetto al baricentro i due momenti dei pesi si equilibrano.", i2: "Massa per distanza deve dare lo stesso numero dalle due parti.",
+      sol: "<p>$m=\\dfrac{" + m1 + "\\cdot " + d1 + "}{" + d2 + "}=" + m2 + "\\ \\text{kg}$</p>", ans: { tipo: "baric", m1: m1, d1: d1, d2: d2, v: m2 } };
+  }
+  function genLv(r, che) {
+    var k = pick(r, [2, 3, 4, 5]), F = ri(r, 5, 60), R = F * k, br = 5 * ri(r, 1, 8), bm = br * k;
+    if (che === "forza") {
+      return { testo: "In una leva la resistenza è di $" + R + "\\ \\text{N}$ con braccio $" + br + "\\ \\text{cm}$; il braccio motore è di $" + bm + "\\ \\text{cm}$. Quale forza motrice serve per l'equilibrio?",
+        i1: "Momento motore uguale a momento resistente.", i2: "Moltiplica la resistenza per il suo braccio e dividi per l'altro.",
+        sol: "<p>$F=\\dfrac{" + R + "\\cdot " + br + "}{" + bm + "}=" + F + "\\ \\text{N}$</p>", ans: { tipo: "baric", R: R, br: br, bm: bm, v: F } };
+    }
+    return { testo: "Con una forza di $" + F + "\\ \\text{N}$ vuoi equilibrare una resistenza di $" + R + "\\ \\text{N}$ che ha braccio $" + br + "\\ \\text{cm}$. Quanto deve essere lungo il braccio motore, in centimetri?",
+      i1: "I due momenti sono uguali.", i2: "Dividi il momento resistente per la forza motrice.",
+      sol: "<p>$b=\\dfrac{" + R + "\\cdot " + br + "}{" + F + "}=" + bm + "\\ \\text{cm}$</p>", ans: { tipo: "baric", R: R, br: br, F: F, v: bm } };
+  }
+  var LEVE = [["le forbici", 1, "il fulcro sta tra le dita e il taglio"], ["l'altalena", 1, "il fulcro sta in mezzo ai due bambini"], ["il piede di porco", 1, "il fulcro è il punto di appoggio tra mano e chiodo"],
+    ["lo schiaccianoci", 2, "la noce sta tra il fulcro e la mano"], ["la carriola", 2, "il carico sta tra la ruota e i manici"], ["l'apribottiglie", 2, "il tappo resiste tra il punto di appoggio e la mano"],
+    ["le pinzette", 3, "le dita premono tra il fulcro e le punte"], ["l'avambraccio che regge un libro", 3, "il muscolo tira tra il gomito e la mano"], ["la canna da pesca", 3, "la mano che tira sta tra l'impugnatura e la punta"]];
+  var GENERI = ["primo", "secondo", "terzo"];
+  function genLvGenere(r) {
+    var o = pick(r, LEVE);
+    return { testo: "Di che genere è la leva in questo caso: " + o[0] + "?",
+      i1: "Individua fulcro, forza motrice e resistenza.", i2: "Guarda quale dei tre sta in mezzo.",
+      sol: "<p>È una leva di " + GENERI[o[1] - 1] + " genere: " + o[2] + ".</p>", ans: { tipo: "baric", ogg: o[0], v: o[1] } };
+  }
+
   var GEN = {
+    "br-due": genBrDue,
+    "br-tre": genBrTre,
+    "br-massa": genBrMassa,
+    "lv-forza": function (r) { return genLv(r, "forza"); },
+    "lv-braccio": function (r) { return genLv(r, "braccio"); },
+    "lv-genere": genLvGenere,
     "pn-quadrato": genPnQuadrato,
     "pn-differenza": genPnDifferenza,
     "pn-mente": genPnMente,

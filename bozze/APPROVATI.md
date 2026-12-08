@@ -51,6 +51,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Coppie di forze | `coppie-forze` | Bozza pronta, controlli superati (fisica, corpo rigido pezzo 1) |
 | Prodotti notevoli: quadrato di binomio e differenza di quadrati | `prodotti-notevoli-quadrato-binomio-differenza-quadrati` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 2) |
 | Cubo di binomio e altri prodotti notevoli | `cubo-binomio-altri-prodotti-notevoli` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 2) |
+| Baricentro | `baricentro` | Bozza pronta, controlli superati (fisica, corpo rigido pezzo 2) |
+| Le leve | `leve` | Bozza pronta, controlli superati (fisica, corpo rigido pezzo 2) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")
