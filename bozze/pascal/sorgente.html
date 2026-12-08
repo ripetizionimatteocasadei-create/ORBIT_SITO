@@ -1,0 +1,227 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Per il principio di Pascal la pressione esercitata su un fluido chiuso si trasmette invariata in ogni punto. In un torchio idraulico: $\dfrac{F_1}{S_1}=\dfrac{F_2}{S_2}$.</p>
+  <ol>
+    <li>Calcola la pressione sul pistone dove conosci forza e area.</li>
+    <li>Riporta la stessa pressione sull'altro pistone.</li>
+    <li>Moltiplica per la sua area.</li>
+    <li>Per le corse usa i volumi: $S_1d_1=S_2d_2$.</li>
+  </ol>
+</div>
+
+<p class="skip">Il torchio lo conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Un'automobile alzata con una mano</h2>
+
+<p>In officina un meccanico aziona una leva e un'automobile di oltre una tonnellata sale. La sua forza è di poche centinaia di newton. Tra la mano e l'auto c'è solo dell'olio in un circuito chiuso. Come può un liquido trasformare una spinta piccola in una grande? E che cosa si paga in cambio?</p>
+
+<h2 id="bridging">Dalla profondità alla spinta dall'esterno</h2>
+
+<p>Con la <a href="../pressione-legge-stevin/">legge di Stevin</a> la pressione in un liquido veniva dal peso del liquido stesso. Ora chiudiamo il liquido e premiamo da fuori con un pistone. I liquidi sono quasi incomprimibili: non possono schiacciarsi per assorbire la spinta, e la passano a tutto ciò che toccano.</p>
+
+<h2 id="enunciato">L'enunciato</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Principio di Pascal</span>
+  <p>$\Delta p\ \text{applicata}=\Delta p\ \text{in ogni punto del fluido}$</p>
+</div>
+
+<p>Se con un pistone aumenti la pressione di una certa quantità, la pressione aumenta della stessa quantità dappertutto: sul fondo, sulle pareti, sugli altri pistoni. Una bottiglia di plastica piena d'acqua con tanti forellini, se la stringi, spruzza da tutti i fori e non soltanto da quello opposto alla mano.</p>
+
+<p>Si trasmette la <strong>pressione</strong>, non la forza. La pressione è $p=\dfrac{F}{S}$, quindi la forza che arriva su una superficie dipende dalla sua area: $F=p\cdot S$.</p>
+
+<h2 id="torchio">Il torchio idraulico</h2>
+
+<p>Due cilindri di sezione diversa, $S_1$ piccola e $S_2$ grande, sono collegati e pieni di liquido. La forza $F_1$ sul pistone piccolo crea la pressione $p=\dfrac{F_1}{S_1}$, che ritrovi sotto il pistone grande. Se i due pistoni sono alla stessa quota:</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Torchio idraulico</span>
+  <p>$\dfrac{F_1}{S_1}=\dfrac{F_2}{S_2}\qquad F_2=F_1\cdot\dfrac{S_2}{S_1}$</p>
+</div>
+
+<p>Con $S_1=10\ \text{cm}^2$, $S_2=200\ \text{cm}^2$ e $F_1=50\ \text{N}$ il rapporto delle sezioni è $\dfrac{S_2}{S_1}=20$, quindi $F_2=1000\ \text{N}$. La pressione vale $\dfrac{50}{0{,}001}=50000\ \text{Pa}$.</p>
+
+<p>È una <a href="../proporzioni-proprieta-proporzioni/">proporzione</a>: $F_1:S_1=F_2:S_2$. Nel rapporto $\dfrac{S_2}{S_1}$ puoi lasciare le aree in $\text{cm}^2$, purché siano nella stessa unità. Per calcolare la pressione in pascal, invece, servono i metri quadrati.</p>
+
+<figure class="math-fig eq-widget" id="ps-widget">
+  <div class="glass">
+    <p class="eq-titolo">Prova il torchio</p>
+    <div class="q-ops" data-ps="controlli" hidden>
+      <button type="button" data-modo="10" aria-pressed="false">S₂ = 10 S₁</button>
+      <button type="button" data-modo="20" aria-pressed="true">S₂ = 20 S₁</button>
+      <button type="button" data-modo="50" aria-pressed="false">S₂ = 50 S₁</button>
+    </div>
+    <div class="pw-fig" data-ps="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-ps="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-ps="controlli" hidden>
+      <div><label for="ps-f">forza sul piccolo <b data-val="f">50 N</b></label><input type="range" id="ps-f" min="10" max="200" step="10" value="50"></div>
+      <div><label for="ps-d">corsa del piccolo <b data-val="d">20 cm</b></label><input type="range" id="ps-d" min="10" max="50" step="10" value="20"></div>
+    </div>
+  </div>
+  <figcaption>Sezioni nel rapporto $20$ a $1$. Con JavaScript attivo puoi cambiare forza, corsa e rapporto.</figcaption>
+</figure>
+
+<p>Prima di premere «50», prevedi: la forza aumenta, ma il pistone grande salirà di più o di meno?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Di meno: con corsa di $20\ \text{cm}$ sale di $0{,}4\ \text{cm}$ invece di $1\ \text{cm}$.</p></div>
+</details>
+
+<h2 id="corsa">Il prezzo: la corsa</h2>
+
+<p>Il liquido che esce dal cilindro piccolo entra in quello grande, e il suo volume non cambia. Volume uguale area per spostamento:</p>
+
+<p>$$S_1\cdot d_1=S_2\cdot d_2$$</p>
+
+<p>Se il piccolo scende di $d_1=20\ \text{cm}$, il volume spostato è $10\cdot 20=200\ \text{cm}^3$, e il grande sale di $d_2=\dfrac{200}{200}=1\ \text{cm}$. Forza moltiplicata per $20$, spostamento diviso per $20$.</p>
+
+<p>Il lavoro, cioè forza per spostamento nella stessa direzione, è lo stesso dalle due parti: $50\cdot 0{,}2=10\ \text{J}$ e $1000\cdot 0{,}01=10\ \text{J}$. Il torchio non regala energia, come non la regalano le <a href="../leve/">leve</a>: scambia spostamento con forza. Nella realtà una parte va persa per attrito, quindi serve un po' più di quanto calcolato.</p>
+
+<h2 id="diametri">Quando il testo dà i diametri</h2>
+
+<p>I pistoni sono cerchi, e l'area di un cerchio è $S=\pi r^2$. Nel rapporto il $\pi$ si semplifica:</p>
+
+<p>$$\frac{S_2}{S_1}=\frac{r_2^2}{r_1^2}=\left(\frac{r_2}{r_1}\right)^2$$</p>
+
+<p>Con diametri di $2\ \text{cm}$ e $10\ \text{cm}$ il rapporto dei raggi è $5$, quindi quello delle aree è $25$, non $5$. Raddoppiare il diametro quadruplica l'area.</p>
+
+<h2 id="applicazioni">Dove lo trovi</h2>
+
+<p>Nel sollevatore da officina, per un'auto di $1200\ \text{kg}$ il <a href="../forza-peso-massa/">peso</a> è $1200\cdot 9{,}8=11760\ \text{N}$. Con un rapporto di sezioni pari a $40$ bastano $\dfrac{11760}{40}=294\ \text{N}$, trascurando il peso dei pistoni.</p>
+
+<p>Nei freni di un'automobile il pedale spinge un pistone piccolo, e l'olio porta la stessa pressione alle quattro ruote, dove pistoni più larghi premono sulle pastiglie. La trasmissione uguale in tutti i rami è ciò che permette di frenare in modo equilibrato. Se nel circuito entra aria, il pedale va a fondo: il gas si comprime e assorbe la corsa.</p>
+
+<p>Anche la poltrona del dentista, la pala di un escavatore e le presse industriali usano la stessa idea.</p>
+
+<h2 id="quote">E se i pistoni non sono alla stessa quota</h2>
+
+<p>La relazione semplice vale quando i due pistoni sono allo stesso livello. Se uno è più in alto, tra i due c'è anche la differenza di pressione data dalla legge di Stevin, $d\cdot g\cdot h$. Negli esercizi di prima superiore di solito si trascura, perché è piccola rispetto alle pressioni in gioco in un impianto idraulico; il testo lo lascia intendere dicendo che i pistoni sono alla stessa altezza, o non parlando di quote.</p>
+
+<h2 id="simboli">Le formule girate</h2>
+
+<p>Dalla stessa uguaglianza si ricava ciascuna delle quattro grandezze. Conviene non impararle separatamente ma partire sempre da $\dfrac{F_1}{S_1}=\dfrac{F_2}{S_2}$ e isolare quella che manca:</p>
+
+<p>$$F_1=F_2\cdot\frac{S_1}{S_2},\qquad S_2=S_1\cdot\frac{F_2}{F_1},\qquad S_1=S_2\cdot\frac{F_1}{F_2}$$</p>
+
+<p>Per esempio, per ottenere $F_2=600\ \text{N}$ da $F_1=30\ \text{N}$ serve un rapporto $\dfrac{S_2}{S_1}=\dfrac{600}{30}=20$. Con $S_1=3\ \text{cm}^2$ si ha $S_2=60\ \text{cm}^2$.</p>
+
+<h2 id="pompate">Perché si pompa tante volte</h2>
+
+<p>Con un rapporto $20$, per alzare il pistone grande di $h_2=10\ \text{cm}$ quello piccolo deve percorrere in tutto $h_1=20\cdot 10=200\ \text{cm}$, cioè $2\ \text{m}$. Nessun cilindro da officina è così lungo. La soluzione è una valvola: il pistone piccolo fa tante corse brevi, e a ogni ritorno aspira altro olio da un serbatoio mentre la valvola impedisce al carico di scendere. Con corse di $4\ \text{cm}$ ne servono $\dfrac{200}{4}=50$. Il cric idraulico che si aziona con la leva funziona proprio così, e infatti l'auto sale a piccoli scatti.</p>
+
+<h2 id="tre">Tre pistoni sullo stesso liquido</h2>
+
+<p>Il principio non si limita a due cilindri. Immagina un circuito con tre pistoni alla stessa quota, di aree $S_A=2\ \text{cm}^2$, $S_B=10\ \text{cm}^2$ e $S_C=50\ \text{cm}^2$. Spingi su $A$ con $F_A=30\ \text{N}$. La pressione è $\dfrac{30}{2}=15\ \text{N/cm}^2$ dappertutto, quindi $F_B=15\cdot 10=150\ \text{N}$ e $F_C=15\cdot 50=750\ \text{N}$. Le forze sono diverse, il rapporto tra forza e area è lo stesso: $\dfrac{150}{10}=\dfrac{750}{50}=15$.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Un torchio ha pistoni di sezione $5\ \text{cm}^2$ e $100\ \text{cm}^2$. Sul piccolo agisce una forza di $40\ \text{N}$. Trova la forza sul grande e di quanto deve scendere il piccolo perché il grande salga di $1\ \text{cm}$.</p>
+
+<ol class="passi">
+  <li><strong>Rapporto.</strong> $\dfrac{100}{5}=20$.</li>
+  <li><strong>Forza.</strong> $F_2=40\cdot 20=800\ \text{N}$.</li>
+  <li><strong>Volumi.</strong> $5\cdot d_1=100\cdot 1$.</li>
+  <li><strong>Corsa.</strong> $d_1=20\ \text{cm}$.</li>
+  <li><strong>Controllo.</strong> $40\cdot 20=800\cdot 1$: forza per spostamento coincide.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio decidi prima quale pistone deve avere la forza maggiore.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="psc-forza">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">In un torchio idraulico le sezioni sono $5\ \text{cm}^2$ e $100\ \text{cm}^2$. Sul pistone piccolo agisce una forza di $60\ \text{N}$. Quale forza esercita il pistone grande?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>La pressione è la stessa sui due pistoni.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Calcola il rapporto delle sezioni.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$F_2=1200\ \text{N}$</p></div></details>
+</div>
+
+<div class="prova" data-es="psc-sezione">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Con una forza di $60\ \text{N}$ su un pistone di $4\ \text{cm}^2$ si vuole ottenere sull'altro una forza di $900\ \text{N}$. Quale sezione deve avere l'altro pistone?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>I rapporti forza su sezione sono uguali.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>La sezione cresce come la forza.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$S_2=60\ \text{cm}^2$</p></div></details>
+</div>
+
+<div class="prova" data-es="psc-corsa">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">In un torchio idraulico la sezione grande è $10$ volte quella piccola. Di quanto deve scendere il pistone piccolo perché quello grande salga di $3\ \text{cm}$?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il volume di liquido si conserva.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Il pistone stretto si muove di più.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$d_1=30\ \text{cm}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque confusioni tipiche.</p>
+
+<div class="errore">
+  <h3>1. Dire che si trasmette la forza</h3>
+  <p>Si scrive $F_1=F_2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> con quella uguaglianza il torchio non servirebbe a niente.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Invertire il rapporto</h3>
+  <p>La forza maggiore finisce sul pistone piccolo.</p>
+  <p class="come"><strong>Come accorgertene:</strong> a pressione uguale, più area significa più forza.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Usare il rapporto dei diametri</h3>
+  <p>Diametri nel rapporto $5$, e si moltiplica la forza per $5$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> le aree vanno col quadrato: il fattore è $25$.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Credere che anche la corsa si moltiplichi</h3>
+  <p>Si scrive $\dfrac{d_1}{S_1}=\dfrac{d_2}{S_2}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla il prodotto area per corsa: dev'essere uguale.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Mescolare unità diverse</h3>
+  <p>Un'area in $\text{cm}^2$ e l'altra in $\text{m}^2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> un rapporto enorme o minuscolo è un campanello d'allarme.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Una damigiana di vetro è piena d'acqua fino all'orlo, senza aria. Il collo ha sezione $2\ \text{cm}^2$, il fondo $600\ \text{cm}^2$. Spingi il tappo con $20\ \text{N}$. Quale forza in più riceve il fondo, e perché può essere pericoloso?</strong></p>
+
+<p>Di quanto aumenta la pressione nel collo?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Calcola il rapporto tra le due aree.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Il rapporto è $300$, quindi il fondo riceve $20\cdot 300=6000\ \text{N}$ in più, come il peso di circa seicento chilogrammi. Il vetro può rompersi.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>In un fluido chiuso la pressione applicata si trasmette ovunque.</li>
+  <li>$\dfrac{F_1}{S_1}=\dfrac{F_2}{S_2}$.</li>
+  <li>$S_1d_1=S_2d_2$.</li>
+  <li>Il lavoro non si moltiplica.</li>
+  <li>Con i diametri, le aree vanno col quadrato.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Disegna i due cilindri e scrivi sotto ciascuno tre cose: forza, area, corsa. Cerca la riga in cui conosci due valori su tre e parti da lì. Per capire se hai capito, spiega a un compagno perché con l'aria nel circuito i freni funzionano male.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

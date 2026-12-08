@@ -309,6 +309,12 @@ def verifica(id, g):
             assert pol(a["P"]).subs(X, a["k"]) == a["v"] and mat[0].endswith(f"={a['v']}")
         else:
             assert pol(a["P"]).subs(X, a["k"]) == 0 and mat[0] == f"h={a['v']}"
+    elif t == "fluidi":
+        from sympy import Rational as R
+        fine = R(g["sol"].split("=")[1].split("\\ ")[0])
+        atteso = {"st-pressione": lambda: a["d"] * R(98, 10) * a["h"], "st-profondita": lambda: a["p"] / (a["d"] * R(98, 10)), "st-forza": lambda: R(a["F"], a["S"]),
+                  "psc-forza": lambda: R(a["F1"] * a["S2"], a["S1"]), "psc-sezione": lambda: R(a["S1"] * a["F2"], a["F1"]), "psc-corsa": lambda: R(a["n"] * a["d2"])}[id]()
+        assert fine == atteso and atteso > 0, (id, g["sol"], atteso)
     elif t == "trave":
         from sympy import Rational as R
         fine = R(g["sol"].split("=")[-1].split("\\ ")[0])

@@ -1330,7 +1330,40 @@
     return scEs([b * b * b, 0, 0, a * a * a], scPar([b, a]) + scPar([b * b, -a * b, a * a]), "Entrambi i termini sono cubi.", "Un binomio per un trinomio: nel trinomio il doppio prodotto non c'è, c'è il prodotto semplice.");
   }
 
+  function flEs(testo, sol, i1, i2, dati) { dati.tipo = "fluidi"; return { testo: testo, i1: i1, i2: i2, sol: "<p>$" + sol + "$</p>", ans: dati }; }
+  var FL_D = [["acqua", 1000], ["acqua di mare", 1030], ["olio", 920]];
+  function genStPressione(r) {
+    var l = pick(r, FL_D), h = ri(r, 2, 30), p = Math.round(l[1] * 98 * h / 10);
+    return flEs("Quanto vale la pressione dovuta al liquido a $" + h + "\\ \\text{m}$ di profondità in " + l[0] + " (densità $" + l[1] + "\\ \\text{kg/m}^3$, $g=9{,}8\\ \\text{N/kg}$)?", "p=" + p + "\\ \\text{Pa}", "Usa la legge di Stevin.", "Moltiplica densità, $g$ e profondità.", { d: l[1], h: h });
+  }
+  function genStProfondita(r) {
+    var l = pick(r, FL_D), h = ri(r, 2, 30), p = Math.round(l[1] * 98 * h / 10);
+    return flEs("In " + l[0] + " (densità $" + l[1] + "\\ \\text{kg/m}^3$, $g=9{,}8\\ \\text{N/kg}$) la pressione dovuta al liquido è $" + p + "\\ \\text{Pa}$. A che profondità ci si trova?", "h=" + h + "\\ \\text{m}", "Parti dalla legge di Stevin e isola la profondità.", "Dividi la pressione per densità per $g$.", { d: l[1], p: p });
+  }
+  function genStForza(r) {
+    var S = pick(r, [2, 4, 5, 8, 10, 20]), p = 500 * ri(r, 2, 40), Fz = p * S;
+    return flEs("Una forza di $" + Fz + "\\ \\text{N}$ è distribuita su una superficie di $" + S + "\\ \\text{m}^2$, perpendicolarmente. Quanto vale la pressione?", "p=" + p + "\\ \\text{Pa}", "La pressione è forza diviso superficie.", "Controlla che la superficie sia in metri quadrati.", { F: Fz, S: S });
+  }
+  function genPsForza(r) {
+    var S1 = ri(r, 2, 10), n = pick(r, [5, 10, 20, 25, 50]), F1 = 10 * ri(r, 2, 20);
+    return flEs("In un torchio idraulico le sezioni sono $" + S1 + "\\ \\text{cm}^2$ e $" + S1 * n + "\\ \\text{cm}^2$. Sul pistone piccolo agisce una forza di $" + F1 + "\\ \\text{N}$. Quale forza esercita il pistone grande?", "F_2=" + F1 * n + "\\ \\text{N}", "La pressione è la stessa sui due pistoni.", "Calcola quante volte la sezione grande contiene la piccola.", { S1: S1, S2: S1 * n, F1: F1 });
+  }
+  function genPsSezione(r) {
+    var S1 = ri(r, 2, 10), n = pick(r, [5, 10, 20, 25, 50]), F1 = 10 * ri(r, 2, 20);
+    return flEs("Con una forza di $" + F1 + "\\ \\text{N}$ su un pistone di $" + S1 + "\\ \\text{cm}^2$ si vuole ottenere sull'altro una forza di $" + F1 * n + "\\ \\text{N}$. Quale sezione deve avere l'altro pistone?", "S_2=" + S1 * n + "\\ \\text{cm}^2", "Scrivi che i due rapporti forza su sezione sono uguali.", "La sezione cresce nello stesso rapporto della forza.", { S1: S1, F1: F1, F2: F1 * n });
+  }
+  function genPsCorsa(r) {
+    var n = pick(r, [5, 10, 20, 25]), d2 = ri(r, 1, 6);
+    return flEs("In un torchio idraulico la sezione grande è $" + n + "$ volte quella piccola. Di quanto deve scendere il pistone piccolo perché quello grande salga di $" + d2 + "\\ \\text{cm}$?", "d_1=" + d2 * n + "\\ \\text{cm}", "Il volume di liquido che esce da una parte entra dall'altra.", "Il pistone stretto deve muoversi di più.", { n: n, d2: d2 });
+  }
+
   var GEN = {
+    "st-pressione": genStPressione,
+    "st-profondita": genStProfondita,
+    "st-forza": genStForza,
+    "psc-forza": genPsForza,
+    "psc-sezione": genPsSezione,
+    "psc-corsa": genPsCorsa,
     "sc-totale": genScTotale,
     "sc-parziale": genScParziale,
     "sc-completa": genScCompleta,

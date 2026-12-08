@@ -52,6 +52,8 @@ PAGINE = {
     "equilibrio-corpo-rigido": ("er-widget", "[data-modo='400']", "#er-x", "[data-er='figura']"),
     "scomposizione-raccoglimento-totale-parziale": ("rc-widget", "[data-modo='totale']", "#rc-a", "[data-rc='figura']"),
     "scomposizione-prodotti-notevoli": ("sn-widget", "[data-modo='cubi']", "#sn-b", "[data-sn='figura']"),
+    "pressione-legge-stevin": ("st-widget", "[data-modo='920']", "#st-h", "[data-st='figura']"),
+    "principio-pascal": ("ps-widget", "[data-modo='50']", "#ps-f", "[data-ps='figura']"),
     "divisione-polinomi": ("dv-widget", "[data-modo='quad']", "#dv-b", "[data-dv='figura']"),
     "regola-ruffini": ("rf-widget", "[data-modo='-1']", "#rf-d", "[data-rf='figura']"),
 }

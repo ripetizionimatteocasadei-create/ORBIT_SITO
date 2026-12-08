@@ -1,0 +1,16 @@
+{
+ "slug": "principio-pascal",
+ "title": "Principio di Pascal e torchio idraulico",
+ "h1_plain": "Principio di Pascal: come funziona il torchio idraulico",
+ "h1_html": "<span class=\"gradient-text\">Principio di Pascal</span>: come funziona il torchio idraulico",
+ "description": "Principio di Pascal spiegato con il torchio idraulico: pressione trasmessa, forze e sezioni, corsa dei pistoni, lavoro ed esercizi.",
+ "data": "2026-12-08",
+ "keyword": "principio di Pascal",
+ "keyword_secondarie": ["torchio idraulico", "pressione trasmessa nei liquidi", "sollevatore idraulico", "freni idraulici", "esercizi sul torchio idraulico"],
+ "tag": ["fisica", "fluidi", "1ª superiore"],
+ "cluster": "fluidi",
+ "og_image": "/assets/img/blog/principio-pascal-og.png",
+ "og_alt": "Torchio idraulico: due pistoni di sezione diversa collegati da un liquido",
+ "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sul torchio idraulico che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["forze.js", "esercizi.js"]
+}

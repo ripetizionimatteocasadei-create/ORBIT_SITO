@@ -1,0 +1,224 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Pressione e legge di Stevin in due formule: $p=\dfrac{F}{S}$ per la pressione, $p=d\cdot g\cdot h$ per quella dovuta a un liquido fermo alla profondità $h$.</p>
+  <ol>
+    <li>Scrivi tutte le grandezze nelle unità del Sistema Internazionale.</li>
+    <li>Individua la profondità, misurata dalla superficie libera.</li>
+    <li>Moltiplica densità, $g$ e profondità.</li>
+    <li>Se serve la pressione totale, aggiungi quella atmosferica.</li>
+  </ol>
+</div>
+
+<p class="skip">Le formule le conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Le orecchie in fondo alla piscina</h2>
+
+<p>Quando scendi sott'acqua senti le orecchie premere, e più vai giù più il fastidio aumenta. In una piscina piccola e in un lago grandissimo, alla stessa profondità, la sensazione è la stessa o diversa? E se resti alla stessa profondità ma ti giri su un fianco, cambia qualcosa?</p>
+
+<h2 id="bridging">Stessa forza, effetti diversi</h2>
+
+<p>Nelle lezioni sulle forze contava soprattutto quanto vale e dove punta una forza. Con i corpi appoggiati e con i fluidi conta anche su quanta superficie la forza è distribuita. Camminando sulla neve con le scarpe sprofondi, con gli sci no: il tuo <a href="../forza-peso-massa/">peso</a> è lo stesso, la superficie di appoggio è molto diversa.</p>
+
+<h2 id="pressione">La pressione</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Definizione</span>
+  <p>$p=\dfrac{F_\perp}{S}$</p>
+</div>
+
+<p>$F_\perp$ è la componente della forza perpendicolare alla superficie e $S$ è l'area. L'unità è il <strong>pascal</strong>: $1\ \text{Pa}=1\ \text{N/m}^2$. La pressione è una grandezza scalare: ha un valore, non una direzione.</p>
+
+<p>Una persona di peso $600\ \text{N}$ su due suole di $0{,}04\ \text{m}^2$ in tutto esercita $p=\dfrac{600}{0{,}04}=15000\ \text{Pa}$. Con un paio di sci di $0{,}3\ \text{m}^2$ scende a $p=\dfrac{600}{0{,}3}=2000\ \text{Pa}$.</p>
+
+<p>Una puntina da disegno sfrutta l'idea opposta. Con la stessa forza di $20\ \text{N}$, sulla testa di $1\ \text{cm}^2$ la pressione è $200000\ \text{Pa}$, sulla punta di $0{,}001\ \text{cm}^2$ è mille volte più grande. Il dito non si fa male, il legno si buca.</p>
+
+<p>Attenzione alle aree: $1\ \text{cm}^2=0{,}0001\ \text{m}^2$, non $0{,}01\ \text{m}^2$. Il ripasso delle <a href="../equivalenze-unita-misura/">equivalenze</a> evita la maggior parte degli errori in questo capitolo.</p>
+
+<h2 id="liquidi">La pressione dentro un liquido</h2>
+
+<p>Immagina una colonna verticale di liquido, di base $S$ e altezza $h$, che sta sopra un punto. Il suo volume è $V=S\cdot h$, la sua massa è $m=d\cdot V$, dove $d$ è la <a href="../densita/">densità</a>, e il suo peso è $P=m\cdot g$. La base deve reggere quel peso, quindi:</p>
+
+<p>$$p=\frac{P}{S}=\frac{d\cdot S\cdot h\cdot g}{S}=d\cdot g\cdot h$$</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Legge di Stevin</span>
+  <p>$p=d\cdot g\cdot h$</p>
+</div>
+
+<p>L'area si è semplificata: la pressione non dipende da quanto è larga la colonna, e nemmeno da quanto liquido c'è in tutto. Dipende dalla densità, da $g$ e dalla profondità. Per questo la piscina e il lago, alla stessa profondità, premono allo stesso modo (a parità di densità dell'acqua).</p>
+
+<p>In acqua, con $d=1000\ \text{kg/m}^3$ e $g=9{,}8\ \text{N/kg}$, a $1\ \text{m}$ si hanno $9800\ \text{Pa}$, a $2\ \text{m}$ si hanno $19600\ \text{Pa}$, a $10\ \text{m}$ si hanno $98000\ \text{Pa}$. Raddoppiando la profondità raddoppia la pressione del liquido: è una proporzionalità diretta.</p>
+
+<h2 id="atmosfera">L'aria sopra il liquido</h2>
+
+<p>Sulla superficie libera preme già l'atmosfera. Al livello del mare la sua pressione vale circa $p_0=101300\ \text{Pa}$. La pressione totale alla profondità $h$ è quindi:</p>
+
+<p>$$p_{tot}=p_0+d\cdot g\cdot h$$</p>
+
+<p>A $10\ \text{m}$ in acqua dolce si ottiene $101300+98000=199300\ \text{Pa}$, quasi il doppio di quella in superficie. In molti problemi il testo chiede solo la pressione «idrostatica», cioè dovuta al liquido: leggi con attenzione.</p>
+
+<figure class="math-fig eq-widget" id="st-widget">
+  <div class="glass">
+    <p class="eq-titolo">Scendi in profondità</p>
+    <div class="q-ops" data-st="controlli" hidden>
+      <button type="button" data-modo="1000" aria-pressed="true">acqua</button>
+      <button type="button" data-modo="1030" aria-pressed="false">mare</button>
+      <button type="button" data-modo="920" aria-pressed="false">olio</button>
+    </div>
+    <div class="pw-fig" data-st="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-st="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-st="controlli" hidden>
+      <div><label for="st-h">profondità <b data-val="h">10 m</b></label><input type="range" id="st-h" min="0" max="30" step="1" value="10"></div>
+    </div>
+  </div>
+  <figcaption>Pressione a $10\ \text{m}$ in acqua dolce. Con JavaScript attivo puoi cambiare liquido e profondità.</figcaption>
+</figure>
+
+<p>Prima di premere «mare» e «olio», prevedi: quale dei tre liquidi dà la pressione più alta a parità di profondità?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Il più denso. A $10\ \text{m}$: mare $100940\ \text{Pa}$, acqua $98000\ \text{Pa}$, olio $90160\ \text{Pa}$.</p></div>
+</details>
+
+<h2 id="direzioni">In tutte le direzioni</h2>
+
+<p>In un punto di un liquido fermo la pressione ha lo stesso valore su una superficie orientata in qualunque modo. La forza che ne risulta è sempre perpendicolare alla superficie: verso il basso sul fondo, orizzontale sulle pareti, verso l'alto sotto un oggetto immerso. Ecco perché girandoti su un fianco, alla stessa profondità, le orecchie sentono la stessa spinta.</p>
+
+<p>Ne segue anche che due punti alla stessa quota, nello stesso liquido in quiete, hanno la stessa pressione, qualunque sia la forma del recipiente. Le dighe sono più spesse alla base proprio perché in basso la pressione è maggiore.</p>
+
+<h2 id="forza">Dalla pressione alla forza</h2>
+
+<p>Conoscendo la pressione si ricava la forza: $F=p\cdot S$. Una finestrella di $0{,}2\ \text{m}^2$ posta a circa $3\ \text{m}$ di profondità in un acquario riceve dall'acqua $p=29400\ \text{Pa}$, quindi una forza $F=29400\cdot 0{,}2=5880\ \text{N}$. È un calcolo approssimato, valido se la finestrella è piccola rispetto alla profondità, perché il suo bordo superiore e quello inferiore non sono esattamente alla stessa quota.</p>
+
+<h2 id="torricelli">Il peso dell'aria</h2>
+
+<p>La pressione atmosferica equivale a quella di una colonna di mercurio alta $0{,}76\ \text{m}$: con $d=13600\ \text{kg/m}^3$ si ottiene $13600\cdot 9{,}8\cdot 0{,}76\approx 101293\ \text{Pa}$. È l'idea dell'esperimento di Torricelli. Se al posto del mercurio ci fosse acqua, servirebbe una colonna di poco più di $10\ \text{m}$.</p>
+
+<h2 id="unita">Altre unità di pressione</h2>
+
+<p>Il pascal è piccolo, perciò si usano spesso i multipli: $1\ \text{hPa}=100\ \text{Pa}$ e $1\ \text{kPa}=1000\ \text{Pa}$. Nei bollettini meteo la pressione atmosferica è data in ettopascal: $101300\ \text{Pa}=1013\ \text{hPa}$. Per gli pneumatici si usa il bar: $1\ \text{bar}=100000\ \text{Pa}$, un valore molto vicino a quello di un'atmosfera, $1\ \text{atm}=101325\ \text{Pa}$.</p>
+
+<p>Per le aree conviene tenere a portata di mano tre uguaglianze: $1\ \text{m}^2=100\ \text{dm}^2$, $1\ \text{m}^2=10000\ \text{cm}^2$, $1\ \text{m}^2=1000000\ \text{mm}^2$. Per le densità: $1\ \text{g/cm}^3=1000\ \text{kg/m}^3$. Un liquido di densità $0{,}92\ \text{g/cm}^3$ ha quindi $d=920\ \text{kg/m}^3$.</p>
+
+<h2 id="confronto">Confrontare due profondità</h2>
+
+<p>Spesso interessa la differenza di pressione tra due punti dello stesso liquido, alle profondità $h_1$ e $h_2$. Sottraendo le due pressioni totali, quella atmosferica si cancella:</p>
+
+<p>$$\Delta p=d\cdot g\cdot(h_2-h_1)$$</p>
+
+<p>Tra $3\ \text{m}$ e $5\ \text{m}$ in acqua la differenza è $1000\cdot 9{,}8\cdot 2=19600\ \text{Pa}$, la stessa che c'è tra la superficie e $2\ \text{m}$. Conta il dislivello, non il punto di partenza.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Un sommozzatore è a $15\ \text{m}$ di profondità in mare ($d=1030\ \text{kg/m}^3$). Quanto valgono la pressione dovuta all'acqua e quella totale?</p>
+
+<ol class="passi">
+  <li><strong>Dati.</strong> $d=1030$, $g=9{,}8$, $h=15$, già nelle unità giuste.</li>
+  <li><strong>Stevin.</strong> $p=1030\cdot 9{,}8\cdot 15$.</li>
+  <li><strong>Calcolo.</strong> $p=151410\ \text{Pa}$.</li>
+  <li><strong>Totale.</strong> $p_{tot}=151410+101300=252710\ \text{Pa}$.</li>
+  <li><strong>Controllo di senso.</strong> È circa due volte e mezzo la pressione in superficie, coerente con più di $10\ \text{m}$ di acqua.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio scrivi prima le unità dei dati.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="st-pressione">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Quanto vale la pressione dovuta al liquido a $5\ \text{m}$ di profondità in acqua (densità $1000\ \text{kg/m}^3$, $g=9{,}8\ \text{N/kg}$)?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Usa la legge di Stevin.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Moltiplica densità, $g$ e profondità.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$p=49000\ \text{Pa}$</p></div></details>
+</div>
+
+<div class="prova" data-es="st-profondita">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">In olio (densità $920\ \text{kg/m}^3$, $g=9{,}8\ \text{N/kg}$) la pressione dovuta al liquido è $36064\ \text{Pa}$. A che profondità ci si trova?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Isola la profondità.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dividi la pressione per densità per $g$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$h=4\ \text{m}$</p></div></details>
+</div>
+
+<div class="prova" data-es="st-forza">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Una forza di $12000\ \text{N}$ è distribuita su una superficie di $4\ \text{m}^2$, perpendicolarmente. Quanto vale la pressione?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Forza diviso superficie.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>La superficie è già in metri quadrati.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$p=3000\ \text{Pa}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque sviste tipiche.</p>
+
+<div class="errore">
+  <h3>1. Lasciare le aree in centimetri quadrati</h3>
+  <p>Si divide una forza in newton per $\text{cm}^2$ e si scrive $\text{Pa}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il risultato è diecimila volte più piccolo del giusto.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Misurare la profondità dal fondo</h3>
+  <p>In una vasca di $3\ \text{m}$ un punto a $1\ \text{m}$ dal fondo viene trattato con $h=1$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> $h$ parte dalla superficie libera: qui è $2\ \text{m}$.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Far contare la quantità di liquido</h3>
+  <p>Si pensa che un lago prema più di una piscina alla stessa profondità.</p>
+  <p class="come"><strong>Come accorgertene:</strong> nella formula non compaiono né area né volume.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Dimenticare o aggiungere a caso l'atmosfera</h3>
+  <p>Si risponde con la pressione del liquido quando è chiesta quella totale.</p>
+  <p class="come"><strong>Come accorgertene:</strong> cerca nel testo le parole «totale» o «assoluta».</p>
+</div>
+
+<div class="errore">
+  <h3>5. Confondere densità e peso</h3>
+  <p>Si mette $g$ due volte, o nessuna.</p>
+  <p class="come"><strong>Come accorgertene:</strong> controlla le unità: il prodotto deve dare $\text{N/m}^2$.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Due recipienti hanno la stessa area di base e contengono acqua fino alla stessa altezza. Uno si allarga verso l'alto, l'altro si restringe. Su quale fondo l'acqua spinge di più? E come è possibile, se contengono quantità d'acqua diverse?</strong></p>
+
+<p>Che cosa dice la formula sulla pressione sul fondo?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Contano solo densità, $g$ e altezza. Pensa poi a che cosa fanno le pareti inclinate.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>La spinta è uguale: stessa pressione e stessa area. La differenza di peso è retta, o compensata, dalle pareti inclinate. Il fatto è noto come paradosso idrostatico.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$p=\dfrac{F}{S}$, in pascal.</li>
+  <li>Nei liquidi: $p=d\cdot g\cdot h$.</li>
+  <li>Con l'atmosfera: $p_{tot}=p_0+d\cdot g\cdot h$.</li>
+  <li>Stessa quota, stesso liquido, stessa pressione.</li>
+  <li>La forza è perpendicolare alla superficie: $F=p\cdot S$.</li>
+</ul>
+
+<p>Che cosa succede se premi dall'esterno su un liquido chiuso? Lo racconta il <a href="../principio-pascal/">principio di Pascal</a>.</p>
+
+<h3>Se ti blocchi</h3>
+
+<p>Disegna il recipiente, traccia la superficie libera e segna con una freccia verticale la profondità del punto. Poi controlla le unità una per una. Per capire se hai capito, spiega a un compagno perché la base di una diga è più spessa della cima.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

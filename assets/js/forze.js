@@ -129,7 +129,16 @@
     return "Il carico è più vicino ad " + (r.x < 200 ? "A" : "B") + ": è " + (r.x < 200 ? "A" : "B") + " a sostenere di più.";
   }
 
-  var API = { trave: trave, erFigura: erFigura, erLettura: erLettura, baricentro: baricentro, brFigura: brFigura, brLettura: brLettura, leva: leva, lvFigura: lvFigura, lvLettura: lvLettura, momento: momento, moFigura: moFigura, moLettura: moLettura, coppia: coppia, cpFigura: cpFigura, cpLettura: cpLettura, punto: punto, pmFigura: pmFigura, pmLettura: pmLettura, piano: piano, piFigura: piFigura, piLettura: piLettura, attrito: attrito, atFigura: atFigura, atLettura: atLettura, vincolo: vincolo, rvFigura: rvFigura, rvLettura: rvLettura, peso: peso, fpFigura: fpFigura, fpLettura: fpLettura, molla: molla, hkFigura: hkFigura, hkLettura: hkLettura };
+  // legge di Stevin con g = 9,8 N/kg e pressione atmosferica 101300 Pa
+  function stevin(h, d) { var pl = Math.round(d * 98 * h / 10); return { h: h, d: d, pl: pl, tot: 101300 + pl }; }
+  function stFigura(r) { return "<div><p class=\"fz-grande\">dal liquido: " + r.pl + " Pa</p><p class=\"fz-grande\">totale: " + r.tot + " Pa</p></div>"; }
+  function stLettura(r) { return r.h === 0 ? "In superficie c’è solo la pressione dell’atmosfera." : "La pressione dovuta al liquido cresce in proporzione alla profondità."; }
+  // torchio idraulico: n = rapporto tra le sezioni S2/S1, d = corsa del pistone piccolo in cm
+  function pascal(f, d, n) { return { f: f, d: d, n: n, F2: f * n, d2: d / n }; }
+  function psFigura(r) { return "<div><p class=\"fz-grande\">forza sul grande: " + r.F2 + " N</p><p class=\"fz-grande\">il grande sale di " + n1(r.d2) + " cm</p></div>"; }
+  function psLettura(r) { return "Forza moltiplicata per " + r.n + ", spostamento diviso per " + r.n + ": il lavoro non cambia."; }
+
+  var API = { stevin: stevin, stFigura: stFigura, stLettura: stLettura, pascal: pascal, psFigura: psFigura, psLettura: psLettura, trave: trave, erFigura: erFigura, erLettura: erLettura, baricentro: baricentro, brFigura: brFigura, brLettura: brLettura, leva: leva, lvFigura: lvFigura, lvLettura: lvLettura, momento: momento, moFigura: moFigura, moLettura: moLettura, coppia: coppia, cpFigura: cpFigura, cpLettura: cpLettura, punto: punto, pmFigura: pmFigura, pmLettura: pmLettura, piano: piano, piFigura: piFigura, piLettura: piLettura, attrito: attrito, atFigura: atFigura, atLettura: atLettura, vincolo: vincolo, rvFigura: rvFigura, rvLettura: rvLettura, peso: peso, fpFigura: fpFigura, fpLettura: fpLettura, molla: molla, hkFigura: hkFigura, hkLettura: hkLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -162,6 +171,8 @@
     render();
   }
   function init() {
+    widget("st-widget", "st", [["h", " m"]], "1000", function (v, m) { var r = stevin(v[0], +m); return [stFigura(r), stLettura(r)]; });
+    widget("ps-widget", "ps", [["f", " N"], ["d", " cm"]], "20", function (v, m) { var r = pascal(v[0], v[1], +m); return [psFigura(r), psLettura(r)]; });
     widget("er-widget", "er", [["q", " N"], ["x", " cm"]], "200", function (v, m) { var r = trave(v[0], v[1], +m); return [erFigura(r), erLettura(r)]; });
     widget("br-widget", "br", [["a", " kg"], ["b", " kg"]], "100", function (v, m) { var r = baricentro(v[0], v[1], +m); return [brFigura(r), brLettura(r)]; });
     widget("lv-widget", "lv", [["m", " cm"], ["r", " cm"]], "60", function (v, m) { var r = leva(v[0], v[1], +m); return [lvFigura(r), lvLettura(r)]; });

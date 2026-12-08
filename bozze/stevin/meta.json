@@ -1,0 +1,16 @@
+{
+ "slug": "pressione-legge-stevin",
+ "title": "Pressione e legge di Stevin: formule ed esempi",
+ "h1_plain": "Pressione e legge di Stevin: perché sott'acqua aumenta",
+ "h1_html": "<span class=\"gradient-text\">Pressione e legge di Stevin</span>: perché sott'acqua aumenta",
+ "description": "Pressione e legge di Stevin spiegate con esempi: forza su superficie, pascal, profondità, densità, pressione atmosferica ed esercizi.",
+ "data": "2026-12-08",
+ "keyword": "pressione e legge di Stevin",
+ "keyword_secondarie": ["legge di Stevino", "pascal unità di misura", "pressione idrostatica", "pressione nei liquidi", "esercizi sulla pressione"],
+ "tag": ["fisica", "fluidi", "1ª superiore"],
+ "cluster": "fluidi",
+ "og_image": "/assets/img/blog/pressione-legge-stevin-og.png",
+ "og_alt": "Legge di Stevin: la pressione in un liquido cresce con la profondità",
+ "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sulla pressione che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["forze.js", "esercizi.js"]
+}

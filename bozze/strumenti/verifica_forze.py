@@ -122,6 +122,17 @@ for r, t in o6["er"]:
     s_ = so([a_ + b_ - r["P"] - r["Q"], b_ * 400 - r["P"] * 200 - r["Q"] * r["x"]], [a_, b_])
     err += not (s_[a_] == r["RA"] and s_[b_] == r["RB"] and f"appoggio A: {s_[a_]} N" in t and f"appoggio B: {s_[b_]} N" in t)
 o.update(o6)
+o7 = json.loads(subprocess.run(["node", "-e", "const M=require('./assets/js/forze.js'),o={st:[],ps:[]};for(let h=0;h<=30;h++)for(const d of [920,1000,1030]){const r=M.stevin(h,d);o.st.push([r,M.stFigura(r)])}for(let f=10;f<=200;f+=10)for(let d=10;d<=50;d+=10)for(const n of [10,20,50]){const r=M.pascal(f,d,n);o.ps.push([r,M.psFigura(r)])}console.log(JSON.stringify(o))"], capture_output=True, text=True, encoding="utf-8", check=True, cwd=__import__("pathlib").Path(__file__).resolve().parents[2]).stdout)
+from sympy import Rational as Q_
+for r, t in o7["st"]:
+    pl = r["d"] * Q_(98, 10) * r["h"]
+    err += not (pl == r["pl"] and r["tot"] == 101300 + pl and f"liquido: {pl} Pa" in t and f"totale: {101300 + pl} Pa" in t)
+for r, t in o7["ps"]:
+    s2 = Q_(r["d"], r["n"])
+    uno_ = str(s2) if s2.q == 1 else ("%.1f" % float(s2)).replace(".", ",")
+    assert (s2 * 10).is_integer
+    err += not (r["F2"] == r["f"] * r["n"] and f"grande: {r['f'] * r['n']} N" in t and f"sale di {uno_} cm" in t)
+o.update(o7)
 print({k: len(v) for k, v in o.items()}, "differenze con sympy =", err)
 print("ESITO:", "tutto corretto" if err == 0 else "ERRORI")
 sys.exit(1 if err else 0)
