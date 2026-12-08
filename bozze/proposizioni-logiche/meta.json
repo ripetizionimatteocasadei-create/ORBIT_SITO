@@ -1,0 +1,16 @@
+{
+ "slug": "proposizioni-logiche-connettivi",
+ "title": "Proposizioni logiche e connettivi: tavole di verità",
+ "h1_plain": "Proposizioni logiche e connettivi: le tavole di verità",
+ "h1_html": "<span class=\"gradient-text\">Proposizioni logiche e connettivi</span>: le tavole di verità",
+ "description": "Proposizioni logiche e connettivi spiegati con esempi: non, e, o, se… allora, tavole di verità, leggi di De Morgan ed esercizi.",
+ "data": "2026-12-08",
+ "keyword": "proposizioni logiche e connettivi",
+ "keyword_secondarie": ["tavole di verità", "congiunzione e disgiunzione", "negazione di una proposizione", "implicazione logica", "leggi di De Morgan"],
+ "tag": ["matematica", "insiemi", "1ª superiore"],
+ "cluster": "insiemi-e-logica",
+ "og_image": "/assets/img/blog/proposizioni-logiche-connettivi-og.png",
+ "og_alt": "Proposizioni logiche e connettivi: i simboli e, o, non",
+ "cta_testo": "Scrivimi su WhatsApp: portami la tavola di verità che ti blocca e la guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["logica.js", "esercizi.js"]
+}

@@ -35,6 +35,8 @@ PAGINE = {
     "unione-intersezione-differenza-insiemi": ("ui-widget", "[data-modo='differenza']", "#ui-b", "[data-ui='figura']"),
     "forza-peso-massa": ("fp-widget", "[data-modo='16']", "#fp-m", "[data-fp='figura']"),
     "forza-elastica-legge-hooke": ("hk-widget", "[data-modo='grafico']", "#hk-f", "[data-hk='figura']"),
+    "proposizioni-logiche-connettivi": ("lg-widget", "[data-modo='o']", "#lg-q", "[data-lg='figura']"),
+    "quantificatori-negazione-frase": ("qn-widget", "[data-modo='esiste']", "#qn-a", "[data-qn='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

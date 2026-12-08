@@ -988,7 +988,64 @@
       sol: "<p>$" + Fs + ":" + k + "=" + m + "$ m, cioè $" + cm + "$ cm.</p>", ans: ans };
   }
 
+  // ---------------------------------------------------------------- logica: connettivi e quantificatori
+  var LG_PROP = ["$7$ è un numero primo", "Roma è in Italia", "$10$ è dispari", "un triangolo ha quattro lati", "$3$ è maggiore di $8$", "il quadrato di $5$ è $25$"];
+  var LG_NON = ["chiudi la porta", "che ore sono?", "che bella giornata!", "$x$ è maggiore di $2$", "la matematica è bella", "forse domani piove?"];
+  function genLgFrase(r) {
+    var p = pick(r, LG_PROP), v = [], x;
+    while (v.length < 3) { x = pick(r, LG_NON); if (v.indexOf(x) < 0) { v.push(x); } }
+    var lista = v.slice(); lista.splice(ri(r, 0, 3), 0, p);
+    return { testo: "Quale di queste frasi è una proposizione logica: " + lista.map(function (s) { return "«" + s + "»"; }).join(", ") + "?",
+      i1: "Per quale si può dire con certezza «è vera» oppure «è falsa»?", i2: "Scarta domande, ordini, opinioni e frasi con una lettera senza valore.",
+      sol: "<p>La proposizione è «" + p + "»: ha un valore di verità preciso.</p>", ans: { tipo: "log", p: p, lista: lista } };
+  }
+  function genLgValore(r) {
+    var p = r() < 0.5, q = r() < 0.5, op = pick(r, ["e", "o", "ne", "no"]), V = function (b) { return b ? "vera" : "falsa"; };
+    var tex = { e: "p\\land q", o: "p\\lor q", ne: "\\lnot p\\land q", no: "p\\lor\\lnot q" }[op];
+    var res = { e: p && q, o: p || q, ne: !p && q, no: p || !q }[op];
+    return { testo: "Sapendo che $p$ è " + V(p) + " e $q$ è " + V(q) + ", stabilisci il valore di $" + tex + "$.", i1: "Calcola prima le eventuali negazioni.", i2: "«E» vuole entrambe vere; «o» ne vuole almeno una.",
+      sol: "<p>$" + tex + "$ è " + V(res) + ".</p>", ans: { tipo: "log", p: p, q: q, op: op, r: res } };
+  }
+  function genLgNega(r) {
+    var a = ri(r, -5, 8), b = a + ri(r, 1, 9), e = r() < 0.5;
+    var frase = e ? "x>" + a + "\\ \\text{e}\\ x<" + b : "x\\le " + a + "\\ \\text{oppure}\\ x\\ge " + b;
+    var neg = e ? "x\\le " + a + "\\ \\text{oppure}\\ x\\ge " + b : "x>" + a + "\\ \\text{e}\\ x<" + b;
+    return { testo: "Scrivi la negazione di: $" + frase + "$.", i1: "Negando, «e» diventa «oppure» e viceversa.", i2: "La negazione di $>$ è $\\le$, quella di $<$ è $\\ge$.",
+      sol: "<p>La negazione è $" + neg + "$.</p>", ans: { tipo: "log", a: a, b: b, e: e } };
+  }
+  function genQnVero(r) {
+    var k = pick(r, [2, 3, 5]), ogni = r() < 0.5, A = [], x;
+    while (A.length < 4) { x = r() < 0.65 ? k * ri(r, 1, 9) : ri(r, 1, 40); if (A.indexOf(x) < 0) { A.push(x); } }
+    var si = A.filter(function (n) { return n % k === 0; }), no = A.filter(function (n) { return n % k !== 0; }), res = ogni ? !no.length : !!si.length;
+    var motivo = ogni ? (res ? "tutti gli elementi lo sono" : "il controesempio è $" + no[0] + "$") : (res ? "un esempio è $" + si[0] + "$" : "nessun elemento lo è");
+    return { testo: "Sia $A=\\{" + A.join(";\\,") + "\\}$. È vera la frase «" + (ogni ? "ogni elemento di $A$ è" : "esiste un elemento di $A$ che è") + " multiplo di $" + k + "$»?",
+      i1: ogni ? "Per smentire un «ogni» basta un caso contrario." : "Per confermare un «esiste» basta un caso.", i2: "Controlla gli elementi uno alla volta.",
+      sol: "<p>La frase è " + (res ? "vera" : "falsa") + ": " + motivo + ".</p>", ans: { tipo: "log", k: k, ogni: ogni, A: A, r: res } };
+  }
+  var QN_COPPIE = [["gli studenti della classe", "hanno la bici", "ha la bici"], ["i gatti del cortile", "sono neri", "è nero"], ["i negozi della via", "sono aperti", "è aperto"], ["i libri dello scaffale", "sono gialli", "è giallo"], ["le finestre della casa", "sono chiuse", "è chiusa"]];
+  function genQnFrase(r) {
+    var c = pick(r, QN_COPPIE), tutti = r() < 0.5, art = c[0].indexOf("le ") === 0 ? "Tutte " : "Tutti ";
+    var uno = c[0].indexOf("le ") === 0 ? "almeno una tra " : "almeno uno tra ";
+    var ness = c[0].indexOf("le ") === 0 ? "nessuna tra " : "nessuno tra ";
+    var frase = tutti ? art + c[0] + " " + c[1] : uno.charAt(0).toUpperCase() + uno.slice(1) + c[0] + " " + c[2];
+    var neg = tutti ? uno + c[0] + " non " + c[2] : ness + c[0] + " " + c[2];
+    return { testo: "Nega la frase: «" + frase + "».", i1: "Che cosa deve succedere perché la frase sia falsa?", i2: tutti ? "La negazione di «tutti» è «almeno uno non»." : "La negazione di «almeno uno» è «nessuno».",
+      sol: "<p>La negazione è: «" + neg + "».</p>", ans: { tipo: "log", c: c, tutti: tutti, neg: neg } };
+  }
+  function genQnSimboli(r) {
+    var a = ri(r, 0, 20), ogni = r() < 0.5, op = pick(r, [[">", "\\le "], ["<", "\\ge "]]);
+    var q1 = ogni ? "\\forall" : "\\exists", q2 = ogni ? "\\exists" : "\\forall";
+    return { testo: "Nega la proposizione $" + q1 + "\\, x\\in\\mathbb{N},\\ x" + op[0] + a + "$.", i1: "Il quantificatore cambia nell'altro.", i2: "Anche la proprietà va negata.",
+      sol: "<p>La negazione è $" + q2 + "\\, x\\in\\mathbb{N},\\ x" + op[1] + a + "$.</p>", ans: { tipo: "log", a: a, ogni: ogni, op: op[0] } };
+  }
+
   var GEN = {
+    "lg-frase": genLgFrase,
+    "lg-valore": genLgValore,
+    "lg-nega": genLgNega,
+    "qn-vero": genQnVero,
+    "qn-frase": genQnFrase,
+    "qn-simboli": genQnSimboli,
     "fp-peso": function (r) { return genFp(r, "peso"); },
     "fp-massa": function (r) { return genFp(r, "massa"); },
     "fp-luna": function (r) { return genFp(r, "luna"); },

@@ -1,0 +1,231 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Quantificatori e negazione di una frase vanno insieme: i quantificatori dicono per quanti elementi vale una proprietà, e negando si scambiano.</p>
+  <ol>
+    <li><strong>Per ogni</strong> $\forall$: la proprietà vale per tutti.</li>
+    <li><strong>Esiste</strong> $\exists$: vale per almeno uno.</li>
+    <li>La negazione di «per ogni $x$ vale $p$» è «esiste un $x$ per cui non vale $p$».</li>
+    <li>La negazione di «esiste un $x$ per cui vale $p$» è «per ogni $x$ non vale $p$».</li>
+  </ol>
+</div>
+
+<p class="skip">I due simboli li conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">«Tutti hanno consegnato»</h2>
+
+<p>Il rappresentante di classe annuncia: «Tutti hanno consegnato il modulo». Il professore controlla e risponde: «Non è vero». Che cosa sa, con certezza, chi ascolta? Che nessuno lo ha consegnato? Scegli una risposta prima di proseguire.</p>
+
+<h2 id="bridging">Quanti ne servono per smentire</h2>
+
+<p>Per dare torto al rappresentante basta un solo foglio mancante. Magari ne mancano dieci, magari tutti, ma l'unica cosa sicura è che <em>almeno uno</em> non ha consegnato. Tutta la lezione sta qui: capire quante prove servono per confermare o smentire una frase che parla di molti elementi.</p>
+
+<h2 id="aperte">Dalla frase aperta alla proposizione</h2>
+
+<p>«$x$ è pari» non è né vera né falsa finché non conosci $x$: è una frase aperta, come hai visto in <a href="../proposizioni-logiche-connettivi/">proposizioni logiche e connettivi</a>. Ci sono due modi per trasformarla in una proposizione: dare un valore a $x$, oppure dire per quanti valori deve funzionare.</p>
+
+<p>Prendiamo l'insieme $A=\{2;\,4;\,6;\,8;\,9\}$. «Tutti gli elementi di $A$ sono pari» è falsa. «Qualche elemento di $A$ è pari» è vera. Le parole «tutti» e «qualche» sono <strong>quantificatori</strong>. Se hai dubbi sulla scrittura con le graffe e sul simbolo $\in$, ripassa <a href="../insiemi-modi-rappresentarli/">come si rappresentano gli insiemi</a>.</p>
+
+<h2 id="universale">Il quantificatore universale</h2>
+
+<p>Il simbolo $\forall$ si legge «per ogni». La scrittura</p>
+
+<p>$$\forall\, x\in\mathbb{N},\quad x+1>x$$</p>
+
+<p>dice che, qualunque numero naturale tu scelga, aggiungendo uno ottieni qualcosa di più grande. È vera. Nel linguaggio comune lo stesso significato si esprime con «tutti», «ogni», «qualunque», «sempre».</p>
+
+<p>Per mostrare che una frase con $\forall$ è falsa basta un <strong>controesempio</strong>: un solo elemento che non rispetta la proprietà. Considera $\forall\, x\in\mathbb{N},\ x^2>x$. Con $x=5$ funziona, con $x=100$ pure. Ma con $x=1$ si ha $1^2=1$, che non è maggiore di $1$: la frase è falsa.</p>
+
+<p>Per mostrare che è vera, invece, gli esempi non bastano, a meno che gli elementi siano in numero finito e tu li controlli tutti. Con infiniti numeri serve un ragionamento.</p>
+
+<h2 id="esistenziale">Il quantificatore esistenziale</h2>
+
+<p>Il simbolo $\exists$ si legge «esiste almeno un». La scrittura</p>
+
+<p>$$\exists\, x\in\mathbb{N}:\ x^2=x$$</p>
+
+<p>dice che c'è almeno un naturale uguale al proprio quadrato. È vera: $x=0$ lo è, e anche $x=1$. «Almeno un» non significa «uno soltanto». Quando si vuole dire che ce n'è esattamente uno si scrive $\exists!$, per esempio $\exists!\, x\in\mathbb{N}:\ x+3=5$, e quell'unico numero è $2$.</p>
+
+<p>Qui le parti si invertono: per dire che la frase è vera basta un esempio; per dire che è falsa bisogna escludere tutti i casi.</p>
+
+<figure class="math-fig eq-widget" id="qn-widget">
+  <div class="glass">
+    <p class="eq-titolo">Cerca l'esempio e il controesempio</p>
+    <div class="q-ops" data-qn="controlli" hidden>
+      <button type="button" data-modo="ogni" aria-pressed="true">per ogni</button>
+      <button type="button" data-modo="esiste" aria-pressed="false">esiste</button>
+      <button type="button" data-modo="nega" aria-pressed="false">nega «per ogni»</button>
+    </div>
+    <div class="pw-fig" data-qn="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-qn="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-qn="controlli" hidden>
+      <div><label for="qn-a">primo numero <b data-val="a">2</b></label><input type="range" id="qn-a" min="1" max="6" step="1" value="2"></div>
+      <div><label for="qn-d">salto <b data-val="d">2</b></label><input type="range" id="qn-d" min="1" max="4" step="1" value="2"></div>
+    </div>
+  </div>
+  <figcaption>Cinque numeri e la proprietà «$x$ è pari». Con JavaScript attivo puoi cambiare insieme e frase.</figcaption>
+</figure>
+
+<p>Prima di muovere gli slider, prevedi: con primo numero $1$ e salto $2$, quali delle tre frasi risultano vere?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>L'insieme è $\{1;\,3;\,5;\,7;\,9\}$. «Per ogni» è falsa, «esiste» è falsa, la negazione di «per ogni» è vera.</p></div>
+</details>
+
+<h2 id="negare">Come si nega</h2>
+
+<p>Negare una frase significa scriverne un'altra che è vera esattamente quando la prima è falsa. Con i quantificatori la regola ha due passi: si cambia il quantificatore e si nega la proprietà.</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Negazione dei quantificatori</span>
+  <p>$\lnot\,\bigl(\forall x,\ p(x)\bigr)\ \text{equivale a}\ \exists x:\ \lnot p(x)$</p>
+  <p>$\lnot\,\bigl(\exists x:\ p(x)\bigr)\ \text{equivale a}\ \forall x,\ \lnot p(x)$</p>
+</div>
+
+<p>Tradotto in parole:</p>
+
+<ul>
+  <li>«Tutti i cigni sono bianchi» → «almeno un cigno non è bianco».</li>
+  <li>«Qualche alunno è assente» → «nessun alunno è assente», cioè «tutti sono presenti».</li>
+  <li>«Nessun numero della lista è negativo» → «almeno un numero della lista è negativo».</li>
+  <li>«C'è un giorno in cui il negozio chiude» → «ogni giorno il negozio è aperto».</li>
+</ul>
+
+<p>Anche la proprietà va negata con cura. Il contrario di $x>5$ è $x\le 5$; il contrario di $x=3$ è $x\ne 3$. Quindi la negazione di $\forall x\in\mathbb{N},\ x>5$ è $\exists x\in\mathbb{N}:\ x\le 5$. La prima è falsa e la seconda è vera: una negazione corretta ha sempre il valore opposto, ed è un ottimo controllo.</p>
+
+<p>Se la proprietà contiene «e» oppure «o», entrano in gioco le leggi di De Morgan. La negazione di «ogni socio ha la tessera e ha pagato» è «almeno un socio non ha la tessera o non ha pagato».</p>
+
+<h2 id="dominio">Dove si cercano gli elementi</h2>
+
+<p>Una frase con quantificatore ha un valore preciso solo se è chiaro in quale insieme si cerca. Prendi $\exists x:\ x+4=1$. Tra i numeri naturali è falsa, perché sommando non si scende sotto $4$. Tra gli interi è vera: $x=-3$. Negando, l'insieme non cambia: $\forall x\in\mathbb{N},\ x+4\ne 1$.</p>
+
+<h2 id="ordine">L'ordine conta</h2>
+
+<p>Con due quantificatori, scambiarli cambia il significato. Nei naturali,</p>
+
+<p>$$\forall x\ \exists y:\ y>x$$</p>
+
+<p>dice che per ogni numero ce n'è uno più grande: vera, basta prendere $y=x+1$. Invece</p>
+
+<p>$$\exists y\ \forall x:\ y>x$$</p>
+
+<p>dice che c'è un numero più grande di tutti: falsa. Nella prima $y$ può dipendere da $x$; nella seconda va scelto una volta per sempre.</p>
+
+<p>Per negare una frase con due quantificatori si procede da sinistra, cambiandoli entrambi e negando alla fine la proprietà: la negazione di $\forall x\,\exists y:\ y>x$ è $\exists x\,\forall y:\ y\le x$.</p>
+
+<h2 id="insiemi">Il legame con gli insiemi</h2>
+
+<p>«Tutti gli elementi di $A$ stanno in $B$» è la definizione di $A\subseteq B$. La sua negazione dice che c'è un elemento di $A$ fuori da $B$, cioè che $A\setminus B\ne\emptyset$. Allo stesso modo «qualche elemento di $A$ sta in $B$» significa $A\cap B\ne\emptyset$, e la negazione è $A\cap B=\emptyset$. Le operazioni sono spiegate in <a href="../unione-intersezione-differenza-insiemi/">unione, intersezione e differenza</a>.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Sia $B=\{3;\,5;\,7;\,11;\,13\}$. Stabilisci il valore di «ogni elemento di $B$ è primo» e di «esiste un elemento di $B$ pari», poi nega le due frasi.</p>
+
+<ol class="passi">
+  <li><strong>Traduci.</strong> $\forall x\in B,\ x$ è primo; $\exists x\in B:\ x$ è pari.</li>
+  <li><strong>Prima frase.</strong> Controlla $3$, $5$, $7$, $11$, $13$: sono primi tutti e cinque. Vera.</li>
+  <li><strong>Seconda frase.</strong> Cerca un pari: non ce n'è. Falsa.</li>
+  <li><strong>Nega la prima.</strong> «Esiste un elemento di $B$ che non è primo»: falsa.</li>
+  <li><strong>Nega la seconda.</strong> «Ogni elemento di $B$ è dispari»: vera.</li>
+  <li><strong>Controllo.</strong> Ogni coppia frase e negazione ha valori opposti.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio chiediti: mi basta un caso o li devo guardare tutti?<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="qn-vero">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Sia $A=\{3;\,6;\,10;\,12\}$. È vera la frase «ogni elemento di $A$ è multiplo di $3$»?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Per smentire un «ogni» basta un caso contrario.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Controlla gli elementi uno alla volta.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>La frase è falsa: il controesempio è $10$.</p></div></details>
+</div>
+
+<div class="prova" data-es="qn-frase">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Nega la frase: «Tutti i gatti del cortile sono neri».</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Che cosa deve succedere perché la frase sia falsa?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>La negazione di «tutti» è «almeno uno non».</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>La negazione è: «almeno uno tra i gatti del cortile non è nero».</p></div></details>
+</div>
+
+<div class="prova" data-es="qn-simboli">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Nega la proposizione $\forall\, x\in\mathbb{N},\ x>5$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il quantificatore cambia nell'altro.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Anche la proprietà va negata.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>La negazione è $\exists\, x\in\mathbb{N},\ x\le 5$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque scivoloni tipici.</p>
+
+<div class="errore">
+  <h3>1. Negare «tutti» con «nessuno»</h3>
+  <p>«Non tutti sono presenti» diventa «sono tutti assenti».</p>
+  <p class="come"><strong>Come accorgertene:</strong> con metà classe presente, sia la frase sia la tua negazione risultano false.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Cambiare il quantificatore e dimenticare la proprietà</h3>
+  <p>Da $\forall x,\ x>5$ si scrive $\exists x:\ x>5$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> le due frasi non hanno valori opposti.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Credere che tanti esempi bastino</h3>
+  <p>Si prova con $5$, $10$, $100$ e si conclude che vale sempre.</p>
+  <p class="come"><strong>Come accorgertene:</strong> prova i casi estremi, come $0$ e $1$.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Leggere «esiste» come «esiste uno solo»</h3>
+  <p>Trovati due valori, si dice che la frase è falsa.</p>
+  <p class="come"><strong>Come accorgertene:</strong> $\exists$ vuol dire almeno uno; l'unicità si scrive $\exists!$.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Opporre un aggettivo con il suo contrario</h3>
+  <p>La negazione di «il muro è bianco» diventa «il muro è nero».</p>
+  <p class="come"><strong>Come accorgertene:</strong> un muro verde rende false tutte e due le frasi.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>L'espressione $n^2+n+41$ dà $41$ per $n=0$, $43$ per $n=1$, $47$ per $n=2$: tutti numeri primi, e si continua così per quaranta valori di fila. Allora è vero che $n^2+n+41$ è primo per ogni naturale $n$?</strong></p>
+
+<p>C'è un valore di $n$ per cui vedi un fattore senza fare molti conti?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Prova $n=40$ e raccogli: $40^2+40=40\cdot 41$.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Per $n=40$ si ha $40\cdot 41+41=41^2=1681$, che non è primo. Un solo controesempio basta: la frase è falsa, nonostante i quaranta casi favorevoli.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$\forall$: per ogni. Si smentisce con un controesempio.</li>
+  <li>$\exists$: esiste almeno un. Si conferma con un esempio.</li>
+  <li>«Non tutti» significa «almeno uno non».</li>
+  <li>«Non esiste» significa «per ogni… non».</li>
+  <li>Frase e negazione hanno valori opposti.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Immagina un insieme piccolo, di tre oggetti, e chiediti in quali situazioni la frase è falsa: la negazione descrive proprio quelle. Per capire se hai capito, spiega a un compagno perché «non è vero che tutti hanno consegnato» non vuol dire che nessuno lo ha fatto.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

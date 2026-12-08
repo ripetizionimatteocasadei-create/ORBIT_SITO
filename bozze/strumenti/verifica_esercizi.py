@@ -289,6 +289,33 @@ def verifica(id, g):
                 assert f"${num(F)}$ N" in te and f"${a['cm']}$ cm" in te and f"={a['k']}$" in S_
             else:
                 assert f"k={a['k']}$" in te and f"${num(F)}$ N" in te and f"={num(m_)}$" in S_ and f"${a['cm']}$ cm" in S_
+    elif t == "log":
+        S_, te = g["sol"], g["testo"]
+        V = lambda b: "vera" if b else "falsa"
+        if id == "lg-frase":
+            vere = {"$7$ è un numero primo", "Roma è in Italia", "$10$ è dispari", "un triangolo ha quattro lati", "$3$ è maggiore di $8$", "il quadrato di $5$ è $25$"}
+            assert [z for z in a["lista"] if z in vere] == [a["p"]] and len(set(a["lista"])) == 4 and a["p"] in S_
+        elif id == "lg-valore":
+            p, q = a["p"], a["q"]
+            atteso = {"e": p and q, "o": p or q, "ne": (not p) and q, "no": p or (not q)}[a["op"]]
+            assert a["r"] == atteso and V(atteso) in S_ and f"$p$ è {V(p)}" in te and f"$q$ è {V(q)}" in te
+        elif id == "lg-nega":
+            A_, B_ = a["a"], a["b"]
+            neg = S_.split("$")[1]
+            for x_ in range(A_ - 3, B_ + 4):                        # la negazione scritta ha sempre il valore opposto
+                orig = (x_ > A_ and x_ < B_) if a["e"] else (x_ <= A_ or x_ >= B_)
+                scritta = (x_ <= A_ or x_ >= B_) if "oppure" in neg else (x_ > A_ and x_ < B_)
+                assert scritta == (not orig)
+            assert str(A_) in neg and str(B_) in neg
+        elif id == "qn-vero":
+            atteso = all(n % a["k"] == 0 for n in a["A"]) if a["ogni"] else any(n % a["k"] == 0 for n in a["A"])
+            assert a["r"] == atteso and f"La frase è {V(atteso)}" in S_ and len(set(a["A"])) == 4
+        elif id == "qn-frase":
+            assert a["neg"] in S_ and (("almeno un" in a["neg"] and " non " in a["neg"]) if a["tutti"] else a["neg"].startswith("nessun"))
+        else:
+            q2 = "\\exists" if a["ogni"] else "\\forall"
+            op2 = "\\le " if a["op"] == ">" else "\\ge "
+            assert f"{q2}\\, x" in S_ and f"x{op2}{a['a']}$" in S_ and f"x{a['op']}{a['a']}$" in te
     else:
         raise AssertionError("tipo sconosciuto " + t)
 

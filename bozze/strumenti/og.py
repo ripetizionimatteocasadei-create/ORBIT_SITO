@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -144,6 +144,11 @@ elif motivo in ("peso", "molla"):
     else:
         corpo = ('<path d="M-3 -8H3" stroke="#fff" stroke-width=".3"/><path d="M0 -8L-1.4 -7L1.4 -6L-1.4 -5L1.4 -4L-1.4 -3L1.4 -2L0 -1" fill="none" stroke="#22D3EE" stroke-width=".22"/>'
                  '<rect x="-1.4" y="-1" width="2.8" height="2.2" rx=".35" fill="#F2811D"/><text x="2" y="3.4" font-size="1.8" text-anchor="middle" fill="#fff">F = kx</text>')
+    vb = "-6 -10 12 20"
+elif motivo in ("connettivi", "quantificatori"):
+    segni = ("∧", "∨", "¬") if motivo == "connettivi" else ("∀", "∃", "¬")
+    corpo = "".join(f'<rect x="{-5.4 + i * 3.8:.1f}" y="-5" width="3.2" height="3.6" rx=".5" fill="rgba(255,255,255,.07)" stroke="{c}" stroke-width=".14"/><text x="{-3.8 + i * 3.8:.1f}" y="-2.3" font-size="2.4" text-anchor="middle" fill="#fff">{t}</text>'
+                    for i, (t, c) in enumerate(zip(segni, ("#22D3EE", "#F2811D", "#7C6CF9"))))
     vb = "-6 -10 12 20"
 elif motivo == "frazioni":
     # tre barre divise in 2, 3 e 6 parti

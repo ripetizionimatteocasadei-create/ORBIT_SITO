@@ -1,0 +1,238 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Proposizioni logiche e connettivi sono i mattoni del ragionamento: una proposizione è una frase vera oppure falsa, un connettivo ne costruisce una nuova.</p>
+  <ol>
+    <li><strong>Non</strong> $\lnot p$: scambia vero e falso.</li>
+    <li><strong>E</strong> $p\land q$: vera solo se sono vere tutte e due.</li>
+    <li><strong>O</strong> $p\lor q$: vera se almeno una è vera.</li>
+    <li><strong>Se… allora</strong> $p\Rightarrow q$: falsa solo se $p$ è vera e $q$ è falsa.</li>
+  </ol>
+</div>
+
+<p class="skip">Le tavole le conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">La promessa del cinema</h2>
+
+<p>Un genitore dice: «Se finisci i compiti, ti porto al cinema». Il giorno dopo non hai finito i compiti, ma al cinema ti ci porta lo stesso. Ha mentito? Pensa alla risposta prima di andare avanti, e tienila da parte: ci torniamo.</p>
+
+<h2 id="bridging">Quando una frase si può giudicare</h2>
+
+<p>Nella lingua di tutti i giorni il significato di una frase dipende dal tono, dal contesto, da chi parla. In matematica serve qualcosa di più netto: sapere, senza discussioni, se un'affermazione è vera o falsa, e come cambia quando la si combina con altre.</p>
+
+<h2 id="proposizioni">Che cos'è una proposizione logica</h2>
+
+<p>Una <strong>proposizione logica</strong> è una frase di cui si può stabilire se è vera o falsa. Il «vero» o il «falso» si chiama <strong>valore di verità</strong>. Le proposizioni si indicano con lettere minuscole: $p$, $q$, $r$.</p>
+
+<ul>
+  <li>«$7$ è un numero primo» è una proposizione, vera.</li>
+  <li>«$10$ è un numero dispari» è una proposizione, falsa.</li>
+  <li>«Chiudi la porta» è un ordine: non è né vero né falso.</li>
+  <li>«Che ore sono?» è una domanda: lo stesso.</li>
+  <li>«La musica classica è noiosa» è un'opinione: dipende da chi ascolta.</li>
+  <li>«$x$ è maggiore di $2$» non si può giudicare finché non sai quanto vale $x$.</li>
+</ul>
+
+<p>Nota il secondo esempio: una frase falsa è comunque una proposizione. Quello che conta non è che sia vera, ma che il giudizio sia possibile.</p>
+
+<p>L'ultima frase della lista si chiama <strong>proposizione aperta</strong> (o predicato). Con $x=5$ diventa vera, con $x=1$ diventa falsa. I valori che la rendono vera formano un insieme, che puoi descrivere con le notazioni viste in <a href="../insiemi-modi-rappresentarli/">insiemi e modi per rappresentarli</a>.</p>
+
+<h2 id="negazione">La negazione</h2>
+
+<p>La negazione di $p$ si scrive $\lnot p$ e si legge «non $p$». Ha sempre il valore opposto: se $p$ è vera, $\lnot p$ è falsa, e viceversa.</p>
+
+<p>Se $p$ è «$8$ è maggiore di $5$», allora $\lnot p$ è «$8$ non è maggiore di $5$», cioè $8\le 5$. Attento: il contrario di «maggiore» non è «minore», perché resta fuori il caso dell'uguaglianza. Negare due volte riporta al punto di partenza: $\lnot(\lnot p)$ ha lo stesso valore di $p$.</p>
+
+<h2 id="congiunzione">La congiunzione: «e»</h2>
+
+<p>$p\land q$ è vera soltanto quando $p$ e $q$ sono vere entrambe. «$6$ è pari e $6$ è multiplo di $3$» è vera. «$8$ è pari e $8$ è multiplo di $3$» è falsa, perché la seconda parte non regge.</p>
+
+<h2 id="disgiunzione">La disgiunzione: «o»</h2>
+
+<p>$p\lor q$ è vera quando almeno una delle due è vera, anche tutte e due. «$8$ è pari o $8$ è multiplo di $3$» è vera. È la «o» <strong>inclusiva</strong>.</p>
+
+<p>Nel parlato esiste anche una «o» che esclude: «o prendi il primo o prendi il dolce». Si chiama disgiunzione <strong>esclusiva</strong> e in matematica va dichiarata, per esempio scrivendo «o… o, ma non entrambi».</p>
+
+<h2 id="implicazione">L'implicazione: «se… allora»</h2>
+
+<p>$p\Rightarrow q$ si legge «se $p$, allora $q$». La frase $p$ è l'<strong>ipotesi</strong>, la $q$ è la <strong>tesi</strong>. L'implicazione è una promessa, ed è falsa in un solo caso: quando l'ipotesi è vera e la tesi è falsa.</p>
+
+<p>Torna al cinema. La promessa riguardava soltanto il caso in cui finivi i compiti. Se non li finisci, qualunque cosa succeda, la parola data non è stata tradita. Quindi non c'è stata nessuna bugia.</p>
+
+<h2 id="tavole">Le tavole di verità</h2>
+
+<p>Una <strong>tavola di verità</strong> elenca tutti i casi possibili. Con due proposizioni sono $2\cdot 2=4$ righe; con tre sono $2^3=8$. La lettera V sta per vera, la F per falsa.</p>
+
+<p>$$\begin{array}{cc|cccc}p&q&p\land q&p\lor q&\lnot p&p\Rightarrow q\\ \hline \text{V}&\text{V}&\text{V}&\text{V}&\text{F}&\text{V}\\\text{V}&\text{F}&\text{F}&\text{V}&\text{F}&\text{F}\\\text{F}&\text{V}&\text{F}&\text{V}&\text{V}&\text{V}\\\text{F}&\text{F}&\text{F}&\text{F}&\text{V}&\text{V}\end{array}$$</p>
+
+<p>Leggi la tavola per colonne: sotto $p\land q$ c'è una sola V, sotto $p\lor q$ una sola F, sotto $p\Rightarrow q$ una sola F, nella riga in cui $p$ è V e $q$ è F.</p>
+
+<figure class="math-fig eq-widget" id="lg-widget">
+  <div class="glass">
+    <p class="eq-titolo">Accendi vero e falso</p>
+    <div class="q-ops" data-lg="controlli" hidden>
+      <button type="button" data-modo="e" aria-pressed="true">p ∧ q</button>
+      <button type="button" data-modo="o" aria-pressed="false">p ∨ q</button>
+      <button type="button" data-modo="non" aria-pressed="false">¬p</button>
+      <button type="button" data-modo="allora" aria-pressed="false">p ⇒ q</button>
+    </div>
+    <div class="pw-fig" data-lg="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-lg="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-lg="controlli" hidden>
+      <div><label for="lg-p">p è <b data-val="p">vera</b></label><input type="range" id="lg-p" min="0" max="1" step="1" value="1"></div>
+      <div><label for="lg-q">q è <b data-val="q">falsa</b></label><input type="range" id="lg-q" min="0" max="1" step="1" value="0"></div>
+    </div>
+  </div>
+  <figcaption>La congiunzione con $p$ vera e $q$ falsa. Con JavaScript attivo puoi cambiare valori e connettivo.</figcaption>
+</figure>
+
+<p>Prima di muovere gli slider, prevedi: per quali valori di $p$ e $q$ l'implicazione $p\Rightarrow q$ risulta vera?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>In tre casi su quattro: $p$ vera e $q$ vera, $p$ falsa e $q$ vera, $p$ falsa e $q$ falsa.</p></div>
+</details>
+
+<h2 id="insiemi">Logica e insiemi parlano la stessa lingua</h2>
+
+<p>Sia $A$ l'insieme dei numeri che rendono vera $p(x)$ e $B$ quello dei numeri che rendono vera $q(x)$. Allora la congiunzione corrisponde all'intersezione $A\cap B$, la disgiunzione all'unione $A\cup B$, la negazione al complementare $\overline{A}$. Anche i simboli si somigliano: $\land$ richiama $\cap$ e $\lor$ richiama $\cup$. Se queste operazioni non ti sono chiare, ripassa <a href="../unione-intersezione-differenza-insiemi/">unione, intersezione e differenza</a>.</p>
+
+<p>L'implicazione $p(x)\Rightarrow q(x)$, quando vale per qualunque numero, corrisponde all'inclusione $A\subseteq B$. Per esempio «se $x$ è multiplo di $4$, allora è pari»: i multipli di quattro stanno tutti dentro i pari.</p>
+
+<h2 id="demorgan">Negare una frase composta</h2>
+
+<p>Qual è il contrario di «fa freddo e piove»? Non «fa caldo e non piove»: per smentire la frase basta che una delle due parti cada. Le <strong>leggi di De Morgan</strong> lo dicono con precisione.</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Leggi di De Morgan</span>
+  <p>$\lnot(p\land q)\ \text{equivale a}\ \lnot p\lor\lnot q$</p>
+  <p>$\lnot(p\lor q)\ \text{equivale a}\ \lnot p\land\lnot q$</p>
+</div>
+
+<p>Due frasi sono <strong>equivalenti</strong> se hanno lo stesso valore in tutte le righe. Ecco il controllo della prima legge: le ultime due colonne coincidono.</p>
+
+<p>$$\begin{array}{cc|cc}p&q&\lnot(p\land q)&\lnot p\lor\lnot q\\ \hline \text{V}&\text{V}&\text{F}&\text{F}\\\text{V}&\text{F}&\text{V}&\text{V}\\\text{F}&\text{V}&\text{V}&\text{V}\\\text{F}&\text{F}&\text{V}&\text{V}\end{array}$$</p>
+
+<h2 id="contraria">Inversa e contronominale</h2>
+
+<p>Da $p\Rightarrow q$ si possono costruire altre implicazioni. L'<strong>inversa</strong> $q\Rightarrow p$ scambia ipotesi e tesi, e in generale non ha lo stesso valore: «se è pari, allora è multiplo di $4$» è falsa, perché $6$ è pari ma non è multiplo di $4$.</p>
+
+<p>La <strong>contronominale</strong> $\lnot q\Rightarrow\lnot p$ invece è sempre equivalente a quella di partenza: «se un numero non è pari, allora non è multiplo di $4$». A volte è più comoda da dimostrare.</p>
+
+<p>Quando valgono sia $p\Rightarrow q$ sia $q\Rightarrow p$ si scrive $p\Leftrightarrow q$ e si legge «$p$ se e solo se $q$».</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Con $x=6$, sia $p$: «$x$ è pari», $q$: «$x$ è multiplo di $3$». Quanto vale $\lnot p\lor q$? E $p\land\lnot q$?</p>
+
+<ol class="passi">
+  <li><strong>Valuta le parti semplici.</strong> $6$ è pari: $p$ è V. $6=2\cdot 3$: $q$ è V.</li>
+  <li><strong>Calcola le negazioni.</strong> $\lnot p$ è F e $\lnot q$ è F.</li>
+  <li><strong>Prima espressione.</strong> $\lnot p\lor q$ è «F o V»: vera.</li>
+  <li><strong>Seconda espressione.</strong> $p\land\lnot q$ è «V e F»: falsa.</li>
+  <li><strong>Cambia numero.</strong> Con $x=8$ si ha $p$ V e $q$ F, quindi $\lnot p\lor q$ diventa falsa e $p\land\lnot q$ vera.</li>
+</ol>
+
+<p>L'ordine di lavoro è lo stesso delle espressioni numeriche: prima le parentesi, poi le negazioni, poi i connettivi che uniscono due frasi. Quando $\land$ e $\lor$ compaiono insieme, controlla le parentesi: $(p\lor q)\land r$ e $p\lor(q\land r)$ non dicono la stessa cosa. Con $p$ vera, $q$ falsa e $r$ falsa la prima è falsa, la seconda vera.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, di' a voce quale riga della tavola stai usando.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="lg-frase">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Quale di queste frasi è una proposizione logica: «chiudi la porta», «$7$ è un numero primo», «che ore sono?», «$x$ è maggiore di $2$»?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Per quale si può dire con certezza «è vera» oppure «è falsa»?</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Scarta domande, ordini e frasi con una lettera senza valore.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>La proposizione è «$7$ è un numero primo».</p></div></details>
+</div>
+
+<div class="prova" data-es="lg-valore">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Sapendo che $p$ è vera e $q$ è falsa, stabilisci il valore di $p\land q$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Calcola prima le eventuali negazioni.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>«E» vuole entrambe vere.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$p\land q$ è falsa.</p></div></details>
+</div>
+
+<div class="prova" data-es="lg-nega">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Scrivi la negazione di: $x>2\ \text{e}\ x<7$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Negando, «e» diventa «oppure».</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>La negazione di $>$ è $\le$, quella di $<$ è $\ge$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>La negazione è $x\le 2\ \text{oppure}\ x\ge 7$.</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque inciampi tipici.</p>
+
+<div class="errore">
+  <h3>1. Pensare che una frase falsa non sia una proposizione</h3>
+  <p>«$10$ è dispari» viene scartata perché sbagliata.</p>
+  <p class="come"><strong>Come accorgertene:</strong> chiediti se puoi giudicarla, non se ti piace il giudizio.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Leggere la «o» come esclusiva</h3>
+  <p>Con $p$ e $q$ vere si risponde che $p\lor q$ è falsa.</p>
+  <p class="come"><strong>Come accorgertene:</strong> la disgiunzione ha una sola riga falsa, quella con due F.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Negare $>$ con $<$</h3>
+  <p>Il contrario di $x>2$ viene scritto $x<2$, e il valore $2$ sparisce.</p>
+  <p class="come"><strong>Come accorgertene:</strong> prova il numero di confine in tutte e due le frasi.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Lasciare la «e» quando si nega</h3>
+  <p>Per negare $p\land q$ si scrive $\lnot p\land\lnot q$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> basta una parte falsa per smentire una «e».</p>
+</div>
+
+<div class="errore">
+  <h3>5. Scambiare l'implicazione con la sua inversa</h3>
+  <p>Da «se piove, la strada è bagnata» si conclude «la strada è bagnata, quindi piove».</p>
+  <p class="come"><strong>Come accorgertene:</strong> cerca un altro modo in cui la tesi può avverarsi, per esempio un camion che lava l'asfalto.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Davanti a te ci sono due scatole e una sola contiene il premio. Sulla prima è scritto «il premio non è qui», sulla seconda «il premio è nella prima». Sai che esattamente una delle due scritte è vera. Dove sta il premio?</strong></p>
+
+<p>Quante situazioni diverse devi controllare?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Due: premio nella prima, premio nella seconda. In ciascuna assegna V o F alle scritte.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Premio nella prima: la scritta uno è F, la due è V, una sola vera. Premio nella seconda: la uno è V, la due è F, di nuovo una sola vera. L'informazione data non basta: le due scritte dicono l'opposto l'una dell'altra, quindi una è vera in qualunque caso. Per decidere servirebbe un indizio in più.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Proposizione: frase che è V oppure F.</li>
+  <li>$\lnot p$: valore opposto.</li>
+  <li>$p\land q$: V solo con due V.</li>
+  <li>$p\lor q$: F solo con due F.</li>
+  <li>$p\Rightarrow q$: F solo se $p$ è V e $q$ è F.</li>
+  <li>De Morgan: negando, $\land$ e $\lor$ si scambiano.</li>
+</ul>
+
+<p>Il passo successivo sono le frasi con «tutti» e «almeno uno»: le trovi in <a href="../quantificatori-negazione-frase/">quantificatori e negazione di una frase</a>.</p>
+
+<h3>Se ti blocchi</h3>
+
+<p>Sostituisci alle lettere due frasi concrete di cui conosci il valore, poi scrivi la tavola riga per riga. Per capire se hai capito, spiega a un compagno perché la promessa del cinema non è stata tradita.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

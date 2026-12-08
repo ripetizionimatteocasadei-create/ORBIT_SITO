@@ -28,8 +28,8 @@
 ### Insiemi e logica | G
 - ~ Insiemi e modi per rappresentarli
 - ~ Unione, intersezione e differenza tra insiemi
-- Proposizioni logiche e connettivi
-- Quantificatori e negazione di una frase
+- ~ Proposizioni logiche e connettivi
+- ~ Quantificatori e negazione di una frase
 
 ### Calcolo letterale | G, S
 - Monomi e operazioni con i monomi
