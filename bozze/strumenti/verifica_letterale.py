@@ -51,6 +51,22 @@ for r in o["pl"]:
     P, Q = val(r["P"]), val(r["Q"])
     atteso = expand({"somma": P + Q, "differenza": P - Q, "prodotto": P * Q}[r["modo"]])
     err += val(r["ris"]) != atteso
+js2 = f"""
+const M = require({json.dumps(str(JS))}); const o = {{ pn: [], cb: [] }};
+for (let a = 1; a <= 5; a++) for (let b = -9; b <= 9; b++) for (const s of ['quadrato', 'differenza']) {{ const r = M.notevole(a, b, s); o.pn.push([r, M.pnFigura(r)]); }}
+for (let a = 1; a <= 3; a++) for (let b = -5; b <= 5; b++) for (const s of ['cubo', 'somma']) {{ const r = M.cubo(a, b, s); o.cb.push([r, M.cbFigura(r)]); }}
+process.stdout.write(JSON.stringify(o));
+"""
+o2 = json.loads(subprocess.run(["node", "-e", js2], capture_output=True, text=True, check=True, encoding="utf-8").stdout)
+for r, t in o2["pn"]:
+    P = r["a"] * x + r["b"]
+    atteso = expand(P ** 2 if r["modo"] == "quadrato" else P * (r["a"] * x - r["b"]))
+    err += not (val(r["ris"]) == atteso and f"= {r['ris']}" in t)
+for r, t in o2["cb"]:
+    a, b = r["a"], r["b"]
+    atteso = expand((a * x + b) ** 3 if r["modo"] == "cubo" else (a * x + b) * val(r["T"]))
+    err += not (val(r["ris"]) == atteso and val(r["T"]) == expand(a * a * x ** 2 - a * b * x + b * b) and f"= {r['ris']}" in t)
+o.update(o2)
 print({k: len(v) for k, v in o.items()}, "differenze con sympy =", err)
 print("ESITO:", "tutto corretto" if err == 0 else "ERRORI")
 sys.exit(1 if err else 0)

@@ -45,6 +45,8 @@ PAGINE = {
     "polinomi-operazioni-polinomi": ("pl-widget", "[data-modo='differenza']", "#pl-a", "[data-pl='figura']"),
     "momento-forza": ("mo-widget", "[data-modo='obliqua']", "#mo-f", "[data-mo='figura']"),
     "coppie-forze": ("cp-widget", "[data-modo='orario']", "#cp-d", "[data-cp='figura']"),
+    "prodotti-notevoli-quadrato-binomio-differenza-quadrati": ("pn-widget", "[data-modo='differenza']", "#pn-a", "[data-pn='figura']"),
+    "cubo-binomio-altri-prodotti-notevoli": ("cb-widget", "[data-modo='somma']", "#cb-b", "[data-cb='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

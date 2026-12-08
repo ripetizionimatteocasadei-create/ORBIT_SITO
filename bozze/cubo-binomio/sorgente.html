@@ -1,0 +1,233 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Il cubo di binomio ha quattro termini, con coefficienti $1$, $3$, $3$, $1$. Accanto a lui stanno altri tre prodotti utili.</p>
+  <ol>
+    <li>$(a+b)^3=a^3+3a^2b+3ab^2+b^3$</li>
+    <li>$(a+b+c)^2=a^2+b^2+c^2+2ab+2ac+2bc$</li>
+    <li>$(a+b)(a^2-ab+b^2)=a^3+b^3$</li>
+    <li>$(a-b)(a^2+ab+b^2)=a^3-b^3$</li>
+  </ol>
+</div>
+
+<p class="skip">Le formule le conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Il cubo che non torna</h2>
+
+<p>Calcola $(2+3)^3$ e confrontalo con $2^3+3^3$. Il primo è $125$, il secondo $35$. Questa volta mancano $90$. Se hai studiato il quadrato di binomio sospetti già che ci siano dei termini misti. Quanti, secondo te?</p>
+
+<h2 id="bridging">Dal quadrato al cubo</h2>
+
+<p>Un cubo è un quadrato moltiplicato ancora per la base. Conosci già il <a href="../prodotti-notevoli-quadrato-binomio-differenza-quadrati/">quadrato di binomio</a>, quindi non serve imparare nulla a memoria prima di averlo costruito:</p>
+
+<p>$$(a+b)^3=(a+b)^2\,(a+b)=(a^2+2ab+b^2)(a+b)$$</p>
+
+<p>Moltiplicando ogni termine per $a$ e poi per $b$ si ottengono $a^3+2a^2b+ab^2$ e $a^2b+2ab^2+b^3$. Riducendo i simili compaiono i due tre.</p>
+
+<h2 id="cubo">La formula del cubo</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Cubo di binomio</span>
+  <p>$(a+b)^3=a^3+3a^2b+3ab^2+b^3$</p>
+</div>
+
+<p>L'esponente di $a$ scende da $3$ a $0$, quello di $b$ sale da $0$ a $3$, e in ogni termine la loro somma è $3$. Con $a=2$ e $b=3$ i due termini misti valgono $36$ e $54$: insieme fanno i $90$ che mancavano.</p>
+
+<p>Se il secondo termine è negativo i segni si alternano, perché le potenze dispari di $-b$ restano negative:</p>
+
+<p>$$(a-b)^3=a^3-3a^2b+3ab^2-b^3$$</p>
+
+<p>Due esempi:</p>
+
+<p>$$(x+2)^3=x^3+6x^2+12x+8$$</p>
+
+<p>$$(2x-y)^3=8x^3-12x^2y+6xy^2-y^3$$</p>
+
+<p>Nel secondo, $(2x)^3=8x^3$ e $3\cdot(2x)^2\cdot(-y)=-12x^2y$: il coefficiente $2$ va elevato prima di moltiplicare per $3$.</p>
+
+<figure class="math-fig eq-widget" id="cb-widget">
+  <div class="glass">
+    <p class="eq-titolo">Sviluppa e osserva</p>
+    <div class="q-ops" data-cb="controlli" hidden>
+      <button type="button" data-modo="cubo" aria-pressed="true">cubo</button>
+      <button type="button" data-modo="somma" aria-pressed="false">due cubi</button>
+    </div>
+    <div class="pw-fig" data-cb="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-cb="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-cb="controlli" hidden>
+      <div><label for="cb-a">a, in ax + b <b data-val="a">1</b></label><input type="range" id="cb-a" min="1" max="3" step="1" value="1"></div>
+      <div><label for="cb-b">b <b data-val="b">2</b></label><input type="range" id="cb-b" min="-5" max="5" step="1" value="2"></div>
+    </div>
+  </div>
+  <figcaption>Il cubo di $x+2$. Con JavaScript attivo puoi cambiare il binomio e il prodotto.</figcaption>
+</figure>
+
+<p>Prima di muovere gli slider, prevedi: che segni avranno i quattro termini di $(x-2)^3$?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Alternati: $x^3-6x^2+12x-8$.</p></div>
+</details>
+
+<h2 id="tartaglia">Il triangolo di Tartaglia</h2>
+
+<p>I coefficienti delle potenze di un binomio si leggono in un triangolo in cui ogni numero è la somma dei due che gli stanno sopra:</p>
+
+<p>$$\begin{array}{c} 1 \\ 1\quad 1 \\ 1\quad 2\quad 1 \\ 1\quad 3\quad 3\quad 1 \\ 1\quad 4\quad 6\quad 4\quad 1 \end{array}$$</p>
+
+<p>La terza riga è il quadrato, la quarta il cubo, la quinta la quarta potenza: $(x+1)^4=x^4+4x^3+6x^2+4x+1$. La riga successiva è $1$, $5$, $10$, $10$, $5$, $1$.</p>
+
+<h2 id="trinomio">Il quadrato di un trinomio</h2>
+
+<p>Con tre termini si ottengono i tre quadrati e i doppi prodotti di tutte le coppie possibili:</p>
+
+<p>$$(a+b+c)^2=a^2+b^2+c^2+2ab+2ac+2bc$$</p>
+
+<p>Ogni doppio prodotto porta il segno che risulta dai due fattori. Per $(x+2y-3)^2$:</p>
+
+<p>$$x^2+4y^2+9+4xy-6x-12y$$</p>
+
+<p>I quadrati $x^2$, $4y^2$ e $9$ sono positivi. I doppi prodotti sono $4xy$, $-6x$ e $-12y$.</p>
+
+<h2 id="cubi">Somma e differenza di cubi</h2>
+
+<p>Il trinomio $a^2-ab+b^2$ somiglia a un quadrato di binomio ma al centro non ha il doppio prodotto: si chiama <strong>falso quadrato</strong>. Moltiplicato per $a+b$ fa sparire tutti i termini misti:</p>
+
+<p>$$a^3-a^2b+ab^2+a^2b-ab^2+b^3=a^3+b^3$$</p>
+
+<p>Allo stesso modo $(a-b)(a^2+ab+b^2)=a^3-b^3$. Esempi:</p>
+
+<p>$$(x+3)(x^2-3x+9)=x^3+27\qquad (2x-1)(4x^2+2x+1)=8x^3-1$$</p>
+
+<p>Lette al contrario, queste uguaglianze permettono di scomporre $x^3+27$ o $8x^3-1$. Attenzione al segno: nel binomio è lo stesso del risultato, nel termine centrale del falso quadrato è l'opposto.</p>
+
+<h2 id="geometria">Il cubo tagliato a pezzi</h2>
+
+<p>Anche il cubo di binomio si può vedere. Prendi un cubo di spigolo $a+b$ e taglialo con tre piani, uno per ogni direzione, a distanza $a$ da una faccia. Ottieni otto blocchi. Uno è un cubo di spigolo $a$, uno è un cubo di spigolo $b$. Tre sono lastre larghe e basse, con due lati lunghi $a$ e uno lungo $b$: ciascuna ha volume $a^2b$. Gli ultimi tre sono bastoncini con un lato lungo $a$ e due lunghi $b$: ciascuno vale $ab^2$. Sommando gli otto pezzi si ritrova $a^3+3a^2b+3ab^2+b^3$, e i due coefficienti $3$ non sono un mistero: sono le tre direzioni dello spazio.</p>
+
+<h2 id="scegliere">Quale formula usare</h2>
+
+<p>Davanti a un'espressione, guarda prima l'esponente e il numero di termini dentro le parentesi. Due termini al cubo: è un cubo di binomio, quattro termini nel risultato. Tre termini al quadrato: è un quadrato di trinomio, sei termini prima di ridurre. Un binomio moltiplicato per un trinomio: controlla se il trinomio è il suo falso quadrato, cioè se contiene i quadrati dei due termini del binomio e, al centro, il loro prodotto con il segno cambiato. Se la risposta è sì, il risultato ha due soli termini; se è no, si moltiplica normalmente, sei prodotti.</p>
+
+<p>Un esempio che trae in inganno: $(x+2)(x^2+2x+4)$ non è una somma di cubi, perché il termine centrale ha lo stesso segno del binomio. Moltiplicando per esteso si ottiene $x^3+4x^2+8x+8$, quattro termini. Il controllo del segno richiede due secondi ed evita di scrivere un risultato molto diverso da quello vero.</p>
+
+<h2 id="numeri">Controlli con i numeri</h2>
+
+<p>Gli sviluppi si verificano scegliendo un valore. $11^3=(10+1)^3=1000+300+30+1=1331$, e $9^3=(10-1)^3=1000-300+30-1=729$. Anche $11^4=14641$ riproduce la riga $1$, $4$, $6$, $4$, $1$. Quando controlli un esercizio con le lettere usa un numero diverso da $0$ e da $1$, per esempio $x=2$: se i due membri danno risultati diversi, ripercorri i passaggi uno alla volta.</p>
+
+<h2 id="memoria">Quanto bisogna ricordare</h2>
+
+<p>Le formule di questa pagina sono più lunghe di quelle sul quadrato, e si usano meno spesso. Conviene fissare bene due cose: la riga $1$, $3$, $3$, $1$ e l'idea che gli esponenti si scambiano il posto un passo alla volta. Il quadrato di trinomio non va nemmeno memorizzato a parte: è la regola «ogni quadrato, più il doppio di ogni coppia», che funziona anche con quattro termini. Per la somma e la differenza di cubi basta ricordare che esiste un falso quadrato, e ricostruire i segni moltiplicando il primo e l'ultimo termine: il primo deve dare $a^3$, l'ultimo deve dare il cubo con il segno giusto.</p>
+
+<p>Se durante un esercizio il dubbio resta, scrivi il prodotto per esteso. Richiede qualche riga in più, ma il risultato è certo, e mentre lo fai la formula torna in mente da sola.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Semplifica $(x+1)^3-(x-1)(x^2+x+1)-3x(x+1)$.</p>
+
+<ol class="passi">
+  <li><strong>Cubo.</strong> $x^3+3x^2+3x+1$.</li>
+  <li><strong>Riconosci la differenza di cubi.</strong> $(x-1)(x^2+x+1)=x^3-1$.</li>
+  <li><strong>Applica il meno.</strong> $-x^3+1$.</li>
+  <li><strong>Ultimo prodotto.</strong> $-3x^2-3x$.</li>
+  <li><strong>Riduci.</strong> Si cancellano $x^3$, $3x^2$ e $3x$.</li>
+  <li><strong>Risultato.</strong> $1+1=2$: l'espressione non dipende da $x$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, riconosci prima di quale prodotto si tratta.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="cb-cubo">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Sviluppa il cubo di binomio: $\left(x-3\right)^{3}$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Quattro termini: coefficienti 1, 3, 3, 1.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Tieni il segno del secondo termine dentro le potenze.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\left(x-3\right)^{3}=x^{3}-9x^{2}+27x-27$</p></div></details>
+</div>
+
+<div class="prova" data-es="cb-trinomio">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Sviluppa il quadrato del trinomio: $\left(x^{2}+2x-3\right)^{2}$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Tre quadrati e tre doppi prodotti.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Alla fine riduci i simili.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\left(x^{2}+2x-3\right)^{2}=x^{4}+4x^{3}-2x^{2}-12x+9$</p></div></details>
+</div>
+
+<div class="prova" data-es="cb-somma">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Calcola: $\left(x+2\right)\left(x^{2}-2x+4\right)$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Il secondo fattore è un falso quadrato.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Restano due cubi.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\left(x+2\right)\left(x^{2}-2x+4\right)=x^{3}+8$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque confusioni tipiche.</p>
+
+<div class="errore">
+  <h3>1. Scrivere solo i due cubi</h3>
+  <p>$(x+2)^3$ diventa $x^3+8$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> con $x=1$ viene $9$ invece di $27$.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Dimenticare il tre</h3>
+  <p>Si scrive $a^3+a^2b+ab^2+b^3$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> ricorda la riga $1$, $3$, $3$, $1$.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Segni tutti negativi</h3>
+  <p>$(a-b)^3$ diventa $a^3-3a^2b-3ab^2-b^3$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> dove $b$ ha esponente pari il segno è positivo.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Scambiare falso quadrato e quadrato</h3>
+  <p>$x^2+2x+1$ viene usato al posto di $x^2+x+1$ nella differenza di cubi.</p>
+  <p class="come"><strong>Come accorgertene:</strong> al centro, nel falso quadrato, il coefficiente non è raddoppiato.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Perdere un doppio prodotto</h3>
+  <p>Nel quadrato del trinomio se ne scrivono due su tre.</p>
+  <p class="come"><strong>Come accorgertene:</strong> conta sei termini prima di ridurre.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Hai un cubo fatto di cubetti, con spigolo di $n$ cubetti. Quanti ne devi aggiungere per ottenere il cubo con spigolo $n+1$? Il numero può essere pari?</strong></p>
+
+<p>Che cosa rappresenta la differenza dei due volumi?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Calcola $(n+1)^3-n^3$ e poi raccogli $3$ dove puoi.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Servono $3n^2+3n+1$ cubetti. Poiché $3n^2+3n=3n(n+1)$ è pari (uno tra $n$ e $n+1$ è pari), aggiungendo $1$ si ottiene sempre un numero dispari.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Cubo: coefficienti $1$, $3$, $3$, $1$.</li>
+  <li>Con $-b$ i segni si alternano.</li>
+  <li>Trinomio al quadrato: tre quadrati e tre doppi prodotti.</li>
+  <li>$(a\pm b)(a^2\mp ab+b^2)=a^3\pm b^3$.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Torna alla definizione di potenza e moltiplica per passi, usando le regole sulle <a href="../monomi-operazioni-monomi/">operazioni con i monomi</a>. Per capire se hai capito, spiega a un compagno da dove nascono i due coefficienti $3$.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

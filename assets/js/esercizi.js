@@ -1175,7 +1175,40 @@
       sol: "<p>$F=\\dfrac{" + F1 + "\\cdot " + num(c1 / 100, 2) + "}{" + num(c2 / 100, 2) + "}=" + F2 + "\\ \\text{N}$</p>", ans: { tipo: "momento", F1: F1, c1: c1, c2: c2, v: F2 } };
   }
 
+  // ---------------------------------------------------------------- prodotti notevoli
+  function genPnQuadrato(r) {
+    var a = ri(r, 1, 6), b = ltNz(r, 7), A = ltTerm(a, [["x", 1]]), B = ltTerm(Math.abs(b), [["y", 1]]);
+    var ris = ltSomma([ltTerm(a * a, [["x", 2]]), ltTerm(2 * a * (b), [["x", 1], ["y", 1]]), ltTerm(b * b, [["y", 2]])]);
+    return ltEs("Sviluppa il quadrato di binomio:", "\\left(" + A + (b < 0 ? "-" : "+") + B + "\\right)^{2}", ris, "Quadrato del primo, doppio prodotto, quadrato del secondo.", "Il segno del doppio prodotto viene dai segni dei due termini.");
+  }
+  function genPnDifferenza(r) {
+    var a = ri(r, 1, 7), b = ri(r, 1, 9), p = ri(r, 1, 3), A = ltTerm(a, [["x", p]]);
+    return ltEs("Calcola:", "\\left(" + A + "+" + b + "\\right)\\left(" + A + "-" + b + "\\right)", ltSomma([ltTerm(a * a, [["x", 2 * p]]), ltTerm(-b * b, [])]), "Gli stessi due termini, con un solo segno cambiato.", "Quadrato del primo meno quadrato del secondo.");
+  }
+  function genPnMente(r) {
+    var n = 10 * ri(r, 2, 12), k = ri(r, 1, 9);
+    return ltEs("Calcola a mente, usando un prodotto notevole:", (n - k) + "\\cdot " + (n + k), String(n * n - k * k), "I due fattori stanno alla stessa distanza da un numero tondo.", "Scrivi il prodotto come (n − k)(n + k).");
+  }
+  function genCbCubo(r) {
+    var a = ri(r, 1, 3), b = ltNz(r, 4);
+    return ltEs("Sviluppa il cubo di binomio:", "\\left(" + ltPoli([b, a]) + "\\right)^{3}", ltPoli([b * b * b, 3 * a * b * b, 3 * a * a * b, a * a * a]), "Quattro termini: coefficienti 1, 3, 3, 1.", "Tieni il segno del secondo termine dentro le potenze.");
+  }
+  function genCbTrinomio(r) {
+    var a = ltNz(r, 5), b = ltNz(r, 5);
+    return ltEs("Sviluppa il quadrato del trinomio:", "\\left(" + ltPoli([b, a, 1]) + "\\right)^{2}", ltPoli([b * b, 2 * a * b, a * a + 2 * b, 2 * a, 1]), "Tre quadrati e tre doppi prodotti.", "Alla fine riduci i termini simili.");
+  }
+  function genCbSomma(r) {
+    var k = ltNz(r, 6);
+    return ltEs("Calcola:", "\\left(" + ltPoli([k, 1]) + "\\right)\\left(" + ltPoli([k * k, -k, 1]) + "\\right)", ltPoli([k * k * k, 0, 0, 1]), "Il secondo fattore è un falso quadrato del primo.", "Restano il cubo del primo termine e il cubo del secondo.");
+  }
+
   var GEN = {
+    "pn-quadrato": genPnQuadrato,
+    "pn-differenza": genPnDifferenza,
+    "pn-mente": genPnMente,
+    "cb-cubo": genCbCubo,
+    "cb-trinomio": genCbTrinomio,
+    "cb-somma": genCbSomma,
     "mo-momento": function (r) { return genMo(r, "momento"); },
     "mo-forza": function (r) { return genMo(r, "forza"); },
     "mo-braccio": function (r) { return genMo(r, "braccio"); },

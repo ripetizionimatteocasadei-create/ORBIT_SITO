@@ -1,0 +1,16 @@
+{
+ "slug": "cubo-binomio-altri-prodotti-notevoli",
+ "title": "Cubo di binomio e altri prodotti notevoli",
+ "h1_plain": "Cubo di binomio e altri prodotti notevoli",
+ "h1_html": "<span class=\"gradient-text\">Cubo di binomio</span> e altri prodotti notevoli",
+ "description": "Cubo di binomio, quadrato di trinomio, somma e differenza di cubi, triangolo di Tartaglia: formule spiegate con esempi ed esercizi.",
+ "data": "2026-12-08",
+ "keyword": "cubo di binomio",
+ "keyword_secondarie": ["quadrato di trinomio", "somma di cubi", "differenza di cubi", "falso quadrato", "triangolo di Tartaglia"],
+ "tag": ["matematica", "calcolo letterale", "1ª superiore"],
+ "cluster": "calcolo-letterale",
+ "og_image": "/assets/img/blog/cubo-binomio-altri-prodotti-notevoli-og.png",
+ "og_alt": "Cubo di binomio e altri prodotti notevoli",
+ "cta_testo": "Scrivimi su WhatsApp: portami il cubo di binomio che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["letterale.js", "esercizi.js"]
+}

@@ -1,0 +1,236 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Il quadrato di binomio e la differenza di quadrati sono i due prodotti notevoli che userai più spesso.</p>
+  <ol>
+    <li>$(a+b)^2=a^2+2ab+b^2$</li>
+    <li>$(a-b)^2=a^2-2ab+b^2$</li>
+    <li>$(a+b)(a-b)=a^2-b^2$</li>
+  </ol>
+</div>
+
+<p class="skip">Le tre formule le sai già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Una scorciatoia sospetta</h2>
+
+<p>Quanto fa $(3+4)^2$? Si può calcolare $3^2+4^2$? Fai i due conti prima di leggere: il primo dà $49$, il secondo $25$. Mancano $24$. Da dove vengono?</p>
+
+<h2 id="bridging">Il quadrato tagliato in quattro</h2>
+
+<p>Disegna un quadrato di lato $a+b$ e dividilo con due linee, una a distanza $a$ dal bordo sinistro e una a distanza $a$ dal bordo basso. Ottieni un quadrato di area $a^2$, uno di area $b^2$ e due rettangoli uguali di area $ab$. L'area totale è $a^2+2ab+b^2$. Con $a=3$ e $b=4$ i due rettangoli valgono $12$ ciascuno: ecco i $24$ che mancavano.</p>
+
+<h2 id="notevoli">Che cosa vuol dire «notevole»</h2>
+
+<p>Un <strong>prodotto notevole</strong> è un prodotto che si presenta così spesso da meritare una formula. Non è una regola nuova: è il risultato della <a href="../polinomi-operazioni-polinomi/">moltiplicazione tra polinomi</a>, fatta una volta per tutte con lettere generiche. Se la dimentichi, la puoi sempre ricostruire.</p>
+
+<h2 id="quadrato">Il quadrato di un binomio</h2>
+
+<p>Elevare al quadrato significa moltiplicare per sé stesso:</p>
+
+<p>$$(a+b)^2=(a+b)(a+b)=a^2+ab+ba+b^2=a^2+2ab+b^2$$</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Quadrato di binomio</span>
+  <p>$(a\pm b)^2=a^2\pm 2ab+b^2$</p>
+</div>
+
+<p>A parole: quadrato del primo, <strong>doppio prodotto</strong> del primo per il secondo, quadrato del secondo. I due quadrati sono sempre positivi; il segno del doppio prodotto è positivo se i due termini hanno lo stesso segno, negativo se hanno segni opposti.</p>
+
+<p>Primo esempio: $(x+5)^2$. Il primo termine è $x$, il secondo $5$:</p>
+
+<p>$$(x+5)^2=x^2+10x+25$$</p>
+
+<p>Secondo esempio, con due lettere e un meno:</p>
+
+<p>$$(2x-3y)^2=4x^2-12xy+9y^2$$</p>
+
+<p>Il quadrato del primo è $(2x)^2=4x^2$, non $2x^2$: il coefficiente va elevato anche lui, come per le <a href="../monomi-operazioni-monomi/">potenze di un monomio</a>. Il doppio prodotto è $2\cdot 2x\cdot(-3y)=-12xy$.</p>
+
+<p>Quando entrambi i termini sono negativi, come in $(-x-4)^2$, il doppio prodotto è positivo: $x^2+8x+16$. È lo stesso risultato di $(x+4)^2$, perché due numeri opposti hanno lo stesso quadrato.</p>
+
+<h2 id="differenza">Somma per differenza</h2>
+
+<p>Ora moltiplica due binomi uguali in tutto tranne un segno:</p>
+
+<p>$$(a+b)(a-b)=a^2-ab+ab-b^2=a^2-b^2$$</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Differenza di quadrati</span>
+  <p>$(a+b)(a-b)=a^2-b^2$</p>
+</div>
+
+<p>I due termini misti sono opposti e spariscono. Esempi:</p>
+
+<p>$$(3x+7)(3x-7)=9x^2-49\qquad (x^2+2)(x^2-2)=x^4-4$$</p>
+
+<p>Il quadrato che si sottrae è quello del termine che <em>cambia</em> segno, non necessariamente quello scritto per secondo. In $(-2x+5)(2x+5)$ il $5$ resta uguale e $2x$ cambia, quindi il risultato è $25-4x^2$.</p>
+
+<figure class="math-fig eq-widget" id="pn-widget">
+  <div class="glass">
+    <p class="eq-titolo">Prova con i tuoi numeri</p>
+    <div class="q-ops" data-pn="controlli" hidden>
+      <button type="button" data-modo="quadrato" aria-pressed="true">quadrato</button>
+      <button type="button" data-modo="differenza" aria-pressed="false">somma × differenza</button>
+    </div>
+    <div class="pw-fig" data-pn="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-pn="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-pn="controlli" hidden>
+      <div><label for="pn-a">a, in ax + b <b data-val="a">1</b></label><input type="range" id="pn-a" min="1" max="5" step="1" value="1"></div>
+      <div><label for="pn-b">b <b data-val="b">5</b></label><input type="range" id="pn-b" min="-9" max="9" step="1" value="5"></div>
+    </div>
+  </div>
+  <figcaption>Il quadrato di $x+5$. Con JavaScript attivo puoi cambiare il binomio e il prodotto.</figcaption>
+</figure>
+
+<p>Prima di muovere gli slider, prevedi: che cosa cambia nel risultato se passi da $b=5$ a $b=-5$?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Cambia solo il segno del doppio prodotto: da $x^2+10x+25$ a $x^2-10x+25$.</p></div>
+</details>
+
+<h2 id="mente">Calcoli a mente</h2>
+
+<p>Le formule valgono anche per i numeri, e fanno risparmiare tempo. Basta scrivere un numero come somma o differenza con un numero tondo:</p>
+
+<ul>
+  <li>$21^2=(20+1)^2=400+40+1=441$</li>
+  <li>$39^2=(40-1)^2=1600-80+1=1521$</li>
+  <li>$47\cdot 53=(50-3)(50+3)=2500-9=2491$</li>
+  <li>$102^2=(100+2)^2=10404$</li>
+  <li>$98\cdot 102=10000-4=9996$</li>
+</ul>
+
+<p>La terza riga funziona perché $47$ e $53$ stanno alla stessa distanza da $50$.</p>
+
+<h2 id="riconoscere">Riconoscere il prodotto prima di calcolare</h2>
+
+<p>La difficoltà negli esercizi non è applicare la formula, ma accorgersi che c'è. Conviene fermarsi un istante davanti a ogni prodotto e farsi tre domande, sempre nello stesso ordine. La prima: i due fattori sono identici? Allora è un quadrato, anche se è scritto per esteso. La seconda: hanno gli stessi due termini, con un segno uguale e uno diverso? Allora è una somma per differenza. La terza: nessuna delle due? Allora si moltiplica nel modo ordinario, senza forzare una formula dove non serve.</p>
+
+<p>Alcuni travestimenti sono ricorrenti. Un fattore può essere scritto in ordine invertito, come $(5+x)(x+5)$, che è comunque un quadrato. Oppure i due fattori possono essere opposti, come in $(x-4)(4-x)$: raccogliendo un segno meno diventa $-(x-4)^2$. I termini possono essere frazioni, e la regola non cambia: il quadrato di $x+\frac12$ è $x^2+x+\frac14$. Possono essere intere espressioni: in $(x+y+3)(x+y-3)$ il «primo termine» è tutto il gruppo $x+y$, e il risultato è $(x+y)^2-9$, che poi si sviluppa in $x^2+2xy+y^2-9$.</p>
+
+<p>Quest'ultima idea è la più potente. Le lettere $a$ e $b$ delle formule non indicano due lettere dell'esercizio: indicano due caselle in cui si può mettere qualunque cosa, un numero, un monomio, un polinomio. Prima di scrivere il risultato, annota di fianco che cosa hai messo in ciascuna casella.</p>
+
+<h2 id="inverso">Leggere le formule al contrario</h2>
+
+<p>Un'uguaglianza si può percorrere nei due versi. Da destra a sinistra, $x^2+6x+9$ diventa $(x+3)^2$ e $x^2-16$ diventa $(x+4)(x-4)$. Questo passaggio si chiama <strong>scomposizione</strong> e servirà per semplificare frazioni e risolvere equazioni. Per riconoscere un quadrato di binomio cerca due quadrati positivi e controlla che il terzo termine sia davvero il doppio prodotto: $x^2+5x+9$ non lo è, perché il doppio prodotto di $x$ e $3$ è $6x$.</p>
+
+<h2 id="memoria">Ricordare senza imparare a pappagallo</h2>
+
+<p>Una formula ricordata a metà fa più danni di una formula dimenticata, perché dà sicurezza dove non ce n'è. Per questo conviene legarla a un'immagine e a un controllo. L'immagine è il quadrato tagliato in quattro pezzi: due quadrati e due rettangoli gemelli, e i gemelli sono il doppio prodotto. Il controllo è la sostituzione con numeri piccoli: scegli $a=2$ e $b=1$, calcola il primo membro e il secondo, e guarda se coincidono. Per il quadrato della differenza il primo membro vale $1$; se la tua formula dà $3$ o $5$, hai sbagliato un segno o un termine.</p>
+
+<p>Dopo qualche giorno prova a ricostruire le tre uguaglianze su un foglio bianco partendo soltanto dalla moltiplicazione dei binomi. Se ci riesci, non ti serve altro: anche durante una verifica, con la mente confusa, hai una strada sicura per ritrovarle in meno di un minuto.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Semplifica $(2x+1)^2-(x-3)(x+3)-3x(x+2)$.</p>
+
+<ol class="passi">
+  <li><strong>Quadrato.</strong> $(2x+1)^2=4x^2+4x+1$.</li>
+  <li><strong>Somma per differenza, tra parentesi.</strong> $(x-3)(x+3)=x^2-9$.</li>
+  <li><strong>Applica il meno.</strong> $-(x^2-9)=-x^2+9$.</li>
+  <li><strong>Ultimo prodotto.</strong> $-3x(x+2)=-3x^2-6x$.</li>
+  <li><strong>Riduci.</strong> $4x^2-x^2-3x^2=0$, poi $4x-6x=-2x$ e $1+9=10$.</li>
+  <li><strong>Risultato.</strong> $-2x+10$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, di' a voce chi è il primo termine e chi il secondo.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="pn-quadrato">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Sviluppa il quadrato di binomio: $\left(3x-2y\right)^{2}$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Quadrato del primo, doppio prodotto, quadrato del secondo.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>I segni dei termini decidono il segno del doppio prodotto.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\left(3x-2y\right)^{2}=9x^{2}-12xy+4y^{2}$</p></div></details>
+</div>
+
+<div class="prova" data-es="pn-differenza">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Calcola: $\left(4x+3\right)\left(4x-3\right)$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Gli stessi termini, con un segno cambiato.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Quadrato del primo meno quadrato del secondo.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\left(4x+3\right)\left(4x-3\right)=16x^{2}-9$</p></div></details>
+</div>
+
+<div class="prova" data-es="pn-mente">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Calcola a mente, usando un prodotto notevole: $19\cdot 21$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>I due fattori stanno alla stessa distanza da un numero tondo.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Scrivilo come $(20-1)(20+1)$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$19\cdot 21=399$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque scivoloni tipici.</p>
+
+<div class="errore">
+  <h3>1. Dimenticare il doppio prodotto</h3>
+  <p>$(x+5)^2$ diventa $x^2+25$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> con $x=1$ viene $26$ invece di $36$.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Non elevare il coefficiente</h3>
+  <p>$(2x-3)^2$ comincia con $2x^2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> scrivi $(2x)^2$ tra parentesi prima di calcolare.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Quadrato del secondo con il meno</h3>
+  <p>$(a-b)^2$ finisce con $-b^2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il quadrato di un numero reale non è negativo.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Confondere le due formule</h3>
+  <p>$(a-b)^2$ viene scritto $a^2-b^2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> guarda se i due fattori sono identici oppure no.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Sbagliare l'ordine in somma per differenza</h3>
+  <p>$(-2x+5)(2x+5)$ diventa $4x^2-25$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> con $x=0$ il prodotto vale $25$, positivo.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Prendi tre numeri interi consecutivi. Moltiplica il primo per il terzo e confronta con il quadrato di quello in mezzo. Che cosa noti? Vale sempre?</strong></p>
+
+<p>Come conviene chiamare i tre numeri?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Chiama $n$ quello centrale: gli altri sono $n-1$ e $n+1$.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>$(n-1)(n+1)=n^2-1$: il prodotto degli estremi è sempre inferiore di $1$ al quadrato centrale. Non è una coincidenza: è la differenza di quadrati.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$(a+b)^2=a^2+2ab+b^2$.</li>
+  <li>$(a-b)^2=a^2-2ab+b^2$.</li>
+  <li>$(a+b)(a-b)=a^2-b^2$.</li>
+  <li>I coefficienti si elevano al quadrato.</li>
+  <li>In dubbio, moltiplica per esteso.</li>
+</ul>
+
+<p>Il passo successivo è il <a href="../cubo-binomio-altri-prodotti-notevoli/">cubo di binomio</a>.</p>
+
+<h3>Se ti blocchi</h3>
+
+<p>Disegna il quadrato diviso in quattro, oppure scrivi il prodotto per esteso e riduci. Per capire se hai capito, spiega a un compagno dove sono finiti i $24$ dell'inizio.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

@@ -34,8 +34,8 @@
 ### Calcolo letterale | G, S
 - ~ Monomi e operazioni con i monomi
 - ~ Polinomi e operazioni con i polinomi
-- Prodotti notevoli: quadrato di binomio e differenza di quadrati
-- Cubo di binomio e altri prodotti notevoli
+- ~ Prodotti notevoli: quadrato di binomio e differenza di quadrati
+- ~ Cubo di binomio e altri prodotti notevoli
 - Divisione tra polinomi
 - Regola di Ruffini
 - Scomposizione: raccoglimento totale e parziale

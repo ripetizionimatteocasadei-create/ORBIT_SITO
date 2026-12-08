@@ -59,7 +59,30 @@
     return "Ogni termine del primo moltiplica ogni termine del secondo, poi si riducono i simili.";
   }
 
-  var API = { termine: termine, polinomio: polinomio, monomi: monomi, mnFigura: mnFigura, mnLettura: mnLettura, polinomi: polinomi, plFigura: plFigura, plLettura: plLettura };
+  // ---------------------------------------------------------------- prodotti notevoli del binomio ax + b
+  function notevole(a, b, modo) {
+    var c = modo === "quadrato" ? [b * b, 2 * a * b, a * a] : [-b * b, 0, a * a];
+    return { a: a, b: b, modo: modo, P: polinomio([b, a]), Q: polinomio([-b, a]), coeff: c, ris: polinomio(c) };
+  }
+  function pnFigura(r) { return "<div><p class=\"fz-grande\">" + (r.modo === "quadrato" ? "(" + r.P + ")²" : "(" + r.P + ")(" + r.Q + ")") + "</p><p class=\"fz-grande\">= " + r.ris + "</p></div>"; }
+  function pnLettura(r) {
+    if (r.modo === "differenza") { return "I due termini misti sono opposti e si cancellano: resta il quadrato del primo meno il quadrato del secondo."; }
+    if (r.b === 0) { return "Con b uguale a zero resta il quadrato di un monomio."; }
+    return "Quadrato del primo, doppio prodotto " + (r.coeff[1] < 0 ? "negativo" : "positivo") + ", quadrato del secondo (sempre positivo).";
+  }
+  // ---------------------------------------------------------------- cubo di ax + b e somma di cubi
+  function cubo(a, b, modo) {
+    var c = modo === "cubo" ? [b * b * b, 3 * a * b * b, 3 * a * a * b, a * a * a] : [b * b * b, 0, 0, a * a * a];
+    return { a: a, b: b, modo: modo, P: polinomio([b, a]), T: polinomio([b * b, -a * b, a * a]), coeff: c, ris: polinomio(c) };
+  }
+  function cbFigura(r) { return "<div><p class=\"fz-grande\">" + (r.modo === "cubo" ? "(" + r.P + ")³" : "(" + r.P + ")(" + r.T + ")") + "</p><p class=\"fz-grande\">= " + r.ris + "</p></div>"; }
+  function cbLettura(r) {
+    if (r.modo === "somma") { return "Il secondo fattore è un falso quadrato: i termini intermedi si cancellano e restano due cubi."; }
+    if (r.b < 0) { return "Con il secondo termine negativo i segni del cubo si alternano."; }
+    return "Quattro termini, con coefficienti 1, 3, 3, 1.";
+  }
+
+  var API = { notevole: notevole, pnFigura: pnFigura, pnLettura: pnLettura, cubo: cubo, cbFigura: cbFigura, cbLettura: cbLettura, termine: termine, polinomio: polinomio, monomi: monomi, mnFigura: mnFigura, mnLettura: mnLettura, polinomi: polinomi, plFigura: plFigura, plLettura: plLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -92,6 +115,8 @@
     render();
   }
   function init() {
+    widget("pn-widget", "pn", ["a", "b"], "quadrato", function (v, m) { var r = notevole(v[0], v[1], m); return [pnFigura(r), pnLettura(r)]; });
+    widget("cb-widget", "cb", ["a", "b"], "cubo", function (v, m) { var r = cubo(v[0], v[1], m); return [cbFigura(r), cbLettura(r)]; });
     widget("mn-widget", "mn", ["a", "m", "b", "n"], "prodotto", function (v, m) { var r = monomi(v[0], v[1], v[2], v[3], m); return [mnFigura(r), mnLettura(r)]; });
     widget("pl-widget", "pl", ["a", "b", "c", "d"], "prodotto", function (v, m) { var r = polinomi(v[0], v[1], v[2], v[3], m); return [plFigura(r), plLettura(r)]; });
   }
