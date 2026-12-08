@@ -271,6 +271,18 @@ def verifica(id, g):
             A, B = set(a["A"]), set(a["B"])
             atteso = sorted({"ui-unione": A | B, "ui-intersezione": A & B, "ui-differenza": A - B}[id])
             assert a["v"] == atteso and graf(atteso) in S_ and graf(a["A"]) in te and graf(a["B"]) in te
+    elif t == "mcdp":
+        from sympy import symbols, expand, gcd, lcm
+        from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application
+        X = symbols("x")
+
+        def leggi(s):
+            s = s.replace("\\left", "").replace("\\right", "")
+            s = re.sub(r"\^\{(\d+)\}", r"**\1", s)
+            return expand(parse_expr(s, transformations=standard_transformations + (implicit_multiplication_application,), local_dict={"x": X}))
+        fn = gcd if id == "mcdp-mcd" else lcm
+        assert expand(fn(leggi(a["A"]), leggi(a["B"]))) == leggi(a["ris"]), (id, a)
+        assert a["A"] in g["testo"] and a["B"] in g["testo"] and g["sol"].endswith("=" + a["ris"] + "$</p>")
     elif t == "scomp":
         from sympy import symbols, expand, factor_list
         from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application

@@ -54,6 +54,8 @@ PAGINE = {
     "scomposizione-prodotti-notevoli": ("sn-widget", "[data-modo='cubi']", "#sn-b", "[data-sn='figura']"),
     "pressione-legge-stevin": ("st-widget", "[data-modo='920']", "#st-h", "[data-st='figura']"),
     "principio-pascal": ("ps-widget", "[data-modo='50']", "#ps-f", "[data-ps='figura']"),
+    "scomposizione-trinomio-secondo-grado-1a-superiore": ("tr-widget", "[data-modo='2']", "#tr-a", "[data-tr='figura']"),
+    "mcd-mcm-polinomi": ("mm-widget", "[data-modo='numeri']", "#mm-b", "[data-mm='figura']"),
     "divisione-polinomi": ("dv-widget", "[data-modo='quad']", "#dv-b", "[data-dv='figura']"),
     "regola-ruffini": ("rf-widget", "[data-modo='-1']", "#rf-d", "[data-rf='figura']"),
 }

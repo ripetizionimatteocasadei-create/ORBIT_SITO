@@ -5,7 +5,7 @@ import sys, subprocess, pathlib, json, tempfile
 QUI = pathlib.Path(__file__).resolve().parent
 R = QUI.parents[1]
 slug, kicker, titolo, motivo = sys.argv[1:5]
-assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo", "punto", "piano", "monomi", "polinomi", "momento", "coppia", "quadrato", "cubo", "baricentro", "leve", "divisione", "ruffini", "corpo-rigido", "raccoglimento", "scompongo", "stevin", "pascal")   # assi cartesiani solo per i grafici di funzione
+assi = motivo not in ("interi", "potenze", "multipli", "divisibilita", "fattori", "espressioni", "frazioni", "unita", "scala10", "incertezza", "scalini", "densita", "vettore", "somma-vettori", "componenti", "prodotti", "percento", "proporzione", "grandezze", "insieme", "venn", "peso", "molla", "connettivi", "quantificatori", "attrito", "vincolo", "punto", "piano", "monomi", "polinomi", "momento", "coppia", "quadrato", "cubo", "baricentro", "leve", "divisione", "ruffini", "corpo-rigido", "raccoglimento", "scompongo", "stevin", "pascal", "trinomio", "mcdpoli")   # assi cartesiani solo per i grafici di funzione
 
 def path(f, x0, x1, step=0.05, ylim=12):
     d, x = "", x0
@@ -137,8 +137,8 @@ elif motivo in ("insieme", "venn"):
         corpo = ('<circle cx="-1.8" cy="-3" r="3.6" fill="rgba(34,211,238,.2)" stroke="#22D3EE" stroke-width=".14"/><circle cx="1.8" cy="-3" r="3.6" fill="rgba(242,129,29,.2)" stroke="#F2811D" stroke-width=".14"/>'
                  '<text x="0" y="3" font-size="1.7" text-anchor="middle" fill="#fff">A ∪ B   A ∩ B</text>')
     vb = "-6 -10 12 20"
-elif motivo in ("raccoglimento", "scompongo"):
-    t1, t2 = ("ax + ay", "a(x + y)") if motivo == "raccoglimento" else ("a² − b²", "(a − b)(a + b)")
+elif motivo in ("raccoglimento", "scompongo", "trinomio", "mcdpoli"):
+    t1, t2 = ("x² + sx + p", "(x + a)(x + b)") if motivo == "trinomio" else ("MCD · mcm", "fattori e potenze") if motivo == "mcdpoli" else ("ax + ay", "a(x + y)") if motivo == "raccoglimento" else ("a² − b²", "(a − b)(a + b)")
     corpo = f'<text x="0" y="-2.2" text-anchor="middle" font-size="2" fill="#fff" font-family="monospace">{t1}</text><path d="M0 -1v2.2" stroke="#F2811D" stroke-width=".3"/><circle cx="0" cy="1.2" r=".35" fill="#F2811D"/><text x="0" y="4" text-anchor="middle" font-size="1.5" fill="#22D3EE" font-family="monospace">{t2}</text>'
     vb = "-6 -10 12 20"
 elif motivo == "stevin":

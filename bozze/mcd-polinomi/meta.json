@@ -1,0 +1,16 @@
+{
+ "slug": "mcd-mcm-polinomi",
+ "title": "MCD e mcm tra polinomi: come si calcolano",
+ "h1_plain": "MCD e mcm tra polinomi: scomponi e scegli i fattori",
+ "h1_html": "<span class=\"gradient-text\">MCD e mcm tra polinomi</span>: scomponi e scegli i fattori",
+ "description": "MCD e mcm tra polinomi spiegati passo passo: scomposizione, fattori comuni, esponenti, coefficienti, segni ed esercizi guidati.",
+ "data": "2026-12-08",
+ "keyword": "MCD e mcm tra polinomi",
+ "keyword_secondarie": ["massimo comune divisore di polinomi", "minimo comune multiplo di polinomi", "fattori comuni e non comuni", "denominatore comune", "esercizi MCD e mcm"],
+ "tag": ["matematica", "calcolo letterale", "1ª superiore"],
+ "cluster": "calcolo-letterale",
+ "og_image": "/assets/img/blog/mcd-mcm-polinomi-og.png",
+ "og_alt": "MCD e mcm tra polinomi: fattori comuni e non comuni",
+ "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio su MCD e mcm che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["letterale.js", "esercizi.js"]
+}

@@ -88,6 +88,14 @@ o4 = J_.loads(S_.run(["node", "-e", "const M=require('./assets/js/letterale.js')
 for r in o4["rc"] + o4["sn"]:
     err += not (ex_(val(r["F"])) == ex_(val(r["P"])))
 o.update(o4)
+from sympy import gcd as gc_, lcm as lc_
+o5 = J_.loads(S_.run(["node", "-e", "const M=require('./assets/js/letterale.js'),o={tr:[],mm:[]};for(let a=-7;a<=7;a++)for(let b=-7;b<=7;b++)for(const m of ['1','2','3'])o.tr.push(M.trinomio(a,b,m));for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)for(const m of ['quadrati','trinomio','numeri'])o.mm.push(M.comuni(a,b,m));console.log(JSON.stringify(o))"], capture_output=True, text=True, encoding="utf-8", check=True, cwd=P_.Path(__file__).resolve().parents[2]).stdout)
+for r in o5["tr"]:
+    err += not (ex_(val(r["F"])) == ex_(val(r["P"])) == ex_((r["k"] * x + r["a"]) * (x + r["b"])))
+for r in o5["mm"]:
+    A_, B_ = ex_(val(r["A"])), ex_(val(r["B"]))
+    err += not (ex_(val(r["D"])) == ex_(gc_(A_, B_)) and ex_(val(r["M"])) == ex_(lc_(A_, B_)))
+o.update(o5)
 print({k: len(v) for k, v in o.items()}, "differenze con sympy =", err)
 print("ESITO:", "tutto corretto" if err == 0 else "ERRORI")
 sys.exit(1 if err else 0)

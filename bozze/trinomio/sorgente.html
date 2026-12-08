@@ -1,0 +1,237 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>La scomposizione del trinomio di secondo grado $x^2+sx+p$ si fa cercando due numeri $a$ e $b$ con $a+b=s$ e $a\cdot b=p$. Allora $x^2+sx+p=(x+a)(x+b)$.</p>
+  <ol>
+    <li>Raccogli l'eventuale fattore comune.</li>
+    <li>Elenca le coppie di interi con prodotto $p$.</li>
+    <li>Scegli quella con somma $s$.</li>
+    <li>Scrivi i due binomi e verifica.</li>
+  </ol>
+</div>
+
+<p class="skip">Il metodo lo conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Un indovinello</h2>
+
+<p>Pensa a due numeri che sommati danno $7$ e moltiplicati danno $12$. Li hai trovati? Sono $3$ e $4$. Questo gioco è tutto ciò che serve per scomporre $x^2+7x+12$. Ma perché proprio somma e prodotto?</p>
+
+<h2 id="bridging">Partire dal prodotto</h2>
+
+<p>Moltiplica due binomi che cominciano con $x$:</p>
+
+<p>$$(x+a)(x+b)=x^2+bx+ax+ab=x^2+(a+b)x+ab$$</p>
+
+<p>Il coefficiente di $x$ è la <strong>somma</strong> dei due numeri, il termine senza $x$ è il loro <strong>prodotto</strong>. Scomporre vuol dire leggere questa uguaglianza da destra a sinistra, come hai fatto con il <a href="../scomposizione-raccoglimento-totale-parziale/">raccoglimento</a>.</p>
+
+<h2 id="metodo">Il trinomio speciale</h2>
+
+<div class="formula-box">
+  <span class="callout-tag">Somma e prodotto</span>
+  <p>$x^2+sx+p=(x+a)(x+b)\quad\text{con}\quad a+b=s,\ ab=p$</p>
+</div>
+
+<p>Conviene partire dal prodotto, perché le coppie di interi con un prodotto dato sono poche. Per $x^2+7x+12$ le coppie positive sono:</p>
+
+<p>$$1\cdot 12,\qquad 2\cdot 6,\qquad 3\cdot 4$$</p>
+
+<p>Le somme sono $13$, $8$ e $7$. L'ultima è quella giusta: $x^2+7x+12=(x+3)(x+4)$.</p>
+
+<h2 id="segni">Leggere i segni prima di cercare</h2>
+
+<p>I segni di $p$ e $s$ dicono già molto, e dimezzano i tentativi.</p>
+
+<p>Se $p>0$ i due numeri hanno lo stesso segno, quello di $s$. In $x^2-8x+15$ il prodotto è positivo e la somma negativa: entrambi negativi, $-3$ e $-5$. Quindi $x^2-8x+15=(x-3)(x-5)$.</p>
+
+<p>Se $p<0$ i due numeri hanno segni opposti, e quello con valore assoluto maggiore ha il segno di $s$. In $x^2+2x-15$ si cercano $+5$ e $-3$: $x^2+2x-15=(x+5)(x-3)$. In $x^2-x-12$ i numeri sono $-4$ e $+3$: $x^2-x-12=(x-4)(x+3)$.</p>
+
+<figure class="math-fig eq-widget" id="tr-widget">
+  <div class="glass">
+    <p class="eq-titolo">Scegli i due numeri e guarda il trinomio</p>
+    <div class="q-ops" data-tr="controlli" hidden>
+      <button type="button" data-modo="1" aria-pressed="true">x²</button>
+      <button type="button" data-modo="2" aria-pressed="false">2x²</button>
+      <button type="button" data-modo="3" aria-pressed="false">3x²</button>
+    </div>
+    <div class="pw-fig" data-tr="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-tr="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-tr="controlli" hidden>
+      <div><label for="tr-a">a <b data-val="a">2</b></label><input type="range" id="tr-a" min="-7" max="7" step="1" value="2"></div>
+      <div><label for="tr-b">b <b data-val="b">3</b></label><input type="range" id="tr-b" min="-7" max="7" step="1" value="3"></div>
+    </div>
+  </div>
+  <figcaption>Il trinomio $x^2+5x+6$. Con JavaScript attivo puoi cambiare i numeri e il primo coefficiente.</figcaption>
+</figure>
+
+<p>Prima di muovere i cursori, prevedi: se porti $a$ a $-3$ lasciando $b=3$, che cosa resta nel mezzo?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Il termine di mezzo sparisce, perché $-3+3=0$: resta $x^2-9$, una differenza di quadrati.</p></div>
+</details>
+
+<h2 id="composto">Quando il primo coefficiente non è 1</h2>
+
+<p>Per $ax^2+bx+c$ si cercano due numeri con somma $b$ e prodotto $a\cdot c$. Prendi $2x^2+7x+3$: la somma è $7$ e il prodotto è $2\cdot 3=6$. I numeri sono $1$ e $6$. Non vanno messi direttamente nelle parentesi: servono a spezzare il termine di mezzo.</p>
+
+<p>$$2x^2+7x+3=2x^2+x+6x+3$$</p>
+
+<p>Ora si raccoglie a coppie: $x(2x+1)+3(2x+1)$, e quindi</p>
+
+<p>$$2x^2+7x+3=(2x+1)(x+3)$$</p>
+
+<p>Con i segni il procedimento non cambia. Per $3x^2-10x-8$ servono somma $-10$ e prodotto $-24$: sono $-12$ e $2$. Si ha $3x^2-12x+2x-8=3x(x-4)+2(x-4)=(3x+2)(x-4)$.</p>
+
+<h2 id="prima">Prima raccogli</h2>
+
+<p>Un fattore comune va portato fuori subito: rende piccoli i numeri da cercare. In $3x^2-3x-18$ si raccoglie $3$ e resta $x^2-x-6$, con numeri $-3$ e $2$:</p>
+
+<p>$$3x^2-3x-18=3(x-3)(x+2)$$</p>
+
+<p>Se il trinomio comincia con un meno, si raccoglie $-1$: $-x^2+4x+5=-(x^2-4x-5)=-(x-5)(x+1)$.</p>
+
+<h2 id="travestiti">Trinomi travestiti</h2>
+
+<p>Il metodo funziona ogni volta che l'esponente di mezzo è la metà di quello più alto. In $x^4-5x^2+4$ si pensa $x^2$ come un'unica lettera: servono somma $-5$ e prodotto $4$, cioè $-1$ e $-4$. Si ottiene $(x^2-1)(x^2-4)$, e ciascun fattore è una <a href="../scomposizione-prodotti-notevoli/">differenza di quadrati</a>:</p>
+
+<p>$$x^4-5x^2+4=(x-1)(x+1)(x-2)(x+2)$$</p>
+
+<p>Funziona anche con due lettere: $x^2+5xy+6y^2=(x+2y)(x+3y)$, perché $2y+3y=5y$ e $2y\cdot 3y=6y^2$.</p>
+
+<h2 id="casi">Casi particolari</h2>
+
+<p>Se i due numeri sono uguali si ottiene un quadrato: in $x^2+6x+9$ sono $3$ e $3$, e il risultato è $(x+3)^2$. Se invece nessuna coppia funziona, il trinomio non si scompone con numeri interi. Per $x^2+x+1$ servirebbe prodotto $1$, quindi $1\cdot 1$ oppure $(-1)\cdot(-1)$, con somme $2$ e $-2$: nessuna delle due è $1$.</p>
+
+<h2 id="ruffini">Il legame con gli zeri</h2>
+
+<p>I due fattori si annullano per $x=-a$ e $x=-b$: sono gli zeri del trinomio. Per questo si può anche cercare uno zero tra i divisori del termine noto e poi dividere con la <a href="../regola-ruffini/">regola di Ruffini</a>. In $x^2+7x+12$ si ha $P(-3)=9-21+12=0$, quindi $x+3$ è un fattore.</p>
+
+<h2 id="perche">Perché il metodo con ac funziona</h2>
+
+<p>Può sembrare un trucco, invece si ricava in due passaggi. Un prodotto di due binomi generici è $(mx+n)(px+q)$. Sviluppandolo, il primo coefficiente è $mp$, il termine noto è $nq$ e quello di mezzo è la somma $mq+np$. I due numeri che cerchiamo sono proprio $mq$ e $np$: la loro somma è il coefficiente di $x$, e il loro prodotto è $mqnp$, cioè $mp$ per $nq$, ossia il prodotto dei due coefficienti estremi.</p>
+
+<p>Questo spiega anche perché, trovati i due numeri, il raccoglimento a coppie riesce sempre: stai ricostruendo a ritroso lo sviluppo di quei due binomi. L'ordine in cui scrivi i due pezzi non cambia il risultato. In $2x^2+7x+3$ puoi scrivere $2x^2+6x+x+3$: si ottiene $2x(x+3)+1\cdot(x+3)$, di nuovo $(2x+1)(x+3)$.</p>
+
+<h2 id="strategia">Quando i numeri sono grandi</h2>
+
+<p>Con un prodotto grande le coppie diventano tante, e conviene procedere con ordine. Prendi $x^2+14x-72$. Il prodotto è negativo, quindi i segni sono opposti, e il numero più grande in valore assoluto è positivo. Si scorrono i divisori di $72$ in ordine: $1$ e $72$, $2$ e $36$, $3$ e $24$, $4$ e $18$. Le differenze sono $71$, $34$, $21$ e $14$: ci siamo, con $18$ e $-4$.</p>
+
+<p>$$x^2+14x-72=(x+18)(x-4)$$</p>
+
+<p>Un'osservazione fa risparmiare tempo: più i due numeri della coppia sono vicini tra loro, più la loro differenza è piccola. Se la differenza che ti serve è piccola, comincia dalle coppie «centrali», altrimenti da quelle con un numero molto grande e uno molto piccolo. Se arrivi in fondo alla lista senza successo, puoi concludere con sicurezza che il trinomio non si scompone con numeri interi: hai controllato tutte le possibilità.</p>
+
+<h2 id="controllo">Il controllo lampo</h2>
+
+<p>Se non hai voglia di sviluppare tutto il prodotto, sostituisci un numero piccolo sia nel trinomio sia nella tua risposta. Il valore più comodo, dopo lo zero, è quello che rende facili i conti dentro le parentesi: di solito uno. Se i due risultati sono diversi, la scomposizione è certamente sbagliata. Se coincidono hai un buon indizio, non una dimostrazione: due polinomi diversi possono dare lo stesso valore in un punto particolare. Per questo, nei compiti in classe, conviene comunque moltiplicare i due binomi almeno a mente, concentrandosi sul termine di mezzo, che è quello dove si sbaglia più spesso. Il primo e l'ultimo termine, di solito, tornano già per come hai scelto i numeri.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Scomponi $x^2-9x+20$.</p>
+
+<ol class="passi">
+  <li><strong>Fattore comune.</strong> Non c'è.</li>
+  <li><strong>Segni.</strong> $p=20>0$ e $s=-9<0$: due numeri negativi.</li>
+  <li><strong>Coppie.</strong> $(-1)(-20)$, $(-2)(-10)$, $(-4)(-5)$.</li>
+  <li><strong>Somma giusta.</strong> $-4-5=-9$.</li>
+  <li><strong>Risultato.</strong> $(x-4)(x-5)$.</li>
+  <li><strong>Verifica.</strong> $x^2-5x-4x+20=x^2-9x+20$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio scrivi prima i segni che ti aspetti.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="tri-stesso">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Scomponi in fattori: $x^{2}-9x+20$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Somma $-9$, prodotto $20$.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>I due numeri hanno lo stesso segno.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$x^{2}-9x+20=\left(x-4\right)\left(x-5\right)$</p></div></details>
+</div>
+
+<div class="prova" data-es="tri-diversi">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Scomponi in fattori: $x^{2}+3x-10$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Somma $3$, prodotto $-10$.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>I due numeri hanno segni opposti.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$x^{2}+3x-10=\left(x+5\right)\left(x-2\right)$</p></div></details>
+</div>
+
+<div class="prova" data-es="tri-composto">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Scomponi in fattori: $2x^{2}+5x-3$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Somma $5$, prodotto $-6$.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Spezza il termine di mezzo e raccogli a coppie.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$2x^{2}+5x-3=\left(2x-1\right)\left(x+3\right)$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque sviste tipiche.</p>
+
+<div class="errore">
+  <h3>1. Scambiare somma e prodotto</h3>
+  <p>In $x^2+7x+12$ si cercano numeri con somma $12$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> la somma va con la $x$, il prodotto sta da solo.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Controllare solo il prodotto</h3>
+  <p>Si scrive $(x+2)(x+6)$ perché $2\cdot 6=12$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> sviluppando compare $8x$.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Sbagliare i segni</h3>
+  <p>Per $x^2-x-12$ si scrive $(x+4)(x-3)$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> la somma verrebbe $+1$.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Usare il metodo semplice con a diverso da 1</h3>
+  <p>Per $2x^2+7x+3$ si scrive $(x+1)(x+6)$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il prodotto comincia con $x^2$ e non con $2x^2$.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Perdere il fattore raccolto</h3>
+  <p>La risposta a $3x^2-3x-18$ è $(x-3)(x+2)$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> sostituisci $x=0$: otterresti $-6$ invece di $-18$.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Per quali valori interi di $k$ il trinomio $x^2+kx+6$ si scompone in due binomi con numeri interi?</strong></p>
+
+<p>Che cosa deve essere il numero $6$ rispetto ai due numeri cercati?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>È il loro prodotto: elenca tutte le coppie, anche quelle negative.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Le coppie sono $1,6$; $2,3$; $-1,-6$; $-2,-3$. Quindi $k$ vale $7$, $5$, $-7$ oppure $-5$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>$x^2+sx+p=(x+a)(x+b)$ con $a+b=s$ e $ab=p$.</li>
+  <li>$p>0$: stesso segno; $p<0$: segni opposti.</li>
+  <li>Con $ax^2+bx+c$: somma $b$, prodotto $ac$, poi raccolta a coppie.</li>
+  <li>Prima il fattore comune.</li>
+  <li>Verifica sempre moltiplicando.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Fai una tabella con due colonne: le coppie che danno il prodotto e le loro somme. Compilala tutta, con calma, invece di tentare a memoria. Per capire se hai capito, inventa due numeri, costruisci il trinomio e passalo a un compagno da scomporre.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

@@ -1,0 +1,237 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Per MCD e mcm tra polinomi prima si scompone tutto in fattori. Il MCD prende solo i fattori comuni con l'esponente minore; il mcm prende tutti i fattori con l'esponente maggiore.</p>
+  <ol>
+    <li>Scomponi ogni polinomio fino in fondo.</li>
+    <li>Scrivi i fattori uguali nello stesso modo.</li>
+    <li>Per il MCD scegli i comuni, esponente minimo.</li>
+    <li>Per il mcm prendili tutti, esponente massimo.</li>
+  </ol>
+</div>
+
+<p class="skip">La regola la conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Dai numeri ai polinomi</h2>
+
+<p>Sai calcolare il MCD tra $12$ e $18$: scomponi $12=2^2\cdot 3$ e $18=2\cdot 3^2$, poi scegli. Il risultato è $6$, mentre il mcm è $36$. Tra $x^2-9$ e $x^2+6x+9$ si può fare la stessa cosa? Che cosa prende il posto dei numeri primi?</p>
+
+<h2 id="bridging">I fattori che non si scompongono</h2>
+
+<p>Con i numeri naturali si usa la <a href="../multipli-divisori-mcd-mcm/">scomposizione in fattori primi</a> per MCD e mcm. Con i polinomi il ruolo dei primi è svolto dai fattori <strong>irriducibili</strong>, cioè quelli che non si possono scrivere come prodotto di polinomi di grado più basso: per esempio $x+3$, $x-3$, $x^2+9$. Per trovarli servono le tecniche di scomposizione: <a href="../scomposizione-raccoglimento-totale-parziale/">raccoglimento</a>, <a href="../scomposizione-prodotti-notevoli/">prodotti notevoli</a> e <a href="../scomposizione-trinomio-secondo-grado-1a-superiore/">trinomio di secondo grado</a>.</p>
+
+<h2 id="definizioni">Che cosa significano</h2>
+
+<p>Un polinomio $D$ è un divisore comune di $A$ e $B$ se li divide entrambi senza resto. Il <strong>massimo comune divisore</strong> è quello di grado più alto. Un multiplo comune è un polinomio divisibile sia per $A$ sia per $B$; il <strong>minimo comune multiplo</strong> è quello di grado più basso.</p>
+
+<div class="formula-box">
+  <span class="callout-tag">La regola</span>
+  <p>$\text{MCD}:\ \text{fattori comuni, esponente minimo}$</p>
+  <p>$\text{mcm}:\ \text{tutti i fattori, esponente massimo}$</p>
+</div>
+
+<h2 id="monomi">Il caso dei monomi</h2>
+
+<p>Tra $12a^3b$ e $18a^2b^4$ si lavora prima sui coefficienti: MCD $6$, mcm $36$. Poi sulle lettere. La $a$ compare con esponenti $3$ e $2$, la $b$ con $1$ e $4$:</p>
+
+<p>$$\text{MCD}=6a^2b,\qquad \text{mcm}=36a^3b^4$$</p>
+
+<p>Con i polinomi il ragionamento è identico, solo che al posto delle lettere ci sono intere parentesi.</p>
+
+<h2 id="polinomi">Il primo esempio con i polinomi</h2>
+
+<p>Siano $A=x^2-9$ e $B=x^2+6x+9$. Le scomposizioni sono:</p>
+
+<p>$$A=(x-3)(x+3),\qquad B=(x+3)^2$$</p>
+
+<p>L'unico fattore comune è $x+3$, con esponenti $1$ in $A$ e $2$ in $B$. Quindi:</p>
+
+<p>$$\text{MCD}=x+3,\qquad \text{mcm}=(x-3)(x+3)^2$$</p>
+
+<p>Non serve sviluppare il mcm: la forma scomposta è quella utile.</p>
+
+<figure class="math-fig eq-widget" id="mm-widget">
+  <div class="glass">
+    <p class="eq-titolo">Cambia i fattori e guarda MCD e mcm</p>
+    <div class="q-ops" data-mm="controlli" hidden>
+      <button type="button" data-modo="quadrati" aria-pressed="true">quadrati</button>
+      <button type="button" data-modo="trinomio" aria-pressed="false">trinomio</button>
+      <button type="button" data-modo="numeri" aria-pressed="false">con numeri</button>
+    </div>
+    <div class="pw-fig" data-mm="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-mm="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-mm="controlli" hidden>
+      <div><label for="mm-a">a <b data-val="a">3</b></label><input type="range" id="mm-a" min="1" max="6" step="1" value="3"></div>
+      <div><label for="mm-b">b <b data-val="b">3</b></label><input type="range" id="mm-b" min="1" max="6" step="1" value="3"></div>
+    </div>
+  </div>
+  <figcaption>I due polinomi $x^2-9$ e $x^2+6x+9$. Con JavaScript attivo puoi cambiare numeri e tipo di coppia.</figcaption>
+</figure>
+
+<p>Prima di spostare il cursore, prevedi: se porti $b$ a $5$, quanto diventa il MCD?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Diventa $1$: $(x-3)(x+3)$ e $(x+5)^2$ non hanno fattori comuni.</p></div>
+</details>
+
+<h2 id="coefficienti">Quando ci sono anche i numeri</h2>
+
+<p>I coefficienti numerici raccolti fanno parte della scomposizione. Per $A=2x^2-2$ e $B=4x^2+8x+4$:</p>
+
+<p>$$A=2(x-1)(x+1),\qquad B=4(x+1)^2$$</p>
+
+<p>Il MCD dei numeri $2$ e $4$ è $2$, il mcm è $4$. Perciò:</p>
+
+<p>$$\text{MCD}=2(x+1),\qquad \text{mcm}=4(x-1)(x+1)^2$$</p>
+
+<h2 id="segni">I segni opposti</h2>
+
+<p>Due fattori come $x-1$ e $1-x$ sembrano diversi ma lo sono solo per il segno: $1-x=-(x-1)$. Prima di confrontare conviene riscriverli nella stessa forma, portando il meno davanti. Per MCD e mcm tra polinomi il segno complessivo si sceglie di solito in modo che il termine di grado più alto sia positivo.</p>
+
+<h2 id="tre">Con tre polinomi</h2>
+
+<p>La regola non cambia. Siano $x^2-x$, $x^2-1$ e $x^2-2x+1$. Le scomposizioni sono:</p>
+
+<p>$$x(x-1),\qquad (x-1)(x+1),\qquad (x-1)^2$$</p>
+
+<p>Presente in tutti e tre c'è solo $x-1$, con esponente minimo $1$: $\text{MCD}=x-1$. Per il mcm si prendono $x$, $x+1$ e $(x-1)^2$: $\text{mcm}=x(x+1)(x-1)^2$. Attenzione: per il MCD un fattore deve comparire in <em>tutti</em> i polinomi, non solo in due.</p>
+
+<h2 id="particolari">Due situazioni da riconoscere</h2>
+
+<p>Se non ci sono fattori comuni, i polinomi si dicono <strong>primi tra loro</strong>. Per $x-1$ e $x+1$ il MCD è $1$ e il mcm è il prodotto $x^2-1$.</p>
+
+<p>Se uno è multiplo dell'altro, come $x^2-1$ e $x-1$, il MCD è il più piccolo, $x-1$, e il mcm è il più grande, $x^2-1$.</p>
+
+<p>Con due polinomi vale anche un controllo utile: il prodotto di MCD e mcm è uguale al prodotto dei due polinomi, a meno del segno. Nel primo esempio $(x+3)\cdot(x-3)(x+3)^2$ coincide con $(x^2-9)(x^2+6x+9)$. Con i numeri: $6\cdot 36=12\cdot 18=216$.</p>
+
+<h2 id="serve">A che cosa serve</h2>
+
+<p>Il MCD serve a semplificare una frazione algebrica: si dividono numeratore e denominatore per il fattore comune. Il mcm serve a sommare frazioni con denominatori diversi, esattamente come con le frazioni numeriche. In entrambi i casi i valori della lettera che annullano un denominatore restano esclusi.</p>
+
+<h2 id="tabella">La tabella dei fattori</h2>
+
+<p>Quando i polinomi sono più di due o i fattori sono tanti, conviene organizzare il lavoro. Prendi $x^3-x$ e $x^3-2x^2+x$. In entrambi si comincia dal raccoglimento di $x$:</p>
+
+<p>$$x^3-x=x(x-1)(x+1),\qquad x^3-2x^2+x=x(x-1)^2$$</p>
+
+<p>I fattori diversi sono tre: $x$, $x-1$ e $x+1$. Il primo polinomio li contiene con esponenti $1$, $1$ e $1$; il secondo con esponenti $1$, $2$ e $0$. Prendendo i minimi si ottengono $1$, $1$, $0$; prendendo i massimi $1$, $2$, $1$. Quindi:</p>
+
+<p>$$\text{MCD}=x(x-1),\qquad \text{mcm}=x(x-1)^2(x+1)$$</p>
+
+<p>Scrivere lo zero per un fattore assente evita la svista più comune, cioè infilare nel MCD qualcosa che compare in un polinomio soltanto. Alla fine fai il controllo: il MCD deve dividere ciascun polinomio, e ciascun polinomio deve dividere il mcm. Con la forma scomposta lo vedi a occhio, confrontando gli esponenti fattore per fattore, senza eseguire nessuna <a href="../divisione-polinomi/">divisione</a>.</p>
+
+<h2 id="ordine">In quale ordine lavorare</h2>
+
+<p>Davanti a un esercizio lungo conviene non mescolare le due fasi. Prima scomponi tutti i polinomi, uno alla volta, e controlla ogni scomposizione. Solo dopo passa a scegliere i fattori. Chi cerca il MCD mentre sta ancora scomponendo finisce spesso per dimenticare un fattore o per prenderne uno che poi si sarebbe spezzato ancora. Scrivi le scomposizioni incolonnate, con i fattori uguali uno sotto l'altro: il confronto diventa quasi immediato, e anche chi corregge segue meglio il tuo ragionamento. Infine lascia il risultato in forma di prodotto, a meno che il testo non chieda espressamente di sviluppare.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Trova MCD e mcm di $x^2-16$ e $x^2+7x+12$.</p>
+
+<ol class="passi">
+  <li><strong>Primo.</strong> Differenza di quadrati: $(x-4)(x+4)$.</li>
+  <li><strong>Secondo.</strong> Somma $7$ e prodotto $12$: $(x+3)(x+4)$.</li>
+  <li><strong>Comuni.</strong> Solo $x+4$.</li>
+  <li><strong>MCD.</strong> $x+4$.</li>
+  <li><strong>mcm.</strong> $(x-4)(x+4)(x+3)$.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio scrivi le due scomposizioni una sotto l'altra.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="mcdp-mcd">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Trova il MCD tra $x^{2}-4$ e $x^{2}+5x+6$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Scomponi entrambi.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Solo i fattori in comune.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\text{MCD}=\left(x+2\right)$</p></div></details>
+</div>
+
+<div class="prova" data-es="mcdp-mcm">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Trova il mcm tra $x^{2}-25$ e $x^{2}+6x+5$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Scomponi entrambi.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Tutti i fattori, ciascuno una volta.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\text{mcm}=\left(x-5\right)\left(x+5\right)\left(x+1\right)$</p></div></details>
+</div>
+
+<div class="prova" data-es="mcdp-quadrato">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Trova il mcm tra $x^{2}-6x+9$ e $x^{2}-x-6$.</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Uno è un quadrato di binomio.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Esponente maggiore per il fattore comune.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\text{mcm}=\left(x-3\right)^{2}\left(x+2\right)$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque confusioni tipiche.</p>
+
+<div class="errore">
+  <h3>1. Non scomporre fino in fondo</h3>
+  <p>Si lascia $x^2-9$ intero e non si vede il fattore comune.</p>
+  <p class="come"><strong>Come accorgertene:</strong> ogni fattore di secondo grado va esaminato ancora.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Scambiare le due regole</h3>
+  <p>Nel MCD finiscono tutti i fattori.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il MCD non può avere grado maggiore dei polinomi di partenza.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Cancellare termini invece che fattori</h3>
+  <p>Si dice che $x^2+1$ e $x^2+2$ hanno in comune $x^2$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> un fattore moltiplica tutto il polinomio.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Sommare gli esponenti nel mcm</h3>
+  <p>Da $(x+3)$ e $(x+3)^2$ si ricava $(x+3)^3$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> si prende il maggiore, non la somma.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Dimenticare i numeri</h3>
+  <p>In $2x-2$ si ignora il $2$ raccolto.</p>
+  <p class="come"><strong>Come accorgertene:</strong> il mcm deve essere divisibile per ciascun polinomio.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Due polinomi di secondo grado hanno MCD $x-2$ e mcm $(x-2)(x+1)(x+5)$. Quali possono essere?</strong></p>
+
+<p>Quanti fattori ha ciascun polinomio?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Entrambi contengono $x-2$; gli altri due fattori del mcm vanno distribuiti uno per parte.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>A meno di numeri moltiplicativi sono $(x-2)(x+1)=x^2-x-2$ e $(x-2)(x+5)=x^2+3x-10$.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Prima scomporre.</li>
+  <li>MCD: comuni, esponente minimo.</li>
+  <li>mcm: tutti, esponente massimo.</li>
+  <li>Senza fattori comuni il MCD è $1$.</li>
+  <li>Con due polinomi: $\text{MCD}\cdot\text{mcm}=A\cdot B$, a meno del segno.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Fai una tabella: una riga per polinomio, una colonna per ogni fattore diverso, e in ogni casella l'esponente, anche $0$. Il MCD prende il minimo di ogni colonna, il mcm il massimo. Per capire se hai capito, spiega a un compagno perché un fattore assente da un polinomio non entra nel MCD.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

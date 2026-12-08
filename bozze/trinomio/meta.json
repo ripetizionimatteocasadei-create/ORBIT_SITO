@@ -1,0 +1,16 @@
+{
+ "slug": "scomposizione-trinomio-secondo-grado-1a-superiore",
+ "title": "Scomposizione del trinomio di secondo grado",
+ "h1_plain": "Scomposizione del trinomio di secondo grado: somma e prodotto",
+ "h1_html": "<span class=\"gradient-text\">Scomposizione del trinomio di secondo grado</span>: somma e prodotto",
+ "description": "Scomposizione del trinomio di secondo grado con somma e prodotto: segni, coefficiente diverso da 1, verifica ed esercizi guidati.",
+ "data": "2026-12-08",
+ "keyword": "scomposizione del trinomio di secondo grado",
+ "keyword_secondarie": ["trinomio speciale", "somma e prodotto", "trinomio con coefficiente diverso da 1", "scomporre un trinomio", "esercizi sul trinomio"],
+ "tag": ["matematica", "calcolo letterale", "1ª superiore"],
+ "cluster": "calcolo-letterale",
+ "og_image": "/assets/img/blog/scomposizione-trinomio-secondo-grado-1a-superiore-og.png",
+ "og_alt": "Trinomio di secondo grado scomposto nel prodotto di due binomi",
+ "cta_testo": "Scrivimi su WhatsApp: portami il trinomio che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["letterale.js", "esercizi.js"]
+}

@@ -135,7 +135,40 @@
     return (r.g > 1 ? "Prima si raccoglie il numero comune. " : "") + t;
   }
 
-  var API = { raccogli: raccogli, rcFigura: rcFigura, rcLettura: rcLettura, scompone: scompone, snFigura: snFigura, snLettura: snLettura, dividi: dividi, divisione: divisione, dvFigura: dvFigura, dvLettura: dvLettura, ruffini: ruffini, rfFigura: rfFigura, rfLettura: rfLettura, notevole: notevole, pnFigura: pnFigura, pnLettura: pnLettura, cubo: cubo, cbFigura: cbFigura, cbLettura: cbLettura, termine: termine, polinomio: polinomio, monomi: monomi, mnFigura: mnFigura, mnLettura: mnLettura, polinomi: polinomi, plFigura: plFigura, plLettura: plLettura };
+  // (kx + a)(x + b)
+  function trinomio(a, b, modo) {
+    var k = +modo, g = mcd2(k, Math.abs(a)) || 1;
+    function fat(c) { return c.length === 2 && c[0] === 0 && c[1] === 1 ? "x" : "(" + polinomio(c) + ")"; }
+    return { k: k, a: a, b: b, P: polinomio([a * b, a + k * b, k]), s: a + k * b, p: k * a * b, F: (g > 1 ? String(g) : "") + fat([a / g, k / g]) + fat([b, 1]) };
+  }
+  function trFigura(r) { return rcFigura(r); }
+  function trLettura(r) {
+    if (r.k === 1) { return "Servono due numeri con somma " + meno(r.s) + " e prodotto " + meno(r.p) + ": sono " + meno(r.a) + " e " + meno(r.b) + "."; }
+    return "Servono due numeri con somma " + meno(r.s) + " e prodotto " + meno(r.p) + ": sono " + meno(r.a) + " e " + meno(r.k * r.b) + ".";
+  }
+  // fattori: chiave c = binomio (x + c)
+  function comuni(a, b, modo) {
+    function somma(m, c) { m[c] = (m[c] || 0) + 1; }
+    var A = { n: 1, f: {} }, B = { n: 1, f: {} };
+    if (modo === "quadrati") { somma(A.f, a); somma(A.f, -a); somma(B.f, b); somma(B.f, b); }
+    else if (modo === "trinomio") { somma(A.f, a); somma(A.f, b); somma(B.f, a); somma(B.f, -a); }
+    else { A.n = 6; B.n = 4; somma(A.f, a); somma(A.f, a); somma(B.f, a); somma(B.f, b); }
+    var D = { n: mcd2(A.n, B.n), f: {} }, M = { n: A.n * B.n / mcd2(A.n, B.n), f: {} };
+    Object.keys(A.f).concat(Object.keys(B.f)).forEach(function (c) {
+      var i = A.f[c] || 0, j = B.f[c] || 0;
+      if (Math.min(i, j)) { D.f[c] = Math.min(i, j); }
+      M.f[c] = Math.max(i, j);
+    });
+    function scrivi(o) {
+      var s = Object.keys(o.f).map(Number).sort(function (x, y) { return x - y; }).map(function (c) { return "(" + polinomio([c, 1]) + ")" + (o.f[c] > 1 ? APICI[o.f[c]] : ""); }).join("");
+      return s ? (o.n > 1 ? o.n : "") + s : String(o.n);
+    }
+    return { A: scrivi(A), B: scrivi(B), D: scrivi(D), M: scrivi(M) };
+  }
+  function mmFigura(r) { return "<div><p class=\"fz-grande\">A = " + r.A + "</p><p class=\"fz-grande\">B = " + r.B + "</p><p class=\"fz-grande\">MCD = " + r.D + "</p><p class=\"fz-grande\">mcm = " + r.M + "</p></div>"; }
+  function mmLettura(r) { return r.D === "1" ? "Nessun fattore in comune: il MCD è 1 e il mcm è il prodotto." : "MCD: solo i fattori comuni, con l’esponente minore. mcm: tutti, con l’esponente maggiore."; }
+
+  var API = { trinomio: trinomio, trFigura: trFigura, trLettura: trLettura, comuni: comuni, mmFigura: mmFigura, mmLettura: mmLettura, raccogli: raccogli, rcFigura: rcFigura, rcLettura: rcLettura, scompone: scompone, snFigura: snFigura, snLettura: snLettura, dividi: dividi, divisione: divisione, dvFigura: dvFigura, dvLettura: dvLettura, ruffini: ruffini, rfFigura: rfFigura, rfLettura: rfLettura, notevole: notevole, pnFigura: pnFigura, pnLettura: pnLettura, cubo: cubo, cbFigura: cbFigura, cbLettura: cbLettura, termine: termine, polinomio: polinomio, monomi: monomi, mnFigura: mnFigura, mnLettura: mnLettura, polinomi: polinomi, plFigura: plFigura, plLettura: plLettura };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (typeof document === "undefined") { return; }
 
@@ -168,6 +201,8 @@
     render();
   }
   function init() {
+    widget("tr-widget", "tr", ["a", "b"], "1", function (v, m) { var r = trinomio(v[0], v[1], m); return [trFigura(r), trLettura(r)]; });
+    widget("mm-widget", "mm", ["a", "b"], "quadrati", function (v, m) { var r = comuni(v[0], v[1], m); return [mmFigura(r), mmLettura(r)]; });
     widget("rc-widget", "rc", ["a", "b"], "parziale", function (v, m) { var r = raccogli(v[0], v[1], m); return [rcFigura(r), rcLettura(r)]; });
     widget("sn-widget", "sn", ["a", "b"], "differenza", function (v, m) { var r = scompone(v[0], v[1], m); return [snFigura(r), snLettura(r)]; });
     widget("dv-widget", "dv", ["b", "c"], "meno1", function (v, m) { var r = divisione(v[0], v[1], m); return [dvFigura(r), dvLettura(r)]; });

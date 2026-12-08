@@ -60,6 +60,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Regola di Ruffini | `regola-ruffini` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 3) |
 | Scomposizione: raccoglimento totale e parziale | `scomposizione-raccoglimento-totale-parziale` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 4) |
 | Scomposizione con i prodotti notevoli | `scomposizione-prodotti-notevoli` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 4) |
+| Scomposizione del trinomio di secondo grado | `scomposizione-trinomio-secondo-grado-1a-superiore` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 5) |
+| MCD e mcm tra polinomi | `mcd-mcm-polinomi` | Bozza pronta, controlli superati (matematica, calcolo letterale pezzo 5) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

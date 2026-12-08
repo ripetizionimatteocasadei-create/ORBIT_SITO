@@ -1357,7 +1357,46 @@
     return flEs("In un torchio idraulico la sezione grande è $" + n + "$ volte quella piccola. Di quanto deve scendere il pistone piccolo perché quello grande salga di $" + d2 + "\\ \\text{cm}$?", "d_1=" + d2 * n + "\\ \\text{cm}", "Il volume di liquido che esce da una parte entra dall'altra.", "Il pistone stretto deve muoversi di più.", { n: n, d2: d2 });
   }
 
+  function triDue(r, segni) {
+    var a, b;
+    do { a = ri(r, 1, 9); b = ri(r, 1, 9); if (segni === "diversi") { b = -b; } else if (r() < 0.5) { a = -a; b = -b; } } while (a === b || a === -b);
+    return [a, b];
+  }
+  function genTri(r, segni) {
+    var c = triDue(r, segni), a = c[0], b = c[1];
+    return scEs([a * b, a + b, 1], scPar([a, 1]) + scPar([b, 1]), "Cerca due numeri con somma $" + (a + b) + "$ e prodotto $" + a * b + "$.", segni === "diversi" ? "Il prodotto è negativo: i due numeri hanno segni opposti." : "Il prodotto è positivo: i due numeri hanno lo stesso segno, quello della somma.");
+  }
+  function genTriComposto(r) {
+    var k = pick(r, [2, 3, 5]), a, b;
+    do { a = ltNz(r, 7); b = ltNz(r, 5); } while (a % k === 0 || a === k * b || a === -k * b);
+    return scEs([a * b, a + k * b, k], scPar([a, k]) + scPar([b, 1]), "Cerca due numeri con somma $" + (a + k * b) + "$ e prodotto $" + k * a * b + "$.", "Spezza il termine di primo grado e raccogli a coppie.");
+  }
+  function mcdF(l) { return l.map(function (t) { return scPar([t[0], 1]) + (t[1] > 1 ? "^{" + t[1] + "}" : ""); }).join(""); }
+  function mcdEs(testo, A, B, ris, che, i1, i2) {
+    var a = ltPoli(A), b = ltPoli(B);
+    return { testo: "Trova " + testo + " tra $" + a + "$ e $" + b + "$.", i1: i1, i2: i2, sol: "<p>$\\text{" + che + "}=" + ris + "$</p>", ans: { tipo: "mcdp", A: a, B: b, ris: ris } };
+  }
+  function mcdTre(r) { var a = ri(r, 1, 6), b; do { b = ri(r, 1, 8); } while (b === a); return [a, b]; }
+  function genMcdp(r) {
+    var c = mcdTre(r), a = c[0], b = c[1];
+    return mcdEs("il MCD", [-a * a, 0, 1], ltPer([a, 1], [b, 1]), mcdF([[a, 1]]), "MCD", "Scomponi entrambi i polinomi.", "Prendi solo i fattori che compaiono in tutti e due.");
+  }
+  function genMcmp(r) {
+    var c = mcdTre(r), a = c[0], b = c[1];
+    return mcdEs("il mcm", [-a * a, 0, 1], ltPer([a, 1], [b, 1]), mcdF([[-a, 1], [a, 1], [b, 1]]), "mcm", "Scomponi entrambi i polinomi.", "Prendi tutti i fattori, comuni e non comuni, una volta ciascuno con l'esponente più alto.");
+  }
+  function genMcmQ(r) {
+    var c = mcdTre(r), a = c[0] * (r() < 0.5 ? -1 : 1), b = c[1];
+    return mcdEs("il mcm", [a * a, 2 * a, 1], ltPer([a, 1], [b, 1]), mcdF([[a, 2], [b, 1]]), "mcm", "Uno dei due è un quadrato di binomio.", "Il fattore comune va preso con l'esponente maggiore.");
+  }
+
   var GEN = {
+    "tri-stesso": function (r) { return genTri(r, "uguali"); },
+    "tri-diversi": function (r) { return genTri(r, "diversi"); },
+    "tri-composto": genTriComposto,
+    "mcdp-mcd": genMcdp,
+    "mcdp-mcm": genMcmp,
+    "mcdp-quadrato": genMcmQ,
     "st-pressione": genStPressione,
     "st-profondita": genStProfondita,
     "st-forza": genStForza,
