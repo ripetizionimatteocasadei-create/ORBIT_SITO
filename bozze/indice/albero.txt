@@ -346,8 +346,8 @@
 ### Le forze | S
 - ~ Forza peso e massa
 - ~ Forza elastica e legge di Hooke
-- Attrito statico e dinamico
-- Reazioni vincolari
+- ~ Attrito statico e dinamico
+- ~ Reazioni vincolari
 - Equilibrio del punto materiale
 - Il piano inclinato: equilibrio
 

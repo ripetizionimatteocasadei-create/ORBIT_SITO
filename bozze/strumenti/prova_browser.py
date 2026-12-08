@@ -37,6 +37,8 @@ PAGINE = {
     "forza-elastica-legge-hooke": ("hk-widget", "[data-modo='grafico']", "#hk-f", "[data-hk='figura']"),
     "proposizioni-logiche-connettivi": ("lg-widget", "[data-modo='o']", "#lg-q", "[data-lg='figura']"),
     "quantificatori-negazione-frase": ("qn-widget", "[data-modo='esiste']", "#qn-a", "[data-qn='figura']"),
+    "attrito-statico-dinamico": ("at-widget", "[data-modo='gomma']", "#at-f", "[data-at='figura']"),
+    "reazioni-vincolari": ("rv-widget", "[data-modo='spinge']", "#rv-m", "[data-rv='figura']"),
 }
 ok = True
 with sync_playwright() as pw:

@@ -26,6 +26,24 @@ for r, t in o["hk"]:
     cm = R(r["F"], r["k"]) * 100
     segno = "=" if (cm * 10).is_integer else "≈"
     err += not (abs(r["cm"] - float(cm)) < 1e-9 and f"allungamento {segno} {it(cm)} cm" in t)
+js2 = f"""
+const M = require({json.dumps(str(JS))}); const o = {{ at: [], rv: [] }};
+for (let m = 1; m <= 20; m++) for (let F = 0; F <= 100; F++) {{ for (const s of ['legno', 'gomma', 'ghiaccio']) {{ const r = M.attrito(m, F, s); o.at.push([r, M.atFigura(r)]); }}
+  for (const s of ['appoggio', 'spinge', 'solleva']) {{ const r = M.vincolo(m, F, s); o.rv.push([r, M.rvFigura(r)]); }} }}
+process.stdout.write(JSON.stringify(o));
+"""
+o2 = json.loads(subprocess.run(["node", "-e", js2], capture_output=True, text=True, check=True, encoding="utf-8").stdout)
+for r, t in o2["at"]:
+    mus, mud = {"legno": (R(1, 2), R(3, 10)), "gomma": (R(1), R(4, 5)), "ghiaccio": (R(3, 100), R(2, 100))}[r["sup"]]
+    P = R(98, 10) * r["m"]
+    fermo = r["F"] <= mus * P
+    A = r["F"] if fermo else mud * P
+    err += not (r["fermo"] == fermo and f"massimo statico {it(mus * P)} N" in t and f"attrito {it(A)} N" in t)
+for r, t in o2["rv"]:
+    P = R(98, 10) * r["m"]
+    N = max(0, P + {"appoggio": 0, "spinge": r["F"], "solleva": -r["F"]}[r["modo"]])
+    err += f"reazione N = {it(N)} N" not in t
+o.update(o2)
 print({k: len(v) for k, v in o.items()}, "differenze con sympy =", err)
 print("ESITO:", "tutto corretto" if err == 0 else "ERRORI")
 sys.exit(1 if err else 0)

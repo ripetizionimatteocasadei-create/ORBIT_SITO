@@ -1,0 +1,250 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Le reazioni vincolari sono le forze che un vincolo esercita su un corpo per impedirgli certi movimenti.</p>
+  <ol>
+    <li><strong>Piano d'appoggio</strong>: spinge in direzione perpendicolare alla superficie (forza normale $N$).</li>
+    <li><strong>Filo</strong>: tira lungo la propria direzione (tensione $T$); non può spingere.</li>
+    <li>Il valore non ha una formula fissa: si ricava dall'equilibrio, cioè dalle altre forze.</li>
+  </ol>
+</div>
+
+<p class="skip">Piano e filo li conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">Perché il libro non cade</h2>
+
+<p>Un libro di $2\ \text{kg}$ è fermo sul tavolo. La Terra lo tira verso il basso con quasi venti newton, eppure non si muove. Che cosa lo trattiene? Può un tavolo, che non ha muscoli né motori, esercitare una forza?</p>
+
+<h2 id="bridging">Il tavolo si piega, di pochissimo</h2>
+
+<p>Sì. Appoggia un oggetto pesante su un asse sottile: l'asse si incurva e, tornando elastico, spinge verso l'alto. Un tavolo robusto fa la stessa cosa, con una deformazione troppo piccola per vederla. È lo stesso meccanismo della molla descritta dalla <a href="../forza-elastica-legge-hooke/">legge di Hooke</a>, con una costante enorme.</p>
+
+<h2 id="vincoli">Vincoli e reazioni</h2>
+
+<p>Si chiama <strong>vincolo</strong> tutto ciò che limita il movimento di un corpo: il pavimento impedisce di sprofondare, una parete di attraversarla, il filo di un lampadario di cadere. La forza con cui il vincolo ottiene questo risultato è la <strong>reazione vincolare</strong>.</p>
+
+<p>Ha una caratteristica che la distingue dal peso: non si conosce in anticipo. Il vincolo dà esattamente la forza necessaria, entro i limiti della sua resistenza. Oltre quei limiti l'asse si spezza e il filo si rompe.</p>
+
+<h2 id="normale">La reazione del piano</h2>
+
+<p>La forza di un piano liscio è perpendicolare alla superficie e rivolta verso il corpo: per questo si chiama <strong>forza normale</strong>, indicata con $N$ o $F_v$. Un piano può soltanto spingere, non trattenere, quindi $N\ge 0$.</p>
+
+<p>Per il libro fermo sul tavolo orizzontale agiscono due forze: il <a href="../forza-peso-massa/">peso</a> in giù e la reazione in su. L'equilibrio chiede che si annullino:</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Piano orizzontale, nessun'altra forza</span>
+  <p>$N=P=m\cdot g$</p>
+</div>
+
+<p>$$N=2\cdot 9{,}8=19{,}6\ \text{N}$$</p>
+
+<h2 id="diversa">Quando la reazione non è uguale al peso</h2>
+
+<p>La formula qui sopra vale solo in quel caso. Se premi il libro con $10\ \text{N}$, il tavolo deve reggere di più:</p>
+
+<p>$$N=19{,}6+10=29{,}6\ \text{N}$$</p>
+
+<p>Se invece lo tiri verso l'alto con $5\ \text{N}$, una parte del peso la reggi tu:</p>
+
+<p>$$N=19{,}6-5=14{,}6\ \text{N}$$</p>
+
+<p>E se tiri con $25\ \text{N}$, più del peso, il libro si stacca: non c'è più contatto, quindi $N=0$. Un risultato negativo in questo calcolo non significa che il tavolo tira in giù, ma che l'ipotesi «il libro è appoggiato» è sbagliata.</p>
+
+<figure class="math-fig eq-widget" id="rv-widget">
+  <div class="glass">
+    <p class="eq-titolo">Premi o solleva il blocco</p>
+    <div class="q-ops" data-rv="controlli" hidden>
+      <button type="button" data-modo="appoggio" aria-pressed="true">appoggio</button>
+      <button type="button" data-modo="spinge" aria-pressed="false">premo</button>
+      <button type="button" data-modo="solleva" aria-pressed="false">sollevo</button>
+    </div>
+    <div class="pw-fig" data-rv="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-rv="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-rv="controlli" hidden>
+      <div><label for="rv-m">massa <b data-val="m">2 kg</b></label><input type="range" id="rv-m" min="1" max="10" step="1" value="2"></div>
+      <div><label for="rv-f">tua forza <b data-val="f">10 N</b></label><input type="range" id="rv-f" min="0" max="50" step="1" value="10"></div>
+    </div>
+  </div>
+  <figcaption>Un blocco di $2\ \text{kg}$ appoggiato sul tavolo. Con JavaScript attivo puoi premerlo o sollevarlo.</figcaption>
+</figure>
+
+<p>Prima di toccare i pulsanti, prevedi: con $2\ \text{kg}$ e una tua forza di $30\ \text{N}$ verso l'alto, quanto vale la reazione?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Zero: $30\ \text{N}$ superano il peso di $19{,}6\ \text{N}$ e il blocco lascia il tavolo.</p></div>
+</details>
+
+<h2 id="valori">Lo stesso libro, forza per forza</h2>
+
+<p>Chiama $F$ la forza che eserciti tirando verso l'alto il libro di peso $P=19{,}6\ \text{N}$. L'equilibrio dice che $N+F=P$, quindi $N=P-F$ finché $F\le P$.</p>
+
+<ul>
+  <li>$F=0\ \text{N}$: $N=19{,}6\ \text{N}$.</li>
+  <li>$F=4\ \text{N}$: $N=15{,}6\ \text{N}$.</li>
+  <li>$F=9{,}6\ \text{N}$: $N=10\ \text{N}$.</li>
+  <li>$F=19{,}6\ \text{N}$: $N=0\ \text{N}$, il libro sfiora il tavolo.</li>
+</ul>
+
+<p>Se invece premi con una forza $F$ verso il basso, l'equilibrio diventa $N=P+F$:</p>
+
+<ul>
+  <li>$F=4\ \text{N}$: $N=23{,}6\ \text{N}$.</li>
+  <li>$F=20\ \text{N}$: $N=39{,}6\ \text{N}$.</li>
+  <li>$F=50\ \text{N}$: $N=69{,}6\ \text{N}$.</li>
+</ul>
+
+<p>In tutti i casi la massa resta $m=2\ \text{kg}$ e il peso resta $P=m\cdot g$: cambia soltanto $N$. Indicando con $\sum F_{\text{su}}$ e $\sum F_{\text{giù}}$ le somme delle intensità nei due versi, la condizione da scrivere è sempre</p>
+
+<p>$$\sum F_{\text{su}}=\sum F_{\text{giù}}$$</p>
+
+<h2 id="tensione">Fili e tensione</h2>
+
+<p>Un filo è un vincolo che lavora solo in trazione: tira, non spinge. La forza che esercita è la <strong>tensione</strong> $T$, diretta lungo il filo, dal corpo verso il punto di aggancio. Un lampadario di $3\ \text{kg}$ appeso a un solo filo verticale è in equilibrio quando</p>
+
+<p>$$T=3\cdot 9{,}8=29{,}4\ \text{N}$$</p>
+
+<p>Con due fili verticali uguali e disposti simmetricamente, ciascuno ne regge metà: $T=14{,}7\ \text{N}$. Se i fili sono obliqui, conta soltanto la parte verticale di ogni tensione, che si trova con la <a href="../scomposizione-vettore-componenti/">scomposizione in componenti</a>. Per questo un filo teso quasi in orizzontale deve tirare molto più del peso che regge: prova a tenere ben dritta una corda da bucato con un giubbotto bagnato nel mezzo.</p>
+
+<p>In un filo ideale, di massa trascurabile, la tensione ha la stessa intensità in tutti i punti. Una carrucola senza attrito cambia la direzione del filo ma non il valore di $T$.</p>
+
+<h2 id="catena">Due corpi appesi in fila</h2>
+
+<p>Al soffitto è appeso con un filo un corpo $A$ di massa $m_A=1\ \text{kg}$; sotto $A$, con un secondo filo, pende un corpo $B$ di massa $m_B=3\ \text{kg}$. I due fili hanno tensioni diverse: chiamiamo $T_1$ quella del filo in alto e $T_2$ quella del filo in basso.</p>
+
+<p>Isola $B$. Su di lui agiscono il peso $P_B=3\cdot 9{,}8=29{,}4\ \text{N}$ e la tensione $T_2$, quindi $T_2=29{,}4\ \text{N}$.</p>
+
+<p>Ora isola $A$. In su c'è $T_1$; in giù ci sono il peso $P_A=1\cdot 9{,}8=9{,}8\ \text{N}$ e la tensione $T_2$, perché il filo in basso tira $A$ verso $B$. Perciò $T_1=P_A+T_2$:</p>
+
+<p>$$T_1=9{,}8+29{,}4=39{,}2\ \text{N}$$</p>
+
+<p>Il risultato coincide con $(m_A+m_B)\cdot g=4\cdot 9{,}8$: il filo in alto regge tutto ciò che sta sotto. Se i corpi fossero tre, con $m_C=2\ \text{kg}$ appeso sotto $B$, le tensioni dal basso verso l'alto sarebbero $19{,}6\ \text{N}$, poi $49\ \text{N}$, infine $58{,}8\ \text{N}$.</p>
+
+<h2 id="appoggi">Altri vincoli</h2>
+
+<ul>
+  <li>Una <strong>parete liscia</strong> spinge in orizzontale, perpendicolare a sé stessa.</li>
+  <li>Una <strong>superficie ruvida</strong> ha, oltre a $N$, una componente parallela: è l'<a href="../attrito-statico-dinamico/">attrito</a>.</li>
+  <li>Un <strong>piano inclinato</strong> liscio reagisce in direzione perpendicolare al piano, quindi non verticale.</li>
+  <li>Una <strong>cerniera</strong> può reagire in qualsiasi direzione.</li>
+</ul>
+
+<h2 id="disegno">Il diagramma delle forze</h2>
+
+<p>Per trovare una reazione conviene isolare il corpo. Disegnalo da solo, senza tavolo né fili, e al loro posto metti le forze che esercitavano. Si parte dal peso, che c'è sempre; poi si percorre il bordo del corpo e per ogni punto di contatto si aggiunge una freccia. Niente contatto, niente reazione.</p>
+
+<p>Attenzione a non mettere nel disegno le forze che il corpo esercita sugli altri: la pressione del libro sul tavolo riguarda il tavolo, non il libro.</p>
+
+<p>Poi si scrive l'equilibrio, separatamente per le direzioni: ciò che va in su pareggia ciò che va in giù, ciò che va a destra pareggia ciò che va a sinistra. Le forze si sommano come <a href="../somma-differenza-vettori/">vettori</a>.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Una valigia di $12\ \text{kg}$ è sul pavimento. La tiri per la maniglia verso l'alto con $40\ \text{N}$, senza sollevarla. Poi, al contrario, ci premi sopra con $30\ \text{N}$. Quanto vale la reazione nei due casi?</p>
+
+<ol class="passi">
+  <li><strong>Peso.</strong> $P=12\cdot 9{,}8=117{,}6\ \text{N}$.</li>
+  <li><strong>Disegno, primo caso.</strong> In su $N$ e $40\ \text{N}$, in giù $P$.</li>
+  <li><strong>Equilibrio.</strong> $N+40=117{,}6$, quindi $N=77{,}6\ \text{N}$.</li>
+  <li><strong>Disegno, secondo caso.</strong> In su $N$, in giù $P$ e $30\ \text{N}$.</li>
+  <li><strong>Equilibrio.</strong> $N=117{,}6+30=147{,}6\ \text{N}$.</li>
+  <li><strong>Controllo.</strong> Tirando, $N$ è minore del peso; premendo, è maggiore.</li>
+</ol>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, fai prima il disegno con tutte le frecce.<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="rv-tavolo">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Una scatola di $5\ \text{kg}$ è appoggiata su un tavolo e viene tirata verso l'alto con $12\ \text{N}$. Quanto vale la reazione del tavolo?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Calcola il peso e disegna tutte le forze verticali.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Le forze in su pareggiano quelle in giù.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$N=5\cdot 9{,}8-12=37\ \text{N}$</p></div></details>
+</div>
+
+<div class="prova" data-es="rv-fili">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Un'insegna di $8\ \text{kg}$ è appesa a $2$ cavi verticali uguali, disposti in modo simmetrico. Quanto vale la tensione di ciascun cavo?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>I cavi insieme reggono il peso.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Se lo dividono in parti uguali.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$T=\dfrac{8\cdot 9{,}8}{2}=39{,}2\ \text{N}$</p></div></details>
+</div>
+
+<div class="prova" data-es="rv-massa">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Il piano orizzontale che regge un oggetto fermo esercita su di esso una reazione di $196\ \text{N}$. Nessun'altra forza agisce, oltre al peso. Qual è la massa?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>In equilibrio la reazione pareggia il peso.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dal peso alla massa si divide per $g$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$m=\dfrac{196}{9{,}8}=20\ \text{kg}$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque sviste tipiche.</p>
+
+<div class="errore">
+  <h3>1. Scrivere $N=P$ senza guardare</h3>
+  <p>La valigia tirata con $40\ \text{N}$ avrebbe ancora $N=117{,}6\ \text{N}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> somma le forze in su: supererebbero quelle in giù.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Disegnare $N$ sempre verticale</h3>
+  <p>Contro una parete o su un piano inclinato si traccia una freccia verso l'alto.</p>
+  <p class="come"><strong>Come accorgertene:</strong> la normale forma un angolo retto con la superficie.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Far spingere un filo</h3>
+  <p>La tensione viene disegnata dal filo contro il corpo.</p>
+  <p class="come"><strong>Come accorgertene:</strong> prova a spingere un oggetto con uno spago.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Aggiungere forze senza contatto</h3>
+  <p>Nel disegno compare la reazione di un tavolo che il corpo non tocca più.</p>
+  <p class="come"><strong>Come accorgertene:</strong> per ogni reazione indica con il dito il punto di contatto.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Mettere i chilogrammi nel diagramma</h3>
+  <p>Accanto alla freccia del peso si scrive $12$ e si sottraggono $40\ \text{N}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> si sommano soltanto grandezze con la stessa unità.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Una scatola di $4\ \text{kg}$ è appoggiata sopra una scatola di $6\ \text{kg}$, che sta sul pavimento. Quanto vale la forza del pavimento sulla scatola di sotto? E quella tra le due scatole?</strong></p>
+
+<p>Quale corpo conviene isolare per primo?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>Quella di sopra: ha un solo contatto. Oppure considera le due insieme per trovare la forza del pavimento.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Tra le due: la scatola di sopra è in equilibrio con $4\cdot 9{,}8=39{,}2\ \text{N}$. Pavimento: le due insieme pesano $39{,}2+58{,}8=98\ \text{N}$, e tanto vale la sua reazione.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Il vincolo limita il movimento; la reazione è la sua forza.</li>
+  <li>Piano liscio: $N$ perpendicolare, può solo spingere.</li>
+  <li>Filo: $T$ lungo il filo, può solo tirare.</li>
+  <li>Il valore si ricava dall'equilibrio.</li>
+  <li>$N=m\cdot g$ solo in orizzontale e senza altre forze verticali.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Isola il corpo, disegna il peso, aggiungi una forza per ogni contatto e scrivi che le somme in su e in giù sono uguali. Per capire se hai capito, spiega a un compagno perché una bilancia segna di meno se ti appoggi a un mobile: con $60\ \text{kg}$ e $50\ \text{N}$ scaricati sul mobile, segna circa $54{,}9\ \text{kg}$.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

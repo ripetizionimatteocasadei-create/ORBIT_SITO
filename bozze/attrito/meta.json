@@ -1,0 +1,16 @@
+{
+ "slug": "attrito-statico-dinamico",
+ "title": "Attrito statico e dinamico: formule ed esempi",
+ "h1_plain": "Attrito statico e dinamico: formule, coefficienti ed esempi",
+ "h1_html": "<span class=\"gradient-text\">Attrito statico e dinamico</span>: formule, coefficienti ed esempi",
+ "description": "Attrito statico e dinamico spiegati con esempi: coefficiente di attrito, forza massima, perché la cassa non parte, grafico ed esercizi.",
+ "data": "2026-12-08",
+ "keyword": "attrito statico e dinamico",
+ "keyword_secondarie": ["coefficiente di attrito", "forza di attrito formula", "attrito statico massimo", "attrito radente", "esercizi sull'attrito"],
+ "tag": ["fisica", "le forze", "1ª superiore"],
+ "cluster": "le-forze",
+ "og_image": "/assets/img/blog/attrito-statico-dinamico-og.png",
+ "og_alt": "Attrito statico e dinamico: un blocco spinto sul piano",
+ "cta_testo": "Scrivimi su WhatsApp: portami l'esercizio sull'attrito che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["forze.js", "esercizi.js"]
+}

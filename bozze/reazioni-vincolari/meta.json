@@ -1,0 +1,16 @@
+{
+ "slug": "reazioni-vincolari",
+ "title": "Reazioni vincolari: piano d'appoggio e tensione",
+ "h1_plain": "Reazioni vincolari: piano d'appoggio, fili e tensione",
+ "h1_html": "<span class=\"gradient-text\">Reazioni vincolari</span>: piano d'appoggio, fili e tensione",
+ "description": "Reazioni vincolari spiegate con esempi: forza normale del piano, tensione di un filo, quando N è diversa dal peso, esercizi guidati.",
+ "data": "2026-12-08",
+ "keyword": "reazioni vincolari",
+ "keyword_secondarie": ["forza normale", "reazione del piano di appoggio", "tensione di un filo", "vincoli in fisica", "diagramma delle forze"],
+ "tag": ["fisica", "le forze", "1ª superiore"],
+ "cluster": "le-forze",
+ "og_image": "/assets/img/blog/reazioni-vincolari-og.png",
+ "og_alt": "Reazioni vincolari: peso e forza del piano su un blocco",
+ "cta_testo": "Scrivimi su WhatsApp: portami il disegno delle forze che ti blocca e lo guardiamo con il Metodo ORBIT, una domanda alla volta.",
+ "scripts": ["forze.js", "esercizi.js"]
+}

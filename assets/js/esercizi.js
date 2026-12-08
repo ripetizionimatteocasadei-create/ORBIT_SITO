@@ -1039,7 +1039,41 @@
       sol: "<p>La negazione è $" + q2 + "\\, x\\in\\mathbb{N},\\ x" + op[1] + a + "$.</p>", ans: { tipo: "log", a: a, ogni: ogni, op: op[0] } };
   }
 
+  // ---------------------------------------------------------------- forze: attrito e reazioni vincolari
+  function genAt(r, che) {
+    var m = ri(r, 2, 40), mu = ri(r, 2, 8), F = mu * m * 98 / 100, M = num(mu / 10, 1);
+    var testo = che === "coeff" ? "Per far partire una cassa di $" + m + "\\ \\text{kg}$ ferma su un pavimento orizzontale serve una spinta di almeno $" + num(F, 2) + "\\ \\text{N}$. Quanto vale il coefficiente di attrito statico?"
+      : "Una cassa di $" + m + "\\ \\text{kg}$ " + (che === "max" ? "è ferma" : "scivola") + " su un pavimento orizzontale con coefficiente di attrito " + (che === "max" ? "statico" : "dinamico") + " $" + M + "$. Quanto vale " + (che === "max" ? "l'attrito statico massimo" : "l'attrito dinamico") + "?";
+    var sol = che === "coeff" ? "<p>$\\mu_s=\\dfrac{" + num(F, 2) + "}{" + m + "\\cdot 9{,}8}=" + M + "$</p>" : "<p>$F=" + M + "\\cdot " + m + "\\cdot 9{,}8=" + num(F, 2) + "\\ \\text{N}$</p>";
+    return { testo: testo, i1: "Su un piano orizzontale la reazione ha l'intensità del peso, $m\\cdot g$.", i2: che === "coeff" ? "Dividi la spinta per la reazione del piano." : "Moltiplica il coefficiente per la reazione del piano.",
+      sol: sol, ans: { tipo: "forza2", m: m, mu: mu, F: F } };
+  }
+  function genRvTavolo(r) {
+    var m = ri(r, 3, 30), su = r() < 0.5, F = ri(r, 2, Math.floor(m * 9)), N = (m * 98 + (su ? -F : F) * 10) / 10;
+    return { testo: "Una scatola di $" + m + "\\ \\text{kg}$ è appoggiata su un tavolo e viene " + (su ? "tirata verso l'alto" : "premuta verso il basso") + " con $" + F + "\\ \\text{N}$. Quanto vale la reazione del tavolo?",
+      i1: "Calcola il peso e disegna tutte le forze verticali.", i2: "Le forze verso l'alto pareggiano quelle verso il basso.",
+      sol: "<p>$N=" + m + "\\cdot 9{,}8" + (su ? "-" : "+") + F + "=" + num(N, 1) + "\\ \\text{N}$</p>", ans: { tipo: "forza2", m: m, su: su, F: F, N: N } };
+  }
+  function genRvFili(r) {
+    var m = ri(r, 2, 60), n = pick(r, [2, 4]), T = m * 98 / 10 / n;
+    return { testo: "Un'insegna di $" + m + "\\ \\text{kg}$ è appesa a $" + n + "$ cavi verticali uguali, disposti in modo simmetrico. Quanto vale la tensione di ciascun cavo?",
+      i1: "Tutti i cavi insieme reggono il peso.", i2: "Cavi uguali e simmetrici si dividono il peso in parti uguali.",
+      sol: "<p>$T=\\dfrac{" + m + "\\cdot 9{,}8}{" + n + "}=" + num(T, 2) + "\\ \\text{N}$</p>", ans: { tipo: "forza2", m: m, n: n, T: T } };
+  }
+  function genRvMassa(r) {
+    var m = ri(r, 2, 90), N = m * 98 / 10;
+    return { testo: "Il piano orizzontale che regge un oggetto fermo esercita su di esso una reazione di $" + num(N, 1) + "\\ \\text{N}$. Nessun'altra forza agisce, oltre al peso. Qual è la massa?",
+      i1: "In equilibrio la reazione pareggia il peso.", i2: "Dal peso alla massa si divide per $g$.",
+      sol: "<p>$m=\\dfrac{" + num(N, 1) + "}{9{,}8}=" + m + "\\ \\text{kg}$</p>", ans: { tipo: "forza2", m: m, N: N } };
+  }
+
   var GEN = {
+    "at-max": function (r) { return genAt(r, "max"); },
+    "at-dinamico": function (r) { return genAt(r, "din"); },
+    "at-coeff": function (r) { return genAt(r, "coeff"); },
+    "rv-tavolo": genRvTavolo,
+    "rv-fili": genRvFili,
+    "rv-massa": genRvMassa,
     "lg-frase": genLgFrase,
     "lg-valore": genLgValore,
     "lg-nega": genLgNega,

@@ -1,0 +1,234 @@
+<div class="answer-box">
+  <span class="callout-tag">La risposta breve</span>
+  <p>Attrito statico e dinamico sono le due facce della forza che si oppone allo scivolamento tra superfici a contatto.</p>
+  <ol>
+    <li><strong>Statico</strong>, a oggetto fermo: pareggia la spinta, $F_s\le\mu_s N$.</li>
+    <li><strong>Dinamico</strong>, mentre scivola: vale $F_d=\mu_d N$.</li>
+    <li>$N$ è la reazione del piano; $\mu_s$ e $\mu_d$ sono numeri senza unità, di solito con $\mu_d<\mu_s$.</li>
+  </ol>
+</div>
+
+<p class="skip">Le due formule le conosci già? Vai a <a href="#prova-tu">Prova tu</a> o agli <a href="#errori">errori più comuni</a>.</p>
+
+<h2 id="aggancio">La cassa che non parte</h2>
+
+<p>Spingi una cassa di $20\ \text{kg}$ con $60\ \text{N}$ e non si muove. Stai applicando una forza, eppure la cassa resta ferma. Quanto vale, in quel momento, la forza di attrito: più di $60\ \text{N}$, meno, esattamente tanto? Rispondi prima di leggere.</p>
+
+<h2 id="bridging">Una forza che risponde</h2>
+
+<p>Se la cassa resta ferma, le forze orizzontali si compensano: ne spingi $60$ da una parte, il pavimento ne oppone $60$ dall'altra. Né di più, altrimenti la cassa verrebbe verso di te, né di meno, altrimenti partirebbe. L'attrito non ha un valore deciso in anticipo: risponde a quello che fai.</p>
+
+<h2 id="origine">Da dove viene</h2>
+
+<p>Anche una superficie che sembra liscia, vista al microscopio, è piena di creste e avvallamenti. Quando due superfici si toccano, le irregolarità si incastrano e nei punti di contatto nascono piccoli legami. Per far scorrere una sull'altra bisogna vincerli. La forza complessiva è l'<strong>attrito radente</strong>: è parallela alle superfici e punta contro lo scivolamento.</p>
+
+<h2 id="statico">L'attrito statico</h2>
+
+<p>Finché non c'è scivolamento si parla di attrito <strong>statico</strong>. La sua intensità cresce insieme alla spinta, ma non senza limite. Il valore più grande che può raggiungere è</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Attrito statico massimo</span>
+  <p>$F_{s,\max}=\mu_s\cdot N$</p>
+</div>
+
+<p>Il numero $\mu_s$ si chiama <strong>coefficiente di attrito statico</strong> e dipende dalla coppia di materiali. $N$ è la forza con cui il piano sostiene l'oggetto, perpendicolare alla superficie: su un pavimento orizzontale, senza altre forze verticali, vale quanto il <a href="../forza-peso-massa/">peso</a>, cioè $N=m\cdot g$.</p>
+
+<p>Per la nostra cassa, con $\mu_s=0{,}5$:</p>
+
+<p>$$N=20\cdot 9{,}8=196\ \text{N}\qquad F_{s,\max}=0{,}5\cdot 196=98\ \text{N}$$</p>
+
+<p>Spingendo con $60\ \text{N}$ sei sotto il massimo: la cassa resta ferma e l'attrito vale $60\ \text{N}$, non $98$.</p>
+
+<h2 id="dinamico">L'attrito dinamico</h2>
+
+<p>Se superi il massimo, la cassa parte. Da quel momento agisce l'attrito <strong>dinamico</strong>:</p>
+
+<div class="formula-box">
+  <span class="callout-tag">Attrito dinamico</span>
+  <p>$F_d=\mu_d\cdot N$</p>
+</div>
+
+<p>Con $\mu_d=0{,}3$ si ha $F_d=0{,}3\cdot 196=58{,}8\ \text{N}$. Questo valore non dipende da quanto spingi, e con buona approssimazione nemmeno dalla velocità. Spingendo con $120\ \text{N}$, la forza orizzontale che resta a disposizione per accelerare la cassa è $120-58{,}8=61{,}2\ \text{N}$.</p>
+
+<p>Nota che $F_d$ è minore di $F_{s,\max}$: per mettere in moto un mobile serve più forza che per continuare a farlo scorrere. L'hai sicuramente sentito nelle braccia, quando all'improvviso «si sblocca».</p>
+
+<figure class="math-fig eq-widget" id="at-widget">
+  <div class="glass">
+    <p class="eq-titolo">Spingi e guarda l'attrito</p>
+    <div class="q-ops" data-at="controlli" hidden>
+      <button type="button" data-modo="legno" aria-pressed="true">legno</button>
+      <button type="button" data-modo="gomma" aria-pressed="false">gomma</button>
+      <button type="button" data-modo="ghiaccio" aria-pressed="false">ghiaccio</button>
+    </div>
+    <div class="pw-fig" data-at="figura"><<W_FIG>></div>
+    <p class="eq-lettura" data-at="lettura" aria-live="polite"><<W_LETTURA>></p>
+    <div class="eq-controlli" data-at="controlli" hidden>
+      <div><label for="at-m">massa <b data-val="m">20 kg</b></label><input type="range" id="at-m" min="1" max="20" step="1" value="20"></div>
+      <div><label for="at-f">spinta <b data-val="f">60 N</b></label><input type="range" id="at-f" min="0" max="100" step="1" value="60"></div>
+    </div>
+  </div>
+  <figcaption>Una cassa di $20\ \text{kg}$, legno su legno, spinta con $60\ \text{N}$. Con JavaScript attivo puoi cambiare superfici, massa e spinta.</figcaption>
+</figure>
+
+<p>Prima di muovere lo slider, prevedi: aumentando la spinta da $0$ a $100\ \text{N}$ sulla cassa di legno, come si comporta l'attrito?</p>
+
+<details class="aiuto">
+  <summary>Controlla la tua previsione</summary>
+  <div class="aiuto-corpo"><p>Sale insieme alla spinta fino a $98\ \text{N}$; oltre, la cassa scivola e l'attrito scende di colpo a $58{,}8\ \text{N}$, restando lì.</p></div>
+</details>
+
+<h2 id="coefficienti">I coefficienti</h2>
+
+<p>I coefficienti si misurano con esperimenti e cambiano molto con lo stato delle superfici: asciutte, bagnate, sporche, lucidate. Questi sono ordini di grandezza indicativi, quelli usati nel riquadro interattivo:</p>
+
+<ul>
+  <li>legno su legno: $\mu_s\approx 0{,}5$ e $\mu_d\approx 0{,}3$;</li>
+  <li>gomma su asfalto asciutto: $\mu_s\approx 1$ e $\mu_d\approx 0{,}8$;</li>
+  <li>acciaio su ghiaccio: $\mu_s\approx 0{,}03$ e $\mu_d\approx 0{,}02$.</li>
+</ul>
+
+<p>In un esercizio vale sempre il numero scritto nel testo. Il coefficiente non ha unità di misura perché è il rapporto tra due forze, $\mu=F/N$.</p>
+
+<h2 id="premute">Contano le superfici e quanto sono premute</h2>
+
+<p>Se sulla cassa appoggi $10\ \text{kg}$ di libri, la massa totale diventa $30\ \text{kg}$, la reazione $294\ \text{N}$ e il massimo statico $147\ \text{N}$. Raddoppiando $N$ raddoppia l'attrito: è una proporzionalità diretta, come tra forza e allungamento nella <a href="../forza-elastica-legge-hooke/">legge di Hooke</a>.</p>
+
+<p>L'estensione della zona di contatto, invece, nel modello scolastico non entra: una cassa appoggiata sul lato lungo o su quello corto oppone lo stesso attrito. Con più superficie il peso si distribuisce su più punti, ciascuno premuto di meno.</p>
+
+<h2 id="utile">Un attrito che serve</h2>
+
+<p>L'attrito non è soltanto un ostacolo. Senza di esso non potresti camminare, tenere in mano una penna, frenare in bicicletta. Quando cammini spingi il suolo all'indietro e il suolo, grazie all'attrito statico, spinge te in avanti. Anche le ruote che rotolano senza slittare sfruttano l'attrito statico: il punto che tocca terra, in quell'istante, non scivola.</p>
+
+<h2 id="misurare">Come misurare un coefficiente</h2>
+
+<p>Aggancia un dinamometro a un blocco appoggiato sul tavolo e tira in orizzontale, aumentando piano. La lettura sale, raggiunge un picco nell'istante del distacco, poi scende e si stabilizza se mantieni il blocco a velocità costante. Il picco diviso per il peso dà $\mu_s$; il valore stabile diviso per il peso dà $\mu_d$. Ripeti alcune volte e fai la media: le singole prove non coincidono mai del tutto.</p>
+
+<h2 id="tabella">La stessa cassa, spinta per spinta</h2>
+
+<p>Segui la cassa di $20\ \text{kg}$ di legno, con $N=196\ \text{N}$, mentre aumenti la spinta $F$. L'attrito si indica con $A$.</p>
+
+<ul>
+  <li>$F=0\ \text{N}$: la cassa è ferma e $A=0\ \text{N}$. Senza spinta non c'è niente a cui opporsi.</li>
+  <li>$F=30\ \text{N}$: ferma, $A=30\ \text{N}$.</li>
+  <li>$F=90\ \text{N}$: ancora ferma, $A=90\ \text{N}$.</li>
+  <li>$F=98\ \text{N}$: è la soglia, $A=F_{s,\max}=98\ \text{N}$.</li>
+  <li>$F=100\ \text{N}$: parte, e $A$ scende a $58{,}8\ \text{N}$.</li>
+  <li>$F=200\ \text{N}$: scivola, $A=58{,}8\ \text{N}$ come prima.</li>
+</ul>
+
+<p>Se disegni $A$ in funzione di $F$, ottieni un tratto in salita con $A=F$, fino alla soglia, poi un gradino verso il basso e una linea orizzontale ad altezza $\mu_d N$.</p>
+
+<h2 id="esempio">Un esempio svolto</h2>
+
+<p>Una libreria di $50\ \text{kg}$ sta su un pavimento con $\mu_s=0{,}4$ e $\mu_d=0{,}25$. La spingi prima con $150\ \text{N}$, poi con $220\ \text{N}$. Quanto vale l'attrito nei due casi?</p>
+
+<ol class="passi">
+  <li><strong>Reazione del piano.</strong> $N=50\cdot 9{,}8=490\ \text{N}$.</li>
+  <li><strong>Soglia.</strong> $F_{s,\max}=0{,}4\cdot 490=196\ \text{N}$.</li>
+  <li><strong>Prima spinta.</strong> $150<196$: la libreria resta ferma e l'attrito vale $150\ \text{N}$.</li>
+  <li><strong>Seconda spinta.</strong> $220>196$: la libreria scivola.</li>
+  <li><strong>Attrito in moto.</strong> $F_d=0{,}25\cdot 490=122{,}5\ \text{N}$.</li>
+  <li><strong>Forza che resta.</strong> $220-122{,}5=97{,}5\ \text{N}$, nel verso della spinta.</li>
+</ol>
+
+<p>Il confronto del terzo passo viene prima di scegliere la formula: è lì che si decide quale attrito stai calcolando.</p>
+
+<h2 id="prova-tu">Prova tu</h2>
+
+<p>Per ogni esercizio, chiediti per prima cosa: l'oggetto è fermo o scivola?<span class="nota-es"> Con JavaScript attivo gli esercizi cambiano a ogni visita, e il pulsante sotto ciascuno ne propone altri simili.</span></p>
+
+<div class="prova" data-es="at-max">
+  <span class="prova-n">Esercizio 1</span>
+  <p class="prova-testo">Una cassa di $10\ \text{kg}$ è ferma su un pavimento orizzontale con coefficiente di attrito statico $0{,}6$. Quanto vale l'attrito statico massimo?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Su un piano orizzontale la reazione è $m\cdot g$.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Moltiplica il coefficiente per la reazione.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$F=0{,}6\cdot 10\cdot 9{,}8=58{,}8\ \text{N}$</p></div></details>
+</div>
+
+<div class="prova" data-es="at-dinamico">
+  <span class="prova-n">Esercizio 2</span>
+  <p class="prova-testo">Una cassa di $10\ \text{kg}$ scivola su un pavimento orizzontale con coefficiente di attrito dinamico $0{,}4$. Quanto vale l'attrito dinamico?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>Calcola prima la reazione del piano.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Usa $F_d=\mu_d N$.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$F=0{,}4\cdot 10\cdot 9{,}8=39{,}2\ \text{N}$</p></div></details>
+</div>
+
+<div class="prova" data-es="at-coeff">
+  <span class="prova-n">Esercizio 3</span>
+  <p class="prova-testo">Per far partire una cassa di $10\ \text{kg}$ ferma su un pavimento orizzontale serve una spinta di almeno $49\ \text{N}$. Quanto vale il coefficiente di attrito statico?</p>
+  <details class="aiuto"><summary>Indizio 1</summary><div class="aiuto-corpo"><p>La spinta minima per partire è il massimo statico.</p></div></details>
+  <details class="aiuto"><summary>Indizio 2</summary><div class="aiuto-corpo"><p>Dividi per la reazione del piano.</p></div></details>
+  <details class="aiuto soluzione"><summary>Soluzione</summary><div class="aiuto-corpo"><p>$\mu_s=\dfrac{49}{10\cdot 9{,}8}=0{,}5$</p></div></details>
+</div>
+
+<h2 id="errori">Gli errori più frequenti</h2>
+
+<p>Cinque passi falsi tipici.</p>
+
+<div class="errore">
+  <h3>1. Mettere sempre il valore massimo</h3>
+  <p>Si scrive che l'attrito sulla cassa spinta con $60\ \text{N}$ è di $98\ \text{N}$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> con quel valore la cassa dovrebbe muoversi contro la tua spinta.</p>
+</div>
+
+<div class="errore">
+  <h3>2. Usare la massa al posto della reazione</h3>
+  <p>Si calcola $0{,}5\cdot 20=10$ e lo si chiama forza.</p>
+  <p class="come"><strong>Come accorgertene:</strong> mancano i newton: va moltiplicato anche per $g$.</p>
+</div>
+
+<div class="errore">
+  <h3>3. Scambiare i due coefficienti</h3>
+  <p>Per un oggetto che scivola si usa $\mu_s$.</p>
+  <p class="come"><strong>Come accorgertene:</strong> rileggi il verbo del testo: fermo, parte, scivola.</p>
+</div>
+
+<div class="errore">
+  <h3>4. Porre sempre $N=P$</h3>
+  <p>Se qualcuno preme la cassa dall'alto o la solleva un poco, la reazione cambia.</p>
+  <p class="come"><strong>Come accorgertene:</strong> elenca tutte le forze verticali prima di scrivere $N$.</p>
+</div>
+
+<div class="errore">
+  <h3>5. Disegnare l'attrito nel verso della spinta</h3>
+  <p>La freccia dell'attrito sulla cassa punta in avanti.</p>
+  <p class="come"><strong>Come accorgertene:</strong> chiediti in che verso scivolerebbe la superficie: l'attrito sta dalla parte opposta.</p>
+</div>
+
+<h2 id="problema-nuovo">Un problema che non assomiglia agli esempi</h2>
+
+<p><strong>Tieni fermo un libro di $2\ \text{kg}$ contro una parete verticale premendolo in orizzontale con la mano. Tra libro e parete $\mu_s=0{,}5$. Con quale forza minima devi premere perché non cada?</strong></p>
+
+<p>Qui che cosa fa la parte della reazione del piano, e quale forza deve essere retta dall'attrito?</p>
+
+<details class="aiuto">
+  <summary>Indizio</summary>
+  <div class="aiuto-corpo"><p>La parete reagisce in orizzontale con la stessa intensità della tua spinta. L'attrito è verticale e deve reggere il peso.</p></div>
+</details>
+<details class="aiuto soluzione">
+  <summary>Soluzione</summary>
+  <div class="aiuto-corpo"><p>Peso: $2\cdot 9{,}8=19{,}6\ \text{N}$. Serve $0{,}5\cdot F\ge 19{,}6$, quindi $F\ge 39{,}2\ \text{N}$ (trascurando l'aiuto della mano in verticale). La reazione qui non ha niente a che fare con il peso. Per capire meglio il ruolo di $N$ leggi <a href="../reazioni-vincolari/">le reazioni vincolari</a>.</p></div>
+</details>
+
+<h2 id="in-breve">In breve</h2>
+
+<ul>
+  <li>Fermo: $F_s$ uguale alla spinta, fino a $\mu_s N$.</li>
+  <li>In scivolamento: $F_d=\mu_d N$.</li>
+  <li>Di solito $\mu_d<\mu_s$.</li>
+  <li>I coefficienti non hanno unità.</li>
+  <li>$N$ è la reazione del piano, da calcolare ogni volta.</li>
+</ul>
+
+<h3>Se ti blocchi</h3>
+
+<p>Calcola prima la soglia $\mu_s N$ e confrontala con la forza che vorrebbe far muovere l'oggetto: il confronto ti dice quale caso hai davanti. Per capire se hai capito, spiega a un compagno perché spingendo con $60\ \text{N}$ l'attrito non vale $98\ \text{N}$.</p>
+
+<div class="faq">
+  <h2 id="faq">Domande frequenti</h2>
+<<FAQ_HTML>>
+</div>
+
+<div class="correlati">
+  <p>Altri articoli nel <a href="../">blog di ORBIT</a>.</p>
+</div>

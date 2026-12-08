@@ -41,6 +41,8 @@ Elenco dei post che Matteo ha approvato ma che non sono ancora in produzione. Si
 | Forza elastica e legge di Hooke | `forza-elastica-legge-hooke` | Bozza pronta, controlli superati (fisica, forze pezzo 1) |
 | Proposizioni logiche e connettivi | `proposizioni-logiche-connettivi` | Bozza pronta, controlli superati (matematica, insiemi pezzo 2) |
 | Quantificatori e negazione di una frase | `quantificatori-negazione-frase` | Bozza pronta, controlli superati (matematica, insiemi pezzo 2) |
+| Attrito statico e dinamico | `attrito-statico-dinamico` | Bozza pronta, controlli superati (fisica, forze pezzo 2) |
+| Reazioni vincolari | `reazioni-vincolari` | Bozza pronta, controlli superati (fisica, forze pezzo 2) |
 
 ## Da aggiornare nel momento dell'approvazione (lotto)
 - `blog/index.html`: aggiungere la card del post (e togliere un segnaposto "In arrivo")

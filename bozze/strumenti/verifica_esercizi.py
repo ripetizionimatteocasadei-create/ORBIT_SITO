@@ -271,6 +271,25 @@ def verifica(id, g):
             A, B = set(a["A"]), set(a["B"])
             atteso = sorted({"ui-unione": A | B, "ui-intersezione": A & B, "ui-differenza": A - B}[id])
             assert a["v"] == atteso and graf(atteso) in S_ and graf(a["A"]) in te and graf(a["B"]) in te
+    elif t == "forza2":
+        from sympy import Rational as R
+        P_ = R(98, 10) * a["m"]
+        S_ = g["sol"].replace("{,}", ".")
+
+        def vale(v, unita="\\ \\text{N}"):
+            fine = S_.split("=")[-1].split("\\ ")[0].replace("$</p>", "")
+            assert R(fine) == v, (id, S_, v)
+        if id.startswith("at-"):
+            mu = R(a["mu"], 10)
+            vale(mu if id == "at-coeff" else mu * P_)
+        elif id == "rv-tavolo":
+            N_ = P_ + (-a["F"] if a["su"] else a["F"])
+            assert N_ > 0
+            vale(N_)
+        elif id == "rv-fili":
+            vale(P_ / a["n"])
+        else:
+            vale(a["m"])
     elif t == "forza":
         S_, te = g["sol"], g["testo"]
         num = lambda q: f"{float(q):.2f}".rstrip("0").rstrip(".").replace(".", "{,}")
